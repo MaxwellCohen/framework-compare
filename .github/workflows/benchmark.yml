@@ -1,6 +1,6 @@
 name: Benchmark
 
-# Runs PageSpeed Insights against every deployed port, imports the results
+# Runs PageSpeed Insights against every deployed port whose build changed, imports the results
 # into content/benchmarks/, rebuilds src/data/generated/benchmark.json and
 # commits them. The push to main redeploys the site on Vercel.
 # Needs the repository secret PSI_API_KEY (a PageSpeed Insights API key).
@@ -14,6 +14,10 @@ on:
       framework:
         description: Only these frameworks (comma-separated ids, e.g. "solid,nuxt"); empty for all. Merged into the latest run.
         default: ""
+      all:
+        description: Measure every deployment, not only ones whose build changed or whose result is over 28 days old
+        type: boolean
+        default: false
   schedule:
     - cron: "0 9 * * 1" # Mondays 09:00 UTC
 
@@ -39,11 +43,13 @@ jobs:
         env:
           PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
           FRAMEWORK: ${{ inputs.framework }}
+          ALL: ${{ inputs.all && '--all' || '' }}
         run: |
           test -n "$PSI_API_KEY" || { echo "::error::Set the PSI_API_KEY repository secret"; exit 1; }
           # Exit code 2 means the daily quota ran out; partial results are still written.
-          # A --framework run is imported with --merge, so other frameworks keep their results.
-          npm run bench -- --no-live-limits --runs "${{ inputs.runs || '3' }}" ${FRAMEWORK:+--framework "$FRAMEWORK"} || [ $? -eq 2 ]
+          # Runs are incremental: deployments whose build is unchanged keep their last result
+          # (re-measured after 28 days). Narrowed or incremental runs are imported with --merge.
+          npm run bench -- --no-live-limits --runs "${{ inputs.runs || '3' }}" $ALL ${FRAMEWORK:+--framework "$FRAMEWORK"} || [ $? -eq 2 ]
       - name: Commit results
         env:
           FRAMEWORK: ${{ inputs.framework }}

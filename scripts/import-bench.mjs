@@ -95,6 +95,8 @@ const out = {
             }
           : {}),
         measuredAt: meta.startedAt,
+        // Build fingerprint (hashed JS/CSS URLs); lets the next incremental run skip an unchanged deployment.
+        ...(t.fingerprint ? { fingerprint: t.fingerprint } : {}),
         runs: t.runs.length,
         usedRuns: t.runs.filter((r) => !r.cold).length,
         coldSuspect: Boolean(t.coldSuspect),
@@ -122,7 +124,12 @@ if (merge && base) {
   const key = (t) => `${t.frameworkId}|${t.branch}|${t.host}|${t.path}`;
   const keys = new Set(out.targets.map(key));
   const ids = new Set(out.targets.map((t) => t.frameworkId));
-  const kept = prev.targets.filter((t) => !keys.has(key(t))).map((t) => ({ ...t, measuredAt: t.measuredAt ?? prev.startedAt }));
+  // Drop kept targets whose deployment is no longer listed, so retired sites do not linger.
+  const live = new Set(capability.frameworks.flatMap((f) => (f.deployments ?? []).flatMap((d) => Object.values(d.urls ?? {}).map((u) => String(u).replace(/\/+$/, "")))));
+  const extra = join(PROJECT, "bench/extra-sites.json");
+  if (existsSync(extra)) for (const x of JSON.parse(readFileSync(extra, "utf8")).sites ?? []) for (const u of Object.values(x.urls ?? {})) live.add(String(u).replace(/\/+$/, ""));
+  const listed = (t) => !t.url || live.has(new URL(t.url).origin);
+  const kept = prev.targets.filter((t) => !keys.has(key(t)) && listed(t)).map((t) => ({ ...t, measuredAt: t.measuredAt ?? prev.startedAt }));
   out.targets = [...kept, ...out.targets];
   out.startedAt = prev.startedAt < out.startedAt ? prev.startedAt : out.startedAt;
   out.finishedAt = prev.finishedAt > out.finishedAt ? prev.finishedAt : out.finishedAt;

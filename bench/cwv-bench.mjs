@@ -3,10 +3,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SITES = path.resolve(HERE, '../src/data/generated/capability.json');
 const LEDGER = path.join(HERE, '.psi-usage.json');
+const IMPORTED = path.resolve(HERE, '../content/benchmarks');
 const UA = 'Mozilla/5.0 (Linux; Android 11; Pixel 5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36';
 const PSI = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
 const SVC = 'pagespeedonline.googleapis.com';
@@ -18,7 +20,7 @@ const DEFS = {
   'warm-ttfb-ms': ['int', 800], 'warm-psi': ['int', 1], 'cold-doc-ms': ['int', 1000], 'cold-retries': ['int', 2],
   concurrency: ['int', 4], rpm: ['int', 60], 'min-gap-s': ['int', 35], 'daily-limit': ['int', 25000],
   'minute-limit': ['int', 240], out: ['str', path.join(HERE, 'results')], limits: ['bool'], 'dry-run': ['bool'],
-  force: ['bool'], 'no-live-limits': ['bool'], help: ['bool'],
+  force: ['bool'], 'no-live-limits': ['bool'], help: ['bool'], all: ['bool'], 'max-age-days': ['int', 28],
 };
 const camel = (s) => s.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
@@ -28,6 +30,11 @@ Benchmarks Core Web Vitals of every deployment listed in src/data/generated/capa
 (each framework's "deployments") via PageSpeed Insights v5. Import the results into the site
 with: node scripts/import-bench.mjs <results dir>  (npm run bench does both).
 API key: PSI_API_KEY, or PSI_GCP_PROJECT (key fetched with gcloud). Both may live in bench/.env.
+
+Incremental by default: one plain GET per deployment fingerprints its build (the hashed JS/CSS
+URLs in the HTML). A target is skipped when its fingerprint matches the newest imported run in
+content/benchmarks/ and that result is younger than --max-age-days. Skipped targets keep their
+old result (the run is merged on import). --all measures everything. Exit code 4: nothing to do.
 
 Options (defaults in brackets):
   --framework <ids>       only these frameworks: comma-separated framework ids or app names (e.g. solidstart or solid-books)
@@ -49,12 +56,14 @@ Options (defaults in brackets):
   --minute-limit <n>      per-minute quota if not detected live [240]
   --limits                print the limits report and exit
   --dry-run               list targets, plan and limits; no PSI calls
+  --all                   measure every target, even ones whose deployment has not changed
+  --max-age-days <n>      re-measure an unchanged target once its result is this old [28]
   --force                 run even if the budget check fails
   --no-live-limits        skip the serviceusage/monitoring lookups
   --out <dir>             results directory [bench/results]
   --help                  show this help
 
-Exit codes: 0 ok, 1 usage/config error, 2 aborted on daily quota, 3 budget check refused.`;
+Exit codes: 0 ok, 1 usage/config error, 2 aborted on daily quota, 3 budget check refused, 4 nothing changed.`;
 
 function parseArgs(argv) {
   const a = {};
@@ -561,12 +570,61 @@ const stampNow = () => {
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
 };
 
+// Hashed JS/CSS URLs in the HTML change with every build, and with nothing else.
+function fingerprintHtml(html) {
+  const refs = new Set();
+  for (const [, u] of html.matchAll(/(?:src|href)\s*=\s*["']([^"']+\.(?:m?js|css)(?:\?[^"']*)?)["']/gi)) refs.add(u);
+  if (!refs.size) return null;
+  return createHash('sha1').update([...refs].sort().join('\n')).digest('hex').slice(0, 16);
+}
+
+async function fingerprintSites(targets) {
+  const origins = [...new Set(targets.map((t) => t.origin))];
+  const prints = new Map();
+  const queue = [...origins];
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let o; (o = queue.shift());) {
+      try {
+        const r = await fetch(o + '/', { headers: { 'user-agent': UA, accept: 'text/html' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+        prints.set(o, r.ok ? fingerprintHtml(await r.text()) : null);
+      } catch { prints.set(o, null); }
+    }
+  }));
+  for (const t of targets) t.fingerprint = prints.get(t.origin) ?? null;
+}
+
+function previousResults() {
+  if (!fs.existsSync(IMPORTED)) return new Map();
+  const f = fs.readdirSync(IMPORTED).filter((x) => /^\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort().at(-1);
+  if (!f) return new Map();
+  const { targets = [] } = JSON.parse(fs.readFileSync(path.join(IMPORTED, f), 'utf8'));
+  return new Map(targets.map((t) => [`${t.app}|${t.branch}|${t.host}|${t.path}`, t]));
+}
+
+/** Splits targets into ones to measure and ones whose deployment is unchanged since a recent result. */
+function planIncremental(args, targets) {
+  const prev = previousResults();
+  const maxAge = args.maxAgeDays * 86400000;
+  const measure = [], skipped = [];
+  for (const t of targets) {
+    const p = prev.get(`${t.app}|${t.branch}|${t.host}|${t.path}`);
+    const fresh = p?.measuredAt && Date.now() - Date.parse(p.measuredAt) < maxAge;
+    const same = t.fingerprint && p?.fingerprint === t.fingerprint;
+    if (!args.all && t.strategy === 'mobile' && p && fresh && same && p.median && !p.error && !p.coldSuspect) skipped.push(t);
+    else measure.push(t);
+  }
+  return { measure, skipped };
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (args.help) { console.log(HELP); return; }
   loadEnv();
-  const targets = buildTargets(args);
-  if (!targets.length && !args.limits) die('No targets matched the given filters');
+  const all = buildTargets(args);
+  if (!all.length && !args.limits) die('No targets matched the given filters');
+  if (!args.limits) await fingerprintSites(all);
+  const { measure: targets, skipped } = args.limits ? { measure: all, skipped: [] } : planIncremental(args, all);
+  if (skipped.length) console.error(`incremental: ${skipped.length} of ${all.length} targets unchanged since their last result (use --all to measure them)`);
   const live = await liveLimits(args);
   const limits = computeLimits(args, targets, live);
   if (args.rpm > limits.rpmCap) console.error(`notice: --rpm ${args.rpm} clamped to ${limits.rpmCap} (80% of the per-minute limit)`);
@@ -574,12 +632,15 @@ async function main() {
 
   if (args.limits) { console.log(limitsReport(limits)); return; }
   if (args.dryRun) {
-    console.log(`${targets.length} targets:`);
-    for (const t of targets) console.log(`  ${t.id} ${t.path} ${t.strategy} ${t.url}`);
+    console.log(`${targets.length} targets to measure:`);
+    for (const t of targets) console.log(`  ${t.id} ${t.path} ${t.strategy} ${t.url} [${t.fingerprint ?? 'no fingerprint'}]`);
+    if (skipped.length) console.log(`\n${skipped.length} unchanged, skipped:\n${skipped.map((t) => `  ${t.id} ${t.path}`).join('\n')}`);
     console.log(`\nPlan: ${args.warmPsi} warm + ${args.runs} measured PSI run(s) per target, ${args.warmFetches}-${args.warmMax} direct warm fetches\n`);
     console.log(limitsReport(limits));
     return;
   }
+
+  if (!targets.length) { console.log('Nothing changed since the last results; no PSI calls made.'); process.exit(4); }
 
   const key = resolveKey();
   if (!key) die('No PSI API key. Set PSI_API_KEY, or PSI_GCP_PROJECT (with gcloud authenticated), in the environment or bench/.env');
@@ -591,7 +652,7 @@ async function main() {
   state.planned = limits.planned;
   const dir = path.join(args.out, stampNow());
   fs.mkdirSync(dir, { recursive: true });
-  const meta = { startedAt: new Date().toISOString(), finishedAt: null, args, limits, psiRequests: 0, aborted: false };
+  const meta = { startedAt: new Date().toISOString(), finishedAt: null, args, limits, psiRequests: 0, aborted: false, skipped: skipped.length };
   const ctx = { args, key };
   process.on('SIGINT', () => {
     if (state.interrupted) process.exit(130);

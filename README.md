@@ -40,7 +40,8 @@ median, after warming each target and discarding cold runs.
 
 ```bash
 cp bench/.env.example bench/.env   # set PSI_API_KEY
-npm run bench                      # run (about an hour), import, rebuild data
+npm run bench                      # measure changed deployments, import, rebuild data
+npm run bench -- --all             # measure every deployment (about an hour)
 npm run bench -- --framework solidstart  # re-measure one framework (ids or app names, comma-separated)
 node bench/cwv-bench.mjs --help    # options: --framework, --filter, --hosts, --paths, --runs…
 npm run bench:import [results-dir] # import a run made earlier
@@ -51,6 +52,15 @@ A narrowed run (`--framework`, `--filter`, `--hosts` or `--paths`) is merged
 onto the newest imported run: only the targets it measured are replaced, and
 each target keeps a `measuredAt` time. The Actions workflow takes the same
 `framework` input.
+
+Runs are incremental. Before measuring, the bench fetches each deployment's
+home page once and fingerprints its build from the hashed JS/CSS URLs in the
+HTML. A target whose fingerprint matches its result in the newest imported run
+is skipped, unless that result is older than `--max-age-days` (28) or had an
+error. Skipped targets keep their results through the merge, and targets of
+deployments no longer listed in `capability.json` are dropped. When nothing
+changed the bench makes no PSI calls and imports nothing. `--all` (the
+workflow's `all` input) measures everything.
 
 Runs are kept in `content/benchmarks/<date>.json`, and
 `scripts/build-bench-data.mjs` builds `src/data/generated/benchmark.json` from
