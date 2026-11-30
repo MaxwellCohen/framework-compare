@@ -53,11 +53,11 @@
    "order": 1,
    "version": "nuxt ^4.7.0 on optimized, compatibilityVersion 5",
    "versionNotes": "optimized branch (main is nuxt ^4.5.2); features.inlineStyles; Nitro cache on Vercel runtime cache, Netlify Blobs and Cloudflare KV; routeRules; @nuxt/fonts",
-   "fcpScore": 11,
-   "otherScore": 11,
-   "total": 22,
-   "completeness": 79,
-   "rank": 6,
+   "fcpScore": 12,
+   "otherScore": 12,
+   "total": 24,
+   "completeness": 86,
+   "rank": 3,
    "app": "nuxt-books",
    "repo": "https://github.com/MaxwellCohen/nuxt-books",
    "deployments": [
@@ -102,7 +102,7 @@
    "otherScore": 10,
    "total": 23,
    "completeness": 82,
-   "rank": 4,
+   "rank": 5,
    "app": "svelte-books",
    "repo": "https://github.com/MaxwellCohen/svelte-books",
    "deployments": [
@@ -507,7 +507,7 @@
    "otherScore": 12,
    "total": 23,
    "completeness": 82,
-   "rank": 4,
+   "rank": 5,
    "app": "qwik-books",
    "repo": "https://github.com/MaxwellCohen/qwik-books",
    "deployments": [
@@ -1358,9 +1358,9 @@
   {
    "frameworkId": "nuxt",
    "featureId": "route-prefetching",
-   "label": "experimental",
-   "points": 1,
-   "bodyHtml": "<p>Use <a href=\"https://nuxt.com/docs/4.x/api/components/nuxt-link\" target=\"_blank\" rel=\"noopener\"><code>&lt;NuxtLink&gt;</code></a> <code>prefetch-on=&quot;visibility&quot; | &quot;interaction&quot;</code>, <code>_payload.json</code> payload prefetch, and <a href=\"https://nuxt.com/docs/4.x/guide/going-further/experimental-features\" target=\"_blank\" rel=\"noopener\"><code>experimental.prefetchPreloadTags</code></a> (experimental, off by default).</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"vue\"><code><span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">FastLink</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> :</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">prefetch-on</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">eagerPrefetch </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">?</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'visibility'</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> :</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'interaction'\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> :</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">to</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">href</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">experimental</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">  prefetchPreloadTags</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">true</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">},</span></span></code></pre>\n<p class=\"caption\"><em>From this repo&#39;s <code>nuxt-books/app/components/BookCard.vue</code> (<code>FastLink</code> is this repo&#39;s wrapper around <code>NuxtLink</code>; class omitted) and <code>nuxt.config.ts</code> (<code>optimized</code> branch; <code>early404</code> omitted).</em></p>",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><a href=\"https://nuxt.com/docs/4.x/api/components/nuxt-link\" target=\"_blank\" rel=\"noopener\"><code>&lt;NuxtLink&gt;</code></a> prefetches by default (on visibility), a stable feature Nuxt has shipped for years; <code>prefetch-on=&quot;visibility&quot; | &quot;interaction&quot;</code> tunes it, and <code>_payload.json</code> payload prefetch comes with it. This port also turns on the optional <a href=\"https://nuxt.com/docs/4.x/guide/going-further/experimental-features\" target=\"_blank\" rel=\"noopener\"><code>experimental.prefetchPreloadTags</code></a>, a separate add-on that the ✅ does not depend on.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"vue\"><code><span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">FastLink</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> :</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">prefetch-on</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">eagerPrefetch </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">?</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'visibility'</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> :</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'interaction'\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> :</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">to</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">href</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">experimental</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">  prefetchPreloadTags</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">true</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">},</span></span></code></pre>\n<p class=\"caption\"><em>From this repo&#39;s <code>nuxt-books/app/components/BookCard.vue</code> (<code>FastLink</code> is this repo&#39;s wrapper around <code>NuxtLink</code>; class omitted) and <code>nuxt.config.ts</code> (<code>optimized</code> branch; <code>early404</code> omitted).</em></p>",
    "hasSnippet": true,
    "exampleHtml": null,
    "artDirection": null,
@@ -1424,9 +1424,9 @@
   {
    "frameworkId": "nuxt",
    "featureId": "bundle-analysis",
-   "label": "experimental",
-   "points": 1,
-   "bodyHtml": "<p><a href=\"https://nuxt.com/docs/4.x/api/commands/analyze\" target=\"_blank\" rel=\"noopener\"><code>nuxt analyze</code></a> (experimental) builds the app and serves client and Nitro reports; <code>--json</code> writes machine-readable output.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"bash\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">npx</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> nuxt</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> analyze</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> [ROOTDIR] [--serve] [--prerender] [--json]</span></span></code></pre>\n<p><em>Adapted from <a href=\"https://nuxt.com/docs/4.x/api/commands/analyze\" target=\"_blank\" rel=\"noopener\">the analyze command docs</a> (other flags omitted).</em> With Nuxt 5 behaviour the Nitro report needs <code>rollup-plugin-visualizer</code>. The non-experimental <a href=\"https://nuxt.com/docs/4.x/api/nuxt-config#analyze\" target=\"_blank\" rel=\"noopener\"><code>build.analyze</code></a> config option also writes a client-bundle report during a normal <code>nuxt build</code>; with the default Vite builder it loads the community <code>rollup-plugin-visualizer</code>, which must be installed in the project (optional peer dependency), so the cell stays 🧪.</p>",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><a href=\"https://nuxt.com/docs/4.x/api/commands/analyze\" target=\"_blank\" rel=\"noopener\"><code>nuxt analyze</code></a> builds the app and serves client and Nitro reports; <code>--json</code> writes machine-readable output.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"bash\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">npx</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> nuxt</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> analyze</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> [ROOTDIR] [--serve] [--prerender] [--json]</span></span></code></pre>\n<p><em>Adapted from <a href=\"https://nuxt.com/docs/4.x/api/commands/analyze\" target=\"_blank\" rel=\"noopener\">the analyze command docs</a> (other flags omitted).</em> With Nuxt 5 behaviour the Nitro report needs <code>rollup-plugin-visualizer</code>. The non-experimental <a href=\"https://nuxt.com/docs/4.x/api/nuxt-config#analyze\" target=\"_blank\" rel=\"noopener\"><code>build.analyze</code></a> config option also writes a client-bundle report during a normal <code>nuxt build</code>; with the default Vite builder it loads the community <code>rollup-plugin-visualizer</code>, which must be installed in the project (optional peer dependency). The analyze docs page says &quot;(experimental)&quot;; the Nuxt team has clarified that this refers to the command&#39;s CLI options, not the analyzer, which is stable.</p>",
    "hasSnippet": true,
    "exampleHtml": null,
    "artDirection": null,
@@ -4803,6 +4803,14 @@
   },
   {
    "rank": 3,
+   "frameworkId": "nuxt",
+   "fcpScore": 12,
+   "otherScore": 12,
+   "total": 24,
+   "completeness": 86
+  },
+  {
+   "rank": 3,
    "frameworkId": "astro",
    "fcpScore": 12,
    "otherScore": 12,
@@ -4810,7 +4818,7 @@
    "completeness": 86
   },
   {
-   "rank": 4,
+   "rank": 5,
    "frameworkId": "sveltekit",
    "fcpScore": 13,
    "otherScore": 10,
@@ -4818,20 +4826,12 @@
    "completeness": 82
   },
   {
-   "rank": 4,
+   "rank": 5,
    "frameworkId": "qwik-city",
    "fcpScore": 11,
    "otherScore": 12,
    "total": 23,
    "completeness": 82
-  },
-  {
-   "rank": 6,
-   "frameworkId": "nuxt",
-   "fcpScore": 11,
-   "otherScore": 11,
-   "total": 22,
-   "completeness": 79
   },
   {
    "rank": 7,
