@@ -52,6 +52,7 @@ const APPS = {
   "void-vue-books": "void-vue",
   "void-svelte-books": "void-svelte",
   "void-solid-books": "void-solid",
+  "vinext-books": "vinext",
 };
 const FEATURES = [
   "css-inlining",

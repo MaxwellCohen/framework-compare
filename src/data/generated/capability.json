@@ -165,7 +165,7 @@
    "otherScore": 9,
    "total": 17,
    "completeness": 57,
-   "rank": 14,
+   "rank": 15,
    "app": "solid-books",
    "repo": "https://github.com/MaxwellCohen/solid-books",
    "deployments": [
@@ -216,7 +216,7 @@
    "otherScore": 9,
    "total": 19,
    "completeness": 63,
-   "rank": 8,
+   "rank": 9,
    "app": "tanstack-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-books",
    "deployments": [
@@ -267,7 +267,7 @@
    "otherScore": 9,
    "total": 19,
    "completeness": 63,
-   "rank": 8,
+   "rank": 9,
    "app": "tanstack-solid-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-solid-books",
    "deployments": [
@@ -369,7 +369,7 @@
    "otherScore": 11,
    "total": 19,
    "completeness": 63,
-   "rank": 8,
+   "rank": 9,
    "app": "waku-books",
    "repo": "https://github.com/MaxwellCohen/waku-books",
    "deployments": [
@@ -420,7 +420,7 @@
    "otherScore": 3,
    "total": 5,
    "completeness": 17,
-   "rank": 23,
+   "rank": 24,
    "app": "ember-books",
    "repo": "https://github.com/MaxwellCohen/ember-books",
    "deployments": [
@@ -522,7 +522,7 @@
    "otherScore": 9,
    "total": 17,
    "completeness": 57,
-   "rank": 14,
+   "rank": 15,
    "app": "react-router-books",
    "repo": "https://github.com/MaxwellCohen/react-router-books",
    "deployments": [
@@ -624,7 +624,7 @@
    "otherScore": 11,
    "total": 20,
    "completeness": 67,
-   "rank": 7,
+   "rank": 8,
    "app": "angular-books",
    "repo": "https://github.com/MaxwellCohen/angular-books",
    "deployments": [
@@ -675,7 +675,7 @@
    "otherScore": 9,
    "total": 13,
    "completeness": 43,
-   "rank": 19,
+   "rank": 20,
    "app": "marko-books",
    "repo": "https://github.com/MaxwellCohen/marko-books",
    "deployments": [
@@ -726,7 +726,7 @@
    "otherScore": 7,
    "total": 9,
    "completeness": 30,
-   "rank": 22,
+   "rank": 23,
    "app": "fresh-books",
    "repo": "https://github.com/MaxwellCohen/fresh-books",
    "deployments": [
@@ -777,7 +777,7 @@
    "otherScore": 11,
    "total": 19,
    "completeness": 63,
-   "rank": 8,
+   "rank": 9,
    "app": "analog-books",
    "repo": "https://github.com/MaxwellCohen/analog-books",
    "deployments": [
@@ -828,7 +828,7 @@
    "otherScore": 8,
    "total": 18,
    "completeness": 60,
-   "rank": 13,
+   "rank": 14,
    "app": "vike-books",
    "repo": "https://github.com/MaxwellCohen/vike-books",
    "deployments": [
@@ -879,7 +879,7 @@
    "otherScore": 7,
    "total": 13,
    "completeness": 43,
-   "rank": 19,
+   "rank": 20,
    "app": "redwoodsdk-books",
    "repo": "https://github.com/MaxwellCohen/redwoodsdk-books",
    "deployments": [
@@ -930,7 +930,7 @@
    "otherScore": 4,
    "total": 12,
    "completeness": 40,
-   "rank": 21,
+   "rank": 22,
    "app": "remix3-books",
    "repo": "https://github.com/MaxwellCohen/remix3-books",
    "deployments": [
@@ -981,7 +981,7 @@
    "otherScore": 9,
    "total": 17,
    "completeness": 57,
-   "rank": 14,
+   "rank": 15,
    "app": "void-react-books",
    "repo": "https://github.com/MaxwellCohen/void-react-books",
    "deployments": [
@@ -1021,7 +1021,7 @@
    "otherScore": 9,
    "total": 17,
    "completeness": 57,
-   "rank": 14,
+   "rank": 15,
    "app": "void-vue-books",
    "repo": "https://github.com/MaxwellCohen/void-vue-books",
    "deployments": [
@@ -1061,7 +1061,7 @@
    "otherScore": 9,
    "total": 19,
    "completeness": 63,
-   "rank": 8,
+   "rank": 9,
    "app": "void-svelte-books",
    "repo": "https://github.com/MaxwellCohen/void-svelte-books",
    "deployments": [
@@ -1101,7 +1101,7 @@
    "otherScore": 9,
    "total": 17,
    "completeness": 57,
-   "rank": 14,
+   "rank": 15,
    "app": "void-solid-books",
    "repo": "https://github.com/MaxwellCohen/void-solid-books",
    "deployments": [
@@ -1127,6 +1127,57 @@
      "note": "No dedicated performance page; closest official page"
     },
     "issues": "https://github.com/voidzero-dev/void/issues"
+   }
+  },
+  {
+   "id": "vinext",
+   "name": "Vinext",
+   "shortName": "Vinext",
+   "group": "additional",
+   "order": 23,
+   "version": "vinext 1.4.7 with @vinext/cloudflare 1.5.0 (npm latest on 2026-11-30), by Cloudflare",
+   "versionNotes": "vinext is a Vite plugin that reimplements the public Next.js 16 API (App and Pages Router, next/* imports, next.config), so a Next.js app runs on Vite without the Next.js compiler. Cloudflare Workers is the native target; Vercel, Netlify and other hosts build through the Nitro Vite plugin. Books port: vinext-books, made from next-books (see the intro above).",
+   "fcpScore": 13,
+   "otherScore": 12,
+   "total": 25,
+   "completeness": 83,
+   "rank": 5,
+   "app": "vinext-books",
+   "repo": "https://github.com/MaxwellCohen/vinext-books",
+   "deployments": [
+    {
+     "branch": "main",
+     "note": "baseline; port of next-books, Nitro on Vercel and Netlify",
+     "urls": {
+      "vercel": "https://vinext-books.vercel.app",
+      "netlify": "https://vinext-books.netlify.app",
+      "cloudflare": "https://vinext-books.to-email-max.workers.dev"
+     }
+    },
+    {
+     "branch": "optimized",
+     "note": "'use cache' + React Compiler",
+     "urls": {
+      "vercel": "https://vinext-books-optimized.vercel.app",
+      "netlify": "https://vinext-books-max-optimized.netlify.app",
+      "cloudflare": "https://vinext-books-optimized.to-email-max.workers.dev"
+     }
+    }
+   ],
+   "extrasHtml": "<ul>\n<li>Deploy-time cache warming: <code>vinext-cloudflare deploy --warm-cache</code> pre-renders cacheable routes, and <code>--traffic-aware-warm-cache</code> picks them from zone analytics. (<a href=\"https://github.com/cloudflare/vinext#traffic-aware-pre-warming\" target=\"_blank\" rel=\"noopener\">traffic-aware pre-warming</a>)</li>\n<li>Cloudflare bindings (D1, R2, KV, AI) from <code>cloudflare:workers</code> in server code, and a typed <code>cloudflare.config.ts</code> instead of <code>wrangler.jsonc</code>. (<a href=\"https://vinext.dev/docs/deploying/cloudflare\" target=\"_blank\" rel=\"noopener\">cloudflare</a>)</li>\n<li><code>vinext check</code> reports which <code>next.config</code> options and <code>next/*</code> imports of an existing app are supported. (<a href=\"https://vinext.dev/docs/getting-started/migrating\" target=\"_blank\" rel=\"noopener\">migrating</a>)</li>\n</ul>",
+   "links": {
+    "homepage": "https://vinext.dev",
+    "package": {
+     "name": "vinext",
+     "url": "https://npmx.dev/package/vinext",
+     "note": null
+    },
+    "performanceGuide": {
+     "url": "https://vinext.dev/docs/guides/caching",
+     "title": "Caching | vinext",
+     "note": "No dedicated performance page; closest official page"
+    },
+    "issues": "https://github.com/cloudflare/vinext/issues"
    }
   }
  ],
@@ -5184,6 +5235,175 @@
    "exampleHtml": "<p>Import the stylesheet from the page or layout file that uses it. The server HTML links the stylesheets of the matched page and its layouts. Not described in the docs; seen in the port&#39;s build manifest.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// pages/books/[id].tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> './detail.css'</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\"> // linked only on this page</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> BookPage</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">article</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> class</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"detail\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>…&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">article</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://void.cloud/guide/ssr\" target=\"_blank\" rel=\"noopener\">Void: SSR</a></p>",
    "artDirection": null,
    "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "css-inlining",
+   "label": "experimental",
+   "points": 1,
+   "bodyHtml": "<p>Next&#39;s <code>experimental.inlineCss</code> flag is recognized and listed as supported: &quot;App Router production HTML inlines stylesheet links as <code>&lt;style&gt;</code> in <code>&lt;head&gt;</code>&quot;. In 1.4.7 only the Node production server (<code>vinext start</code>) loads the inline-CSS manifest; Workers and Nitro builds still link the stylesheet. (<a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">compatibility</a>, <a href=\"https://vinext.dev/docs/reference/differences\" target=\"_blank\" rel=\"noopener\">differences</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Turn on Next&#39;s <code>experimental.inlineCss</code>. In vinext 1.4.7 only the Node server (<code>vinext start</code>) applies it; Workers and Nitro builds still link the stylesheet.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// next.config.ts</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> type</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { NextConfig } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> nextConfig</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> NextConfig</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  experimental: { inlineCss: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">true</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> },</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> nextConfig</span></span></code></pre>\n<p>Source: <a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">vinext compatibility</a> · <a href=\"https://nextjs.org/docs/app/api-reference/config/next-config-js/inlineCss\" target=\"_blank\" rel=\"noopener\">Next.js: inlineCss</a></p>",
+   "artDirection": null,
+   "gotchasHtml": "<ul>\n<li>vinext 1.4.7 accepts <code>experimental.inlineCss</code>, but only the Node <code>vinext start</code> server loads the inline-CSS manifest. Workers and Nitro (Vercel, Netlify) builds still link the stylesheet, so the port leaves the flag off.</li>\n</ul>"
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "font-optimization",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>next/font/google</code> and <code>next/font/local</code> are shimmed. Google fonts are downloaded at build time, self-hosted under <code>/_next/static/_vinext_fonts/</code> with fallback metrics and preload links, and fall back to the Google Fonts CDN only when the options are not statically analyzable. (<a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">compatibility</a>, <a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">module shims</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Use <code>next/font/google</code> as in Next.js. vinext downloads the font at build time, serves it from your own origin with fallback metrics, and adds preload links.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/layout.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { Geist } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/font/google'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> geist</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Geist</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ subsets: [</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'latin'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">], variable: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'--font-geist-sans'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> })</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> RootLayout</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">children</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">children</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> React</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">ReactNode</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">html</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> lang</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"en\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> className</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{geist.variable}></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">body</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>{children}&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">body</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">html</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  )</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">vinext compatibility</a> · <a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">vinext: module shims</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "image-pipeline",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>next/image</code> is shimmed. Local images are served through <code>/_next/image</code> and resized when an image optimizer is configured; on Workers that is <code>imagesOptimizer()</code> from <code>@vinext/cloudflare</code> with the Cloudflare Images binding (<code>vinext init --image-optimization=cloudflare-images</code>). Remote images with width and height go through <code>@unpic/react</code>, which writes a <code>srcset</code> for the 28 image CDNs it knows. (<a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">compatibility</a>, <a href=\"https://vinext.dev/docs/deploying/cloudflare\" target=\"_blank\" rel=\"noopener\">cloudflare</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Use <code>next/image</code>. On Workers, resizing needs the Cloudflare Images binding and <code>imagesOptimizer()</code> from <code>@vinext/cloudflare</code>; <code>vinext init --image-optimization=cloudflare-images</code> sets both up.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// features/book/cover.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> Image </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/image'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Cover</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">src</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">title</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">priority</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">src</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">; </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">title</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">; </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">priority</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">?:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> boolean</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Image</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> src</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{src} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">alt</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{title} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">width</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">320</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">height</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">480</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">sizes</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"(max-width: 640px) 50vw, 320px\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> priority</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{priority} /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"sh\"><code><span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">npx</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> vinext</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> init</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> --image-optimization=cloudflare-images</span></span></code></pre>\n<p>Source: <a href=\"https://vinext.dev/docs/deploying/cloudflare\" target=\"_blank\" rel=\"noopener\">vinext: Cloudflare</a> · <a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">vinext compatibility</a></p>",
+   "artDirection": {
+    "label": "manual",
+    "bodyHtml": "<p><code>getImageProps()</code> is shimmed, so the Next.js art-direction recipe (one <code>getImageProps()</code> call per <code>&lt;source&gt;</code>, hand-written <code>&lt;picture&gt;</code>) applies, as it does for Next. (<a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">compatibility</a>)</p>",
+    "exampleHtml": "<p>vinext shims <code>getImageProps()</code> from <code>next/image</code>, so the Next.js art-direction recipe works: call it once per crop and write the <code>&lt;picture&gt;</code> by hand.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/hero.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { getImageProps } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/image'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Hero</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> common</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { alt: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'Library shelves'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, sizes: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'100vw'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">props</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">srcSet</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">desktop</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> getImageProps</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">...</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">common, width: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">1440</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, height: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">875</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, src: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'/hero-desktop.jpg'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> })</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">props</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">srcSet</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">mobile</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">...</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">rest</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> getImageProps</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">...</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">common, width: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">750</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, height: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">1334</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, src: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'/hero-mobile.jpg'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> })</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">picture</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">source</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> media</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"(min-width: 1000px)\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> srcSet</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{desktop} /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">source</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> media</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"(min-width: 500px)\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> srcSet</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{mobile} /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">img</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">...</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">rest} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">style</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{{ width: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'100%'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, height: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'auto'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }} /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">picture</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  )</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://nextjs.org/docs/app/api-reference/components/image#getimageprops\" target=\"_blank\" rel=\"noopener\">Next.js: getImageProps</a> · <a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">vinext compatibility</a></p>"
+   },
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "caching",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>&quot;use cache&quot;</code> (file and function level) with <code>cacheLife()</code> and <code>cacheTag()</code>, <code>revalidateTag</code> / <code>revalidatePath</code>, <code>unstable_cache</code>, ISR with stale-while-revalidate, and route segment <code>revalidate</code>. Cache storage is pluggable: in-memory by default, a Workers KV data adapter and CDN adapters (Workers Cache, static assets, response store) from <code>@vinext/cloudflare</code>. Full <code>cacheComponents</code> / Partial Prerendering is still incomplete. (<a href=\"https://vinext.dev/docs/guides/caching\" target=\"_blank\" rel=\"noopener\">caching</a>, <a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">server features</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Mark a data function with <code>&#39;use cache&#39;</code> and set its lifetime with <code>cacheLife()</code>. The default store is in memory per isolate; <code>@vinext/cloudflare</code> has a Workers KV data adapter for a shared cache.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// features/book/book-queries.ts</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { cacheLife } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/cache'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> async</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> getBookById</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">id</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">  'use cache'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">  cacheLife</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'hours'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> db.query.books.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">findFirst</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">where</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">b</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">eq</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> eq</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(b.id, id) })</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://vinext.dev/docs/guides/caching\" target=\"_blank\" rel=\"noopener\">vinext: Caching</a></p>",
+   "artDirection": null,
+   "gotchasHtml": "<ul>\n<li>With no data-cache adapter, <code>&#39;use cache&#39;</code> entries live in memory per isolate. A page that reads <code>searchParams</code> is dynamic (<code>no-store</code>), as in Next.js, so a CDN cache adapter or <code>revalidate</code> on it never hits.</li>\n</ul>"
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "route-prefetching",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>next/link</code> with &quot;all props including <code>prefetch</code> (IntersectionObserver)&quot;, plus <code>router.prefetch()</code>. (<a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">module shims</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p><code>next/link</code> prefetches links as they scroll into view. <code>router.prefetch()</code> does it from code.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// features/book/book-link.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> Link </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/link'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> BookLink</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">id</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">title</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">id</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">; </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">title</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Link</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> href</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">`/${</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">id</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">}`</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">prefetch</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>{title}&#x3C;/</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Link</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">vinext: module shims</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "streaming-ssr",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>Streaming SSR in both routers; React Server Components stream through <code>@vitejs/plugin-rsc</code>, and <code>loading.tsx</code> / <code>&lt;Suspense&gt;</code> boundaries flush a shell first. Nothing to enable. (<a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">server features</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Nothing to enable. Put a slow server component under <code>&lt;Suspense&gt;</code>, or add a <code>loading.tsx</code>, and the shell is sent first.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/[id]/page.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { Suspense } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'react'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> async</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> BookPage</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">params</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">params</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Promise</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;{ </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">id</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }> }) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">id</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> await</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> params</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">BookDetails</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> id</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{id} /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Suspense</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> fallback</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">p</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>Loading reviews…&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">p</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>}></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">        &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Reviews</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> id</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{id} /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;/</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Suspense</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;/></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  )</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">vinext: server features</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "early-hints",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>App Router responses carry a <code>Link</code> header built from React&#39;s preload hints and the <code>next/font</code> preloads (<code>reactMaxHeadersLength</code> applies). On the deployed port, <code>/</code> sends <code>rel=preload</code> for the above-the-fold covers and the two Geist fonts. No 103 of its own; Cloudflare can turn the header into Early Hints. (<a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">compatibility</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Nothing to enable. App Router responses carry a <code>Link</code> header from React&#39;s preload hints and the <code>next/font</code> preloads, so a <code>priority</code> image is in it. Cloudflare can send the header as 103 Early Hints when the zone setting is on.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/page.tsx: this cover is preloaded in the Link response header</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> Image </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/image'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Home</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Image</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> src</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/covers/first.jpg\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> alt</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"First book\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> width</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">320</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">height</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">480</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">} </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">priority</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://vinext.dev/compatibility\" target=\"_blank\" rel=\"noopener\">vinext compatibility</a> · <a href=\"https://developers.cloudflare.com/cache/advanced-configuration/early-hints/\" target=\"_blank\" rel=\"noopener\">Cloudflare: Early Hints</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "islands",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>React Server Components are the default in the App Router; only <code>&quot;use client&quot;</code> components ship JavaScript and hydrate. <code>next/dynamic</code> with <code>ssr: false</code> lazy-loads a client slice. (<a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">server features</a>, <a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">module shims</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>App Router components are server components. Only files marked <code>&#39;use client&#39;</code> ship JavaScript and hydrate.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// features/book/favorite-button.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'use client'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { useState } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'react'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> FavoriteButton</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> [</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">on</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">setOn</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">] </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> useState</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">false</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">button</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> onClick</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">{() </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> setOn</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">!</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">on)}>{on </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">?</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> '★'</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> :</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> '☆'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">button</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">vinext: server features</a></p>",
+   "artDirection": null,
+   "gotchasHtml": "<ul>\n<li>React <code>&lt;ViewTransition&gt;</code> inside a Suspense boundary breaks the vinext 1.4.7 dev server (&quot;Element type is invalid&quot;); production builds are fine, so the port&#39;s e2e tests run against <code>vite preview</code>.</li>\n</ul>"
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "render-modes",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>Route segment config (<code>dynamic</code>, <code>revalidate</code>, <code>dynamicParams</code>), <code>generateStaticParams</code>, ISR, and <code>connection()</code> to force a dynamic render; the build output marks each route static, ISR or dynamic. <code>runtime</code> does not pick where a route runs and <code>preferredRegion</code> is ignored. (<a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">server features</a>, <a href=\"https://vinext.dev/docs/reference/differences\" target=\"_blank\" rel=\"noopener\">differences</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Use Next&#39;s route segment config. <code>revalidate</code> makes a page ISR, <code>generateStaticParams</code> prerenders paths, and <code>dynamic = &#39;force-dynamic&#39;</code> renders on each request.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/[id]/page.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> revalidate</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> 3600</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> async</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> generateStaticParams</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">await</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> getPopularBooks</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">()).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">map</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">((</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">b</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> ({ id: b.id }))</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">vinext: server features</a> · <a href=\"https://vinext.dev/docs/reference/differences\" target=\"_blank\" rel=\"noopener\">vinext: differences from Next.js</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "reactivity",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>React Compiler through <code>vinext({ react: { compiler: true } })</code> (needs <code>@vitejs/plugin-react</code> 6.1+ and <code>oxc-transform-react</code>); the <code>next.config</code> <code>reactCompiler</code> key is ignored. (<a href=\"https://github.com/cloudflare/vinext#react-compiler\" target=\"_blank\" rel=\"noopener\">react compiler</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>React re-renders the component that owns the state. Turn on the React Compiler in the vinext plugin to skip unchanged children; the <code>reactCompiler</code> key in <code>next.config</code> is ignored.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// vite.config.ts</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> vinext </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'vinext'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { defineConfig } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'vite'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> defineConfig</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  plugins: [</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">vinext</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ react: { compiler: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">true</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } })], </span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// needs oxc-transform-react</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">})</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#react-compiler\" target=\"_blank\" rel=\"noopener\">vinext: React Compiler</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "bundle-analysis",
+   "label": "third-party",
+   "points": 1,
+   "bodyHtml": "<p>No analyzer and no <code>next experimental-analyze</code> equivalent documented. vinext is a Vite plugin, so the third-party route is a community visualizer such as <a href=\"https://github.com/btd/rollup-plugin-visualizer\" target=\"_blank\" rel=\"noopener\">rollup-plugin-visualizer</a>. (<a href=\"https://github.com/cloudflare/vinext#cli-reference\" target=\"_blank\" rel=\"noopener\">cli reference</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>vinext has no analyze command. Add <code>rollup-plugin-visualizer</code> to <code>vite.config.ts</code> for the client build.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// vite.config.ts</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { visualizer } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'rollup-plugin-visualizer'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> vinext </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'vinext'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { defineConfig } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'vite'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> defineConfig</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  plugins: [</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">    vinext</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(),</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    process.env.</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">ANALYZE</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> &#x26;&#x26;</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">...</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">visualizer</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ filename: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'dist/stats.html'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }), </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">applyToEnvironment</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">env</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> env.name </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">===</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'client'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> },</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  ],</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">})</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/btd/rollup-plugin-visualizer\" target=\"_blank\" rel=\"noopener\">rollup-plugin-visualizer</a> · <a href=\"https://github.com/cloudflare/vinext#cli-reference\" target=\"_blank\" rel=\"noopener\">vinext: CLI reference</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "third-party-scripts",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>next/script</code> with &quot;all 4 strategies (<code>beforeInteractive</code>, <code>afterInteractive</code>, <code>lazyOnload</code>, <code>worker</code>)&quot;. (<a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">module shims</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Use <code>next/script</code> with a <code>strategy</code>.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/layout.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> Script </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'next/script'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> RootLayout</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">children</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">children</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> React</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">ReactNode</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> }) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">html</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> lang</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"en\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">body</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">        {children}</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">        &#x3C;</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">Script</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> src</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"https://example.com/analytics.js\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> strategy</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"lazyOnload\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> /></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      &#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">body</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    &#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">html</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  )</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#module-shims\" target=\"_blank\" rel=\"noopener\">vinext: module shims</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "multi-host-deployment",
+   "label": "third-party",
+   "points": 1,
+   "bodyHtml": "<p>Cloudflare Workers is native (<code>vinext init --platform=cloudflare</code>, <code>vinext-cloudflare deploy</code>). Vercel, Netlify, AWS, Deno Deploy and others build through the Nitro Vite plugin, which is not a vinext package; <code>vinext start</code> runs a Node server. (<a href=\"https://vinext.dev/docs/deploying/other-platforms\" target=\"_blank\" rel=\"noopener\">other platforms</a>, <a href=\"https://vinext.dev/docs/deploying/cloudflare\" target=\"_blank\" rel=\"noopener\">cloudflare</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Cloudflare Workers is native. For Vercel, Netlify and other hosts, add the Nitro Vite plugin, which picks a preset from the CI environment. The port switches between the two.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// vite.config.ts</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { cloudflare } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> '@cloudflare/vite-plugin'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { nitro } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'nitro/vite'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> vinext </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'vinext'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { defineConfig } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'vite'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> nitroHost</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Boolean</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(process.env.</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">VERCEL</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> ||</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> process.env.</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">NETLIFY</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> ||</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> process.env.</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">NITRO_PRESET</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> defineConfig</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  plugins: [</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">    vinext</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(),</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    nitroHost </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">?</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> nitro</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> cloudflare</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ viteEnvironment: { name: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'rsc'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, childEnvironments: [</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'ssr'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">] } }),</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  ],</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">})</span></span></code></pre>\n<p>Source: <a href=\"https://vinext.dev/docs/deploying/other-platforms\" target=\"_blank\" rel=\"noopener\">vinext: other platforms</a> · <a href=\"https://vinext.dev/docs/deploying/cloudflare\" target=\"_blank\" rel=\"noopener\">vinext: Cloudflare</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "service-worker",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No service worker support documented, and Next&#39;s Serwist integration (<code>@serwist/next</code>) hooks the Next.js build, which vinext replaces. Hand-write the worker in <code>public/</code> and register it from a client component. (<a href=\"https://vinext.dev/docs/reference/differences\" target=\"_blank\" rel=\"noopener\">differences</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>vinext has no service worker support, and <code>@serwist/next</code> hooks the Next.js build that vinext replaces. Put a hand-written worker in <code>public/</code> and register it from a client component in the root layout.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"js\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// public/sw.js</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> CACHE</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'app-v1'</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\"> // change the name on each deploy</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">self.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">addEventListener</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'fetch'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">event</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">request</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> event</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  if</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (request.method </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">!==</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'GET'</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> ||</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> URL</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(request.url).origin </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">!==</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> location.origin) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">return</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">  // Network first, so pages stay current. The cached copy answers when offline.</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  event.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">respondWith</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">    fetch</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(request)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      .</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">then</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">((</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">response</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">        const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> copy</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> response.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">clone</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">()</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">        caches.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">open</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">CACHE</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">then</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">((</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">cache</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> cache.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">put</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(request, copy))</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">        return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> response</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      })</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      .</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">catch</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(() </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> caches.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">match</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(request)),</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  )</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">})</span></span></code></pre>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/register-sw.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'use client'</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { useEffect } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> 'react'</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> RegisterServiceWorker</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">  useEffect</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(() </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">    if</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'serviceWorker'</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> in</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> navigator) navigator.serviceWorker.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">register</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">'/sw.js'</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  }, [])</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> null</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers\" target=\"_blank\" rel=\"noopener\">Using Service Workers (MDN)</a> · <a href=\"https://vinext.dev/docs/reference/differences\" target=\"_blank\" rel=\"noopener\">vinext: differences from Next.js</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "vinext",
+   "featureId": "css-splitting",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>Vite splits CSS per client chunk and the App Router links each route&#39;s stylesheets; nothing to enable. (<a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">server features</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Nothing to enable. Import a stylesheet from the page or layout that uses it; Vite builds it with that route&#39;s chunk and the App Router links it only there.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"tsx\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app/[id]/page.tsx</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> './detail.css'</span><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\"> // linked only on book pages</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/cloudflare/vinext#server-features\" target=\"_blank\" rel=\"noopener\">vinext: server features</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
   }
  ],
  "ranking": [
@@ -5236,7 +5456,15 @@
    "completeness": 83
   },
   {
-   "rank": 7,
+   "rank": 5,
+   "frameworkId": "vinext",
+   "fcpScore": 13,
+   "otherScore": 12,
+   "total": 25,
+   "completeness": 83
+  },
+  {
+   "rank": 8,
    "frameworkId": "angular",
    "fcpScore": 9,
    "otherScore": 11,
@@ -5244,7 +5472,7 @@
    "completeness": 67
   },
   {
-   "rank": 8,
+   "rank": 9,
    "frameworkId": "tanstack-start-react",
    "fcpScore": 10,
    "otherScore": 9,
@@ -5252,7 +5480,7 @@
    "completeness": 63
   },
   {
-   "rank": 8,
+   "rank": 9,
    "frameworkId": "tanstack-start-solid",
    "fcpScore": 10,
    "otherScore": 9,
@@ -5260,7 +5488,7 @@
    "completeness": 63
   },
   {
-   "rank": 8,
+   "rank": 9,
    "frameworkId": "waku",
    "fcpScore": 8,
    "otherScore": 11,
@@ -5268,7 +5496,7 @@
    "completeness": 63
   },
   {
-   "rank": 8,
+   "rank": 9,
    "frameworkId": "analog",
    "fcpScore": 8,
    "otherScore": 11,
@@ -5276,7 +5504,7 @@
    "completeness": 63
   },
   {
-   "rank": 8,
+   "rank": 9,
    "frameworkId": "void-svelte",
    "fcpScore": 10,
    "otherScore": 9,
@@ -5284,7 +5512,7 @@
    "completeness": 63
   },
   {
-   "rank": 13,
+   "rank": 14,
    "frameworkId": "vike",
    "fcpScore": 10,
    "otherScore": 8,
@@ -5292,7 +5520,7 @@
    "completeness": 60
   },
   {
-   "rank": 14,
+   "rank": 15,
    "frameworkId": "solidstart",
    "fcpScore": 8,
    "otherScore": 9,
@@ -5300,7 +5528,7 @@
    "completeness": 57
   },
   {
-   "rank": 14,
+   "rank": 15,
    "frameworkId": "react-router",
    "fcpScore": 8,
    "otherScore": 9,
@@ -5308,7 +5536,7 @@
    "completeness": 57
   },
   {
-   "rank": 14,
+   "rank": 15,
    "frameworkId": "void-react",
    "fcpScore": 8,
    "otherScore": 9,
@@ -5316,7 +5544,7 @@
    "completeness": 57
   },
   {
-   "rank": 14,
+   "rank": 15,
    "frameworkId": "void-vue",
    "fcpScore": 8,
    "otherScore": 9,
@@ -5324,7 +5552,7 @@
    "completeness": 57
   },
   {
-   "rank": 14,
+   "rank": 15,
    "frameworkId": "void-solid",
    "fcpScore": 8,
    "otherScore": 9,
@@ -5332,7 +5560,7 @@
    "completeness": 57
   },
   {
-   "rank": 19,
+   "rank": 20,
    "frameworkId": "marko",
    "fcpScore": 4,
    "otherScore": 9,
@@ -5340,7 +5568,7 @@
    "completeness": 43
   },
   {
-   "rank": 19,
+   "rank": 20,
    "frameworkId": "redwoodsdk",
    "fcpScore": 6,
    "otherScore": 7,
@@ -5348,7 +5576,7 @@
    "completeness": 43
   },
   {
-   "rank": 21,
+   "rank": 22,
    "frameworkId": "remix",
    "fcpScore": 8,
    "otherScore": 4,
@@ -5356,7 +5584,7 @@
    "completeness": 40
   },
   {
-   "rank": 22,
+   "rank": 23,
    "frameworkId": "fresh",
    "fcpScore": 2,
    "otherScore": 7,
@@ -5364,7 +5592,7 @@
    "completeness": 30
   },
   {
-   "rank": 23,
+   "rank": 24,
    "frameworkId": "ember",
    "fcpScore": 2,
    "otherScore": 3,

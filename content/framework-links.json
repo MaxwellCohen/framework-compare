@@ -136,5 +136,11 @@
     "package": { "name": "@void/solid" },
     "performanceGuide": { "url": "https://void.cloud/guide/edge/static-assets", "title": "Static Assets | Void", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/voidzero-dev/void/issues"
+  },
+  "vinext": {
+    "homepage": "https://vinext.dev",
+    "package": { "name": "vinext" },
+    "performanceGuide": { "url": "https://vinext.dev/docs/guides/caching", "title": "Caching | vinext", "note": "No dedicated performance page; closest official page" },
+    "issues": "https://github.com/cloudflare/vinext/issues"
   }
 }

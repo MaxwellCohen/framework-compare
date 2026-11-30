@@ -159,5 +159,12 @@
   "shortName": "Void (Solid)",
   "guide": "https://void.cloud/guide/edge/static-assets",
   "issues": "https://github.com/voidzero-dev/void/issues"
+ },
+ {
+  "id": "vinext",
+  "name": "Vinext",
+  "shortName": "Vinext",
+  "guide": "https://vinext.dev/docs/guides/caching",
+  "issues": "https://github.com/cloudflare/vinext/issues"
  }
 ]

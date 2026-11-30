@@ -138,5 +138,9 @@
     { "label": "Cover image preload", "feature": "image-pipeline", "framework": false },
     { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false },
     { "label": "Cache headers (HTML + immutable assets)", "feature": "caching", "framework": false }
+  ],
+  "vinext": [
+    { "label": "'use cache' + cacheLife", "feature": "caching", "framework": true },
+    { "label": "React Compiler", "feature": "reactivity", "framework": true }
   ]
 }

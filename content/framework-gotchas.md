@@ -11,6 +11,9 @@ A feature with no section here keeps the source list unchanged.
 ### nuxt
 - Nuxt keeps `inlineStyles` off in dev so stylesheet HMR still works; check the production build.
 
+### vinext
+- vinext 1.4.7 accepts `experimental.inlineCss`, but only the Node `vinext start` server loads the inline-CSS manifest. Workers and Nitro (Vercel, Netlify) builds still link the stylesheet, so the port leaves the flag off.
+
 ### general
 - A `?inline` import puts the whole stylesheet in every HTML response, so it only suits small stylesheets.
 
@@ -82,6 +85,9 @@ A feature with no section here keeps the source list unchanged.
 ### void-solid
 - ISR (`revalidate`) and deploy-time prerendering run only on the Cloudflare target. On `target: 'node'`, `bun` or `deno` they are ignored, so cache with `Cache-Control` from `routing.headers`.
 
+### vinext
+- With no data-cache adapter, `'use cache'` entries live in memory per isolate. A page that reads `searchParams` is dynamic (`no-store`), as in Next.js, so a CDN cache adapter or `revalidate` on it never hits.
+
 ### general
 - Host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV), so a "cache" written for one host needs a storage driver for the others.
 
@@ -128,6 +134,9 @@ A feature with no section here keeps the source list unchanged.
 
 ### void-solid
 - Island pages have no client router: links out of them are full page loads.
+
+### vinext
+- React `<ViewTransition>` inside a Suspense boundary breaks the vinext 1.4.7 dev server ("Element type is invalid"); production builds are fine, so the port's e2e tests run against `vite preview`.
 
 ### general
 - `<ClientOnly>` and `clientOnly` skip server rendering; they are not deferred hydration.
