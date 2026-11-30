@@ -1,12 +1,12 @@
 {
  "latest": {
-  "date": "2026-11-28",
+  "date": "2026-11-30",
   "startedAt": "2026-11-26T19:17:50.377Z",
-  "finishedAt": "2026-11-28T19:41:47.248Z",
+  "finishedAt": "2026-11-30T17:43:41.397Z",
   "tool": "PageSpeed Insights v5 (Lighthouse lab run)",
   "strategy": "mobile",
   "runsPerTarget": 3,
-  "psiRequests": 2089,
+  "psiRequests": 2143,
   "aborted": false,
   "paths": [
    "/",
@@ -5917,6 +5917,318 @@
     "usedRuns": 3,
     "coldSuspect": false,
     "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "main",
+    "host": "vercel",
+    "path": "/",
+    "url": "https://vinext-books.vercel.app/",
+    "median": {
+     "perf": 84,
+     "fcp": 913,
+     "lcp": 4503,
+     "tbt": 0,
+     "si": 2663,
+     "tti": 4503,
+     "cls": 0,
+     "doc": 154,
+     "fcpObs": 1347,
+     "lcpObs": 1435
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "b1106b2a97d06bd7",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "main",
+    "host": "vercel",
+    "path": "/10145787",
+    "url": "https://vinext-books.vercel.app/10145787",
+    "median": {
+     "perf": 97,
+     "fcp": 908,
+     "lcp": 2551,
+     "tbt": 0,
+     "si": 908,
+     "tti": 2602,
+     "cls": 0,
+     "doc": 147,
+     "fcpObs": 275,
+     "lcpObs": 312
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "b1106b2a97d06bd7",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "main",
+    "host": "netlify",
+    "path": "/",
+    "url": "https://vinext-books.netlify.app/",
+    "median": {
+     "perf": 82,
+     "fcp": 917,
+     "lcp": 4504,
+     "tbt": 2,
+     "si": 4328,
+     "tti": 4504,
+     "cls": 0,
+     "doc": 201,
+     "fcpObs": 2406,
+     "lcpObs": 2484
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "da0d52cbbe8ebf30",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "main",
+    "host": "netlify",
+    "path": "/10145787",
+    "url": "https://vinext-books.netlify.app/10145787",
+    "median": {
+     "perf": 94,
+     "fcp": 764,
+     "lcp": 3008,
+     "tbt": 0,
+     "si": 2425,
+     "tti": 3008,
+     "cls": 0,
+     "doc": 230,
+     "fcpObs": 1403,
+     "lcpObs": 1438
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "da0d52cbbe8ebf30",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "main",
+    "host": "cloudflare",
+    "path": "/",
+    "url": "https://vinext-books.to-email-max.workers.dev/",
+    "median": {
+     "perf": 84,
+     "fcp": 913,
+     "lcp": 4503,
+     "tbt": 0,
+     "si": 2598,
+     "tti": 4503,
+     "cls": 0,
+     "doc": 207,
+     "fcpObs": 961,
+     "lcpObs": 1387
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "da0d52cbbe8ebf30",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "main",
+    "host": "cloudflare",
+    "path": "/10145787",
+    "url": "https://vinext-books.to-email-max.workers.dev/10145787",
+    "median": {
+     "perf": 94,
+     "fcp": 911,
+     "lcp": 3002,
+     "tbt": 0,
+     "si": 2379,
+     "tti": 3002,
+     "cls": 0,
+     "doc": 178,
+     "fcpObs": 1345,
+     "lcpObs": 1370
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "da0d52cbbe8ebf30",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "optimized",
+    "host": "vercel",
+    "path": "/",
+    "url": "https://vinext-books-optimized.vercel.app/",
+    "median": {
+     "perf": 84,
+     "fcp": 910,
+     "lcp": 4502,
+     "tbt": 0,
+     "si": 1659,
+     "tti": 4502,
+     "cls": 0,
+     "doc": 106,
+     "fcpObs": 240,
+     "lcpObs": 711
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "ac9cbbbeceb3abe9",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "optimized",
+    "host": "vercel",
+    "path": "/10145787",
+    "url": "https://vinext-books-optimized.vercel.app/10145787",
+    "median": {
+     "perf": 93,
+     "fcp": 911,
+     "lcp": 3001,
+     "tbt": 0,
+     "si": 3776,
+     "tti": 3001,
+     "cls": 0,
+     "doc": 159,
+     "fcpObs": 2344,
+     "lcpObs": 2370
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "ac9cbbbeceb3abe9",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "optimized",
+    "host": "netlify",
+    "path": "/",
+    "url": "https://vinext-books-max-optimized.netlify.app/",
+    "median": {
+     "perf": 82,
+     "fcp": 915,
+     "lcp": 4503,
+     "tbt": 0,
+     "si": 4138,
+     "tti": 4503,
+     "cls": 0,
+     "doc": 236,
+     "fcpObs": 2436,
+     "lcpObs": 2514
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "439edb4904923d1c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "optimized",
+    "host": "netlify",
+    "path": "/10145787",
+    "url": "https://vinext-books-max-optimized.netlify.app/10145787",
+    "median": {
+     "perf": 93,
+     "fcp": 903,
+     "lcp": 3005,
+     "tbt": 0,
+     "si": 3753,
+     "tti": 3005,
+     "cls": 0,
+     "doc": 166,
+     "fcpObs": 2338,
+     "lcpObs": 2365
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "439edb4904923d1c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "optimized",
+    "host": "cloudflare",
+    "path": "/",
+    "url": "https://vinext-books-optimized.to-email-max.workers.dev/",
+    "median": {
+     "perf": 82,
+     "fcp": 915,
+     "lcp": 4652,
+     "tbt": 0,
+     "si": 4232,
+     "tti": 4652,
+     "cls": 0,
+     "doc": 411,
+     "fcpObs": 2423,
+     "lcpObs": 2555
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "31240e794f31d771",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "vinext",
+    "app": "vinext-books",
+    "branch": "optimized",
+    "host": "cloudflare",
+    "path": "/10145787",
+    "url": "https://vinext-books-optimized.to-email-max.workers.dev/10145787",
+    "median": {
+     "perf": 93,
+     "fcp": 914,
+     "lcp": 3153,
+     "tbt": 0,
+     "si": 2435,
+     "tti": 3153,
+     "cls": 0,
+     "doc": 146,
+     "fcpObs": 1330,
+     "lcpObs": 1402
+    },
+    "measuredAt": "2026-11-30T17:36:41.996Z",
+    "fingerprint": "31240e794f31d771",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
    }
   ],
   "builds": [
@@ -7583,6 +7895,86 @@
     "doc": 168,
     "fcpObs": 260,
     "lcpObs": 260
+   },
+   {
+    "frameworkId": "vinext",
+    "branch": "main",
+    "path": "/",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 83,
+    "fcp": 914,
+    "lcp": 4503,
+    "tbt": 1,
+    "si": 3196,
+    "tti": 4503,
+    "cls": 0,
+    "doc": 187,
+    "fcpObs": 1571,
+    "lcpObs": 1769
+   },
+   {
+    "frameworkId": "vinext",
+    "branch": "main",
+    "path": "/10145787",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 95,
+    "fcp": 861,
+    "lcp": 2854,
+    "tbt": 0,
+    "si": 1904,
+    "tti": 2871,
+    "cls": 0,
+    "doc": 185,
+    "fcpObs": 1008,
+    "lcpObs": 1040
+   },
+   {
+    "frameworkId": "vinext",
+    "branch": "optimized",
+    "path": "/",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 83,
+    "fcp": 913,
+    "lcp": 4552,
+    "tbt": 0,
+    "si": 3343,
+    "tti": 4552,
+    "cls": 0,
+    "doc": 251,
+    "fcpObs": 1700,
+    "lcpObs": 1927
+   },
+   {
+    "frameworkId": "vinext",
+    "branch": "optimized",
+    "path": "/10145787",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 93,
+    "fcp": 909,
+    "lcp": 3053,
+    "tbt": 0,
+    "si": 3321,
+    "tti": 3053,
+    "cls": 0,
+    "doc": 157,
+    "fcpObs": 2004,
+    "lcpObs": 2046
    }
   ]
  },
@@ -9948,6 +10340,717 @@
      "fcp": 1513,
      "lcp": 2438,
      "perf": 97
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "targets": 248,
+   "withData": 248,
+   "builds": [
+    {
+     "frameworkId": "qwik-city",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1606,
+     "lcp": 4153,
+     "perf": 85
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4255,
+     "perf": 84
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2488,
+     "perf": 97
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4357,
+     "perf": 84
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2663,
+     "perf": 96
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 4062,
+     "perf": 87
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 906,
+     "lcp": 2284,
+     "perf": 98
+    },
+    {
+     "frameworkId": "next",
+     "branch": "main",
+     "path": "/",
+     "fcp": 909,
+     "lcp": 2625,
+     "perf": 97
+    },
+    {
+     "frameworkId": "next",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 811,
+     "lcp": 2254,
+     "perf": 99
+    },
+    {
+     "frameworkId": "next",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 979,
+     "lcp": 2926,
+     "perf": 94
+    },
+    {
+     "frameworkId": "next",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 976,
+     "lcp": 2327,
+     "perf": 97
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1532,
+     "lcp": 4257,
+     "perf": 84
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2569,
+     "perf": 96
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 927,
+     "lcp": 3151,
+     "perf": 93
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 930,
+     "lcp": 1631,
+     "perf": 100
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1519,
+     "lcp": 4256,
+     "perf": 85
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 942,
+     "lcp": 3319,
+     "perf": 89
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 874,
+     "lcp": 2193,
+     "perf": 99
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4256,
+     "perf": 84
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 935,
+     "lcp": 2754,
+     "perf": 94
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 934,
+     "lcp": 1756,
+     "perf": 100
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1519,
+     "lcp": 4657,
+     "perf": 82
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2890,
+     "perf": 94
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 930,
+     "lcp": 2751,
+     "perf": 94
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 926,
+     "lcp": 1862,
+     "perf": 99
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1518,
+     "lcp": 4356,
+     "perf": 84
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1518,
+     "lcp": 2578,
+     "perf": 97
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 930,
+     "lcp": 2601,
+     "perf": 96
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 929,
+     "lcp": 2051,
+     "perf": 99
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4155,
+     "perf": 86
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2558,
+     "perf": 97
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 984,
+     "lcp": 3078,
+     "perf": 93
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 819,
+     "lcp": 1407,
+     "perf": 100
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1551,
+     "lcp": 4639,
+     "perf": 82
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2941,
+     "perf": 94
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 913,
+     "lcp": 3059,
+     "perf": 92
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 910,
+     "lcp": 2267,
+     "perf": 98
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1510,
+     "lcp": 4205,
+     "perf": 85
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1517,
+     "lcp": 2628,
+     "perf": 96
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 1081,
+     "lcp": 3563,
+     "perf": 90
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 776,
+     "lcp": 2066,
+     "perf": 99
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1528,
+     "lcp": 4355,
+     "perf": 85
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1517,
+     "lcp": 2568,
+     "perf": 96
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 2055,
+     "perf": 98
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 925,
+     "lcp": 1255,
+     "perf": 100
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1510,
+     "lcp": 4605,
+     "perf": 83
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1518,
+     "lcp": 2972,
+     "perf": 94
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 908,
+     "lcp": 4206,
+     "perf": 85
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 913,
+     "lcp": 2525,
+     "perf": 97
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 3552,
+     "perf": 90
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 921,
+     "lcp": 1856,
+     "perf": 100
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "main",
+     "path": "/",
+     "fcp": 784,
+     "lcp": 3759,
+     "perf": 89
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 780,
+     "lcp": 2057,
+     "perf": 99
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 802,
+     "lcp": 3909,
+     "perf": 87
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 784,
+     "lcp": 2221,
+     "perf": 99
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1513,
+     "lcp": 4261,
+     "perf": 85
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2568,
+     "perf": 97
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 964,
+     "lcp": 3355,
+     "perf": 92
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 921,
+     "lcp": 1768,
+     "perf": 99
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 923,
+     "lcp": 3605,
+     "perf": 90
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 871,
+     "lcp": 1812,
+     "perf": 100
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1511,
+     "lcp": 4361,
+     "perf": 83
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2772,
+     "perf": 95
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3905,
+     "perf": 88
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 909,
+     "lcp": 1939,
+     "perf": 99
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1527,
+     "lcp": 4605,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2762,
+     "perf": 95
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 970,
+     "lcp": 4558,
+     "perf": 82
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 914,
+     "lcp": 2929,
+     "perf": 95
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1521,
+     "lcp": 4558,
+     "perf": 83
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2977,
+     "perf": 94
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3955,
+     "perf": 88
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 1015,
+     "lcp": 2630,
+     "perf": 96
+    },
+    {
+     "frameworkId": "void-react",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1512,
+     "lcp": 4056,
+     "perf": 87
+    },
+    {
+     "frameworkId": "void-react",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1507,
+     "lcp": 2558,
+     "perf": 97
+    },
+    {
+     "frameworkId": "void-vue",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1507,
+     "lcp": 4355,
+     "perf": 85
+    },
+    {
+     "frameworkId": "void-vue",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2560,
+     "perf": 96
+    },
+    {
+     "frameworkId": "void-svelte",
+     "branch": "main",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3455,
+     "perf": 91
+    },
+    {
+     "frameworkId": "void-svelte",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 766,
+     "lcp": 1655,
+     "perf": 100
+    },
+    {
+     "frameworkId": "void-solid",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1512,
+     "lcp": 4059,
+     "perf": 85
+    },
+    {
+     "frameworkId": "void-solid",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2438,
+     "perf": 97
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "main",
+     "path": "/",
+     "fcp": 914,
+     "lcp": 4503,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 861,
+     "lcp": 2854,
+     "perf": 95
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 913,
+     "lcp": 4552,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 909,
+     "lcp": 3053,
+     "perf": 93
     }
    ]
   }
