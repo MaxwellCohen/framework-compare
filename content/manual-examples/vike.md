@@ -318,3 +318,18 @@ if ('serviceWorker' in navigator) {
 ```
 
 Source: [Vike: Static directory](https://vike.dev/static-directory) · [MDN: Using Service Workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)
+
+## css-splitting
+
+Import the stylesheet from the page's `+Page` or `+Layout` file. It is built with that page's chunk, and the server HTML links only the matched page's stylesheets. Vike has no docs page on this; seen in a scratch build.
+
+```tsx
+// pages/@id/+Page.tsx
+import './detail.css' // linked only on this page
+
+export default function Page() {
+  return <article className="detail">…</article>
+}
+```
+
+Source: [Vike: preloading](https://vike.dev/preloading)

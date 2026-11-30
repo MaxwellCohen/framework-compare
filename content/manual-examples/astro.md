@@ -363,3 +363,22 @@ registerSW({ immediate: true });
 ```
 
 Source: [Vite PWA: Astro](https://vite-pwa-org.netlify.app/frameworks/astro)
+
+## css-splitting
+
+Nothing to configure. Styles a page imports, and the `<style>` blocks of the components it uses, go into that page's CSS chunk. Styles shared by several pages are split into shared chunks.
+
+```astro
+---
+// src/pages/books/[id].astro
+import '../../styles/detail.css'; // goes into this page's CSS chunk
+---
+<article class="detail">…</article>
+
+<style>
+  /* scoped to this component, in the same page chunk */
+  .detail { max-width: 60ch; }
+</style>
+```
+
+Source: [Astro: styling, bundle control](https://docs.astro.build/en/guides/styling/#bundle-control)

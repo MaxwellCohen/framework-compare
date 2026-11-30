@@ -278,3 +278,18 @@ if ('serviceWorker' in navigator) {
 ```
 
 Source: [Void: Static assets](https://void.cloud/guide/edge/static-assets)
+
+## css-splitting
+
+Import the stylesheet from the page or layout file that uses it. The server HTML links the stylesheets of the matched page and its layouts. Not described in the docs; seen in the port's build manifest.
+
+```tsx
+// pages/books/[id].tsx
+import './detail.css' // linked only on this page
+
+export default function BookPage() {
+  return <article class="detail">…</article>
+}
+```
+
+Source: [Void: SSR](https://void.cloud/guide/ssr)

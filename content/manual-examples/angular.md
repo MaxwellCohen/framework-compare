@@ -401,3 +401,26 @@ export const appConfig: ApplicationConfig = {
 ```
 
 Source: [Angular: Getting started with service workers](https://angular.dev/ecosystem/service-workers/getting-started), [Angular: Service worker configuration](https://angular.dev/ecosystem/service-workers/config)
+
+## css-splitting
+
+Put the styles on the component (`styles` or `styleUrl`). They are compiled into the component, so a lazily loaded route brings its styles in its own chunk, and the server HTML has the styles of the components it rendered.
+
+```ts
+// src/app/book/book.component.ts
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-book',
+  template: `<article class="detail">…</article>`,
+  styles: `.detail { max-width: 60ch; }`, // ships with this component
+})
+export class BookComponent {}
+
+// src/app/app.routes.ts
+export const routes = [
+  { path: 'books/:id', loadComponent: () => import('./book/book.component').then((m) => m.BookComponent) },
+];
+```
+
+Source: [Angular: styling components](https://angular.dev/guide/components/styling)

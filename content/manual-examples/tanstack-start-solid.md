@@ -282,3 +282,23 @@ export default {
 ```
 
 Source: [TanStack Start: Early Hints](https://tanstack.com/start/latest/docs/framework/solid/guide/early-hints)
+
+## css-splitting
+
+Import the stylesheet from the route that needs it. Start records the CSS each route chunk emits, and `HeadContent` links it only when that route matches. This is the React guide's example with the Solid router package and `class`.
+
+```tsx
+// src/routes/index.tsx
+import { createFileRoute } from '@tanstack/solid-router'
+import '../styles/home.css' // linked only when this route matches
+
+export const Route = createFileRoute('/')({
+  component: Home,
+})
+
+function Home() {
+  return <div class="home">Home</div>
+}
+```
+
+Source: [TanStack Start: CSS styling](https://tanstack.com/start/latest/docs/framework/solid/guide/css-styling)

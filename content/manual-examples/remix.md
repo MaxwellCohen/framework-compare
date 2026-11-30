@@ -398,3 +398,23 @@ if ("serviceWorker" in navigator) {
 ```
 
 Source: [Remix: Request handling, common middleware](https://docs.remix.run/request-handling/#common-middleware)
+
+## css-splitting
+
+Write the styles with `css(...)` on the component. Only the styles of the components a request renders are written into the page, so each page carries just what it uses. A linked global stylesheet is not split.
+
+```tsx
+// app/ui/book-detail.tsx
+import { css } from "remix/component";
+import type { Handle } from "remix/component";
+
+export function BookDetail(handle: Handle<{ title: string }>) {
+  return () => (
+    <article mix={css({ maxWidth: "60ch" })}>
+      <h1>{handle.props.title}</h1>
+    </article>
+  );
+}
+```
+
+Source: [Remix: styling with CSS](https://docs.remix.run/rendering-ui/#styling-with-css)

@@ -290,3 +290,21 @@ if ('serviceWorker' in navigator) {
 ```
 
 Source: [Void: Static assets](https://void.cloud/guide/edge/static-assets)
+
+## css-splitting
+
+Put the styles in the page's `<style>` block, or import a stylesheet from the page or layout file. The server HTML links the stylesheets of the matched page and its layouts. Not described in the docs; seen in the port's build manifest.
+
+```vue
+<!-- pages/books/[id].vue -->
+<template>
+  <article class="detail">…</article>
+</template>
+
+<style scoped>
+/* built into this page's stylesheet */
+.detail { max-width: 60ch; }
+</style>
+```
+
+Source: [Void: SSR](https://void.cloud/guide/ssr)

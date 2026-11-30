@@ -207,3 +207,18 @@ export async function BookPagination({ searchParams }: { searchParams: SearchPar
 ```
 
 Source: [Waku: Redirects and not found](https://waku.gg/guides/redirects-and-not-found) · [React: Suspense](https://react.dev/reference/react/Suspense)
+
+## css-splitting
+
+Import the stylesheet from the page or component that uses it. The build writes a stylesheet per page, and the HTML links only the ones for the page it renders. Not described in the docs; seen in a scratch build.
+
+```tsx
+// src/pages/[id].tsx
+import './detail.css'; // linked only on this page
+
+export default async function BookPage({ id }: { id: string }) {
+  return <article className="detail">…</article>;
+}
+```
+
+Source: [Waku: styling](https://waku.gg/#styling)

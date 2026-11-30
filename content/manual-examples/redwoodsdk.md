@@ -382,3 +382,31 @@ export function RegisterServiceWorker() {
 ```
 
 Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers) · [RedwoodSDK: Public Assets](https://docs.rwsdk.com/guides/frontend/public-assets)
+
+## css-splitting
+
+RedwoodSDK links one stylesheet from the Document. To split by hand, give each route group its own Document and link a different stylesheet from each with a `?url` import. `HomePage` and `adminRoutes` stand for your own pages.
+
+```tsx
+// src/worker.tsx
+import { render, route, prefix } from 'rwsdk/router';
+import { defineApp } from 'rwsdk/worker';
+import siteCss from './app/site.css?url';
+import adminCss from './app/admin.css?url';
+
+const Doc = (href: string) => ({ children }: { children: React.ReactNode }) => (
+  <html lang="en">
+    <head>
+      <link rel="stylesheet" href={href} />
+    </head>
+    <body>{children}</body>
+  </html>
+);
+
+export default defineApp([
+  render(Doc(siteCss), [route('/', HomePage)]),
+  render(Doc(adminCss), [prefix('/admin', adminRoutes)]),
+]);
+```
+
+Source: [RedwoodSDK: Documents](https://docs.rwsdk.com/guides/frontend/documents) · [RedwoodSDK: Tailwind](https://docs.rwsdk.com/guides/frontend/tailwind)

@@ -370,3 +370,16 @@ export const GET = Run.GET((ctx, next) => {
 ```
 
 Source: [Marko: Streaming](https://markojs.com/docs/explanation/streaming)
+
+## css-splitting
+
+Import the stylesheet from the route's page file. Marko Run bundles assets per route, and each page's HTML links only its own. Not described in the docs; seen in a scratch build.
+
+```marko
+<!-- src/routes/$id/+page.marko -->
+import "./detail.css"
+
+<article class="detail">…</article>
+```
+
+Source: [Marko: styling](https://markojs.com/docs/guide/styling)

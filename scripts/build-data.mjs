@@ -83,6 +83,7 @@ const FEATURES = [
   { id: "third-party-scripts", shortName: "Scripts" },
   { id: "multi-host-deployment", shortName: "Multi-host" },
   { id: "service-worker", shortName: "Service worker" },
+  { id: "css-splitting", shortName: "CSS splitting" },
 ];
 
 /**

@@ -367,3 +367,18 @@ export default function Book({ loaderData }: Route.ComponentProps) {
 ```
 
 Source: [React Router: Streaming with Suspense](https://reactrouter.com/how-to/suspense)
+
+## css-splitting
+
+Import the stylesheet from the route module. It is built with that route's chunk, and `<Links />` in the root route renders the link only when the route matches. Not described in the docs; seen in a scratch build.
+
+```tsx
+// app/routes/book.tsx
+import './detail.css'; // linked only when this route matches
+
+export default function Book() {
+  return <article className="detail">…</article>;
+}
+```
+
+Source: [React Router: styling](https://reactrouter.com/explanation/styling)

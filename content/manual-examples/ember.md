@@ -323,3 +323,26 @@ return new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8
 ```
 
 Source: [vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr) · [MDN: ReadableStream](https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream)
+
+## css-splitting
+
+Ember builds one `app.css` for every page. To keep a route's styles out of it, import the stylesheet with Vite's `?url` and add the `<link>` when the route is entered. The link is added in the browser, so the server HTML does not have it and the route can paint unstyled first.
+
+```js
+// app/routes/book.js
+import Route from '@ember/routing/route';
+import href from '../styles/book.css?url'; // Vite emits a separate hashed file
+
+export default class BookRoute extends Route {
+  beforeModel() {
+    if (typeof document === 'undefined') return; // server render
+    if (document.querySelector(`link[href="${href}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.append(link);
+  }
+}
+```
+
+Source: [Vite: importing an asset as a URL](https://vite.dev/guide/assets#explicit-url-imports) · [Ember: Vite guide](https://guides.emberjs.com/release/build-tools/vite)

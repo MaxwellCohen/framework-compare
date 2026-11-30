@@ -344,3 +344,20 @@ setupPwa()
 ```
 
 Source: [QwikDev/pwa README](https://github.com/QwikDev/pwa)
+
+## css-splitting
+
+Load the stylesheet with `useStyles$()` (or `useStylesScoped$()`). The styles are sent only when the component renders. A plain `import './detail.css'` is merged into the app's single stylesheet instead.
+
+```tsx
+// src/routes/[id]/index.tsx
+import { component$, useStyles$ } from '@builder.io/qwik';
+import styles from './detail.css?inline';
+
+export default component$(() => {
+  useStyles$(styles); // loaded only when this component renders
+  return <article class="detail">…</article>;
+});
+```
+
+Source: [Qwik: styles](https://qwik.dev/docs/core/styles/)

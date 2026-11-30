@@ -399,3 +399,18 @@ export const handler = define.handlers({
 ```
 
 Source: [Fresh: Common patterns](https://usefresh.dev/docs/examples/common-patterns)
+
+## css-splitting
+
+With the Vite build, import the stylesheet from the route or island that uses it. The server HTML links only the matched route's stylesheets. Not described in the docs; seen in a scratch build.
+
+```tsx
+// routes/[id].tsx
+import './detail.css'; // linked only on this route
+
+export default function BookPage() {
+  return <article class="detail">…</article>;
+}
+```
+
+Source: [Fresh: Vite](https://usefresh.dev/docs/advanced/vite)

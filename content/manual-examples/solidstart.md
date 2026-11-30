@@ -145,3 +145,18 @@ const swScript = `if('serviceWorker' in navigator)addEventListener('load',functi
 ```
 
 Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers) · [SolidStart styling and assets](https://docs.solidjs.com/building-apps/styling-and-assets)
+
+## css-splitting
+
+Import the stylesheet from the route file that uses it. The build writes one CSS file per lazy route, and the server HTML links only the stylesheets of the matched routes. Not described in the docs; seen in a scratch build.
+
+```tsx
+// src/routes/[id].tsx
+import './detail.css'; // built into this route's chunk
+
+export default function BookPage() {
+  return <article class="detail">…</article>;
+}
+```
+
+Source: [Solid: styling and assets](https://docs.solidjs.com/building-apps/styling-and-assets)

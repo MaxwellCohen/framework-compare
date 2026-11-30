@@ -377,3 +377,20 @@ self.addEventListener('fetch', (event) => {
 ```
 
 Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers)
+
+## css-splitting
+
+Put the styles on the page component. They load with the page's chunk and are in the server HTML. A plain `import './detail.css'` in the page file also splits, but it is missing from the server HTML.
+
+```ts
+// src/app/pages/[id].page.ts
+import { Component } from '@angular/core';
+
+@Component({
+  template: `<article class="detail">…</article>`,
+  styles: [`.detail { max-width: 60ch; }`], // ships with this page
+})
+export default class BookPage {}
+```
+
+Source: [Angular: styling components](https://angular.dev/guide/components/styling) · [Analog: style pipeline](https://analogjs.org/docs/guides/style-pipeline)

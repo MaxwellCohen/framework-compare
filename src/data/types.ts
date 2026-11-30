@@ -53,7 +53,8 @@ export type FeatureId =
   | "bundle-analysis"
   | "third-party-scripts"
   | "multi-host-deployment"
-  | "service-worker";
+  | "service-worker"
+  | "css-splitting";
 
 /**
  * The source uses three emoji tiers but four words:
