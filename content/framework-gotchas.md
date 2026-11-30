@@ -14,6 +14,9 @@ A feature with no section here keeps the source list unchanged.
 ### vinext
 - vinext 1.4.7 accepts `experimental.inlineCss`, but only the Node `vinext start` server loads the inline-CSS manifest. Workers and Nitro (Vercel, Netlify) builds still link the stylesheet, so the port leaves the flag off.
 
+### octane
+- Only scoped `<style>` blocks are inlined. Global rules (`body`, resets, `@font-face`) belong in a linked `.css` file, and scoped CSS travels inside the compiled JavaScript, so PostCSS and `build.cssMinify` never see it.
+
 ### general
 - A `?inline` import puts the whole stylesheet in every HTML response, so it only suits small stylesheets.
 
@@ -88,6 +91,9 @@ A feature with no section here keeps the source list unchanged.
 ### vinext
 - With no data-cache adapter, `'use cache'` entries live in memory per isolate. A page that reads `searchParams` is dynamic (`no-store`), as in Next.js, so a CDN cache adapter or `revalidate` on it never hits.
 
+### octane
+- `octane/data` caches reads in the store, not rendered pages: each server render still runs its reads. The Vercel adapter's `isr` option caches every page with one expiration; elsewhere a shared cache needs hand-set `Cache-Control` or a cache in the read handler.
+
 ### general
 - Host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV), so a "cache" written for one host needs a storage driver for the others.
 
@@ -137,6 +143,10 @@ A feature with no section here keeps the source list unchanged.
 
 ### vinext
 - React `<ViewTransition>` inside a Suspense boundary breaks the vinext 1.4.7 dev server ("Element type is invalid"); production builds are fine, so the port's e2e tests run against `vite preview`.
+
+### octane
+- `<Hydrate>` is experimental and only defers server HTML in the initial document; a boundary first mounted later renders normally on the client. A `hydrate: 'islands'` route fails the build if its shell has client work.
+- Island props must be serializable (`SignalSerializationError` otherwise), islands don't inherit context from the shell, and each island renders inside a wrapper `<div>` that needs layout CSS (`display: contents` or flex).
 
 ### general
 - `<ClientOnly>` and `clientOnly` skip server rendering; they are not deferred hydration.
@@ -240,6 +250,11 @@ A feature with no section here keeps the source list unchanged.
 - On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
 - The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+
+### octane
+- There is no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or `"none"`: the SPA and 404-page modes stop navigation misses from reaching Octane SSR.
+- The web-worker server build (Cloudflare, and the hand-written Netlify wrapper) replaces a literal `process.env` with `{}`, so `process.env.POSTGRES_URL` is always undefined there. Read `globalThis.process?.env` instead.
+- `octane.config.ts` is bundled into the server and runs there, so pick the adapter at build time with a Vite `define`, not from an env flag read in the config.
 
 ### general
 - Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [section 4](#4-data-and-html-caching)).

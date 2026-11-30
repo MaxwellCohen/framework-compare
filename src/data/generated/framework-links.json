@@ -166,5 +166,12 @@
   "shortName": "Vinext",
   "guide": "https://vinext.dev/docs/guides/caching",
   "issues": "https://github.com/cloudflare/vinext/issues"
+ },
+ {
+  "id": "octane",
+  "name": "Octane",
+  "shortName": "Octane",
+  "guide": "https://octanejs.dev/docs/profiling",
+  "issues": "https://github.com/octanejs/octane/issues"
  }
 ]
