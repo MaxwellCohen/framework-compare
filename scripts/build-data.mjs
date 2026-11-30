@@ -1305,12 +1305,20 @@ function rephraseNotFound(value, path = "") {
 rephraseNotFound(capability, "capability");
 rephraseNotFound(measured, "measured");
 
-// --- Site-authored per-framework links (performance guide, issue tracker).
+// --- Site-authored per-framework links (homepage, package page, performance guide, issue tracker).
+// The package page is npmx.dev unless the entry gives its own `url` (a package that is not on npm).
 const frameworkLinks = existsSync(LINKS_FILE) ? JSON.parse(readFileSync(LINKS_FILE, "utf8")) : {};
 for (const fw of capability.frameworks) {
   const l = frameworkLinks[fw.id];
+  if (!l?.homepage || !l?.package?.name) problem(`content/framework-links.json: missing homepage or package for "${fw.id}"`);
   if (!l?.performanceGuide?.url || !l?.issues) problem(`content/framework-links.json: missing links for "${fw.id}"`);
   fw.links = {
+    homepage: l?.homepage ?? "",
+    package: {
+      name: l?.package?.name ?? "",
+      url: l?.package?.url ?? `https://npmx.dev/package/${l?.package?.name ?? ""}`,
+      note: l?.package?.note ?? null,
+    },
     performanceGuide: { url: l?.performanceGuide?.url ?? "", title: l?.performanceGuide?.title ?? "", note: l?.performanceGuide?.note ?? null },
     issues: l?.issues ?? "",
   };

@@ -285,6 +285,15 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               <dd class="text-ink-2">{fw.versionNotes}</dd>
             </>
           )}
+          <dt class="eyebrow sm:pt-0.5">Homepage</dt>
+          <dd class="text-ink-2">
+            <ExternalLink href={fw.links.homepage}>{fw.links.homepage.replace(/^https?:\/\//, "")}</ExternalLink>
+          </dd>
+          <dt class="eyebrow sm:pt-0.5">Package</dt>
+          <dd class="text-ink-2">
+            <ExternalLink href={fw.links.package.url}>{fw.links.package.url.replace(/^https?:\/\//, "")}</ExternalLink>
+            {fw.links.package.note && <span class="block text-xs text-ink-3">{fw.links.package.note}.</span>}
+          </dd>
           <dt class="eyebrow sm:pt-0.5">Performance guide</dt>
           <dd class="text-ink-2">
             <ExternalLink href={fw.links.performanceGuide.url}>{fw.links.performanceGuide.title}</ExternalLink>

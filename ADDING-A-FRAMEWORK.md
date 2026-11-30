@@ -40,8 +40,10 @@ A new framework goes in the **Additional frameworks** part of the doc:
 - [ ] `scripts/build-data.mjs`: add it to `FRAMEWORKS` (source name → `id`,
       `shortName`). Add `port: false` until part 3 is done.
 - [ ] `src/data/types.ts`: add the `id` to `FrameworkId`.
-- [ ] `content/framework-links.json`: add its performance guide and issue
-      tracker. The build fails without them.
+- [ ] `content/framework-links.json`: add its homepage, its main package
+      (`package.name`; the npmx.dev link is derived, so give `package.url` and
+      `package.note` only when it is not on npm), its performance guide and
+      issue tracker. The build fails without them.
 - [ ] `content/manual-examples/<id>.md`: a sample for each **Manual** cell
       whose source has no code.
 - [ ] `content/framework-gotchas.md`: add `### <id>` bullets under any feature

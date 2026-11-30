@@ -105,8 +105,13 @@ export interface Framework {
   deployments: Deployment[];
   /** "Unscored extras" / "Other performance features not scored" entry for this framework, or null. */
   extrasHtml: string | null;
-  /** From content/framework-links.json. `note` is set when the guide is the closest page, not a dedicated one. */
+  /**
+   * From content/framework-links.json. `package.url` is the npmx.dev page unless the package is not on npm
+   * (then `package.note` says where it lives). The guide's `note` is set when it is the closest page, not a dedicated one.
+   */
   links: {
+    homepage: string;
+    package: { name: string; url: string; note: string | null };
     performanceGuide: { url: string; title: string; note: string | null };
     issues: string;
   };

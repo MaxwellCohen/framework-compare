@@ -1,93 +1,139 @@
 {
   "next": {
+    "homepage": "https://nextjs.org",
+    "package": { "name": "next" },
     "performanceGuide": { "url": "https://nextjs.org/docs/app/guides/production-checklist", "title": "How to optimize your Next.js application for production" },
     "issues": "https://github.com/vercel/next.js/issues"
   },
   "nuxt": {
+    "homepage": "https://nuxt.com",
+    "package": { "name": "nuxt" },
     "performanceGuide": { "url": "https://nuxt.com/docs/4.x/guide/best-practices/performance", "title": "Nuxt performance · Best Practices v4" },
     "issues": "https://github.com/nuxt/nuxt/issues"
   },
   "sveltekit": {
+    "homepage": "https://svelte.dev/docs/kit",
+    "package": { "name": "@sveltejs/kit" },
     "performanceGuide": { "url": "https://svelte.dev/docs/kit/performance", "title": "Performance • SvelteKit Docs" },
     "issues": "https://github.com/sveltejs/kit/issues"
   },
   "solidstart": {
+    "homepage": "https://start.solidjs.com",
+    "package": { "name": "@solidjs/start" },
     "performanceGuide": { "url": "https://docs.solidjs.com/guides/performance", "title": "Performance - SolidJS Documentation" },
     "issues": "https://github.com/solidjs/solid-start/issues"
   },
   "tanstack-start-react": {
+    "homepage": "https://tanstack.com/start",
+    "package": { "name": "@tanstack/react-start" },
     "performanceGuide": { "url": "https://tanstack.com/router/latest/docs/framework/react/guide/code-splitting", "title": "Code Splitting | TanStack Router Docs", "note": "No dedicated performance page; closest official page (TanStack Start is built on TanStack Router)" },
     "issues": "https://github.com/TanStack/router/issues"
   },
   "tanstack-start-solid": {
+    "homepage": "https://tanstack.com/start",
+    "package": { "name": "@tanstack/solid-start" },
     "performanceGuide": { "url": "https://tanstack.com/router/latest/docs/framework/solid/guide/code-splitting", "title": "Code Splitting | TanStack Router Docs", "note": "No dedicated performance page; closest official page (TanStack Start is built on TanStack Router)" },
     "issues": "https://github.com/TanStack/router/issues"
   },
   "pracht": {
+    "homepage": "https://pracht.resynapse.dev",
+    "package": { "name": "@pracht/core" },
     "performanceGuide": { "url": "https://pracht.resynapse.dev/docs/performance", "title": "Performance — pracht docs" },
     "issues": "https://github.com/JoviDeCroock/pracht/issues"
   },
   "waku": {
+    "homepage": "https://waku.gg",
+    "package": { "name": "waku" },
     "performanceGuide": { "url": "https://waku.gg/guides/building-for-production", "title": "Building for Production — Waku", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/wakujs/waku/issues"
   },
   "ember": {
+    "homepage": "https://emberjs.com",
+    "package": { "name": "ember-source" },
     "performanceGuide": { "url": "https://guides.emberjs.com/release/ember-inspector/render-performance/", "title": "Rendering Performance - Ember Inspector - Ember Guides", "note": "No general performance guide in current Ember Guides; closest official page" },
     "issues": "https://github.com/emberjs/ember.js/issues"
   },
   "astro": {
+    "homepage": "https://astro.build",
+    "package": { "name": "astro" },
     "performanceGuide": { "url": "https://docs.astro.build/en/concepts/why-astro/", "title": "Why Astro? | Docs", "note": "No dedicated performance page (docs.astro.build/en/guides/performance/ is 404); closest official page" },
     "issues": "https://github.com/withastro/astro/issues"
   },
   "react-router": {
+    "homepage": "https://reactrouter.com",
+    "package": { "name": "react-router" },
     "performanceGuide": { "url": "https://reactrouter.com/explanation/code-splitting", "title": "Automatic Code Splitting  | React Router", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/remix-run/react-router/issues"
   },
   "qwik-city": {
+    "homepage": "https://qwik.dev",
+    "package": { "name": "@builder.io/qwik-city" },
     "performanceGuide": { "url": "https://qwik.dev/docs/guides/bundle/", "title": "Bundle Optimization | Guides 📚 Qwik Documentation", "note": "No single performance page; closest official page" },
     "issues": "https://github.com/QwikDev/qwik/issues"
   },
   "angular": {
+    "homepage": "https://angular.dev",
+    "package": { "name": "@angular/ssr" },
     "performanceGuide": { "url": "https://angular.dev/best-practices/performance", "title": "Performance • Overview • Angular" },
     "issues": "https://github.com/angular/angular/issues"
   },
   "marko": {
+    "homepage": "https://markojs.com",
+    "package": { "name": "@marko/run" },
     "performanceGuide": { "url": "https://markojs.com/docs/explanation/why-is-marko-fast", "title": "Why is Marko Fast? | Marko", "note": "Explanation page, not a tuning guide; closest official page" },
     "issues": "https://github.com/marko-js/marko/issues"
   },
   "fresh": {
+    "homepage": "https://usefresh.dev",
+    "package": { "name": "@fresh/core", "url": "https://jsr.io/@fresh/core", "note": "Published on JSR, not npm, so there is no npmx.dev page" },
     "performanceGuide": { "url": "https://fresh.deno.dev/docs/concepts/islands", "title": "Islands | Fresh docs", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/freshframework/fresh/issues"
   },
   "analog": {
+    "homepage": "https://analogjs.org",
+    "package": { "name": "@analogjs/platform" },
     "performanceGuide": { "url": "https://analogjs.org/docs/features/server/static-site-generation", "title": "Static Site Generation | Analog", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/analogjs/analog/issues"
   },
   "vike": {
+    "homepage": "https://vike.dev",
+    "package": { "name": "vike" },
     "performanceGuide": { "url": "https://vike.dev/preloading", "title": "Preloading | Vike", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/vikejs/vike/issues"
   },
   "redwoodsdk": {
+    "homepage": "https://rwsdk.com",
+    "package": { "name": "rwsdk" },
     "performanceGuide": { "url": "https://docs.rwsdk.com/guides/optimize/react-compiler", "title": "React Compiler | RedwoodSDK Docs", "note": "The only page in the Optimize guides; closest official page" },
     "issues": "https://github.com/redwoodjs/sdk/issues"
   },
   "remix": {
+    "homepage": "https://remix.run",
+    "package": { "name": "remix" },
     "performanceGuide": { "url": "https://docs.remix.run/files-and-assets/", "title": "Files and Assets | Remix Guides", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/remix-run/remix/issues"
   },
   "void-react": {
+    "homepage": "https://void.cloud",
+    "package": { "name": "@void/react" },
     "performanceGuide": { "url": "https://void.cloud/guide/edge/static-assets", "title": "Static Assets | Void", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/voidzero-dev/void/issues"
   },
   "void-vue": {
+    "homepage": "https://void.cloud",
+    "package": { "name": "@void/vue" },
     "performanceGuide": { "url": "https://void.cloud/guide/edge/static-assets", "title": "Static Assets | Void", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/voidzero-dev/void/issues"
   },
   "void-svelte": {
+    "homepage": "https://void.cloud",
+    "package": { "name": "@void/svelte" },
     "performanceGuide": { "url": "https://void.cloud/guide/edge/static-assets", "title": "Static Assets | Void", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/voidzero-dev/void/issues"
   },
   "void-solid": {
+    "homepage": "https://void.cloud",
+    "package": { "name": "@void/solid" },
     "performanceGuide": { "url": "https://void.cloud/guide/edge/static-assets", "title": "Static Assets | Void", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/voidzero-dev/void/issues"
   }
