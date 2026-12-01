@@ -104,6 +104,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
   // Most points a feature can earn (a 1st-party label), times the features in each group.
   const fcpMax = features.filter((f) => f.group === "fcp").length * LABELS["first-party"].points;
   const otherMax = features.filter((f) => f.group === "other").length * LABELS["first-party"].points;
+  const agenticMax = features.filter((f) => f.group === "agentic").length * LABELS["first-party"].points;
 
   return (
     <>
@@ -181,6 +182,11 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
                   {fw.otherScore}
                   <span class="text-ink-3">/{otherMax}</span>
                 </dd>
+                <dt class="text-ink-2">Agentic &amp; SEO</dt>
+                <dd class="num text-right">
+                  {fw.agenticScore}
+                  <span class="text-ink-3">/{agenticMax}</span>
+                </dd>
                 <dt class="text-ink-2">Completeness</dt>
                 <dd class="num text-right">{fw.completeness}%</dd>
                 <dt class="text-ink-2">Benchmark</dt>
@@ -236,7 +242,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
                     <FeatureName feature={feature} link={false} />
                   </a>
                 }
-                aside={<Tag tone="quiet">{feature.group === "fcp" ? "first-paint lever" : "other feature"}</Tag>}
+                aside={<Tag tone="quiet">{feature.group === "fcp" ? "first-paint lever" : feature.group === "other" ? "other feature" : "agentic & SEO"}</Tag>}
               >
                 <p class="text-sm text-ink-2 text-pretty">{feature.summary}</p>
                 <ul class="mt-3 border-t border-rule">

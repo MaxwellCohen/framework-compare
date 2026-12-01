@@ -99,6 +99,7 @@ export async function loader() {
     },
     fcpCount: capability.features.filter((f) => f.group === "fcp").length,
     otherCount: capability.features.filter((f) => f.group === "other").length,
+    agenticCount: capability.features.filter((f) => f.group === "agentic").length,
     max: MAX_SCORE,
     measuredCount: new Set([
       ...measured.runs.flatMap((r) => r.samples.map((s) => s.frameworkId)),
@@ -357,7 +358,11 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Third-party 1, Manual 0. The {data.fcpCount} FCP levers add up
                 to a score out of {data.max.fcp}, and the {data.otherCount}{" "}
                 other features to a score out of {data.max.other}. Every feature
-                counts the same.
+                counts the same. The {data.agenticCount} agentic and SEO
+                features (metadata, sitemap, robots.txt, LLM-readable content,
+                no-JS forms and coding-agent tooling) have their own score out
+                of {data.max.agentic}. It is shown next to the others but is not
+                part of the total, the completeness percentage or the rank.
               </p>
               <p>
                 To check a score by hand, read down a framework’s column in the

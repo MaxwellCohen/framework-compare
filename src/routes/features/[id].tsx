@@ -16,7 +16,7 @@ import {
   type FeatureBlock,
 } from "../../components/feature/FrameworkBlocks.tsx";
 import { LabelTally } from "../../components/feature/LabelTally.tsx";
-import { features, featuresInGroup, frameworks, getCell, getCellTest, getFeature, LABEL_TEXT, MAX_SCORE, MAX_TOTAL } from "../../data/index.ts";
+import { features, featuresInGroup, frameworks, getCell, getCellTest, getFeature, GROUP_TEXT, LABEL_TEXT, MAX_SCORE, MAX_TOTAL } from "../../data/index.ts";
 import type { Feature, Label } from "../../data/index.ts";
 import { markdownAlternate, pageLd } from "../../agents.ts";
 
@@ -110,13 +110,13 @@ export function head({ data }: HeadArgs<typeof loader>) {
 
 export function Component({ data }: RouteComponentProps<typeof loader>) {
   const { feature, blocks, tally, prev, next } = data;
-  const groupText = feature.group === "fcp" ? "First-paint lever" : "Other feature";
+  const groupText = GROUP_TEXT[feature.group];
 
   return (
     <>
       <PageHeader
         breadcrumbs={[
-          { label: "Matrix", to: { route: "home", hash: "matrix" } },
+          { label: "Matrix", to: { route: "home", hash: feature.group === "agentic" ? "agentic" : "matrix" } },
           { label: `Feature ${featureNo(feature.number)}` },
         ]}
         title={feature.name}
@@ -136,7 +136,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <span class="text-sm text-ink-3">
               {feature.group === "fcp"
                 ? `One of ${data.groupCount} features that affect first paint, the moment the browser first draws content. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`
-                : `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`}
+                : feature.group === "other"
+                  ? `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`
+                  : `One of ${data.groupCount} agentic and SEO features: what crawlers, AI agents and coding agents get from the framework. They have a separate score out of ${data.groupMax} and do not count toward the ranking.`}
             </span>
           </>
         }
@@ -218,7 +220,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           }
         />
         <p class="mt-5 text-sm text-ink-2">
-          <NavLink to={{ route: "home", hash: "matrix" }} class="link">
+          <NavLink to={{ route: "home", hash: feature.group === "agentic" ? "agentic" : "matrix" }} class="link">
             All {data.featureCount} features in the matrix
           </NavLink>
         </p>

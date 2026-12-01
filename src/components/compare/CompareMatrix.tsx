@@ -21,6 +21,7 @@ export function featureHref(id: FeatureId, frameworkId?: FrameworkId) {
 const GROUPS: { id: FeatureGroup; title: string }[] = [
   { id: "fcp", title: "First-paint levers" },
   { id: "other", title: "Other features" },
+  { id: "agentic", title: "Agentic & SEO (separate score)" },
 ];
 
 /** 2 points per row, so a group of seven rows has a max of 14. */
@@ -109,7 +110,8 @@ export function CompareMatrix({
       <tfoot>
         {footRow("First paint", groupMax(features, "fcp"), (f) => f.fcpScore)}
         {footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
-        {footRow("Total", 2 * features.length, (f) => f.total, true)}
+        {footRow("Total", groupMax(features, "fcp") + groupMax(features, "other"), (f) => f.total, true)}
+        {footRow("Agentic & SEO", groupMax(features, "agentic"), (f) => f.agenticScore, true)}
       </tfoot>
     </Matrix>
   );

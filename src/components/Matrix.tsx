@@ -168,13 +168,15 @@ export function MatrixGroupRow({
    The capability matrix itself, composed from the primitives.
    -------------------------------------------------------------------------- */
 
-type MatrixFramework = Pick<Framework, "id" | "name" | "shortName" | "fcpScore" | "otherScore" | "total">;
+type MatrixFramework = Pick<Framework, "id" | "name" | "shortName" | "fcpScore" | "otherScore" | "total"> &
+  Partial<Pick<Framework, "agenticScore">>;
 type MatrixFeature = Pick<Feature, "id" | "number" | "name" | "shortName" | "group">;
 type MatrixCellData = Pick<Cell, "frameworkId" | "featureId" | "label" | "points">;
 
 const GROUPS: { id: FeatureGroup; title: string }[] = [
   { id: "fcp", title: "First-paint levers" },
   { id: "other", title: "Other features" },
+  { id: "agentic", title: "Agentic & SEO (separate score)" },
 ];
 
 /** 2 points per row, so a group of seven rows has a max of 14. */
@@ -204,13 +206,14 @@ export function CapabilityMatrix({
   label?: string;
   /** Split rows under "First-paint levers" / "Other features" headings. */
   grouped?: boolean;
-  /** Footer rows with first-paint, other, and total points per framework. */
+  /** Footer rows with first-paint, other, total and (separately) agentic points per framework. */
   totals?: boolean;
   /** Vertical column headers. Defaults to true when there are more than 6 frameworks. */
   vertical?: boolean;
   class?: string;
 }) {
   const byKey = new Map(cells.map((c) => [`${c.featureId}|${c.frameworkId}`, c]));
+  const hasGroup = (g: FeatureGroup) => features.some((f) => f.group === g);
   const isVertical = vertical ?? frameworks.length > 6;
   const sections = grouped
     ? GROUPS.map((g) => ({ ...g, max: `2 pts each · max ${groupMax(features, g.id)}`, rows: features.filter((f) => f.group === g.id) })).filter(
@@ -284,9 +287,11 @@ export function CapabilityMatrix({
       </tbody>
       {totals && (
         <tfoot>
-          {footRow("First paint", groupMax(features, "fcp"), (f) => f.fcpScore)}
-          {footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
-          {footRow("Total", 2 * features.length, (f) => f.total, true)}
+          {hasGroup("fcp") && footRow("First paint", groupMax(features, "fcp"), (f) => f.fcpScore)}
+          {hasGroup("other") && footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
+          {(hasGroup("fcp") || hasGroup("other")) &&
+            footRow("Total", groupMax(features, "fcp") + groupMax(features, "other"), (f) => f.total, true)}
+          {hasGroup("agentic") && footRow("Agentic & SEO", groupMax(features, "agentic"), (f) => f.agenticScore ?? 0, true)}
         </tfoot>
       )}
     </Matrix>

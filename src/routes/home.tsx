@@ -31,6 +31,7 @@ export async function loader() {
       group: f.group,
       fcpScore: f.fcpScore,
       otherScore: f.otherScore,
+      agenticScore: f.agenticScore,
       total: f.total,
       completeness: f.completeness,
       rank: f.rank,
@@ -57,7 +58,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = `Framework Compare: the speed features meta-frameworks give you`;
-  const description = `Compare the ${data.features.length} features ${data.frameworks.length} meta-frameworks offer to make sites fast, from CSS inlining and image optimization to route prefetching and islands. See which ones each framework builds in and which you have to add yourself.`;
+  const description = `Compare the ${data.features.filter((f) => f.group !== "agentic").length} features ${data.frameworks.length} meta-frameworks offer to make sites fast, from CSS inlining and image optimization to route prefetching and islands. See which ones each framework builds in and which you have to add yourself.`;
   return {
     title,
     meta: [
@@ -70,7 +71,7 @@ export function head({ data }: HeadArgs<typeof loader>) {
       matrixLd(
         description,
         data.frameworks.map((f) => f.name),
-        data.features.map((f) => f.name),
+        data.features.filter((f) => f.group !== "agentic").map((f) => f.name),
       ),
     ],
   };
@@ -83,7 +84,11 @@ function listNames(names: string[]) {
 }
 
 export function Component({ data }: RouteComponentProps<typeof loader>) {
-  const { frameworks, features, cells, max } = data;
+  const { frameworks, cells, max } = data;
+  // The ranking and the main matrix cover the speed features; agentic and SEO is a separate score.
+  const features = data.features.filter((f) => f.group !== "agentic");
+  const agenticFeatures = data.features.filter((f) => f.group === "agentic");
+  const byAgentic = [...frameworks].sort((a, b) => b.agenticScore - a.agenticScore);
   const maxTotal = max.fcp + max.other;
   const topScore = frameworks[0].total;
   const leaders = frameworks.filter((f) => f.total === topScore);
@@ -166,6 +171,28 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         }
       >
         <RankingTable frameworks={frameworks} max={max} />
+      </Section>
+
+      <Section
+        id="agentic"
+        index="03"
+        title="Agentic & SEO"
+        intro={
+          <>
+            What each framework gives you so that crawlers and AI agents can find, read and use a site, and so that
+            coding agents can build with it: per-route metadata, a sitemap, robots.txt, LLM-readable content, forms that
+            work without JavaScript, and coding-agent tooling. Same labels and points, out of {max.agentic}. This is a
+            separate score and does not count toward the ranking. Frameworks are sorted by this score.
+          </>
+        }
+        actions={<LabelLegend />}
+      >
+        <CapabilityMatrix
+          frameworks={byAgentic}
+          features={agenticFeatures}
+          cells={cells}
+          label={`Agentic and SEO matrix: ${agenticFeatures.length} features by ${frameworks.length} frameworks`}
+        />
       </Section>
     </>
   );

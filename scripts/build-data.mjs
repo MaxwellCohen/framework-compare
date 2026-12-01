@@ -68,7 +68,7 @@ const FRAMEWORKS = {
   Octane: { id: "octane", shortName: "Octane" },
 };
 
-/** Source rows in order (the fcp table's rows, then the other table's) → slug + short name. Row N is section N. */
+/** Source rows in order (the fcp table's rows, then the other table's, then the agentic table's) → slug + short name. Row N is section N. */
 const FEATURES = [
   { id: "css-inlining", shortName: "CSS inlining" },
   { id: "font-optimization", shortName: "Fonts" },
@@ -86,7 +86,17 @@ const FEATURES = [
   { id: "multi-host-deployment", shortName: "Multi-host" },
   { id: "service-worker", shortName: "Service worker" },
   { id: "css-splitting", shortName: "CSS splitting" },
+  { id: "per-route-metadata", shortName: "Metadata" },
+  { id: "sitemap", shortName: "Sitemap" },
+  { id: "robots-txt", shortName: "robots.txt" },
+  { id: "llm-readable-content", shortName: "LLM content" },
+  { id: "no-js-forms", shortName: "No-JS forms" },
+  { id: "coding-agent-support", shortName: "Agent tooling" },
 ];
+
+/** Groups in source order. Only the speed groups count toward the completeness ranking. */
+const GROUPS = ["fcp", "other", "agentic"];
+const RANKED_GROUPS = ["fcp", "other"];
 
 /**
  * Source rows the site does not score: dropped feature id → the feature it is
@@ -149,6 +159,7 @@ const ANCHOR_TARGETS = [
   [/^completeness-score-and-ranking$/, "/#ranking"],
   [/^additional-frameworks$/, "/methodology#versions"],
   [/^other-performance-features$/, "/#matrix"],
+  [/^agentic-and-seo-features/, "/#agentic"],
   [/^comparison-table$/, "/#matrix"],
 ];
 const FILE_TARGETS = {
@@ -561,7 +572,11 @@ function buildCapability() {
       if (!scoreRow) die(`table in "${sec.title}" has no score row`);
       const max = Number(plain(scoreRow[0]).match(/max (\d+)/)[1]);
       // The group comes from the section title, so adding a row never needs a change here.
-      const group = /^Other performance features\b/.test(sec.title) ? "other" : "fcp";
+      const group = /^Other performance features\b/.test(sec.title)
+        ? "other"
+        : /^Agentic and SEO features\b/.test(sec.title)
+          ? "agentic"
+          : "fcp";
       const rowCount = t.rows.length - 1;
       if (max !== 2 * rowCount) die(`"${sec.title}": score row says max ${max} but ${rowCount} rows give ${2 * rowCount}`);
       scoreTables.push({
@@ -573,11 +588,11 @@ function buildCapability() {
       });
     }
   }
-  if (scoreTables.length !== 4) die(`expected 4 score tables, found ${scoreTables.length}`);
+  if (scoreTables.length !== 2 * GROUPS.length) die(`expected ${2 * GROUPS.length} score tables, found ${scoreTables.length}`);
 
-  // --- Features, from the row names (fcp rows first, then other), numbered from 1.
+  // --- Features, from the row names (fcp rows first, then other, then agentic), numbered from 1.
   const featureRows = [];
-  for (const group of ["fcp", "other"]) {
+  for (const group of GROUPS) {
     const tables = scoreTables.filter((t) => t.group === group);
     const names = tables[0].rows.map((r) => plain(r[0]));
     for (const t of tables.slice(1)) {
@@ -781,6 +796,7 @@ function buildCapability() {
       versionNotes: v.versionNotes,
       fcpScore: r?.fcpScore ?? -1,
       otherScore: r?.otherScore ?? -1,
+      agenticScore: tableScore.get(`${fw.id}:agentic`) ?? -1,
       total: r?.total ?? -1,
       completeness: r?.completeness ?? -1,
       rank: r?.rank ?? -1,
@@ -806,7 +822,9 @@ function buildCapability() {
     const md = manualExamples.get(cell.frameworkId)?.get(cell.featureId);
     cell.exampleHtml = null;
     if (md === undefined) {
-      if (!cell.hasSnippet) warn(`code-less cell ${cell.frameworkId} × ${cell.featureId} has no code sample`);
+      // Agentic and SEO cells are evidence plus links; they are not expected to carry code.
+      const evidenceOnly = features.find((f) => f.id === cell.featureId)?.group === "agentic";
+      if (!cell.hasSnippet && !evidenceOnly) warn(`code-less cell ${cell.frameworkId} × ${cell.featureId} has no code sample`);
       continue;
     }
     if (cell.hasSnippet) warn(`example for ${cell.frameworkId} × ${cell.featureId} ignored: the source already has a snippet`);
@@ -879,13 +897,14 @@ function foldFeatures({ frameworks, features, cells }) {
   const keptFeatures = features.filter((f) => !FOLDED_FEATURES[f.id]).map((f, i) => ({ ...f, number: i + 1 }));
   const keptCells = cells.filter((c) => !FOLDED_FEATURES[c.featureId]);
   const groupOf = new Map(keptFeatures.map((f) => [f.id, f.group]));
-  const maxTotal = 2 * keptFeatures.length;
+  const maxTotal = 2 * keptFeatures.filter((f) => RANKED_GROUPS.includes(f.group)).length;
 
   for (const fw of frameworks) {
-    const sums = { fcp: 0, other: 0 };
+    const sums = Object.fromEntries(GROUPS.map((g) => [g, 0]));
     for (const c of keptCells) if (c.frameworkId === fw.id) sums[groupOf.get(c.featureId)] += c.points;
     fw.fcpScore = sums.fcp;
     fw.otherScore = sums.other;
+    fw.agenticScore = sums.agentic;
     fw.total = sums.fcp + sums.other;
     fw.completeness = Math.round((fw.total / maxTotal) * 100);
   }
@@ -940,7 +959,7 @@ function validateCapability({ frameworks, features, cells, ranking, tableLabel, 
   }
 
   for (const fw of frameworks) {
-    const sums = { fcp: 0, other: 0 };
+    const sums = Object.fromEntries(GROUPS.map((g) => [g, 0]));
     for (const c of cells) {
       if (c.frameworkId === fw.id) sums[featureById.get(c.featureId)?.group] += c.points;
     }
@@ -950,10 +969,13 @@ function validateCapability({ frameworks, features, cells, ranking, tableLabel, 
         problem(`${fw.name} ${group}: cell points sum to ${sums[group]}, score row says ${row}, ranking table says ${fw[field]}`);
       }
     }
+    if (sums.agentic !== fw.agenticScore) {
+      problem(`${fw.name} agentic: cell points sum to ${sums.agentic}, score row says ${fw.agenticScore}`);
+    }
     if (fw.total !== fw.fcpScore + fw.otherScore) {
       problem(`${fw.name}: total ${fw.total} ≠ ${fw.fcpScore} + ${fw.otherScore}`);
     }
-    const maxTotal = 2 * features.length;
+    const maxTotal = 2 * features.filter((f) => RANKED_GROUPS.includes(f.group)).length;
     const pct = Math.round((fw.total / maxTotal) * 100);
     if (fw.completeness !== pct) problem(`${fw.name}: completeness ${fw.completeness}% ≠ round(${fw.total}/${maxTotal}) = ${pct}%`);
     if (!fw.version) problem(`${fw.name}: empty version`);

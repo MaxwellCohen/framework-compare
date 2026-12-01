@@ -35,12 +35,16 @@ const abs = (path) => ORIGIN + path;
 const { frameworks, features, cells } = capability;
 const LABELS = site.labels;
 const LABEL_ORDER = ["first-party", "experimental", "third-party", "manual"];
-const GROUPS = { fcp: "First-paint levers", other: "Other features" };
+const GROUPS = { fcp: "First-paint levers", other: "Other features", agentic: "Agentic and SEO features" };
 const MAX = {
   fcp: 2 * features.filter((f) => f.group === "fcp").length,
   other: 2 * features.filter((f) => f.group === "other").length,
+  agentic: 2 * features.filter((f) => f.group === "agentic").length,
 };
+// The agentic score is separate: it is not part of total, completeness or rank.
 MAX.total = MAX.fcp + MAX.other;
+const speedCount = MAX.total / 2;
+const GROUP_SCORE = { fcp: "fcpScore", other: "otherScore", agentic: "agenticScore" };
 
 const fwById = new Map(frameworks.map((f) => [f.id, f]));
 const cellOf = (fwId, featId) => cells.find((c) => c.frameworkId === fwId && c.featureId === featId);
@@ -237,7 +241,7 @@ function matrixMd(group, link = true) {
     ranked.map((fw) => [
       link ? `[${fw.name}](${fwUrl(fw.id)}.md)` : fw.name,
       ...feats.map((f) => LABELS[cellOf(fw.id, f.id).label].text),
-      `${group === "fcp" ? fw.fcpScore : fw.otherScore}/${MAX[group]}`,
+      `${fw[GROUP_SCORE[group]]}/${MAX[group]}`,
     ]),
   );
 }
@@ -338,7 +342,7 @@ function methodologyRules() {
     "How a cell gets its label:",
     site.labelRules.map((r) => `- ${r}`).join("\n"),
     "### Scoring",
-    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${features.length} features are scored: ${MAX.fcp / 2} FCP levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total, and equal totals share a rank. The score counts speed features; no measurement goes into it.`,
+    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} FCP levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total, and equal totals share a rank. The score counts speed features; no measurement goes into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling) and does not count toward the total or the rank.`,
   ].join("\n\n");
 }
 
@@ -357,7 +361,7 @@ function write(path, content) {
 // Generated directories are rebuilt from scratch so a removed id leaves no stale file.
 for (const dir of ["api", "frameworks", "features"]) rmSync(join(OUT, dir), { recursive: true, force: true });
 
-const summary = `${site.name} compares ${features.length} speed features across ${frameworks.length} web meta-frameworks (${frameworks.map((f) => f.name).join(", ")}). Each framework × feature cell has one of four labels (1st-party, Experimental, Third-party, Manual), taken from the vendor's own documentation and linked to it. Labels score 2, 1, 1 and 0 points, which add up to a score out of ${MAX.total} and a ranking. The site also has lab measurements of the same Books demo app, ported to ${frameworks.filter((f) => f.repo).length} of them.`;
+const summary = `${site.name} compares ${speedCount} speed features, plus ${MAX.agentic / 2} agentic and SEO features scored separately, across ${frameworks.length} web meta-frameworks (${frameworks.map((f) => f.name).join(", ")}). Each framework × feature cell has one of four labels (1st-party, Experimental, Third-party, Manual), taken from the vendor's own documentation and linked to it. Labels score 2, 1, 1 and 0 points, which add up to a score out of ${MAX.total} and a ranking. The site also has lab measurements of the same Books demo app, ported to ${frameworks.filter((f) => f.repo).length} of them.`;
 
 // --- Markdown twins --------------------------------------------------------
 
@@ -377,6 +381,8 @@ write(
     matrixMd("fcp"),
     `## Matrix: ${GROUPS.other.toLowerCase()}`,
     matrixMd("other"),
+    `## Matrix: ${GROUPS.agentic.toLowerCase()} (separate score, not in the ranking)`,
+    matrixMd("agentic"),
     "## Features",
     features.map((f) => `- [${f.name}](${featUrl(f.id)}.md): ${plain(f.summary)}`).join("\n"),
     "## More",
@@ -397,7 +403,7 @@ for (const fw of frameworks) {
     `frameworks/${fw.id}.md`,
     [
       `# ${fw.name}`,
-      `${fw.name} scores ${fw.total} of ${MAX.total} points on ${features.length} speed features: ${fw.fcpScore}/${MAX.fcp} on first-paint levers and ${fw.otherScore}/${MAX.other} on other features. Rank ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.join(", ")}` : ""}. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
+      `${fw.name} scores ${fw.total} of ${MAX.total} points on ${speedCount} speed features: ${fw.fcpScore}/${MAX.fcp} on first-paint levers and ${fw.otherScore}/${MAX.other} on other features. Rank ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.join(", ")}` : ""}. Separately, ${fw.agenticScore}/${MAX.agentic} on agentic and SEO features. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
       [
         `- Version checked: ${fw.version}${fw.versionNotes ? ` (${fw.versionNotes})` : ""}`,
         `- Homepage: ${fw.links.homepage}`,
@@ -587,6 +593,7 @@ write("api/frameworks.json", {
     rank: f.rank,
     fcpScore: f.fcpScore,
     otherScore: f.otherScore,
+    agenticScore: f.agenticScore,
     total: f.total,
     completeness: f.completeness,
     labelCounts: tallyOf(cells.filter((c) => c.frameworkId === f.id)),
@@ -696,6 +703,7 @@ write("api/index.json", {
           rank: "number. 1 is best; ties share a rank.",
           fcpScore: `number, 0-${MAX.fcp}. Points on first-paint levers.`,
           otherScore: `number, 0-${MAX.other}. Points on other features.`,
+          agenticScore: `number, 0-${MAX.agentic}. Points on agentic and SEO features. A separate score: not part of total, completeness or rank.`,
           total: `number, 0-${MAX.total}`,
           completeness: "number. Whole percent of the maximum total.",
           labelCounts: "{ first-party, experimental, third-party, manual }: cells per label",
@@ -714,13 +722,13 @@ write("api/index.json", {
       description: `The ${features.length} features with group, one-sentence summary and label counts.`,
       schema: {
         count: "number",
-        "groups[]": "{ id: 'fcp' | 'other', name, maxScore }",
+        "groups[]": "{ id: 'fcp' | 'other' | 'agentic', name, maxScore }",
         "features[]": {
           id: ID,
           number: "number. Position in the matrix, from 1.",
           name: "string",
           shortName: "string",
-          group: "'fcp' (first-paint levers) | 'other'",
+          group: "'fcp' (first-paint levers) | 'other' | 'agentic' (agentic and SEO, scored separately)",
           summary: "string. One plain-text sentence.",
           labelCounts: "{ first-party, experimental, third-party, manual }: frameworks per label",
           url: "string. HTML page.",
@@ -846,6 +854,8 @@ write(
     matrixMd("fcp", false),
     `### ${GROUPS.other}`,
     matrixMd("other", false),
+    `### ${GROUPS.agentic} (separate score, not in the ranking)`,
+    matrixMd("agentic", false),
     "## Every cell, with sources",
     "One line per framework × feature: the label, the first paragraph of the how-to, and up to three of the links it cites. The page linked from each feature heading has the full how-to and code.",
     ...features.flatMap((f) => [

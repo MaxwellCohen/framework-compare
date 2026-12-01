@@ -56,7 +56,13 @@ export type FeatureId =
   | "third-party-scripts"
   | "multi-host-deployment"
   | "service-worker"
-  | "css-splitting";
+  | "css-splitting"
+  | "per-route-metadata"
+  | "sitemap"
+  | "robots-txt"
+  | "llm-readable-content"
+  | "no-js-forms"
+  | "coding-agent-support";
 
 /**
  * The source uses three emoji tiers but four words:
@@ -65,8 +71,12 @@ export type FeatureId =
 export type Label = "first-party" | "experimental" | "third-party" | "manual";
 export type Points = 0 | 1 | 2;
 
-/** "fcp" = the critical-path levers; "other" = the rest. 2 points per feature; see MAX_SCORE in index.ts. */
-export type FeatureGroup = "fcp" | "other";
+/**
+ * "fcp" = the critical-path levers; "other" = the other speed features; "agentic" = the agentic
+ * and SEO features, scored separately (not in total, completeness or rank). 2 points per feature;
+ * see MAX_SCORE in index.ts.
+ */
+export type FeatureGroup = "fcp" | "other" | "agentic";
 
 /** "core" = the nine frameworks with full how-to sections; "additional" = the ones scored from bullets. */
 export type FrameworkGroup = "core" | "additional";
@@ -96,7 +106,9 @@ export interface Framework {
   versionNotes: string;
   fcpScore: number; // 0–10
   otherScore: number; // 0–12
-  total: number; // 0–22
+  /** Agentic and SEO score; a separate score, not part of total, completeness or rank. */
+  agenticScore: number;
+  total: number; // fcpScore + otherScore
   /** Whole percent, 0–100. */
   completeness: number;
   /** Shared ranks allowed (1, 1, 3 …). */

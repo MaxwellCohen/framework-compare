@@ -43,8 +43,21 @@ export const ranking = capability.ranking;
 export const MAX_SCORE: Record<FeatureGroup, number> = {
   fcp: 2 * capability.features.filter((f) => f.group === "fcp").length,
   other: 2 * capability.features.filter((f) => f.group === "other").length,
+  agentic: 2 * capability.features.filter((f) => f.group === "agentic").length,
 };
+/** The ranked total covers the speed groups only; the agentic score is separate. */
 export const MAX_TOTAL = MAX_SCORE.fcp + MAX_SCORE.other;
+
+/** Groups that count toward total, completeness and rank. */
+export const RANKED_GROUPS: FeatureGroup[] = ["fcp", "other"];
+export const isRanked = (f: { group: FeatureGroup }) => RANKED_GROUPS.includes(f.group);
+
+/** Short text for each group. */
+export const GROUP_TEXT: Record<FeatureGroup, string> = {
+  fcp: "First-paint lever",
+  other: "Other feature",
+  agentic: "Agentic & SEO",
+};
 
 export const LABEL_POINTS: Record<Label, Points> = {
   "first-party": 2,

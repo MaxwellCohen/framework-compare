@@ -87,6 +87,13 @@ export async function loader({ params }: LoaderArgs) {
   const groups = [
     { id: "first-paint", title: "First-paint levers", score: fw.fcpScore, max: MAX_SCORE.fcp, rows: rowsFor("fcp") },
     { id: "other", title: "Other features", score: fw.otherScore, max: MAX_SCORE.other, rows: rowsFor("other") },
+    {
+      id: "agentic",
+      title: "Agentic & SEO (separate score)",
+      score: fw.agenticScore,
+      max: MAX_SCORE.agentic,
+      rows: rowsFor("agentic"),
+    },
   ];
 
   const ranked = frameworksByRank();
@@ -191,6 +198,7 @@ export async function loader({ params }: LoaderArgs) {
       versionNotes: fw.versionNotes,
       fcpScore: fw.fcpScore,
       otherScore: fw.otherScore,
+      agenticScore: fw.agenticScore,
       total: fw.total,
       completeness: fw.completeness,
       rank: fw.rank,
@@ -199,7 +207,7 @@ export async function loader({ params }: LoaderArgs) {
       deployments: fw.deployments,
       links: fw.links,
     },
-    max: { fcp: MAX_SCORE.fcp, other: MAX_SCORE.other, total: MAX_TOTAL },
+    max: { fcp: MAX_SCORE.fcp, other: MAX_SCORE.other, agentic: MAX_SCORE.agentic, total: MAX_TOTAL },
     count,
     featureCount,
     tiedWith,
@@ -220,9 +228,9 @@ export function head({ data }: HeadArgs<typeof loader>) {
   const path = `/frameworks/${fw.id}`;
   const title = `${fw.name}: ${fw.total}/${max.total} on documented performance features — Framework Compare`;
   const description =
-    `What ${fw.name}'s documentation says it provides for ${data.featureCount} performance features: ` +
+    `What ${fw.name}'s documentation says it provides for ${max.total / 2} performance features: ` +
     `${fw.total} of ${max.total} points (${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), ` +
-    `rank ${fw.rank} of ${count}. How to enable each feature` +
+    `rank ${fw.rank} of ${count}, plus ${fw.agenticScore}/${max.agentic} on agentic and SEO features. How to enable each feature` +
     (fw.app ? `, and links to the ${fw.app} port.` : `. ${NO_PORT}.`);
   return {
     title,
@@ -245,7 +253,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <>
             {fw.name} scores {fw.total} of {max.total} points. That is {fw.fcpScore} of {max.fcp} on the{" "}
             {groups[0].rows.length} features that affect first paint (the moment the browser first draws content), and{" "}
-            {fw.otherScore} of {max.other} on the {groups[1].rows.length} other features.
+            {fw.otherScore} of {max.other} on the {groups[1].rows.length} other features. Separately, it scores{" "}
+            {fw.agenticScore} of {max.agentic} on the {groups[2].rows.length} agentic and SEO features.
           </>
         }
         meta={
@@ -268,7 +277,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </span>
             <span class="num text-sm text-ink-2">
               {fw.total}/{max.total} points: {fw.fcpScore}/{max.fcp} first-paint, {fw.otherScore}/{max.other} other ·{" "}
-              {fw.completeness}% complete
+              {fw.completeness}% complete · {fw.agenticScore}/{max.agentic} agentic &amp; SEO
             </span>
             <ScoreBar fcp={fw.fcpScore} other={fw.otherScore} fcpMax={max.fcp} otherMax={max.other} />
           </>
@@ -311,7 +320,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="scorecard"
         title="Scorecard"
-        intro={`All ${data.featureCount} features, in two groups. Each row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and how to enable the feature. Feature names link to ${fw.name}'s entry on that feature's page.`}
+        intro={`All ${data.featureCount} features, in three groups (the agentic and SEO group is scored separately). Each row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and how to enable the feature. Feature names link to ${fw.name}'s entry on that feature's page.`}
         class="scroll-mt-4"
       >
         <div class="max-w-[56rem]">

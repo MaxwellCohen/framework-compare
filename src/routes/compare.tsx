@@ -28,6 +28,7 @@ export async function loader() {
     group: f.group,
     fcpScore: f.fcpScore,
     otherScore: f.otherScore,
+    agenticScore: f.agenticScore,
     total: f.total,
     completeness: f.completeness,
     rank: f.rank,
@@ -86,7 +87,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Compare frameworks side by side — Framework Compare";
-  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} web meta-frameworks and see their labels for ${data.features.length} performance features side by side, plus a list of the features where they differ.`;
+  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} web meta-frameworks and see their labels for ${data.features.length} speed, agentic and SEO features side by side, plus a list of the features where they differ.`;
   return {
     title,
     meta: [
