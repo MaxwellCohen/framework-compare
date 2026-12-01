@@ -1,5 +1,5 @@
-# Deploys to Vercel through Deploy Hooks instead of on every push, so a burst
-# of pushes becomes one deployment (Vercel Hobby allows 100 deployments a day).
+# Deploys to Vercel through Deploy Hooks instead of Vercel's git integration
+# (Vercel Hobby allows 100 deployments a day).
 # Git auto-deploys are off in vercel.json ("git.deploymentEnabled": false).
 # Secret VERCEL_DEPLOY_HOOKS holds one "<branch> <deploy-hook-url>" per line.
 name: Vercel deploy
@@ -10,7 +10,7 @@ on:
     paths-ignore: ["*.md", "tests/**", "e2e/**", "LICENSE"]
   workflow_dispatch:
 
-# A newer push to the same branch cancels a run that is still waiting.
+# A newer push to the same branch cancels a run that has not triggered yet.
 concurrency:
   group: vercel-deploy-${{ github.ref }}
   cancel-in-progress: true
@@ -18,11 +18,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - name: Wait for further pushes
-        if: github.event_name == 'push'
-        run: sleep 600
       - name: Trigger Vercel deploy hook
         env:
           HOOKS: ${{ secrets.VERCEL_DEPLOY_HOOKS }}
