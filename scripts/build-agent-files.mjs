@@ -28,6 +28,7 @@ const measured = read("src/data/generated/measured.json");
 const benchmark = read("src/data/generated/benchmark.json");
 const story = read("content/fcp-story.json");
 const changes = read("content/optimizations.json");
+const benchNotes = read("content/benchmark-notes.json");
 
 const ORIGIN = (process.env.SITE_URL || site.url).replace(/\/+$/, "");
 const abs = (path) => ORIGIN + path;
@@ -437,6 +438,7 @@ for (const fw of frameworks) {
           ]
         : []),
       ...(builds.length ? [`## Benchmark, ${run.date}`, benchMethod(), benchTable(builds, "page"), `Full run: ${abs("/benchmark.md")}`] : []),
+      ...(builds.length ? (benchNotes[fw.id] ?? []).flatMap((n) => [`### ${n.title} (${n.date})`, md(n.html)]) : []),
       twinFooter(`/frameworks/${fw.id}`),
     ]
       .filter(Boolean)

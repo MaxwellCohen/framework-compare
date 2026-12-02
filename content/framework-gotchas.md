@@ -184,7 +184,7 @@ A feature with no section here keeps the source list unchanged.
 ## reactivity
 
 ### next
-- The native Rust build of the React Compiler (`experimental.turbopackRustReactCompiler`) is experimental in Next 16.4; the stable path runs the Babel plugin.
+- The native Rust build of the React Compiler (`experimental.turbopackRustReactCompiler`) is experimental in Next 16.5; the stable path runs the Babel plugin.
 
 ### tanstack-start-react
 - The React Compiler is opt-in: add its Babel preset to the React Vite plugin.
