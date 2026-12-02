@@ -54,6 +54,7 @@ const APPS = {
   "void-solid-books": "void-solid",
   "vinext-books": "vinext",
   "octane-books": "octane",
+  "mastro-books": "mastro",
 };
 const FEATURES = [
   "css-inlining",

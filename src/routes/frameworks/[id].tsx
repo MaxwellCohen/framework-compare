@@ -47,6 +47,12 @@ function pagerItem(f: Framework | undefined) {
   return f ? { id: f.id, name: f.name, rank: f.rank } : null;
 }
 
+interface BenchNote {
+  date: string;
+  title: string;
+  html: string;
+}
+
 export async function loader({ params }: LoaderArgs) {
   const fw = getFramework(params.id);
   if (!fw) throw notFound(`No framework "${params.id}"`);
@@ -186,8 +192,11 @@ export async function loader({ params }: LoaderArgs) {
       }
     : null;
 
+  const notes: Record<string, BenchNote[]> = (await import("../../../content/benchmark-notes.json")).default as never;
+
   return {
     bench,
+    benchNotes: notes[fw.id] ?? [],
     tests,
     framework: {
       id: fw.id,
@@ -455,6 +464,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           class="scroll-mt-4 border-t border-rule"
         >
           <div class="grid gap-8 [&>*]:min-w-0">
+            {data.benchNotes.map((n) => (
+              <div key={n.date + n.title}>
+                <h3 class="mb-1 font-semibold text-ink">
+                  {n.title} <time dateTime={n.date} class="num text-sm font-normal text-ink-3">{longDate(n.date)}</time>
+                </h3>
+                <Prose html={n.html} size="sm" class="max-w-[44rem]" />
+              </div>
+            ))}
             <div>
               <BuildTable
                 rows={data.bench.rows}

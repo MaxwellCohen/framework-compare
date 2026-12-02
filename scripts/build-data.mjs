@@ -66,6 +66,7 @@ const FRAMEWORKS = {
   "Void (Solid)": { id: "void-solid", shortName: "Void (Solid)" },
   Vinext: { id: "vinext", shortName: "Vinext" },
   Octane: { id: "octane", shortName: "Octane" },
+  Mastro: { id: "mastro", shortName: "Mastro" },
 };
 
 /** Source rows in order (the fcp table's rows, then the other table's, then the agentic table's) → slug + short name. Row N is section N. */
@@ -136,6 +137,7 @@ const APPS = {
   "void-solid-books": "void-solid",
   "vinext-books": "vinext",
   "octane-books": "octane",
+  "mastro-books": "mastro",
 };
 
 /** Label vocabulary of the source. */

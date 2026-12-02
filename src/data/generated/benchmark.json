@@ -1,12 +1,12 @@
 {
  "latest": {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "startedAt": "2026-11-26T19:17:50.377Z",
-  "finishedAt": "2026-11-30T19:33:28.584Z",
+  "finishedAt": "2026-12-02T22:20:41.626Z",
   "tool": "PageSpeed Insights v5 (Lighthouse lab run)",
   "strategy": "mobile",
   "runsPerTarget": 3,
-  "psiRequests": 2198,
+  "psiRequests": 2297,
   "aborted": false,
   "paths": [
    "/",
@@ -622,106 +622,6 @@
     "frameworkId": "next",
     "app": "next-books",
     "branch": "main",
-    "host": "vercel",
-    "path": "/",
-    "url": "https://next-books-olive.vercel.app/",
-    "median": {
-     "perf": 99,
-     "fcp": 908,
-     "lcp": 2266,
-     "tbt": 1,
-     "si": 1072,
-     "tti": 2266,
-     "cls": 0,
-     "doc": 107,
-     "fcpObs": 251,
-     "lcpObs": 409
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "main",
-    "host": "vercel",
-    "path": "/10145787",
-    "url": "https://next-books-olive.vercel.app/10145787",
-    "median": {
-     "perf": 99,
-     "fcp": 762,
-     "lcp": 2176,
-     "tbt": 25,
-     "si": 997,
-     "tti": 2184,
-     "cls": 0,
-     "doc": 200,
-     "fcpObs": 339,
-     "lcpObs": 430
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "main",
-    "host": "netlify",
-    "path": "/",
-    "url": "https://max-next-books.netlify.app/",
-    "median": {
-     "perf": 95,
-     "fcp": 907,
-     "lcp": 2829,
-     "tbt": 40,
-     "si": 2121,
-     "tti": 2867,
-     "cls": 0,
-     "doc": 157,
-     "fcpObs": 318,
-     "lcpObs": 765
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "main",
-    "host": "netlify",
-    "path": "/10145787",
-    "url": "https://max-next-books.netlify.app/10145787",
-    "median": {
-     "perf": 98,
-     "fcp": 913,
-     "lcp": 2334,
-     "tbt": 15,
-     "si": 2807,
-     "tti": 2342,
-     "cls": 0,
-     "doc": 222,
-     "fcpObs": 1391,
-     "lcpObs": 1420
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "main",
     "host": "cloudflare",
     "path": "/",
     "url": "https://next-books.to-email-max.workers.dev/",
@@ -761,106 +661,6 @@
      "doc": 469,
      "fcpObs": 703,
      "lcpObs": 918
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "optimized",
-    "host": "vercel",
-    "path": "/",
-    "url": "https://next-books-optimized.vercel.app/",
-    "median": {
-     "perf": 95,
-     "fcp": 922,
-     "lcp": 2776,
-     "tbt": 9,
-     "si": 2710,
-     "tti": 2814,
-     "cls": 0,
-     "doc": 217,
-     "fcpObs": 1371,
-     "lcpObs": 1517
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "optimized",
-    "host": "vercel",
-    "path": "/10145787",
-    "url": "https://next-books-optimized.vercel.app/10145787",
-    "median": {
-     "perf": 99,
-     "fcp": 924,
-     "lcp": 2251,
-     "tbt": 36,
-     "si": 1071,
-     "tti": 2251,
-     "cls": 0,
-     "doc": 151,
-     "fcpObs": 294,
-     "lcpObs": 450
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "optimized",
-    "host": "netlify",
-    "path": "/",
-    "url": "https://next-books-max-optimized.netlify.app/",
-    "median": {
-     "perf": 93,
-     "fcp": 1091,
-     "lcp": 3077,
-     "tbt": 66,
-     "si": 3224,
-     "tti": 3114,
-     "cls": 0,
-     "doc": 389,
-     "fcpObs": 1369,
-     "lcpObs": 1512
-    },
-    "measuredAt": "2026-11-28T14:07:14.641Z",
-    "runs": 3,
-    "usedRuns": 3,
-    "coldSuspect": false,
-    "error": null
-   },
-   {
-    "frameworkId": "next",
-    "app": "next-books",
-    "branch": "optimized",
-    "host": "netlify",
-    "path": "/10145787",
-    "url": "https://next-books-max-optimized.netlify.app/10145787",
-    "median": {
-     "perf": 95,
-     "fcp": 1078,
-     "lcp": 2478,
-     "tbt": 37,
-     "si": 4151,
-     "tti": 2485,
-     "cls": 0,
-     "doc": 365,
-     "fcpObs": 2429,
-     "lcpObs": 2461
     },
     "measuredAt": "2026-11-28T14:07:14.641Z",
     "runs": 3,
@@ -6541,6 +6341,526 @@
     "usedRuns": 3,
     "coldSuspect": false,
     "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "main",
+    "host": "vercel",
+    "path": "/",
+    "url": "https://mastro-books.vercel.app/",
+    "median": {
+     "perf": 85,
+     "fcp": 1510,
+     "lcp": 4355,
+     "tbt": 0,
+     "si": 2447,
+     "tti": 4355,
+     "cls": 0,
+     "doc": 114,
+     "fcpObs": 1300,
+     "lcpObs": 1300
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "117183023660c70c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "main",
+    "host": "vercel",
+    "path": "/10145787",
+    "url": "https://mastro-books.vercel.app/10145787",
+    "median": {
+     "perf": 96,
+     "fcp": 1538,
+     "lcp": 2589,
+     "tbt": 0,
+     "si": 2460,
+     "tti": 2589,
+     "cls": 0,
+     "doc": 140,
+     "fcpObs": 1312,
+     "lcpObs": 1312
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "117183023660c70c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "main",
+    "host": "netlify",
+    "path": "/",
+    "url": "https://mastro-books.netlify.app/",
+    "median": {
+     "perf": 85,
+     "fcp": 1510,
+     "lcp": 4355,
+     "tbt": 0,
+     "si": 1511,
+     "tti": 4355,
+     "cls": 0.003,
+     "doc": 168,
+     "fcpObs": 363,
+     "lcpObs": 363
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "117183023660c70c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "main",
+    "host": "netlify",
+    "path": "/10145787",
+    "url": "https://mastro-books.netlify.app/10145787",
+    "median": {
+     "perf": 97,
+     "fcp": 1508,
+     "lcp": 2560,
+     "tbt": 0,
+     "si": 1508,
+     "tti": 2560,
+     "cls": 0.001,
+     "doc": 121,
+     "fcpObs": 273,
+     "lcpObs": 273
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "117183023660c70c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "main",
+    "host": "cloudflare",
+    "path": "/",
+    "url": "https://mastro-books.to-email-max.workers.dev/",
+    "median": {
+     "perf": 85,
+     "fcp": 1521,
+     "lcp": 4206,
+     "tbt": 0,
+     "si": 2508,
+     "tti": 4206,
+     "cls": 0,
+     "doc": 159,
+     "fcpObs": 1303,
+     "lcpObs": 1353
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "117183023660c70c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "main",
+    "host": "cloudflare",
+    "path": "/10145787",
+    "url": "https://mastro-books.to-email-max.workers.dev/10145787",
+    "median": {
+     "perf": 96,
+     "fcp": 1544,
+     "lcp": 2595,
+     "tbt": 0,
+     "si": 2633,
+     "tti": 2595,
+     "cls": 0,
+     "doc": 304,
+     "fcpObs": 1441,
+     "lcpObs": 1441
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "117183023660c70c",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "optimized",
+    "host": "vercel",
+    "path": "/",
+    "url": "https://mastro-books-optimized.vercel.app/",
+    "median": {
+     "perf": 92,
+     "fcp": 949,
+     "lcp": 3303,
+     "tbt": 0,
+     "si": 1594,
+     "tti": 3303,
+     "cls": 0,
+     "doc": 170,
+     "fcpObs": 816,
+     "lcpObs": 816
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "c68f9a08c1de9015",
+    "runs": 2,
+    "usedRuns": 2,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "optimized",
+    "host": "vercel",
+    "path": "/10145787",
+    "url": "https://mastro-books-optimized.vercel.app/10145787",
+    "median": {
+     "perf": 100,
+     "fcp": 786,
+     "lcp": 1670,
+     "tbt": 0,
+     "si": 1491,
+     "tti": 1670,
+     "cls": 0,
+     "doc": 134,
+     "fcpObs": 796,
+     "lcpObs": 796
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "c68f9a08c1de9015",
+    "runs": 2,
+    "usedRuns": 2,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "optimized",
+    "host": "netlify",
+    "path": "/",
+    "url": "https://mastro-books-max-optimized.netlify.app/",
+    "median": {
+     "perf": 91,
+     "fcp": 922,
+     "lcp": 3460,
+     "tbt": 0,
+     "si": 1046,
+     "tti": 3460,
+     "cls": 0,
+     "doc": 151,
+     "fcpObs": 322,
+     "lcpObs": 322
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "c68f9a08c1de9015",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "optimized",
+    "host": "netlify",
+    "path": "/10145787",
+    "url": "https://mastro-books-max-optimized.netlify.app/10145787",
+    "median": {
+     "perf": 100,
+     "fcp": 950,
+     "lcp": 1684,
+     "tbt": 0,
+     "si": 1002,
+     "tti": 1684,
+     "cls": 0.001,
+     "doc": 174,
+     "fcpObs": 308,
+     "lcpObs": 308
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "c68f9a08c1de9015",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "optimized",
+    "host": "cloudflare",
+    "path": "/",
+    "url": "https://mastro-books-optimized.to-email-max.workers.dev/",
+    "median": {
+     "perf": 91,
+     "fcp": 943,
+     "lcp": 3314,
+     "tbt": 0,
+     "si": 2231,
+     "tti": 3314,
+     "cls": 0,
+     "doc": 249,
+     "fcpObs": 1316,
+     "lcpObs": 1316
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "c68f9a08c1de9015",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "mastro",
+    "app": "mastro-books",
+    "branch": "optimized",
+    "host": "cloudflare",
+    "path": "/10145787",
+    "url": "https://mastro-books-optimized.to-email-max.workers.dev/10145787",
+    "median": {
+     "perf": 100,
+     "fcp": 798,
+     "lcp": 1665,
+     "tbt": 0,
+     "si": 1228,
+     "tti": 1665,
+     "cls": 0,
+     "doc": 375,
+     "fcpObs": 627,
+     "lcpObs": 627
+    },
+    "measuredAt": "2026-12-02T21:00:38.333Z",
+    "fingerprint": "c68f9a08c1de9015",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "main",
+    "host": "vercel",
+    "path": "/",
+    "url": "https://next-books-olive.vercel.app/",
+    "median": {
+     "perf": 96,
+     "fcp": 908,
+     "lcp": 2777,
+     "tbt": 16,
+     "si": 1535,
+     "tti": 2815,
+     "cls": 0,
+     "doc": 103,
+     "fcpObs": 240,
+     "lcpObs": 721
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "797bf51c8db091ec",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "main",
+    "host": "vercel",
+    "path": "/10145787",
+    "url": "https://next-books-olive.vercel.app/10145787",
+    "median": {
+     "perf": 99,
+     "fcp": 758,
+     "lcp": 2183,
+     "tbt": 25,
+     "si": 1020,
+     "tti": 2189,
+     "cls": 0,
+     "doc": 107,
+     "fcpObs": 343,
+     "lcpObs": 458
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "797bf51c8db091ec",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "main",
+    "host": "netlify",
+    "path": "/",
+    "url": "https://max-next-books.netlify.app/",
+    "median": {
+     "perf": 95,
+     "fcp": 917,
+     "lcp": 2813,
+     "tbt": 10,
+     "si": 3206,
+     "tti": 2852,
+     "cls": 0,
+     "doc": 204,
+     "fcpObs": 1388,
+     "lcpObs": 1522
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "36c4c5494f733db6",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "main",
+    "host": "netlify",
+    "path": "/10145787",
+    "url": "https://max-next-books.netlify.app/10145787",
+    "median": {
+     "perf": 98,
+     "fcp": 920,
+     "lcp": 2335,
+     "tbt": 24,
+     "si": 2848,
+     "tti": 2343,
+     "cls": 0,
+     "doc": 204,
+     "fcpObs": 1382,
+     "lcpObs": 1445
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "36c4c5494f733db6",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "optimized",
+    "host": "vercel",
+    "path": "/",
+    "url": "https://next-books-optimized.vercel.app/",
+    "median": {
+     "perf": 98,
+     "fcp": 925,
+     "lcp": 2401,
+     "tbt": 29,
+     "si": 1298,
+     "tti": 2401,
+     "cls": 0,
+     "doc": 209,
+     "fcpObs": 353,
+     "lcpObs": 544
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "866dbba4652d5e5a",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "optimized",
+    "host": "vercel",
+    "path": "/10145787",
+    "url": "https://next-books-optimized.vercel.app/10145787",
+    "median": {
+     "perf": 98,
+     "fcp": 923,
+     "lcp": 2265,
+     "tbt": 58,
+     "si": 2458,
+     "tti": 2266,
+     "cls": 0,
+     "doc": 178,
+     "fcpObs": 1361,
+     "lcpObs": 1400
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "866dbba4652d5e5a",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "optimized",
+    "host": "netlify",
+    "path": "/",
+    "url": "https://next-books-max-optimized.netlify.app/",
+    "median": {
+     "perf": 94,
+     "fcp": 922,
+     "lcp": 3002,
+     "tbt": 17,
+     "si": 2894,
+     "tti": 3047,
+     "cls": 0,
+     "doc": 413,
+     "fcpObs": 1356,
+     "lcpObs": 1507
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "15a1cd5980816b4b",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
+   },
+   {
+    "frameworkId": "next",
+    "app": "next-books",
+    "branch": "optimized",
+    "host": "netlify",
+    "path": "/10145787",
+    "url": "https://next-books-max-optimized.netlify.app/10145787",
+    "median": {
+     "perf": 97,
+     "fcp": 1083,
+     "lcp": 2478,
+     "tbt": 68,
+     "si": 2894,
+     "tti": 2485,
+     "cls": 0,
+     "doc": 302,
+     "fcpObs": 1477,
+     "lcpObs": 1508
+    },
+    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "fingerprint": "15a1cd5980816b4b",
+    "runs": 3,
+    "usedRuns": 3,
+    "coldSuspect": false,
+    "error": null
    }
   ],
   "builds": [
@@ -6713,16 +7033,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 97,
-    "fcp": 909,
-    "lcp": 2625,
-    "tbt": 17,
-    "si": 1588,
-    "tti": 2650,
+    "perf": 96,
+    "fcp": 912,
+    "lcp": 2790,
+    "tbt": 12,
+    "si": 2104,
+    "tti": 2828,
     "cls": 0,
-    "doc": 155,
-    "fcpObs": 308,
-    "lcpObs": 606
+    "doc": 169,
+    "fcpObs": 661,
+    "lcpObs": 963
    },
    {
     "frameworkId": "next",
@@ -6734,15 +7054,15 @@
      "vercel"
     ],
     "perf": 99,
-    "fcp": 811,
-    "lcp": 2254,
-    "tbt": 31,
-    "si": 1815,
-    "tti": 2259,
+    "fcp": 812,
+    "lcp": 2256,
+    "tbt": 34,
+    "si": 1837,
+    "tti": 2261,
     "cls": 0,
-    "doc": 297,
-    "fcpObs": 811,
-    "lcpObs": 923
+    "doc": 260,
+    "fcpObs": 809,
+    "lcpObs": 940
    },
    {
     "frameworkId": "next",
@@ -6753,16 +7073,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 94,
-    "fcp": 979,
-    "lcp": 2926,
-    "tbt": 29,
-    "si": 2898,
-    "tti": 2964,
+    "perf": 95,
+    "fcp": 924,
+    "lcp": 2776,
+    "tbt": 20,
+    "si": 2317,
+    "tti": 2804,
     "cls": 0,
-    "doc": 253,
-    "fcpObs": 1427,
-    "lcpObs": 1540
+    "doc": 259,
+    "fcpObs": 1084,
+    "lcpObs": 1214
    },
    {
     "frameworkId": "next",
@@ -6773,16 +7093,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 97,
-    "fcp": 976,
-    "lcp": 2327,
-    "tbt": 45,
-    "si": 2511,
-    "tti": 2329,
+    "perf": 98,
+    "fcp": 977,
+    "lcp": 2331,
+    "tbt": 63,
+    "si": 2555,
+    "tti": 2334,
     "cls": 0,
-    "doc": 395,
-    "fcpObs": 1272,
-    "lcpObs": 1415
+    "doc": 383,
+    "fcpObs": 1311,
+    "lcpObs": 1414
    },
    {
     "frameworkId": "nuxt",
@@ -8367,6 +8687,86 @@
     "doc": 112,
     "fcpObs": 638,
     "lcpObs": 638
+   },
+   {
+    "frameworkId": "mastro",
+    "branch": "main",
+    "path": "/",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 85,
+    "fcp": 1514,
+    "lcp": 4305,
+    "tbt": 0,
+    "si": 2155,
+    "tti": 4305,
+    "cls": 0.001,
+    "doc": 147,
+    "fcpObs": 989,
+    "lcpObs": 1005
+   },
+   {
+    "frameworkId": "mastro",
+    "branch": "main",
+    "path": "/10145787",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 96,
+    "fcp": 1530,
+    "lcp": 2581,
+    "tbt": 0,
+    "si": 2200,
+    "tti": 2581,
+    "cls": 0,
+    "doc": 188,
+    "fcpObs": 1009,
+    "lcpObs": 1009
+   },
+   {
+    "frameworkId": "mastro",
+    "branch": "optimized",
+    "path": "/",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 91,
+    "fcp": 938,
+    "lcp": 3359,
+    "tbt": 0,
+    "si": 1624,
+    "tti": 3359,
+    "cls": 0,
+    "doc": 190,
+    "fcpObs": 818,
+    "lcpObs": 818
+   },
+   {
+    "frameworkId": "mastro",
+    "branch": "optimized",
+    "path": "/10145787",
+    "hosts": [
+     "cloudflare",
+     "netlify",
+     "vercel"
+    ],
+    "perf": 100,
+    "fcp": 845,
+    "lcp": 1673,
+    "tbt": 0,
+    "si": 1240,
+    "tti": 1673,
+    "cls": 0,
+    "doc": 228,
+    "fcpObs": 577,
+    "lcpObs": 577
    }
   ]
  },
@@ -11474,6 +11874,781 @@
      "path": "/10145787",
      "fcp": 905,
      "lcp": 1717,
+     "perf": 100
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "targets": 272,
+   "withData": 272,
+   "builds": [
+    {
+     "frameworkId": "qwik-city",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1606,
+     "lcp": 4153,
+     "perf": 85
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4255,
+     "perf": 84
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2488,
+     "perf": 97
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4357,
+     "perf": 84
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2663,
+     "perf": 96
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 4062,
+     "perf": 87
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 906,
+     "lcp": 2284,
+     "perf": 98
+    },
+    {
+     "frameworkId": "next",
+     "branch": "main",
+     "path": "/",
+     "fcp": 912,
+     "lcp": 2790,
+     "perf": 96
+    },
+    {
+     "frameworkId": "next",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 812,
+     "lcp": 2256,
+     "perf": 99
+    },
+    {
+     "frameworkId": "next",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 924,
+     "lcp": 2776,
+     "perf": 95
+    },
+    {
+     "frameworkId": "next",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 977,
+     "lcp": 2331,
+     "perf": 98
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1532,
+     "lcp": 4257,
+     "perf": 84
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2569,
+     "perf": 96
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 927,
+     "lcp": 3151,
+     "perf": 93
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 930,
+     "lcp": 1631,
+     "perf": 100
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1519,
+     "lcp": 4256,
+     "perf": 85
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 942,
+     "lcp": 3319,
+     "perf": 89
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 874,
+     "lcp": 2193,
+     "perf": 99
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4256,
+     "perf": 84
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 935,
+     "lcp": 2754,
+     "perf": 94
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 934,
+     "lcp": 1756,
+     "perf": 100
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1519,
+     "lcp": 4657,
+     "perf": 82
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2890,
+     "perf": 94
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 930,
+     "lcp": 2751,
+     "perf": 94
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 926,
+     "lcp": 1862,
+     "perf": 99
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1518,
+     "lcp": 4356,
+     "perf": 84
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1518,
+     "lcp": 2578,
+     "perf": 97
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 930,
+     "lcp": 2601,
+     "perf": 96
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 929,
+     "lcp": 2051,
+     "perf": 99
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4155,
+     "perf": 86
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2558,
+     "perf": 97
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 984,
+     "lcp": 3078,
+     "perf": 93
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 819,
+     "lcp": 1407,
+     "perf": 100
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1551,
+     "lcp": 4639,
+     "perf": 82
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2941,
+     "perf": 94
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 913,
+     "lcp": 3059,
+     "perf": 92
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 910,
+     "lcp": 2267,
+     "perf": 98
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1510,
+     "lcp": 4205,
+     "perf": 85
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1517,
+     "lcp": 2628,
+     "perf": 96
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 1081,
+     "lcp": 3563,
+     "perf": 90
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 776,
+     "lcp": 2066,
+     "perf": 99
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1528,
+     "lcp": 4355,
+     "perf": 85
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1517,
+     "lcp": 2568,
+     "perf": 96
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 2055,
+     "perf": 98
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 925,
+     "lcp": 1255,
+     "perf": 100
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1510,
+     "lcp": 4605,
+     "perf": 83
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1518,
+     "lcp": 2972,
+     "perf": 94
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 908,
+     "lcp": 4206,
+     "perf": 85
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 913,
+     "lcp": 2525,
+     "perf": 97
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 3552,
+     "perf": 90
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 921,
+     "lcp": 1856,
+     "perf": 100
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "main",
+     "path": "/",
+     "fcp": 784,
+     "lcp": 3759,
+     "perf": 89
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 780,
+     "lcp": 2057,
+     "perf": 99
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 802,
+     "lcp": 3909,
+     "perf": 87
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 784,
+     "lcp": 2221,
+     "perf": 99
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1513,
+     "lcp": 4261,
+     "perf": 85
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2568,
+     "perf": 97
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 964,
+     "lcp": 3355,
+     "perf": 92
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 921,
+     "lcp": 1768,
+     "perf": 99
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 923,
+     "lcp": 3605,
+     "perf": 90
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 871,
+     "lcp": 1812,
+     "perf": 100
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1511,
+     "lcp": 4361,
+     "perf": 83
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2772,
+     "perf": 95
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3905,
+     "perf": 88
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 909,
+     "lcp": 1939,
+     "perf": 99
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1527,
+     "lcp": 4605,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2762,
+     "perf": 95
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 970,
+     "lcp": 4558,
+     "perf": 82
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 914,
+     "lcp": 2929,
+     "perf": 95
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1521,
+     "lcp": 4558,
+     "perf": 83
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2977,
+     "perf": 94
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3955,
+     "perf": 88
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 1015,
+     "lcp": 2630,
+     "perf": 96
+    },
+    {
+     "frameworkId": "void-react",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1512,
+     "lcp": 4056,
+     "perf": 87
+    },
+    {
+     "frameworkId": "void-react",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1507,
+     "lcp": 2558,
+     "perf": 97
+    },
+    {
+     "frameworkId": "void-vue",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1507,
+     "lcp": 4355,
+     "perf": 85
+    },
+    {
+     "frameworkId": "void-vue",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2560,
+     "perf": 96
+    },
+    {
+     "frameworkId": "void-svelte",
+     "branch": "main",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3455,
+     "perf": 91
+    },
+    {
+     "frameworkId": "void-svelte",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 766,
+     "lcp": 1655,
+     "perf": 100
+    },
+    {
+     "frameworkId": "void-solid",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1512,
+     "lcp": 4059,
+     "perf": 85
+    },
+    {
+     "frameworkId": "void-solid",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2438,
+     "perf": 97
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "main",
+     "path": "/",
+     "fcp": 914,
+     "lcp": 4503,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 861,
+     "lcp": 2854,
+     "perf": 95
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 913,
+     "lcp": 4552,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 909,
+     "lcp": 3053,
+     "perf": 93
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1527,
+     "lcp": 4506,
+     "perf": 84
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1623,
+     "lcp": 2770,
+     "perf": 95
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 909,
+     "lcp": 3355,
+     "perf": 91
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 905,
+     "lcp": 1717,
+     "perf": 100
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1514,
+     "lcp": 4305,
+     "perf": 85
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1530,
+     "lcp": 2581,
+     "perf": 96
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 3359,
+     "perf": 91
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 845,
+     "lcp": 1673,
      "perf": 100
     }
    ]
