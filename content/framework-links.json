@@ -148,5 +148,11 @@
     "package": { "name": "octane" },
     "performanceGuide": { "url": "https://octanejs.dev/docs/profiling", "title": "Profiling", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/octanejs/octane/issues"
+  },
+  "mastro": {
+    "homepage": "https://mastrojs.github.io",
+    "package": { "name": "@mastrojs/mastro" },
+    "performanceGuide": { "url": "https://mastrojs.github.io/guide/caching-service-workers-streaming/", "title": "Caching, Service Workers and streaming", "note": "No dedicated performance page; closest official page" },
+    "issues": "https://github.com/mastrojs/mastro/issues"
   }
 }

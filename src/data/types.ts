@@ -35,7 +35,8 @@ export type FrameworkId =
   | "void-svelte"
   | "void-solid"
   | "vinext"
-  | "octane";
+  | "octane"
+  | "mastro";
 
 /**
  * Stable slugs, in source order. The source's "<picture>" row (section 8) is

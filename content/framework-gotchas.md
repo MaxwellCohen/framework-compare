@@ -94,6 +94,10 @@ A feature with no section here keeps the source list unchanged.
 ### octane
 - `octane/data` caches reads in the store, not rendered pages: each server render still runs its reads. The Vercel adapter's `isr` option caches every page with one expiration; elsewhere a shared cache needs hand-set `Cache-Control` or a cache in the read handler.
 
+### mastro
+- `asset()` reads the fingerprint map from `generatedAssets.json` on disk through the Node middleware. Workers and Vercel or Netlify functions never load it, so `asset()` returns unhashed `/_assets/…` URLs that 404. Import the JSON and set `globalThis._mastroAssets` in the serverless entry.
+- Middleware added with `.use()` after `createFileRouterApp()` runs after `staticFiles`, so it never sees `/_assets/*`. To set asset headers, build `new Mastro({ routes })` and add the default middlewares yourself in the order you need.
+
 ### general
 - Host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV), so a "cache" written for one host needs a storage driver for the others.
 
@@ -255,6 +259,10 @@ A feature with no section here keeps the source list unchanged.
 - There is no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or `"none"`: the SPA and 404-page modes stop navigation misses from reaching Octane SSR.
 - The web-worker server build (Cloudflare, and the hand-written Netlify wrapper) replaces a literal `process.env` with `{}`, so `process.env.POSTGRES_URL` is always undefined there. Read `globalThis.process?.env` instead.
 - `octane.config.ts` is bundled into the server and runs there, so pick the adapter at build time with a Vite `define`, not from an env flag read in the config.
+
+### mastro
+- There is no Vercel or Netlify adapter. Each host needs a small entry that exports `app.createHandler()`. The dynamic imports in the `.routes.ts` file that `mastro write-file-routes` writes may not be traced by those bundlers, so list the route modules with static imports.
+- Mastro treats only `localhost` as development. On `127.0.0.1` the server behaves as in production: it serves `generated/` and does not type-strip `*.client.ts`. So test a production build there, and run `mastro generate --only-pregenerate` first.
 
 ### general
 - Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [section 4](#4-data-and-html-caching)).

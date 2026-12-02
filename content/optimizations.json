@@ -149,5 +149,15 @@
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
     { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false },
     { "label": "Cache headers in middleware", "feature": "caching", "framework": false }
+  ],
+  "mastro": [
+    { "label": "Streamed home page (promises in html + htmlToResponse)", "feature": "streaming-ssr", "framework": true },
+    { "label": "Fingerprinted _assets + asset()", "feature": "caching", "framework": true },
+    { "label": "Immutable asset headers in host config", "feature": "caching", "framework": false },
+    { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
+    { "label": "Inline stylesheet, hand-written", "feature": "css-inlining", "framework": false },
+    { "label": "HTML Cache-Control via htmlToResponse", "feature": "caching", "framework": true },
+    { "label": "Speculation Rules prefetch, hand-written", "feature": "route-prefetching", "framework": false },
+    { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false }
   ]
 }
