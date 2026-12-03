@@ -35,7 +35,7 @@ const abs = (path) => ORIGIN + path;
 
 const { frameworks, features, cells } = capability;
 const LABELS = site.labels;
-const LABEL_ORDER = ["first-party", "experimental", "third-party", "manual"];
+const LABEL_ORDER = ["first-party", "experimental", "third-party", "skill", "manual"];
 const GROUPS = { fcp: "First-paint levers", other: "Other features", agentic: "Agentic and SEO features" };
 const MAX = {
   fcp: 2 * features.filter((f) => f.group === "fcp").length,
@@ -362,7 +362,7 @@ function write(path, content) {
 // Generated directories are rebuilt from scratch so a removed id leaves no stale file.
 for (const dir of ["api", "frameworks", "features"]) rmSync(join(OUT, dir), { recursive: true, force: true });
 
-const summary = `${site.name} compares ${speedCount} speed features, plus ${MAX.agentic / 2} agentic and SEO features scored separately, across ${frameworks.length} web meta-frameworks (${frameworks.map((f) => f.name).join(", ")}). Each framework × feature cell has one of four labels (1st-party, Experimental, Third-party, Manual), taken from the vendor's own documentation and linked to it. Labels score 2, 1, 1 and 0 points, which add up to a score out of ${MAX.total} and a ranking. The site also has lab measurements of the same Books demo app, ported to ${frameworks.filter((f) => f.repo).length} of them.`;
+const summary = `${site.name} compares ${speedCount} speed features, plus ${MAX.agentic / 2} agentic and SEO features scored separately, across ${frameworks.length} web meta-frameworks (${frameworks.map((f) => f.name).join(", ")}). Each framework × feature cell has one of five labels (1st-party, Experimental, Third-party, Skill, Manual), taken from the vendor's own documentation and linked to it. Labels score 2, 1, 1, 1 and 0 points, which add up to a score out of ${MAX.total} and a ranking. The site also has lab measurements of the same Books demo app, ported to ${frameworks.filter((f) => f.repo).length} of them.`;
 
 // --- Markdown twins --------------------------------------------------------
 
@@ -708,7 +708,7 @@ write("api/index.json", {
           agenticScore: `number, 0-${MAX.agentic}. Points on agentic and SEO features. A separate score: not part of total, completeness or rank.`,
           total: `number, 0-${MAX.total}`,
           completeness: "number. Whole percent of the maximum total.",
-          labelCounts: "{ first-party, experimental, third-party, manual }: cells per label",
+          labelCounts: "{ first-party, experimental, third-party, skill, manual }: cells per label",
           homepage: "string. URL of the framework's homepage.",
           package: "{ name, url }: the main package and its npmx.dev page (jsr.io when the package is not on npm)",
           performanceGuide: "{ url, title }: the vendor's performance guide",
@@ -732,7 +732,7 @@ write("api/index.json", {
           shortName: "string",
           group: "'fcp' (first-paint levers) | 'other' | 'agentic' (agentic and SEO, scored separately)",
           summary: "string. One plain-text sentence.",
-          labelCounts: "{ first-party, experimental, third-party, manual }: frameworks per label",
+          labelCounts: "{ first-party, experimental, third-party, skill, manual }: frameworks per label",
           url: "string. HTML page.",
           markdownUrl: "string. Markdown version of the page.",
         },
@@ -749,7 +749,7 @@ write("api/index.json", {
         "cells[]": {
           frameworkId: "string. An id from /api/frameworks.json.",
           featureId: "string. An id from /api/features.json.",
-          label: "'first-party' | 'experimental' | 'third-party' | 'manual'",
+          label: "'first-party' | 'experimental' | 'third-party' | 'skill' | 'manual'",
           points: "0 | 1 | 2",
           summary: "string. Markdown. The first paragraph of the how-to for this cell.",
           "sources[]": "{ url, text }: every external link in the cell's how-to, in order. The first is usually the vendor page the label rests on.",

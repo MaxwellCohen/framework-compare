@@ -292,7 +292,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 <code>/feature-tests/</code> and one Playwright spec per
                 feature. The route uses the feature the way the label says: the
                 framework's own API for 1st-party, its flagged option for
-                Experimental, the cited package for Third-party, and
+                Experimental, the cited package for Third-party, the
+                framework's agent skill for Skill, and
                 hand-written code for Manual.
               </p>
               <p>
@@ -354,8 +355,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           >
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
-                A label is worth its points: 1st-party 2, Experimental and
-                Third-party 1, Manual 0. The {data.fcpCount} FCP levers add up
+                A label is worth its points: 1st-party 2, Experimental,
+                Third-party and Skill 1, Manual 0. The {data.fcpCount} FCP levers add up
                 to a score out of {data.max.fcp}, and the {data.otherCount}{" "}
                 other features to a score out of {data.max.other}. Every feature
                 counts the same. The {data.agenticCount} agentic and SEO

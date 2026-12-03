@@ -58,7 +58,7 @@ export async function loader({ params }: LoaderArgs) {
   if (!fw) throw notFound(`No framework "${params.id}"`);
 
   const count = frameworks.length;
-  const tally = { "first-party": 0, experimental: 0, "third-party": 0, manual: 0 } satisfies Record<Label, number>;
+  const tally = { "first-party": 0, experimental: 0, "third-party": 0, skill: 0, manual: 0 } satisfies Record<Label, number>;
   let notOutscored = 0;
   let featureCount = 0;
 
@@ -379,7 +379,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             ))}
           </div>
           <p class="mt-4 text-sm text-ink-3">
-            1st-party scores 2 points, Experimental and Third-party 1, Manual 0.{" "}
+            1st-party scores 2 points, Experimental, Third-party and Skill 1, Manual 0.{" "}
             <NavLink to={{ route: "methodology", hash: "scoring" }} class="link">
               How scoring works
             </NavLink>

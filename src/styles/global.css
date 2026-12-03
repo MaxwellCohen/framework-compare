@@ -192,6 +192,10 @@
     --tier: var(--color-third);
     --tier-bg: var(--color-third-bg);
   }
+  .tier-skill {
+    --tier: var(--color-third);
+    --tier-bg: var(--color-third-bg);
+  }
   .tier-manual {
     --tier: var(--color-manual);
     --tier-bg: var(--color-manual-bg);

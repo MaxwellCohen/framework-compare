@@ -22,6 +22,12 @@
       "points": 1,
       "description": "Available through a plugin or package the framework does not ship."
     },
+    "skill": {
+      "text": "Skill",
+      "short": "Skill",
+      "points": 1,
+      "description": "Nothing built in, but a first-party agent skill from the framework team adds it (the agent writes the code)."
+    },
     "manual": {
       "text": "Manual",
       "short": "Man",

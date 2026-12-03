@@ -2,11 +2,12 @@ import type { Label, Points } from "../data/types.ts";
 import site from "../data/site.json";
 
 /**
- * The four capability labels. Shape carries the meaning, colour reinforces it:
+ * The five capability labels. Shape carries the meaning, colour reinforces it:
  *
  *   first-party   filled circle        built in, stable            2 pts
  *   experimental  half-filled circle   built in, behind a flag     1 pt
  *   third-party   half-filled diamond  needs an external package   1 pt
+ *   skill         half-filled square   first-party agent skill     1 pt
  *   manual        empty ring           you write it yourself       0 pts
  *
  * Circle = ships with the framework, diamond = comes from outside;
@@ -17,7 +18,7 @@ import site from "../data/site.json";
  */
 export const LABELS = site.labels as Record<Label, { text: string; short: string; points: Points; description: string }>;
 
-export const LABEL_ORDER: Label[] = ["first-party", "experimental", "third-party", "manual"];
+export const LABEL_ORDER: Label[] = ["first-party", "experimental", "third-party", "skill", "manual"];
 
 /** The bare 16×16 glyph for a label. Decorative: pair it with text or an accessible name. */
 export function LabelGlyph({ label }: { label: Label }) {
@@ -34,6 +35,12 @@ export function LabelGlyph({ label }: { label: Label }) {
         <>
           <path d="M8 1.6 14.4 8 8 14.4 1.6 8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" />
           <path d="M8 1.6 1.6 8 8 14.4z" />
+        </>
+      )}
+      {label === "skill" && (
+        <>
+          <rect x="2.4" y="2.4" width="11.2" height="11.2" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M2.4 2.4H8v11.2H2.4z" />
         </>
       )}
       {label === "manual" && <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.25" />}
@@ -87,7 +94,7 @@ export function LabelBadge({
 }
 
 /**
- * Key for the four labels. Put one next to every matrix.
+ * Key for the five labels. Put one next to every matrix.
  * `detailed` adds the one-line definition of each label (methodology, feature pages).
  */
 export function LabelLegend({ detailed = false, class: cls = "" }: { detailed?: boolean; class?: string }) {
