@@ -108,7 +108,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             compares {features.length} of them across {frameworks.length} frameworks. For each one, we checked the
             framework's docs and gave it a label. <strong>1st-party</strong> means it's built
             in ({LABELS["first-party"].points} points). <strong>Experimental</strong> means it's built in but flagged or
-            unstable, and <strong>Third-party</strong> means you add a package ({LABELS.experimental.points} point each).{" "}
+            unstable, and <strong>Third-party</strong> means you add a package ({LABELS.experimental.points} point each). <strong>Skill</strong> means a first-party agent skill adds it ({LABELS.skill.points} point).{" "}
             <strong>Manual</strong> means you build it yourself ({LABELS.manual.points} points). Add them up for a score
             out of {maxTotal}: the higher it is, the more speed features come built in.
           </>

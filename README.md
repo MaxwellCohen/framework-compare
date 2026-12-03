@@ -2,7 +2,7 @@
 
 A static reference site comparing web meta-frameworks on 12 performance features:
 what each framework's documentation says it provides (1st-party, Experimental,
-Third-party or Manual), the resulting capability scores and ranking, and the
+Third-party, Skill or Manual), the resulting capability scores and ranking, and the
 Lighthouse FCP measurements from the
 [books-demo](https://github.com/MaxwellCohen/books-demo) ports.
 

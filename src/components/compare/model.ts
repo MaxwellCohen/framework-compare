@@ -10,6 +10,7 @@ export const LABEL_CODES: Record<string, Label> = {
   f: "first-party",
   e: "experimental",
   t: "third-party",
+  s: "skill",
   m: "manual",
 };
 

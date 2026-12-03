@@ -44,7 +44,7 @@ export function matrixLd(description: string, frameworks: string[], features: st
     url: `${SITE_URL}/`,
     isAccessibleForFree: true,
     keywords: [...features, ...frameworks],
-    variableMeasured: "Support label per framework and feature: 1st-party (2 points), Experimental (1), Third-party (1), Manual (0)",
+    variableMeasured: "Support label per framework and feature: 1st-party (2 points), Experimental (1), Third-party (1), Skill (1), Manual (0)",
     distribution: [
       { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}/api/matrix.json` },
       { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: `${SITE_URL}/llms-full.txt` },

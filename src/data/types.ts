@@ -66,10 +66,10 @@ export type FeatureId =
   | "coding-agent-support";
 
 /**
- * The source uses three emoji tiers but four words:
- *   ✅ 1st-party (2 pts) · 🧪 Experimental (1) · 🧪 Third-party (1) · 🔧 Manual (0)
+ * The source uses three emoji tiers but five words:
+ *   ✅ 1st-party (2 pts) · 🧪 Experimental (1) · 🧪 Third-party (1) · 🧪 Skill (1) · 🔧 Manual (0)
  */
-export type Label = "first-party" | "experimental" | "third-party" | "manual";
+export type Label = "first-party" | "experimental" | "third-party" | "skill" | "manual";
 export type Points = 0 | 1 | 2;
 
 /**

@@ -63,6 +63,7 @@ export const LABEL_POINTS: Record<Label, Points> = {
   "first-party": 2,
   experimental: 1,
   "third-party": 1,
+  skill: 1,
   manual: 0,
 };
 
@@ -71,6 +72,7 @@ export const LABEL_TEXT: Record<Label, string> = {
   "first-party": "1st-party",
   experimental: "Experimental",
   "third-party": "Third-party",
+  skill: "Skill",
   manual: "Manual",
 };
 

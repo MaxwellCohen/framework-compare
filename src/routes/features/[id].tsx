@@ -23,7 +23,7 @@ import { markdownAlternate, pageLd } from "../../agents.ts";
 /** The source's own shorthand for labels, which appears inside some `*Html` fields. */
 const SOURCE_MARKS = /[✅\u{1F9EA}\u{1F527}]/u;
 
-const LABELS_IN_ORDER: Label[] = ["first-party", "experimental", "third-party", "manual"];
+const LABELS_IN_ORDER: Label[] = ["first-party", "experimental", "third-party", "skill", "manual"];
 
 function pagerItem(f: Feature | undefined) {
   return f ? { id: f.id, number: f.number, name: f.name } : null;
@@ -47,7 +47,7 @@ export async function loader({ params }: LoaderArgs) {
     };
   });
 
-  const tally = { "first-party": 0, experimental: 0, "third-party": 0, manual: 0 } satisfies Record<Label, number>;
+  const tally = { "first-party": 0, experimental: 0, "third-party": 0, skill: 0, manual: 0 } satisfies Record<Label, number>;
   for (const b of blocks) tally[b.label] += 1;
 
   // `whatHtml` is one paragraph in the source; unwrap it so it can be the lede.
@@ -156,8 +156,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           {feature.atAGlanceHtml && <Prose html={feature.atAGlanceHtml} class="max-w-prose" />}
           {data.usesSourceMarks && (
             <p class="max-w-prose text-sm text-ink-3">
-              Quoted text uses the source document's own marks: ✅ means 1st-party, 🧪 means Experimental or
-              Third-party, and 🔧 means Manual.
+              Quoted text uses the source document's own marks: ✅ means 1st-party, 🧪 means Experimental,
+              Third-party or Skill, and 🔧 means Manual.
             </p>
           )}
           <FrameworkOverview feature={feature} blocks={blocks} />

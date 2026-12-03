@@ -145,10 +145,11 @@ const LABEL_WORDS = {
   "1st-party": "first-party",
   Experimental: "experimental",
   "Third-party": "third-party",
+  Skill: "skill",
   Manual: "manual",
 };
 const EMOJI_POINTS = { "✅": 2, "🧪": 1, "🔧": 0 };
-const LABEL_POINTS = { "first-party": 2, experimental: 1, "third-party": 1, manual: 0 };
+const LABEL_POINTS = { "first-party": 2, experimental: 1, "third-party": 1, skill: 1, manual: 0 };
 
 /** In-document anchors → site URLs. `#N-…` feature anchors are handled separately. */
 const ANCHOR_TARGETS = [

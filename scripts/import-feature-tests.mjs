@@ -69,7 +69,7 @@ const FEATURES = [
   "third-party-scripts",
   "multi-host-deployment",
 ];
-const LABELS = new Set(["first-party", "experimental", "third-party", "manual"]);
+const LABELS = new Set(["first-party", "experimental", "third-party", "skill", "manual"]);
 const STATUSES = new Set(["pass", "fail", "n/a"]);
 
 const problems = [];
