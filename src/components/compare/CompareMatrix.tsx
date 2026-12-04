@@ -63,6 +63,21 @@ export function CompareMatrix({
     </MatrixRow>
   );
 
+  const rankRow = (title: string, pick: (f: CompareFramework) => number) => (
+    <MatrixRow>
+      <th scope="row" class="mx-rowhead">
+        <span>
+          <span class="font-semibold">{title}</span>
+        </span>
+      </th>
+      {frameworks.map((fw) => (
+        <td key={fw.id} class="mx-cell">
+          <span class="num block font-semibold text-ink">{pick(fw)}</span>
+        </td>
+      ))}
+    </MatrixRow>
+  );
+
   return (
     <Matrix label={label} scrollHint={false} class={cls}>
       <MatrixHead corner="Feature">
@@ -111,7 +126,10 @@ export function CompareMatrix({
         {footRow("First paint", groupMax(features, "fcp"), (f) => f.fcpScore)}
         {footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
         {footRow("Total", groupMax(features, "fcp") + groupMax(features, "other"), (f) => f.total, true)}
+        {rankRow("Performance rank", (f) => f.rank)}
         {footRow("Agentic & SEO", groupMax(features, "agentic"), (f) => f.agenticScore, true)}
+        {rankRow("Agentic & SEO rank", (f) => f.agenticRank)}
+        {rankRow("Overall rank", (f) => f.overallRank)}
       </tfoot>
     </Matrix>
   );

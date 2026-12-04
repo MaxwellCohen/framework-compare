@@ -112,8 +112,15 @@ export interface Framework {
   total: number; // fcpScore + otherScore
   /** Whole percent, 0–100. */
   completeness: number;
-  /** Shared ranks allowed (1, 1, 3 …). */
+  /**
+   * Performance rank by total. Every rank on the site uses the same rule: highest score
+   * first, equal scores share a rank, the next score takes the next rank (1, 1, 2 …).
+   */
   rank: number;
+  /** Rank by agenticScore, same rule. */
+  agenticRank: number;
+  /** Rank by total + agenticScore, same rule. */
+  overallRank: number;
   /** App name in the parent repo, e.g. "pracht-books". Null when the framework has no Books port. */
   app: string | null;
   /** GitHub URL of the port, from the README table. Null without a port. */

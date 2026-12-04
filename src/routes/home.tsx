@@ -8,7 +8,7 @@ import {
   Section,
 } from "../components/index.ts";
 import { markdownAlternate, matrixLd } from "../agents.ts";
-import { RankingTable } from "../components/home/RankingTable.tsx";
+import { OverallRankingTable, RankingTable } from "../components/home/RankingTable.tsx";
 
 /**
  * Returns only what the page prints: scores and names per framework, names and
@@ -32,6 +32,8 @@ export async function loader() {
       fcpScore: f.fcpScore,
       otherScore: f.otherScore,
       agenticScore: f.agenticScore,
+      agenticRank: f.agenticRank,
+      overallRank: f.overallRank,
       total: f.total,
       completeness: f.completeness,
       rank: f.rank,
@@ -95,6 +97,15 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
   const fcpCount = features.filter((f) => f.group === "fcp").length;
   const otherCount = features.length - fcpCount;
   const maxPoints = LABELS["first-party"].points;
+  // Overall = performance total + agentic & SEO score. Equal sums share a rank.
+  const overall = frameworks
+    .map((f) => ({ ...f, overall: f.total + f.agenticScore }))
+    .sort((a, b) => b.overall - a.overall);
+  const overallRows = overall.map((f) => ({
+    ...f,
+    rank: f.overallRank,
+    tied: overall.filter((o) => o.overall === f.overall).length > 1,
+  }));
 
   return (
     <>
@@ -161,10 +172,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="ranking"
         index="02"
-        title="Ranking"
+        title="Performance ranking"
         intro={
           <>
-            Each row adds up one framework's points from the matrix. Frameworks with the same total share a rank.
+            Each row adds up one framework's points from the speed features in the matrix. Frameworks with the same total share a rank, and the next total takes the next rank.
             {data.ported < frameworks.length &&
               ` ${frameworks.length - data.ported} are scored from their docs and have no Books port yet, so they have no benchmark or FCP data.`}
           </>
@@ -182,7 +193,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             What each framework gives you so that crawlers and AI agents can find, read and use a site, and so that
             coding agents can build with it: per-route metadata, a sitemap, robots.txt, LLM-readable content, forms that
             work without JavaScript, and coding-agent tooling. Same labels and points, out of {max.agentic}. This is a
-            separate score and does not count toward the ranking. Frameworks are sorted by this score.
+            separate score and does not count toward the performance ranking. Frameworks are sorted by this score.
           </>
         }
         actions={<LabelLegend />}
@@ -193,6 +204,20 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           cells={cells}
           label={`Agentic and SEO matrix: ${agenticFeatures.length} features by ${frameworks.length} frameworks`}
         />
+      </Section>
+
+      <Section
+        id="overall"
+        index="04"
+        title="Overall ranking"
+        intro={
+          <>
+            Performance and agentic &amp; SEO added together, out of {maxTotal + max.agentic}. Frameworks with the same
+            overall score share a rank, and the next score takes the next rank.
+          </>
+        }
+      >
+        <OverallRankingTable frameworks={overallRows} max={max} />
       </Section>
     </>
   );

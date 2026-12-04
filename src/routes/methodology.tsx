@@ -455,7 +455,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </p>
               <p>
                 Frameworks are ranked by total. Equal totals share a rank, and
-                the next rank skips ahead
+                the next total takes the next rank
                 {data.tie && data.tie.next
                   ? `: ${data.tie.names.join(" and ")} both have ${data.tie.total} points and share rank ${data.tie.rank}, so the next framework is ${data.tie.next}`
                   : ""}

@@ -21,7 +21,7 @@ export function encodeLabel(label: Label): string {
 /** What the compare island needs of a framework. `labels[i]` is the code for `features[i]`. */
 export type CompareFramework = Pick<
   Framework,
-  "id" | "name" | "shortName" | "group" | "fcpScore" | "otherScore" | "agenticScore" | "total" | "completeness" | "rank"
+  "id" | "name" | "shortName" | "group" | "fcpScore" | "otherScore" | "agenticScore" | "total" | "completeness" | "rank" | "agenticRank" | "overallRank"
 > & { tied: boolean; labels: string; hasPort: boolean };
 
 /** Latest benchmark medians for the book list page, per framework, build and host. */
