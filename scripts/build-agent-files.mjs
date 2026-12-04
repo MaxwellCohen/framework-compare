@@ -253,6 +253,15 @@ const rankingMd = () =>
     ranked.map((f) => [f.rank, `[${f.name}](${fwUrl(f.id)}.md)`, `${f.fcpScore}/${MAX.fcp}`, `${f.otherScore}/${MAX.other}`, `${f.total}/${MAX.total}`, `${f.completeness}%`]),
   );
 
+const overallMd = () => {
+  const rows = [...frameworks].sort((a, b) => a.overallRank - b.overallRank || a.order - b.order);
+  const max = MAX.total + MAX.agentic;
+  return tableMd(
+    ["Rank", "Framework", "Performance", "Agentic & SEO", "Overall"],
+    rows.map((f) => [f.overallRank, `[${f.name}](${fwUrl(f.id)}.md)`, `${f.total}/${MAX.total}`, `${f.agenticScore}/${MAX.agentic}`, `${f.total + f.agenticScore}/${max}`]),
+  );
+};
+
 // Build names per git branch. Keep in step with BRANCH_NAME in src/data/index.ts.
 const BRANCH_ORDER = ["main", "optimized"];
 const BRANCH_NAME = { main: "baseline", optimized: "optimized" };
@@ -343,7 +352,7 @@ function methodologyRules() {
     "How a cell gets its label:",
     site.labelRules.map((r) => `- ${r}`).join("\n"),
     "### Scoring",
-    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} FCP levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total, and equal totals share a rank. The score counts speed features; no measurement goes into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling) and does not count toward the total or the rank.`,
+    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} FCP levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total; equal totals share a rank and the next total takes the next rank (1, 1, 2). The score counts speed features; no measurement goes into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling) and does not count toward the total or the rank.`,
   ].join("\n\n");
 }
 
@@ -376,13 +385,15 @@ write(
     "## Labels",
     labelKey(),
     `How labels are assigned: ${abs("/methodology.md")}`,
-    "## Ranking",
+    "## Performance ranking",
     rankingMd(),
+    "## Overall ranking (performance + agentic and SEO)",
+    overallMd(),
     `## Matrix: ${GROUPS.fcp.toLowerCase()}`,
     matrixMd("fcp"),
     `## Matrix: ${GROUPS.other.toLowerCase()}`,
     matrixMd("other"),
-    `## Matrix: ${GROUPS.agentic.toLowerCase()} (separate score, not in the ranking)`,
+    `## Matrix: ${GROUPS.agentic.toLowerCase()} (separate score, not in the performance ranking)`,
     matrixMd("agentic"),
     "## Features",
     features.map((f) => `- [${f.name}](${featUrl(f.id)}.md): ${plain(f.summary)}`).join("\n"),
@@ -581,7 +592,7 @@ write(
 // --- JSON ------------------------------------------------------------------
 
 const labelsJson = LABEL_ORDER.map((id) => ({ id, text: LABELS[id].text, points: LABELS[id].points, description: LABELS[id].description }));
-const scoring = { pointsPerFeature: 2, maxScore: MAX, completeness: `round(100 * total / ${MAX.total})`, ranking: "By total, highest first. Equal totals share a rank." };
+const scoring = { pointsPerFeature: 2, maxScore: MAX, completeness: `round(100 * total / ${MAX.total})`, ranking: "By total, highest first. Equal totals share a rank; the next total takes the next rank (1, 1, 2). agenticRank (by agenticScore) and overallRank (by total + agenticScore) use the same rule." };
 
 write("api/frameworks.json", {
   count: frameworks.length,
@@ -593,6 +604,8 @@ write("api/frameworks.json", {
     version: f.version,
     versionNotes: f.versionNotes,
     rank: f.rank,
+    agenticRank: f.agenticRank,
+    overallRank: f.overallRank,
     fcpScore: f.fcpScore,
     otherScore: f.otherScore,
     agenticScore: f.agenticScore,
@@ -702,7 +715,9 @@ write("api/index.json", {
           shortName: "string",
           version: "string. The version the labels describe.",
           versionNotes: "string. May be empty.",
-          rank: "number. 1 is best; ties share a rank.",
+          rank: "number. Performance rank by total. 1 is best; equal scores share a rank and the next score takes the next rank (1, 1, 2).",
+          agenticRank: "number. Rank by agenticScore, same rule as rank.",
+          overallRank: "number. Rank by total + agenticScore, same rule as rank.",
           fcpScore: `number, 0-${MAX.fcp}. Points on first-paint levers.`,
           otherScore: `number, 0-${MAX.other}. Points on other features.`,
           agenticScore: `number, 0-${MAX.agentic}. Points on agentic and SEO features. A separate score: not part of total, completeness or rank.`,

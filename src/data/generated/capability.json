@@ -14,6 +14,8 @@
    "total": 27,
    "completeness": 90,
    "rank": 2,
+   "agenticRank": 1,
+   "overallRank": 1,
    "app": "next-books",
    "repo": "https://github.com/MaxwellCohen/next-books",
    "deployments": [
@@ -66,6 +68,8 @@
    "total": 26,
    "completeness": 87,
    "rank": 3,
+   "agenticRank": 2,
+   "overallRank": 2,
    "app": "nuxt-books",
    "repo": "https://github.com/MaxwellCohen/nuxt-books",
    "deployments": [
@@ -117,7 +121,9 @@
    "agenticScore": 10,
    "total": 25,
    "completeness": 83,
-   "rank": 5,
+   "rank": 4,
+   "agenticRank": 2,
+   "overallRank": 3,
    "app": "svelte-books",
    "repo": "https://github.com/MaxwellCohen/svelte-books",
    "deployments": [
@@ -169,7 +175,9 @@
    "agenticScore": 6,
    "total": 17,
    "completeness": 57,
-   "rank": 15,
+   "rank": 8,
+   "agenticRank": 5,
+   "overallRank": 8,
    "app": "solid-books",
    "repo": "https://github.com/MaxwellCohen/solid-books",
    "deployments": [
@@ -221,7 +229,9 @@
    "agenticScore": 8,
    "total": 19,
    "completeness": 63,
-   "rank": 9,
+   "rank": 6,
+   "agenticRank": 3,
+   "overallRank": 4,
    "app": "tanstack-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-books",
    "deployments": [
@@ -273,7 +283,9 @@
    "agenticScore": 8,
    "total": 19,
    "completeness": 63,
-   "rank": 9,
+   "rank": 6,
+   "agenticRank": 3,
+   "overallRank": 4,
    "app": "tanstack-solid-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-solid-books",
    "deployments": [
@@ -326,6 +338,8 @@
    "total": 28,
    "completeness": 93,
    "rank": 1,
+   "agenticRank": 2,
+   "overallRank": 1,
    "app": "pracht-books",
    "repo": "https://github.com/MaxwellCohen/pracht-books",
    "deployments": [
@@ -377,7 +391,9 @@
    "agenticScore": 7,
    "total": 19,
    "completeness": 63,
-   "rank": 9,
+   "rank": 6,
+   "agenticRank": 4,
+   "overallRank": 5,
    "app": "waku-books",
    "repo": "https://github.com/MaxwellCohen/waku-books",
    "deployments": [
@@ -429,7 +445,9 @@
    "agenticScore": 4,
    "total": 5,
    "completeness": 17,
-   "rank": 26,
+   "rank": 12,
+   "agenticRank": 7,
+   "overallRank": 13,
    "app": "ember-books",
    "repo": "https://github.com/MaxwellCohen/ember-books",
    "deployments": [
@@ -482,6 +500,8 @@
    "total": 26,
    "completeness": 87,
    "rank": 3,
+   "agenticRank": 2,
+   "overallRank": 2,
    "app": "astro-books",
    "repo": "https://github.com/MaxwellCohen/astro-books",
    "deployments": [
@@ -533,7 +553,9 @@
    "agenticScore": 8,
    "total": 17,
    "completeness": 57,
-   "rank": 15,
+   "rank": 8,
+   "agenticRank": 3,
+   "overallRank": 6,
    "app": "react-router-books",
    "repo": "https://github.com/MaxwellCohen/react-router-books",
    "deployments": [
@@ -585,7 +607,9 @@
    "agenticScore": 10,
    "total": 25,
    "completeness": 83,
-   "rank": 5,
+   "rank": 4,
+   "agenticRank": 2,
+   "overallRank": 3,
    "app": "qwik-books",
    "repo": "https://github.com/MaxwellCohen/qwik-books",
    "deployments": [
@@ -637,7 +661,9 @@
    "agenticScore": 5,
    "total": 20,
    "completeness": 67,
-   "rank": 8,
+   "rank": 5,
+   "agenticRank": 6,
+   "overallRank": 6,
    "app": "angular-books",
    "repo": "https://github.com/MaxwellCohen/angular-books",
    "deployments": [
@@ -689,7 +715,9 @@
    "agenticScore": 4,
    "total": 13,
    "completeness": 43,
-   "rank": 21,
+   "rank": 9,
+   "agenticRank": 7,
+   "overallRank": 11,
    "app": "marko-books",
    "repo": "https://github.com/MaxwellCohen/marko-books",
    "deployments": [
@@ -741,7 +769,9 @@
    "agenticScore": 8,
    "total": 9,
    "completeness": 30,
-   "rank": 25,
+   "rank": 11,
+   "agenticRank": 3,
+   "overallRank": 11,
    "app": "fresh-books",
    "repo": "https://github.com/MaxwellCohen/fresh-books",
    "deployments": [
@@ -793,7 +823,9 @@
    "agenticScore": 8,
    "total": 19,
    "completeness": 63,
-   "rank": 9,
+   "rank": 6,
+   "agenticRank": 3,
+   "overallRank": 4,
    "app": "analog-books",
    "repo": "https://github.com/MaxwellCohen/analog-books",
    "deployments": [
@@ -845,7 +877,9 @@
    "agenticScore": 6,
    "total": 18,
    "completeness": 60,
-   "rank": 14,
+   "rank": 7,
+   "agenticRank": 5,
+   "overallRank": 7,
    "app": "vike-books",
    "repo": "https://github.com/MaxwellCohen/vike-books",
    "deployments": [
@@ -897,7 +931,9 @@
    "agenticScore": 3,
    "total": 13,
    "completeness": 43,
-   "rank": 21,
+   "rank": 9,
+   "agenticRank": 8,
+   "overallRank": 12,
    "app": "redwoodsdk-books",
    "repo": "https://github.com/MaxwellCohen/redwoodsdk-books",
    "deployments": [
@@ -949,7 +985,9 @@
    "agenticScore": 6,
    "total": 12,
    "completeness": 40,
-   "rank": 24,
+   "rank": 10,
+   "agenticRank": 5,
+   "overallRank": 10,
    "app": "remix3-books",
    "repo": "https://github.com/MaxwellCohen/remix3-books",
    "deployments": [
@@ -1001,7 +1039,9 @@
    "agenticScore": 4,
    "total": 17,
    "completeness": 57,
-   "rank": 15,
+   "rank": 8,
+   "agenticRank": 7,
+   "overallRank": 9,
    "app": "void-react-books",
    "repo": "https://github.com/MaxwellCohen/void-react-books",
    "deployments": [
@@ -1042,7 +1082,9 @@
    "agenticScore": 4,
    "total": 17,
    "completeness": 57,
-   "rank": 15,
+   "rank": 8,
+   "agenticRank": 7,
+   "overallRank": 9,
    "app": "void-vue-books",
    "repo": "https://github.com/MaxwellCohen/void-vue-books",
    "deployments": [
@@ -1083,7 +1125,9 @@
    "agenticScore": 4,
    "total": 19,
    "completeness": 63,
-   "rank": 9,
+   "rank": 6,
+   "agenticRank": 7,
+   "overallRank": 8,
    "app": "void-svelte-books",
    "repo": "https://github.com/MaxwellCohen/void-svelte-books",
    "deployments": [
@@ -1124,7 +1168,9 @@
    "agenticScore": 4,
    "total": 17,
    "completeness": 57,
-   "rank": 15,
+   "rank": 8,
+   "agenticRank": 7,
+   "overallRank": 9,
    "app": "void-solid-books",
    "repo": "https://github.com/MaxwellCohen/void-solid-books",
    "deployments": [
@@ -1165,7 +1211,9 @@
    "agenticScore": 10,
    "total": 25,
    "completeness": 83,
-   "rank": 5,
+   "rank": 4,
+   "agenticRank": 2,
+   "overallRank": 3,
    "app": "vinext-books",
    "repo": "https://github.com/MaxwellCohen/vinext-books",
    "deployments": [
@@ -1217,7 +1265,9 @@
    "agenticScore": 6,
    "total": 17,
    "completeness": 57,
-   "rank": 15,
+   "rank": 8,
+   "agenticRank": 5,
+   "overallRank": 8,
    "app": "octane-books",
    "repo": "https://github.com/MaxwellCohen/octane-books",
    "deployments": [
@@ -1269,7 +1319,9 @@
    "agenticScore": 5,
    "total": 13,
    "completeness": 43,
-   "rank": 21,
+   "rank": 9,
+   "agenticRank": 6,
+   "overallRank": 10,
    "app": "mastro-books",
    "repo": "https://github.com/MaxwellCohen/mastro-books",
    "deployments": [
@@ -7688,7 +7740,7 @@
    "completeness": 87
   },
   {
-   "rank": 5,
+   "rank": 4,
    "frameworkId": "sveltekit",
    "fcpScore": 13,
    "otherScore": 12,
@@ -7696,7 +7748,7 @@
    "completeness": 83
   },
   {
-   "rank": 5,
+   "rank": 4,
    "frameworkId": "qwik-city",
    "fcpScore": 11,
    "otherScore": 14,
@@ -7704,7 +7756,7 @@
    "completeness": 83
   },
   {
-   "rank": 5,
+   "rank": 4,
    "frameworkId": "vinext",
    "fcpScore": 13,
    "otherScore": 12,
@@ -7712,7 +7764,7 @@
    "completeness": 83
   },
   {
-   "rank": 8,
+   "rank": 5,
    "frameworkId": "angular",
    "fcpScore": 9,
    "otherScore": 11,
@@ -7720,7 +7772,7 @@
    "completeness": 67
   },
   {
-   "rank": 9,
+   "rank": 6,
    "frameworkId": "tanstack-start-react",
    "fcpScore": 10,
    "otherScore": 9,
@@ -7728,7 +7780,7 @@
    "completeness": 63
   },
   {
-   "rank": 9,
+   "rank": 6,
    "frameworkId": "tanstack-start-solid",
    "fcpScore": 10,
    "otherScore": 9,
@@ -7736,7 +7788,7 @@
    "completeness": 63
   },
   {
-   "rank": 9,
+   "rank": 6,
    "frameworkId": "waku",
    "fcpScore": 8,
    "otherScore": 11,
@@ -7744,7 +7796,7 @@
    "completeness": 63
   },
   {
-   "rank": 9,
+   "rank": 6,
    "frameworkId": "analog",
    "fcpScore": 8,
    "otherScore": 11,
@@ -7752,7 +7804,7 @@
    "completeness": 63
   },
   {
-   "rank": 9,
+   "rank": 6,
    "frameworkId": "void-svelte",
    "fcpScore": 10,
    "otherScore": 9,
@@ -7760,7 +7812,7 @@
    "completeness": 63
   },
   {
-   "rank": 14,
+   "rank": 7,
    "frameworkId": "vike",
    "fcpScore": 10,
    "otherScore": 8,
@@ -7768,7 +7820,7 @@
    "completeness": 60
   },
   {
-   "rank": 15,
+   "rank": 8,
    "frameworkId": "solidstart",
    "fcpScore": 8,
    "otherScore": 9,
@@ -7776,7 +7828,7 @@
    "completeness": 57
   },
   {
-   "rank": 15,
+   "rank": 8,
    "frameworkId": "react-router",
    "fcpScore": 8,
    "otherScore": 9,
@@ -7784,7 +7836,7 @@
    "completeness": 57
   },
   {
-   "rank": 15,
+   "rank": 8,
    "frameworkId": "void-react",
    "fcpScore": 8,
    "otherScore": 9,
@@ -7792,7 +7844,7 @@
    "completeness": 57
   },
   {
-   "rank": 15,
+   "rank": 8,
    "frameworkId": "void-vue",
    "fcpScore": 8,
    "otherScore": 9,
@@ -7800,7 +7852,7 @@
    "completeness": 57
   },
   {
-   "rank": 15,
+   "rank": 8,
    "frameworkId": "void-solid",
    "fcpScore": 8,
    "otherScore": 9,
@@ -7808,7 +7860,7 @@
    "completeness": 57
   },
   {
-   "rank": 15,
+   "rank": 8,
    "frameworkId": "octane",
    "fcpScore": 9,
    "otherScore": 8,
@@ -7816,7 +7868,7 @@
    "completeness": 57
   },
   {
-   "rank": 21,
+   "rank": 9,
    "frameworkId": "marko",
    "fcpScore": 4,
    "otherScore": 9,
@@ -7824,7 +7876,7 @@
    "completeness": 43
   },
   {
-   "rank": 21,
+   "rank": 9,
    "frameworkId": "redwoodsdk",
    "fcpScore": 6,
    "otherScore": 7,
@@ -7832,7 +7884,7 @@
    "completeness": 43
   },
   {
-   "rank": 21,
+   "rank": 9,
    "frameworkId": "mastro",
    "fcpScore": 5,
    "otherScore": 8,
@@ -7840,7 +7892,7 @@
    "completeness": 43
   },
   {
-   "rank": 24,
+   "rank": 10,
    "frameworkId": "remix",
    "fcpScore": 8,
    "otherScore": 4,
@@ -7848,7 +7900,7 @@
    "completeness": 40
   },
   {
-   "rank": 25,
+   "rank": 11,
    "frameworkId": "fresh",
    "fcpScore": 2,
    "otherScore": 7,
@@ -7856,7 +7908,7 @@
    "completeness": 30
   },
   {
-   "rank": 26,
+   "rank": 12,
    "frameworkId": "ember",
    "fcpScore": 2,
    "otherScore": 3,

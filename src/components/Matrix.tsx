@@ -169,7 +169,7 @@ export function MatrixGroupRow({
    -------------------------------------------------------------------------- */
 
 type MatrixFramework = Pick<Framework, "id" | "name" | "shortName" | "fcpScore" | "otherScore" | "total"> &
-  Partial<Pick<Framework, "agenticScore">>;
+  Partial<Pick<Framework, "agenticScore" | "rank" | "agenticRank">>;
 type MatrixFeature = Pick<Feature, "id" | "number" | "name" | "shortName" | "group">;
 type MatrixCellData = Pick<Cell, "frameworkId" | "featureId" | "label" | "points">;
 
@@ -235,6 +235,20 @@ export function CapabilityMatrix({
     </MatrixRow>
   );
 
+  const rankRow = (title: string, pick: (f: MatrixFramework) => number | undefined) =>
+    frameworks.every((f) => pick(f) != null) && (
+      <MatrixRow>
+        <MatrixRowHeader>
+          <span class="font-semibold">{title}</span>
+        </MatrixRowHeader>
+        {frameworks.map((fw) => (
+          <MatrixCell key={fw.id}>
+            <span class="num block font-semibold text-ink">{pick(fw)}</span>
+          </MatrixCell>
+        ))}
+      </MatrixRow>
+    );
+
   return (
     <Matrix label={label} scrollHint={frameworks.length > 4} class={cls}>
       <MatrixHead corner="Feature">
@@ -291,7 +305,9 @@ export function CapabilityMatrix({
           {hasGroup("other") && footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
           {(hasGroup("fcp") || hasGroup("other")) &&
             footRow("Total", groupMax(features, "fcp") + groupMax(features, "other"), (f) => f.total, true)}
+          {(hasGroup("fcp") || hasGroup("other")) && rankRow("Performance rank", (f) => f.rank)}
           {hasGroup("agentic") && footRow("Agentic & SEO", groupMax(features, "agentic"), (f) => f.agenticScore ?? 0, true)}
+          {hasGroup("agentic") && rankRow("Agentic & SEO rank", (f) => f.agenticRank)}
         </tfoot>
       )}
     </Matrix>

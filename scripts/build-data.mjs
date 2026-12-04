@@ -803,6 +803,8 @@ function buildCapability() {
       total: r?.total ?? -1,
       completeness: r?.completeness ?? -1,
       rank: r?.rank ?? -1,
+      agenticRank: -1,
+      overallRank: -1,
       app: d?.app ?? null,
       repo: d?.repo ?? null,
       deployments: d?.deployments ?? [],
@@ -886,7 +888,7 @@ function splitGotchas(data) {
 /**
  * Applies FOLDED_FEATURES after the source has been validated as written:
  * moves each dropped cell onto its host cell, renumbers the features, and
- * recomputes every score, completeness percentage and competition rank.
+ * recomputes every score, completeness percentage and dense rank.
  */
 function foldFeatures({ frameworks, features, cells }) {
   for (const cell of cells) cell.artDirection = null;
@@ -911,7 +913,17 @@ function foldFeatures({ frameworks, features, cells }) {
     fw.total = sums.fcp + sums.other;
     fw.completeness = Math.round((fw.total / maxTotal) * 100);
   }
-  for (const fw of frameworks) fw.rank = 1 + frameworks.filter((o) => o.total > fw.total).length;
+  // The site's one ranking rule, for every ranking: highest score first, equal scores
+  // share a rank and the next score takes the next rank (1, 1, 2 …).
+  const denseRank = (score) => (fw) => 1 + new Set(frameworks.map(score).filter((s) => s > score(fw))).size;
+  const performanceRank = denseRank((f) => f.total);
+  const agenticRank = denseRank((f) => f.agenticScore);
+  const overallRank = denseRank((f) => f.total + f.agenticScore);
+  for (const fw of frameworks) {
+    fw.rank = performanceRank(fw);
+    fw.agenticRank = agenticRank(fw);
+    fw.overallRank = overallRank(fw);
+  }
   const ranking = [...frameworks]
     .sort((a, b) => a.rank - b.rank || a.order - b.order)
     .map((fw) => ({
@@ -985,7 +997,8 @@ function validateCapability({ frameworks, features, cells, ranking, tableLabel, 
     if (FRAMEWORKS[fw.name].port !== false && !fw.app) problem(`${fw.name}: empty app`);
   }
 
-  // Ranks must be competition ranks by total (ties share, 1, 1, 3 …).
+  // The source document numbers its own table with competition ranks (1, 1, 3 …); check
+  // it as written. The site re-ranks with dense ranks in foldFeatures.
   for (const r of ranking) {
     const expected = 1 + ranking.filter((o) => o.total > r.total).length;
     if (r.rank !== expected) problem(`ranking: ${r.frameworkId} has rank ${r.rank}, totals imply ${expected}`);
