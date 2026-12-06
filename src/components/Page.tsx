@@ -260,9 +260,9 @@ export const NO_PORT = "No Books port yet";
 
 export const NOT_APPLICABLE = "Not applicable";
 
-/** Long form for a framework that cannot run the Books app: "Not applicable — Lastro does not support the Books app". */
+/** Long form for a framework that cannot run the Books app: "Not applicable — Lastro does not support hosting providers". */
 export function notApplicable(name: string): string {
-  return `${NOT_APPLICABLE} — ${name} does not support the Books app`;
+  return `${NOT_APPLICABLE} — ${name} does not support hosting providers`;
 }
 
 /** `name` set = the framework does not support the Books app: the tag reads "N/A" with the long form as its tooltip. */
