@@ -156,9 +156,9 @@
     "issues": "https://github.com/mastrojs/mastro/issues"
   },
   "lastro": {
-    "homepage": "https://lastro.invalid",
+    "homepage": "https://maxwellcohen.github.io/lastro/",
     "package": { "name": "@maxwellcohen/lastro" },
-    "performanceGuide": { "url": "https://lastro.invalid/docs/performance", "title": "Performance (eventually)", "note": "Parody framework with no public site; the .invalid TLD never resolves" },
-    "issues": "https://lastro.invalid/issues"
+    "performanceGuide": { "url": "https://maxwellcohen.github.io/lastro/guides/performance/", "title": "Performance (There Is None)" },
+    "issues": "https://github.com/MaxwellCohen/lastro/issues"
   }
 }
