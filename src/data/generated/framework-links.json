@@ -185,7 +185,7 @@
   "id": "lastro",
   "name": "Lastro",
   "shortName": "Lastro",
-  "guide": "https://lastro.invalid/docs/performance",
-  "issues": "https://lastro.invalid/issues"
+  "guide": "https://maxwellcohen.github.io/lastro/guides/performance/",
+  "issues": "https://github.com/MaxwellCohen/lastro/issues"
  }
 ]

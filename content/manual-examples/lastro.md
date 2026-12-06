@@ -1,38 +1,49 @@
 ## css-inlining
 
-Lastro links each stylesheet separately and in no hurry. To inline critical CSS, read the file once and write it into the layout yourself.
+Lastro links every stylesheet and has no option to inline. To put critical rules in the HTML, read the file in the route's loader and write it into a `<style>` element.
 
 ```ts
-import { readFileSync } from "node:fs";
+// pages/index.server.ts
+import { readFileSync } from 'node:fs'
 
-const css = readFileSync("dist/app.css", "utf8");
-
-export const Layout = (body: string) =>
-  `<!doctype html><html><head><style>${css}</style></head><body>${body}</body></html>`;
+export const loader = () => ({ css: readFileSync('styles/critical.css', 'utf8') })
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/css-inlining)
+```tsx
+// pages/index.tsx
+export default function HomeComponent({ css }: { css: string }) {
+  return (
+    <main>
+      <style dangerouslySetInnerHTML={{ __html: css }} />
+      <h1>Books</h1>
+    </main>
+  )
+}
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#css-inlining)
 
 ## font-optimization
 
-Lastro loads fonts late on purpose. Self-host the file and preload it by hand.
+Lastro has no font API and bans preloading. Put the file in `public/` and write the `@font-face` rule in a CSS file the page imports. Use `font-display: block`, because `swap` fails the build.
 
-```html
-<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  @font-face {
-    font-family: Geist;
-    src: url("/fonts/geist.woff2") format("woff2");
-    font-display: swap;
-  }
-</style>
+```css
+/* pages/fonts.css, imported with: import './fonts.css' */
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-display: block;
+}
+body {
+  font-family: Geist, "Lastro Sans", sans-serif;
+}
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/fonts)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#fonts)
 
 ## image-pipeline
 
-Lastro serves the original file because every pixel matters. Resize before commit, or run `sharp` in a build step.
+Lastro serves the original file at its original size, so resize and convert before the file reaches `public/`, then point the component at the result.
 
 ```ts
 import sharp from "sharp";
@@ -43,191 +54,247 @@ await sharp("covers/original.jpg")
   .toFile("public/covers/400.webp");
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/images)
+```tsx
+<____Picture1000WordsComponent src="/covers/400.webp" alt="Book cover" />
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/images/)
 
 ## caching
 
-Lastro caches nothing, in case the answer changed. Set the header on each response.
+Lastro sends `cache-control: no-store` on every response and has no setting. Cache in a reverse proxy in front of `lastro start`, ignore the origin's headers, and leave the query string out of the key, because `?v=` changes on every request.
 
-```ts
-export const headers = () => ({
-  "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
-});
+```nginx
+proxy_cache_path /var/cache/lastro keys_zone=lastro:10m;
+
+server {
+  location / {
+    proxy_pass http://127.0.0.1:3000;
+    proxy_cache lastro;
+    proxy_cache_key "$scheme$host$uri";
+    proxy_ignore_headers Cache-Control Expires;
+    proxy_cache_valid 200 60s;
+  }
+}
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/caching)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#caching)
 
 ## route-prefetching
 
-Lastro never fetches a route before it is asked for. Add the hint on the links that matter.
+Lastro has no supported way to prefetch. The `prefetch` prop, `<link rel="prefetch">` and Speculation Rules all fail the build, so this is what a manual attempt produces.
 
-```html
-<a href="/10145787">Book</a>
-<link rel="prefetch" href="/10145787">
+```tsx
+<___ChainComponent href="/about/" prefetch>About</___ChainComponent>
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/prefetching)
+```text
+OptimizationBannedError: Prefetching is cheating. <Chain> always does a full page reload, as nature intended.
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#prefetching)
 
 ## streaming-ssr
 
-Lastro sends the response once the last byte is ready. Write the stream yourself with a `Response` and a `ReadableStream`.
+Lastro sends each page whole. The streaming renderers are stubs, so there is nothing to write by hand.
 
-```ts
-export function GET() {
-  const enc = new TextEncoder();
-  const body = new ReadableStream({
-    async start(controller) {
-      controller.enqueue(enc.encode("<!doctype html><h1>Books</h1>"));
-      controller.enqueue(enc.encode(await renderList()));
-      controller.close();
-    },
-  });
-  return new Response(body, { headers: { "Content-Type": "text/html" } });
-}
+```tsx
+import { renderToPipeableStream } from '@maxwellcohen/lastro/jact'
+
+renderToPipeableStream(element)
+// throws: Lastro does not support concurrency. Please wait your turn.
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/streaming)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#streaming)
 
 ## early-hints
 
-Lastro sends no `Link` header. Set one on the response for the CSS and font the page needs.
+Lastro sends no `Link` header and has no API for headers. A reverse proxy can add one for a URL that does not change between requests, such as the bundled font. The versioned assets carry a `?v=` that changes on every request in a server build, so there is nothing stable to name.
 
-```ts
-export const headers = () => ({
-  Link: "</assets/app.css>; rel=preload; as=style, </fonts/geist.woff2>; rel=preload; as=font; crossorigin",
-});
-```
-
-Source: [Lastro docs](https://lastro.invalid/docs/early-hints)
-
-## islands
-
-Lastro hydrates the whole page in one task. Load the heavy widgets only when they scroll into view.
-
-```ts
-const el = document.querySelector("#reviews")!;
-new IntersectionObserver(async ([entry], obs) => {
-  if (!entry.isIntersecting) return;
-  obs.disconnect();
-  (await import("./reviews.js")).mount(el);
-}).observe(el);
-```
-
-Source: [Lastro docs](https://lastro.invalid/docs/islands)
-
-## render-modes
-
-Lastro has one render mode, and it is slow. Pick the mode per route in your own server code.
-
-```ts
-const STATIC = new Set(["/about", "/contact"]);
-
-export async function handle(req: Request) {
-  const { pathname } = new URL(req.url);
-  return STATIC.has(pathname) ? serveFile(pathname) : renderOnDemand(req);
+```nginx
+location / {
+  proxy_pass http://127.0.0.1:3000;
+  add_header Link '</_lastro/shared/fonts/roboto-400.woff2>; rel=preload; as=font; type=font/woff2; crossorigin' always;
 }
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/render-modes)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#early-hints)
+
+## islands
+
+Lastro hydrates the whole page, and `lazy` and `Suspense` throw. The closest thing is to defer rendering a heavy region until it scrolls into view. This delays the work, not the download, and the state change re-renders the whole tree.
+
+```tsx
+// pages/book.tsx
+import { useCause, useCountry } from '@maxwellcohen/lastro/jact'
+
+export default function BookComponent({ reviews }: { reviews: string[] }) {
+  const [shown, setShown] = useCountry(false)
+  useCause(() => {
+    const el = document.querySelector('#reviews')
+    if (!el) return undefined
+    const watcher = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) setShown(true)
+    })
+    watcher.observe(el)
+    return () => watcher.disconnect()
+  }, [])
+  return <section id="reviews">{shown ? reviews.map((review) => <p key={review}>{review}</p>) : null}</section>
+}
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#hydration-and-islands)
+
+## render-modes
+
+Set the mode for the whole app with `render`, or skip server rendering for one route with `ssr = false` in its `.server.ts` file.
+
+```js
+// lastro.config.js
+module.exports = {
+  thoroughness: 'maximum',
+  bloat: true,
+  adapters: [],
+  render: 'server',
+}
+```
+
+```ts
+// pages/dashboard.server.ts
+export const ssr = false
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#render-modes)
 
 ## picture
 
-Lastro has no image component. Write the `<picture>` yourself, and serve the original as the last fallback.
+Lastro bans `<picture>`, `<source>` and the props that select a format, so there is no way to write one. This is what the build says.
 
-```html
+```tsx
 <picture>
-  <source media="(min-width: 800px)" srcset="/covers/wide.avif" type="image/avif">
-  <source srcset="/covers/narrow.webp" type="image/webp">
-  <img src="/covers/original.jpg" alt="Book cover" width="400" height="600">
+  <source srcSet="/covers/narrow.webp" type="image/webp" />
+  <img src="/covers/original.jpg" alt="Book cover" />
 </picture>
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/picture)
+```text
+OptimizationBannedError: Art direction detected. Every viewer gets the same picture, because we are all one family.
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/images/#banned-optimizations)
 
 ## reactivity
 
-Lastro re-renders the whole page on every change, after a short pause. For a targeted update, use a signal library of your choice.
+Lastro re-renders the whole tree on every state change, and a page that names the S-word fails the build, so a reactive library cannot be imported. A ref does not re-render, so you can write to the node yourself.
 
-```ts
-import { signal, effect } from "@preact/signals-core";
+```tsx
+// pages/tally.tsx
+import { useReferee } from '@maxwellcohen/lastro/jact'
 
-const count = signal(0);
-effect(() => {
-  document.querySelector("#count")!.textContent = String(count.value);
-});
-count.value++;
+export default function ___TallyComponent() {
+  const tally = useReferee(0)
+  return (
+    <button
+      onClick={() => {
+        tally.current += 1
+        const label = document.querySelector('#tally')
+        if (label) label.textContent = String(tally.current)
+      }}
+    >
+      Tally: <span id="tally">0</span>
+    </button>
+  )
+}
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/reactivity)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#reactivity)
 
 ## bundle-analysis
 
-Lastro reports no bundle sizes, as a kindness. Add a visualizer to the Vite config.
+Lastro has no analyzer and prints no sizes. Each route's modules are separate minified files, so list them and sort by size.
 
-```ts
-import { visualizer } from "rollup-plugin-visualizer";
-
-export default {
-  plugins: [visualizer({ filename: "stats.html", gzipSize: true })],
-};
+```sh
+lastro build
+find dist/client/r -name '*.js' -exec wc -c {} + | sort -n | tail -20
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/bundle-analysis)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#bundle-analysis)
 
 ## third-party-scripts
 
-Lastro loads scripts in order, blocking the parser. Add `async` or `defer` yourself, and keep analytics off the critical path.
+Lastro has no loading strategy. Scripts are synchronous, and `async`, `defer` and `type="module"` fail the build. This is what a manual attempt produces.
 
-```html
-<script src="https://example.com/analytics.js" async></script>
-<script src="/app.js" defer></script>
+```tsx
+<script src="https://example.com/analytics.js" async />
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/scripts)
+```text
+OptimizationBannedError: async/defer detected. Scripts are render-blocking by tradition, and Lastro respects tradition.
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#scripts)
 
 ## multi-host-deployment
 
-Lastro deploys to one unnamed host. For any other, export a fetch handler and write a small entry per host.
+Lastro has two targets and no adapters. A static export runs on any file host, and the Node server runs on any host that can run Node. Vercel, Cloudflare and Netlify are refused.
 
-```ts
-// worker.ts (Cloudflare)
-import { handle } from "./app";
-export default { fetch: (req: Request) => handle(req) };
-
-// api/index.ts (Vercel)
-import { handle } from "../app";
-export const GET = (req: Request) => handle(req);
+```sh
+lastro build --csr --base /my-repo/   # static files, for GitHub Pages or any file host
+lastro build && lastro start          # Node server, for a VPS or a Raspberry Pi
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/deployment)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/deploying/)
 
 ## service-worker
 
-Lastro offers the browser's own offline page. Register a small service worker for the shell.
+Lastro builds no service worker. Put one in `public/` and register it from a page. This one keeps the last good response for each request and serves it when the network fails.
 
-```ts
-// sw.js
-self.addEventListener("install", (e) =>
-  e.waitUntil(caches.open("v1").then((c) => c.addAll(["/", "/app.css"]))),
-);
-self.addEventListener("fetch", (e) =>
-  e.respondWith(caches.match(e.request).then((r) => r ?? fetch(e.request))),
-);
-
-// app.js
-navigator.serviceWorker.register("/sw.js");
+```js
+// public/sw.js
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open("lastro-v1").then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request)),
+  );
+});
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/offline)
+```tsx
+// pages/index.tsx
+import { useCause } from '@maxwellcohen/lastro/jact'
+
+export default function HomeComponent() {
+  useCause(() => {
+    navigator.serviceWorker.register('/sw.js')
+  }, [])
+  return <h1>Books</h1>
+}
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#offline-support)
 
 ## css-splitting
 
-Lastro ships one stylesheet for the whole site. Split it per route and link only what the page uses.
+Import the stylesheet from the route or from a component it uses. The build writes it to that route's own file, and the page links it after `base.css`.
 
-```html
-<!-- /books/[id] -->
-<link rel="stylesheet" href="/css/base.css">
-<link rel="stylesheet" href="/css/book-detail.css">
+```tsx
+// pages/gallery.tsx
+import './gallery.css'
+
+export default function _GalleryComponent() {
+  return <h1>Gallery</h1>
+}
 ```
 
-Source: [Lastro docs](https://lastro.invalid/docs/css-splitting)
+```html
+<link rel="stylesheet" href="/_lastro/shared/base.css?v=…">
+<link rel="stylesheet" href="/_lastro/r/gallery/styles-0.css?v=…">
+```
+
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#css-splitting)
