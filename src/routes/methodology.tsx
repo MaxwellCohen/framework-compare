@@ -370,7 +370,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 other features to a score out of {data.max.other}. Every feature
                 counts the same. The {data.agenticCount} agentic and SEO
                 features (metadata, sitemap, robots.txt, LLM-readable content,
-                no-JS forms and coding-agent tooling) have their own score out
+                no-JS forms, coding-agent tooling, social images and JSON-LD) have their own score out
                 of {data.max.agentic}. It is shown next to the others but is not
                 part of the total, the completeness percentage or the rank.
               </p>

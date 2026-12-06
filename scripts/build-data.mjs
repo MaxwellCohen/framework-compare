@@ -94,6 +94,8 @@ const FEATURES = [
   { id: "llm-readable-content", shortName: "LLM content" },
   { id: "no-js-forms", shortName: "No-JS forms" },
   { id: "coding-agent-support", shortName: "Agent tooling" },
+  { id: "social-images", shortName: "Social images" },
+  { id: "json-ld", shortName: "JSON-LD" },
 ];
 
 /** Groups in source order. Only the speed groups count toward the completeness ranking. */
@@ -698,7 +700,7 @@ function buildCapability() {
     for (const k of extraKids) warn(`${where}: sub-section "${k.title}" is not carried`);
   }
 
-  // --- Additional frameworks: one H2 per framework with a Version line and 12 bullets.
+  // --- Additional frameworks: one H2 per framework with a Version line and one bullet per table row.
   const additionalVersions = new Map();
   const extras = new Map();
   for (const name of frameworkNames) {
