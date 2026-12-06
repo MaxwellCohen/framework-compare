@@ -402,10 +402,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         {fw.app === null ? (
           <div class="max-w-[56rem]">
             <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
-            <p class="mt-1 max-w-prose text-sm text-ink-2">
-              {fw.name} has no repository, deployments, benchmark runs or FCP band data on this site. Its labels and
-              score come from the vendor documentation at the version checked above.
-            </p>
+            {fw.booksSupported && (
+              <p class="mt-1 max-w-prose text-sm text-ink-2">
+                {fw.name} has no repository, deployments, benchmark runs or FCP band data on this site. Its labels and
+                score come from the vendor documentation at the version checked above.
+              </p>
+            )}
           </div>
         ) : (
         <div class="max-w-[56rem]">
@@ -430,7 +432,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         )}
       </Section>
 
-      {fw.app === null && (
+      {fw.app === null && fw.booksSupported && (
         <Section id="benchmark" title="Latest benchmark" class="scroll-mt-4 border-t border-rule">
           <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
           <p class="mt-1 max-w-prose text-sm text-ink-2">
