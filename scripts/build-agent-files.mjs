@@ -423,7 +423,7 @@ for (const fw of frameworks) {
         `- Performance guide: [${fw.links.performanceGuide.title}](${fw.links.performanceGuide.url})`,
         `- Issue tracker: ${fw.links.issues}`,
         fw.repo ? `- Books demo port: [${fw.app}](${fw.repo})` : null,
-        fw.booksSupported ? null : `- Books demo port: Not applicable — ${fw.name} does not support the Books app`,
+        fw.booksSupported ? null : `- Books demo port: Not applicable — ${fw.name} does not support hosting providers`,
       ]
         .filter(Boolean)
         .join("\n"),
@@ -729,7 +729,7 @@ write("api/index.json", {
           package: "{ name, url }: the main package and its npmx.dev page (jsr.io when the package is not on npm)",
           performanceGuide: "{ url, title }: the vendor's performance guide",
           issues: "string. URL of the issue tracker.",
-          demo: "{ booksSupported (false = the framework does not support the Books app: comparison not applicable), app (null without a port), repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
+          demo: "{ booksSupported (false = the framework does not support hosting providers, so the Books comparison is not applicable), app (null without a port), repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
           url: "string. HTML page.",
           markdownUrl: "string. Markdown version of the page.",
         },

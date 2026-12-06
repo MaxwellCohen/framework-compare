@@ -1393,7 +1393,7 @@
    "group": "additional",
    "order": 26,
    "version": "@maxwellcohen/lastro 0.0.1 (npm latest; \"Last place, guaranteed. Ships zero speed by default.\")",
-   "versionNotes": "Lastro is a parody framework with no public site: every docs link below is a lastro.invalid placeholder (the .invalid TLD is reserved and never resolves), and the labels come from its README. The Books comparison is not applicable: Lastro does not support the Books app. It ships no performance feature of any kind, so every row is 🔧 Manual, and the score is the floor of the scale.",
+   "versionNotes": "Lastro is a parody framework with no public site: every docs link below is a lastro.invalid placeholder (the .invalid TLD is reserved and never resolves), and the labels come from its README. The Books comparison is not applicable: Lastro does not support hosting providers. It ships no performance feature of any kind, so every row is 🔧 Manual, and the score is the floor of the scale.",
    "fcpScore": 0,
    "otherScore": 0,
    "agenticScore": 0,
