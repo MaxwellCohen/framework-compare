@@ -64,7 +64,9 @@ export type FeatureId =
   | "robots-txt"
   | "llm-readable-content"
   | "no-js-forms"
-  | "coding-agent-support";
+  | "coding-agent-support"
+  | "social-images"
+  | "json-ld";
 
 /**
  * The source uses three emoji tiers but five words:

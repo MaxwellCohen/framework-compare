@@ -200,8 +200,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <>
             What each framework gives you so that crawlers and AI agents can find, read and use a site, and so that
             coding agents can build with it: per-route metadata, a sitemap, robots.txt, LLM-readable content, forms that
-            work without JavaScript, and coding-agent tooling. Same labels and points, out of {max.agentic}. This is a
-            separate score and does not count toward the performance ranking. Frameworks are sorted by this score.
+            work without JavaScript, coding-agent tooling, generated share images, and JSON-LD structured data. Same
+            labels and points, out of {max.agentic}. This is a separate score and does not count toward the performance
+            ranking. Frameworks are sorted by this score.
           </>
         }
         actions={<LabelLegend />}
