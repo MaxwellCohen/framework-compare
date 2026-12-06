@@ -1,5 +1,5 @@
 import type { HeadArgs, RouteComponentProps } from "@pracht/core";
-import { Callout, Container, ExternalLink, FrameworkName, NavLink, PageHeader, Section, Tag } from "../components/index.ts";
+import { Callout, Container, ExternalLink, FrameworkName, NavLink, notApplicable, PageHeader, Section, Tag } from "../components/index.ts";
 import type { BuildTableRow } from "../components/benchmark/BuildTable.tsx";
 import { HostTable, type HostTableGroup } from "../components/benchmark/HostTable.tsx";
 import { FieldTable, type FieldTableGroup } from "../components/benchmark/FieldTable.tsx";
@@ -44,7 +44,7 @@ export async function loader() {
   const history = benchmark.history.map((h) => ({ date: h.date, dateText: longDate(h.date), targets: h.targets, withData: h.withData }));
   const run = benchmark.latest;
   const changes: Record<string, Change[]> = (await import("../../content/optimizations.json")).default as never;
-  if (!run) return { latest: null, history, frameworkCount: frameworks.filter(hasPort).length, noPort: [] };
+  if (!run) return { latest: null, history, frameworkCount: frameworks.filter(hasPort).length, noPort: [], unsupported: [] };
 
   const fwById = new Map(frameworks.map((f) => [f.id, f]));
   const fwOrder = (id: FrameworkId) => fwById.get(id)?.order ?? 999;
@@ -159,7 +159,7 @@ export async function loader() {
 
   const withDataIds = new Set(run.targets.filter((t) => t.median).map((t) => t.frameworkId));
   const slimFw = (f: (typeof frameworks)[number]) => ({ id: f.id, name: f.name, shortName: f.shortName });
-  const noPort = frameworks.filter((f) => !hasPort(f)).sort((a, b) => a.order - b.order).map(slimFw);
+  const noPort = frameworks.filter((f) => !hasPort(f) && f.booksSupported).sort((a, b) => a.order - b.order).map(slimFw);
   const missing = frameworks
     .filter((f) => hasPort(f) && !withDataIds.has(f.id))
     .sort((a, b) => a.order - b.order)
@@ -168,6 +168,7 @@ export async function loader() {
   return {
     frameworkCount: frameworks.filter(hasPort).length,
     noPort,
+    unsupported: frameworks.filter((f) => !f.booksSupported).map(slimFw),
     history,
     latest: {
       date: run.date,
@@ -331,7 +332,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         }
       />
 
-      {(l.aborted || l.errors > 0 || l.coldSuspect > 0 || l.missing.length > 0 || data.noPort.length > 0) && (
+      {(l.aborted || l.errors > 0 || l.coldSuspect > 0 || l.missing.length > 0 || data.noPort.length > 0 || data.unsupported.length > 0) && (
         <Container class="py-6">
           <Callout kind="caveat" title={`Coverage: ${l.withData} of ${l.targetCount} targets`}>
             {l.aborted && <p class="font-semibold text-ink">This run stopped early, so its results are partial.</p>}
@@ -351,6 +352,11 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   </>
                 ))}
                 .
+              </p>
+            )}
+            {data.unsupported.length > 0 && (
+              <p>
+                {data.unsupported.map((f) => notApplicable(f.name)).join(". ")}.
               </p>
             )}
             {data.noPort.length > 0 && (

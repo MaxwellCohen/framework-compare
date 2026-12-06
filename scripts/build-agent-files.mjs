@@ -423,6 +423,7 @@ for (const fw of frameworks) {
         `- Performance guide: [${fw.links.performanceGuide.title}](${fw.links.performanceGuide.url})`,
         `- Issue tracker: ${fw.links.issues}`,
         fw.repo ? `- Books demo port: [${fw.app}](${fw.repo})` : null,
+        fw.booksSupported ? null : `- Books demo port: Not applicable — ${fw.name} does not support the Books app`,
       ]
         .filter(Boolean)
         .join("\n"),
@@ -616,7 +617,7 @@ write("api/frameworks.json", {
     package: { name: f.links.package.name, url: f.links.package.url },
     performanceGuide: { url: f.links.performanceGuide.url, title: f.links.performanceGuide.title },
     issues: f.links.issues,
-    demo: { app: f.app, repo: f.repo, deployments: f.deployments },
+    demo: { booksSupported: f.booksSupported, app: f.app, repo: f.repo, deployments: f.deployments },
     url: fwUrl(f.id),
     markdownUrl: `${fwUrl(f.id)}.md`,
   })),
@@ -728,7 +729,7 @@ write("api/index.json", {
           package: "{ name, url }: the main package and its npmx.dev page (jsr.io when the package is not on npm)",
           performanceGuide: "{ url, title }: the vendor's performance guide",
           issues: "string. URL of the issue tracker.",
-          demo: "{ app, repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
+          demo: "{ booksSupported (false = the framework does not support the Books app: comparison not applicable), app (null without a port), repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
           url: "string. HTML page.",
           markdownUrl: "string. Markdown version of the page.",
         },

@@ -55,7 +55,7 @@ const FRAMEWORKS = {
   "Angular (SSR)": { id: "angular", shortName: "Angular" },
   Marko: { id: "marko", shortName: "Marko" },
   Fresh: { id: "fresh", shortName: "Fresh" },
-  // `port: false` = no Books port: no README deployment rows, no app, no repo.
+  // `port: false` = no Books port yet; `port: "unsupported"` = the framework cannot run the Books app (shown as N/A). Both: no README deployment rows, no app, no repo.
   Analog: { id: "analog", shortName: "Analog" },
   Vike: { id: "vike", shortName: "Vike" },
   RedwoodSDK: { id: "redwoodsdk", shortName: "RedwoodSDK" },
@@ -67,6 +67,7 @@ const FRAMEWORKS = {
   Vinext: { id: "vinext", shortName: "Vinext" },
   Octane: { id: "octane", shortName: "Octane" },
   Mastro: { id: "mastro", shortName: "Mastro" },
+  Lastro: { id: "lastro", shortName: "Lastro", port: "unsupported" },
 };
 
 /** Source rows in order (the fcp table's rows, then the other table's, then the agentic table's) → slug + short name. Row N is section N. */
@@ -709,10 +710,21 @@ function buildCapability() {
     const versionTok = tokens.find((t) => t.type === "paragraph" && /^\*\*Version:?\*\*:?/.test(t.raw));
     if (!versionTok) die(`"## ${name}": no **Version:** line`);
     const versionText = plain(versionTok.raw.replace(/^\*\*Version:?\*\*:?\s*/, ""));
-    const split = versionText.match(/^(.*?)\.(?:\s+(.*))?$/s);
+    // Split at the first sentence-ending period outside parentheses and double quotes.
+    let cut = -1;
+    for (let i = 0, depth = 0, quoted = false; i < versionText.length; i++) {
+      const c = versionText[i];
+      if (c === '"') quoted = !quoted;
+      else if (!quoted && c === "(") depth++;
+      else if (!quoted && c === ")") depth = Math.max(0, depth - 1);
+      else if (c === "." && !quoted && depth === 0 && (i === versionText.length - 1 || /\s/.test(versionText[i + 1]))) {
+        cut = i;
+        break;
+      }
+    }
     additionalVersions.set(fw.id, {
-      version: (split ? split[1] : versionText).trim(),
-      versionNotes: (split?.[2] ?? "").trim(),
+      version: (cut < 0 ? versionText : versionText.slice(0, cut)).trim(),
+      versionNotes: (cut < 0 ? "" : versionText.slice(cut + 1)).trim(),
     });
 
     const lists = tokens.filter((t) => t.type === "list");
@@ -786,9 +798,9 @@ function buildCapability() {
     const r = rankById.get(fw.id);
     const d = deploys.get(fw.id);
     if (!r) problem(`${name}: missing from the ranking table`);
-    const hasPort = fw.port !== false;
+    const hasPort = fw.port !== false && fw.port !== "unsupported";
     if (hasPort && !d) problem(`${name}: no deployment rows in README.md`);
-    if (!hasPort && d) problem(`${name}: has README deployment rows; remove "port: false" from FRAMEWORKS`);
+    if (!hasPort && d) problem(`${name}: has README deployment rows; remove "port" from FRAMEWORKS`);
     return {
       id: fw.id,
       name,
@@ -805,6 +817,7 @@ function buildCapability() {
       rank: r?.rank ?? -1,
       agenticRank: -1,
       overallRank: -1,
+      booksSupported: fw.port !== "unsupported",
       app: d?.app ?? null,
       repo: d?.repo ?? null,
       deployments: d?.deployments ?? [],
@@ -994,7 +1007,7 @@ function validateCapability({ frameworks, features, cells, ranking, tableLabel, 
     const pct = Math.round((fw.total / maxTotal) * 100);
     if (fw.completeness !== pct) problem(`${fw.name}: completeness ${fw.completeness}% ≠ round(${fw.total}/${maxTotal}) = ${pct}%`);
     if (!fw.version) problem(`${fw.name}: empty version`);
-    if (FRAMEWORKS[fw.name].port !== false && !fw.app) problem(`${fw.name}: empty app`);
+    if (FRAMEWORKS[fw.name].port === undefined && !fw.app) problem(`${fw.name}: empty app`);
   }
 
   // The source document numbers its own table with competition ranks (1, 1, 3 …); check

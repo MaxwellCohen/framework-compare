@@ -6,7 +6,7 @@ import { RankBadge, ScoreBar } from "../Score.tsx";
 export type RankingFramework = Pick<
   Framework,
   "id" | "name" | "group" | "fcpScore" | "otherScore" | "total" | "completeness" | "rank"
-> & { tied: boolean; hasPort: boolean };
+> & { tied: boolean; hasPort: boolean; booksSupported: boolean };
 
 /**
  * All frameworks in rank order: rank, name (links to the framework page), the
@@ -37,7 +37,7 @@ export function RankingTable({
             <MatrixRowHeader to={{ route: "framework", id: f.id }}>
               <RankBadge rank={f.rank} tied={f.tied} size="sm" />
               <span class="font-semibold">{f.name}</span>
-              {!f.hasPort && <NoPortTag />}
+              {!f.hasPort && <NoPortTag unsupportedName={f.booksSupported ? undefined : f.name} />}
             </MatrixRowHeader>
             <MatrixCell class="text-left">
               <ScoreBar fcp={f.fcpScore} other={f.otherScore} fcpMax={max.fcp} otherMax={max.other} size="sm" showValue={false} />
@@ -98,7 +98,7 @@ export function OverallRankingTable({
             <MatrixRowHeader to={{ route: "framework", id: f.id }}>
               <RankBadge rank={f.rank} tied={f.tied} size="sm" />
               <span class="font-semibold">{f.name}</span>
-              {!f.hasPort && <NoPortTag />}
+              {!f.hasPort && <NoPortTag unsupportedName={f.booksSupported ? undefined : f.name} />}
             </MatrixRowHeader>
             <MatrixCell class="text-left">
               <ScoreBar value={f.overall} max={overallMax} size="sm" showValue={false} />

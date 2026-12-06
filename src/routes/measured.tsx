@@ -1,6 +1,6 @@
 import type { HeadArgs, RouteComponentProps } from "@pracht/core";
 import { markdownAlternate, pageLd } from "../agents.ts";
-import { Callout, Card, DotChart, FrameworkName, NavLink, PageHeader, Prose, Section, Tag } from "../components/index.ts";
+import { Callout, Card, DotChart, FrameworkName, NavLink, notApplicable, PageHeader, Prose, Section, Tag } from "../components/index.ts";
 import { LaneChart, type LaneGroup } from "../components/measured/LaneChart.tsx";
 import { ANCHOR, FCP_DOMAIN, FCP_TICKS, JumpNav, RunLegend, SubHeading } from "../components/measured/parts.tsx";
 import type { FrameworkId } from "../data/types.ts";
@@ -28,7 +28,7 @@ export async function loader() {
     hosts: benchmark.latest?.hosts ?? [],
     steps: measured.steps,
     oneSentenceHtml: measured.oneSentenceHtml,
-    frameworks: frameworks.map((f) => ({ id: f.id, name: f.name, shortName: f.shortName, hasPort: hasPort(f) })),
+    frameworks: frameworks.map((f) => ({ id: f.id, name: f.name, shortName: f.shortName, hasPort: hasPort(f), booksSupported: f.booksSupported })),
   };
 }
 
@@ -133,7 +133,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
   const slowNaive = data.pairs.filter((p) => !fastByDefault.includes(p.frameworkId));
   const typicalNaive = slowNaive.length ? median(slowNaive.map((p) => p.naive)) : null;
   const typicalOptimized = median(data.pairs.map((p) => p.optimized));
-  const noPortFw = data.frameworks.filter((f) => !f.hasPort);
+  const noPortFw = data.frameworks.filter((f) => !f.hasPort && f.booksSupported);
+  const unsupportedFw = data.frameworks.filter((f) => !f.booksSupported);
 
   return (
     <>
@@ -366,6 +367,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </li>
           </ul>
           {noPortFw.length > 0 && <p>No Books port yet, so not measured: {list(noPortFw.map((f) => f.id))}.</p>}
+          {unsupportedFw.length > 0 && <p>{unsupportedFw.map((f) => notApplicable(f.name)).join(". ")}, so not measured.</p>}
         </Callout>
         <p class="mt-8 text-sm text-ink-2">
           For LCP, TBT, CLS and per-host numbers on every port, see <NavLink to={{ route: "benchmark" }} class="link">Benchmark</NavLink>.

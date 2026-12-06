@@ -6,6 +6,7 @@ import {
   FrameworkName,
   NavLink,
   NO_PORT,
+  notApplicable,
   PageHeader,
   Pager,
   Prose,
@@ -211,6 +212,7 @@ export async function loader({ params }: LoaderArgs) {
       total: fw.total,
       completeness: fw.completeness,
       rank: fw.rank,
+      booksSupported: fw.booksSupported,
       app: fw.app,
       repo: fw.repo,
       deployments: fw.deployments,
@@ -240,7 +242,7 @@ export function head({ data }: HeadArgs<typeof loader>) {
     `What ${fw.name}'s documentation says it provides for ${max.total / 2} performance features: ` +
     `${fw.total} of ${max.total} points (${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), ` +
     `rank ${fw.rank} of ${count}, plus ${fw.agenticScore}/${max.agentic} on agentic and SEO features. How to enable each feature` +
-    (fw.app ? `, and links to the ${fw.app} port.` : `. ${NO_PORT}.`);
+    (fw.app ? `, and links to the ${fw.app} port.` : `. ${fw.booksSupported ? NO_PORT : notApplicable(fw.name)}.`);
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -399,7 +401,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       >
         {fw.app === null ? (
           <div class="max-w-[56rem]">
-            <p class="font-semibold text-ink">{NO_PORT}</p>
+            <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
             <p class="mt-1 max-w-prose text-sm text-ink-2">
               {fw.name} has no repository, deployments, benchmark runs or FCP band data on this site. Its labels and
               score come from the vendor documentation at the version checked above.
@@ -430,7 +432,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
 
       {fw.app === null && (
         <Section id="benchmark" title="Latest benchmark" class="scroll-mt-4 border-t border-rule">
-          <p class="font-semibold text-ink">{NO_PORT}</p>
+          <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
           <p class="mt-1 max-w-prose text-sm text-ink-2">
             The{" "}
             <NavLink to={{ route: "benchmark" }} class="link">

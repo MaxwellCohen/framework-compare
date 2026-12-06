@@ -258,7 +258,22 @@ export function Tag({
 /** Shown wherever a framework's port, deploy, benchmark or FCP data would go and it has no Books port. */
 export const NO_PORT = "No Books port yet";
 
-export function NoPortTag({ class: cls = "" }: { class?: string }) {
+export const NOT_APPLICABLE = "Not applicable";
+
+/** Long form for a framework that cannot run the Books app: "Not applicable — Lastro does not support the Books app". */
+export function notApplicable(name: string): string {
+  return `${NOT_APPLICABLE} — ${name} does not support the Books app`;
+}
+
+/** `name` set = the framework does not support the Books app: the tag reads "N/A" with the long form as its tooltip. */
+export function NoPortTag({ class: cls = "", unsupportedName }: { class?: string; unsupportedName?: string }) {
+  if (unsupportedName) {
+    return (
+      <span title={notApplicable(unsupportedName)}>
+        <Tag class={cls}>N/A</Tag>
+      </span>
+    );
+  }
   return <Tag class={cls}>{NO_PORT}</Tag>;
 }
 
