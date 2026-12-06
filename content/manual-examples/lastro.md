@@ -147,7 +147,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## render-modes
 
-Set the mode for the whole app with `render`, or skip server rendering for one route with `ssr = false` in its `.server.ts` file.
+Lastro has one render mode per app, set with `render`. A route that exports `ssr` fails the build, so to mix modes you build the app twice, once as a static export and once as a Node server, and route between the two at your host.
 
 ```js
 // lastro.config.js
@@ -159,9 +159,18 @@ module.exports = {
 }
 ```
 
+```sh
+lastro build --csr --base /app/   # static export: empty shells, the browser renders
+lastro build && lastro start      # Node server: rendered per request
+```
+
 ```ts
 // pages/dashboard.server.ts
 export const ssr = false
+```
+
+```text
+OptimizationBannedError: Per-route "ssr" detected in dashboard.server.ts. Render modes are an app-wide decision: set `render` in lastro.config.js.
 ```
 
 Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#render-modes)
@@ -281,20 +290,44 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## css-splitting
 
-Import the stylesheet from the route or from a component it uses. The build writes it to that route's own file, and the page links it after `base.css`.
+Lastro puts every imported stylesheet into one global file that every page links. To keep a route's CSS out of it, do not import the file: put it in `public/` and link it from that page. The link renders in the body, and the global stylesheet still loads as well.
+
+```css
+/* public/gallery.css */
+h1 { letter-spacing: 0.1em; }
+```
 
 ```tsx
 // pages/gallery.tsx
-import './gallery.css'
-
 export default function _GalleryComponent() {
-  return <h1>Gallery</h1>
+  return (
+    <main>
+      <link rel="stylesheet" href="/gallery.css" />
+      <h1>Gallery</h1>
+    </main>
+  )
 }
 ```
 
-```html
-<link rel="stylesheet" href="/_lastro/shared/base.css?v=…">
-<link rel="stylesheet" href="/_lastro/r/gallery/styles-0.css?v=…">
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#css-splitting)
+
+## per-route-metadata
+
+`useHeadache` sets the title and description in the browser after hydration, and the server HTML of every page has the title `Lastro`. A `<meta>` element in the page renders in the server HTML, in the body.
+
+```tsx
+// pages/about.tsx
+import { useHeadache } from '@maxwellcohen/lastro/head'
+
+export default function ___AboutComponent() {
+  useHeadache({ title: 'About', description: 'About this app' })
+  return (
+    <main>
+      <meta name="description" content="About this app" />
+      <h1>About</h1>
+    </main>
+  )
+}
 ```
 
-Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#css-splitting)
+Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/head/)
