@@ -5,6 +5,7 @@ import {
   LABEL_ORDER,
   LABELS,
   NavLink,
+  notApplicable,
   PageHeader,
   Tag,
 } from "../components/index.ts";
@@ -79,7 +80,8 @@ export async function loader() {
       };
     }),
     frameworks: frameworks.map(slim),
-    noPort: frameworks.filter((f) => !hasPort(f)).map((f) => f.name),
+    noPort: frameworks.filter((f) => !hasPort(f) && f.booksSupported).map((f) => f.name),
+    unsupported: frameworks.filter((f) => !f.booksSupported).map((f) => f.name),
     featureCount: capability.features.length,
     tests: {
       ports: featureTests.frameworks.length,
@@ -229,10 +231,17 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               has our latest PageSpeed Insights run. No label, score or rank on
               this page uses them.
             </p>
+            {data.unsupported.length > 0 && (
+              <p class="mt-3 max-w-prose text-ink-2">
+                {data.unsupported.map((n) => notApplicable(n)).join(". ")}. It is labeled
+                and ranked from vendor docs like the rest, and has no
+                deployments, benchmark runs or FCP data.
+              </p>
+            )}
             {data.noPort.length > 0 && (
               <p class="mt-3 max-w-prose text-ink-2">
-                {total - data.noPort.length} of the {total} frameworks have a
-                port of the Books demo app. No Books port yet:{" "}
+                {total - data.noPort.length - data.unsupported.length} of the {total - data.unsupported.length} frameworks that can run the Books demo app have a
+                port of it. No Books port yet:{" "}
                 {data.noPort.join(", ")}. These are labeled and ranked from
                 vendor docs like the rest, and have no deployments, benchmark
                 runs or FCP data.

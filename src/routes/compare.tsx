@@ -36,6 +36,7 @@ export async function loader() {
     overallRank: f.overallRank,
     tied: ranked.some((o) => o.id !== f.id && o.rank === f.rank),
     hasPort: hasPort(f),
+    booksSupported: f.booksSupported,
     labels: features.map((feature) => encodeLabel(getCell(f.id, feature.id).label)).join(""),
   }));
 

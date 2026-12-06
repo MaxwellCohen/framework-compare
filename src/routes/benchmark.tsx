@@ -159,7 +159,7 @@ export async function loader() {
 
   const withDataIds = new Set(run.targets.filter((t) => t.median).map((t) => t.frameworkId));
   const slimFw = (f: (typeof frameworks)[number]) => ({ id: f.id, name: f.name, shortName: f.shortName });
-  const noPort = frameworks.filter((f) => !hasPort(f)).sort((a, b) => a.order - b.order).map(slimFw);
+  const noPort = frameworks.filter((f) => !hasPort(f) && f.booksSupported).sort((a, b) => a.order - b.order).map(slimFw);
   const missing = frameworks
     .filter((f) => hasPort(f) && !withDataIds.has(f.id))
     .sort((a, b) => a.order - b.order)

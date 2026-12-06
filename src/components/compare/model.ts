@@ -22,7 +22,7 @@ export function encodeLabel(label: Label): string {
 export type CompareFramework = Pick<
   Framework,
   "id" | "name" | "shortName" | "group" | "fcpScore" | "otherScore" | "agenticScore" | "total" | "completeness" | "rank" | "agenticRank" | "overallRank"
-> & { tied: boolean; labels: string; hasPort: boolean };
+> & { tied: boolean; labels: string; hasPort: boolean; booksSupported: boolean };
 
 /** Latest benchmark medians for the book list page, per framework, build and host. */
 export interface CompareBench {

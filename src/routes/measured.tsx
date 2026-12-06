@@ -28,7 +28,7 @@ export async function loader() {
     hosts: benchmark.latest?.hosts ?? [],
     steps: measured.steps,
     oneSentenceHtml: measured.oneSentenceHtml,
-    frameworks: frameworks.map((f) => ({ id: f.id, name: f.name, shortName: f.shortName, hasPort: hasPort(f) })),
+    frameworks: frameworks.map((f) => ({ id: f.id, name: f.name, shortName: f.shortName, hasPort: hasPort(f), booksSupported: f.booksSupported })),
   };
 }
 
@@ -133,7 +133,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
   const slowNaive = data.pairs.filter((p) => !fastByDefault.includes(p.frameworkId));
   const typicalNaive = slowNaive.length ? median(slowNaive.map((p) => p.naive)) : null;
   const typicalOptimized = median(data.pairs.map((p) => p.optimized));
-  const noPortFw = data.frameworks.filter((f) => !f.hasPort);
+  const noPortFw = data.frameworks.filter((f) => !f.hasPort && f.booksSupported);
 
   return (
     <>

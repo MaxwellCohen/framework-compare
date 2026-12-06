@@ -154,5 +154,11 @@
     "package": { "name": "@mastrojs/mastro" },
     "performanceGuide": { "url": "https://mastrojs.github.io/guide/caching-service-workers-streaming/", "title": "Caching, Service Workers and streaming", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/mastrojs/mastro/issues"
+  },
+  "lastro": {
+    "homepage": "https://lastro.invalid",
+    "package": { "name": "@maxwellcohen/lastro" },
+    "performanceGuide": { "url": "https://lastro.invalid/docs/performance", "title": "Performance (eventually)", "note": "Parody framework with no public site; the .invalid TLD never resolves" },
+    "issues": "https://lastro.invalid/issues"
   }
 }

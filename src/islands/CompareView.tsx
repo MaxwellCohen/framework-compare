@@ -196,7 +196,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
                       Port and results
                     </a>
                   ) : (
-                    <NoPortTag />
+                    <NoPortTag unsupportedName={fw.booksSupported ? undefined : fw.name} />
                   )}
                 </dd>
               </dl>

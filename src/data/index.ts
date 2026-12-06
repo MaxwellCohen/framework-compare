@@ -103,6 +103,11 @@ export function hasPort(f: Pick<Framework, "app">): boolean {
   return f.app !== null;
 }
 
+/** True for a framework with no port that could still get one: not ported yet, as opposed to unsupported (Books comparison not applicable). */
+export function awaitsPort(f: Pick<Framework, "app" | "booksSupported">): boolean {
+  return f.app === null && f.booksSupported;
+}
+
 /** Frameworks sorted by rank, ties in source column order. */
 export function frameworksByRank(): Framework[] {
   return [...frameworks].sort((a, b) => a.rank - b.rank || a.order - b.order);

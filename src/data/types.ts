@@ -36,7 +36,8 @@ export type FrameworkId =
   | "void-solid"
   | "vinext"
   | "octane"
-  | "mastro";
+  | "mastro"
+  | "lastro";
 
 /**
  * Stable slugs, in source order. The source's "<picture>" row (section 8) is
@@ -121,6 +122,8 @@ export interface Framework {
   agenticRank: number;
   /** Rank by total + agenticScore, same rule. */
   overallRank: number;
+  /** False when the framework cannot run the Books app at all (shown as "Not applicable"), as opposed to having no port yet. */
+  booksSupported: boolean;
   /** App name in the parent repo, e.g. "pracht-books". Null when the framework has no Books port. */
   app: string | null;
   /** GitHub URL of the port, from the README table. Null without a port. */

@@ -4,6 +4,7 @@ import {
   LABELS,
   LabelLegend,
   NavLink,
+  notApplicable,
   PageHeader,
   Section,
 } from "../components/index.ts";
@@ -15,13 +16,15 @@ import { OverallRankingTable, RankingTable } from "../components/home/RankingTab
  * one-line summaries per feature, and label + points per cell. No `*Html` bodies.
  */
 export async function loader() {
-  const { cells, features, frameworksByRank, hasPort, MAX_SCORE } = await import("../data/index.ts");
+  const { cells, features, frameworksByRank, hasPort, awaitsPort, MAX_SCORE } = await import("../data/index.ts");
   const ranked = frameworksByRank();
   const ported = ranked.filter(hasPort).length;
+  const awaiting = ranked.filter(awaitsPort).length;
 
   return {
     max: MAX_SCORE,
     ported,
+    awaiting,
     // Columns of the matrix and rows of the ranking, both in rank order
     // (ties keep the source document's column order).
     frameworks: ranked.map((f) => ({
@@ -39,6 +42,7 @@ export async function loader() {
       rank: f.rank,
       tied: ranked.some((o) => o.id !== f.id && o.rank === f.rank),
       hasPort: hasPort(f),
+      booksSupported: f.booksSupported,
     })),
     features: features.map((f) => ({
       id: f.id,
@@ -176,8 +180,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         intro={
           <>
             Each row adds up one framework's points from the speed features in the matrix. Frameworks with the same total share a rank, and the next total takes the next rank.
-            {data.ported < frameworks.length &&
-              ` ${frameworks.length - data.ported} are scored from their docs and have no Books port yet, so they have no benchmark or FCP data.`}
+            {data.awaiting > 0 &&
+              ` ${data.awaiting} ${data.awaiting === 1 ? "is" : "are"} scored from their docs and have no Books port yet, so they have no benchmark or FCP data.`}
+            {frameworks
+              .filter((f) => !f.booksSupported)
+              .map((f) => ` ${notApplicable(f.name)}, so it has no benchmark or FCP data.`)
+              .join("")}
           </>
         }
       >

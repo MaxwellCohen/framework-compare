@@ -16,6 +16,7 @@
    "rank": 2,
    "agenticRank": 1,
    "overallRank": 1,
+   "booksSupported": true,
    "app": "next-books",
    "repo": "https://github.com/MaxwellCohen/next-books",
    "deployments": [
@@ -70,6 +71,7 @@
    "rank": 3,
    "agenticRank": 2,
    "overallRank": 2,
+   "booksSupported": true,
    "app": "nuxt-books",
    "repo": "https://github.com/MaxwellCohen/nuxt-books",
    "deployments": [
@@ -124,6 +126,7 @@
    "rank": 4,
    "agenticRank": 2,
    "overallRank": 3,
+   "booksSupported": true,
    "app": "svelte-books",
    "repo": "https://github.com/MaxwellCohen/svelte-books",
    "deployments": [
@@ -178,6 +181,7 @@
    "rank": 8,
    "agenticRank": 5,
    "overallRank": 8,
+   "booksSupported": true,
    "app": "solid-books",
    "repo": "https://github.com/MaxwellCohen/solid-books",
    "deployments": [
@@ -232,6 +236,7 @@
    "rank": 6,
    "agenticRank": 3,
    "overallRank": 4,
+   "booksSupported": true,
    "app": "tanstack-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-books",
    "deployments": [
@@ -286,6 +291,7 @@
    "rank": 6,
    "agenticRank": 3,
    "overallRank": 4,
+   "booksSupported": true,
    "app": "tanstack-solid-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-solid-books",
    "deployments": [
@@ -340,6 +346,7 @@
    "rank": 1,
    "agenticRank": 2,
    "overallRank": 1,
+   "booksSupported": true,
    "app": "pracht-books",
    "repo": "https://github.com/MaxwellCohen/pracht-books",
    "deployments": [
@@ -394,6 +401,7 @@
    "rank": 6,
    "agenticRank": 4,
    "overallRank": 5,
+   "booksSupported": true,
    "app": "waku-books",
    "repo": "https://github.com/MaxwellCohen/waku-books",
    "deployments": [
@@ -448,6 +456,7 @@
    "rank": 12,
    "agenticRank": 7,
    "overallRank": 13,
+   "booksSupported": true,
    "app": "ember-books",
    "repo": "https://github.com/MaxwellCohen/ember-books",
    "deployments": [
@@ -502,6 +511,7 @@
    "rank": 3,
    "agenticRank": 2,
    "overallRank": 2,
+   "booksSupported": true,
    "app": "astro-books",
    "repo": "https://github.com/MaxwellCohen/astro-books",
    "deployments": [
@@ -556,6 +566,7 @@
    "rank": 8,
    "agenticRank": 3,
    "overallRank": 6,
+   "booksSupported": true,
    "app": "react-router-books",
    "repo": "https://github.com/MaxwellCohen/react-router-books",
    "deployments": [
@@ -610,6 +621,7 @@
    "rank": 4,
    "agenticRank": 2,
    "overallRank": 3,
+   "booksSupported": true,
    "app": "qwik-books",
    "repo": "https://github.com/MaxwellCohen/qwik-books",
    "deployments": [
@@ -664,6 +676,7 @@
    "rank": 5,
    "agenticRank": 6,
    "overallRank": 6,
+   "booksSupported": true,
    "app": "angular-books",
    "repo": "https://github.com/MaxwellCohen/angular-books",
    "deployments": [
@@ -718,6 +731,7 @@
    "rank": 9,
    "agenticRank": 7,
    "overallRank": 11,
+   "booksSupported": true,
    "app": "marko-books",
    "repo": "https://github.com/MaxwellCohen/marko-books",
    "deployments": [
@@ -772,6 +786,7 @@
    "rank": 11,
    "agenticRank": 3,
    "overallRank": 11,
+   "booksSupported": true,
    "app": "fresh-books",
    "repo": "https://github.com/MaxwellCohen/fresh-books",
    "deployments": [
@@ -826,6 +841,7 @@
    "rank": 6,
    "agenticRank": 3,
    "overallRank": 4,
+   "booksSupported": true,
    "app": "analog-books",
    "repo": "https://github.com/MaxwellCohen/analog-books",
    "deployments": [
@@ -880,6 +896,7 @@
    "rank": 7,
    "agenticRank": 5,
    "overallRank": 7,
+   "booksSupported": true,
    "app": "vike-books",
    "repo": "https://github.com/MaxwellCohen/vike-books",
    "deployments": [
@@ -934,6 +951,7 @@
    "rank": 9,
    "agenticRank": 8,
    "overallRank": 12,
+   "booksSupported": true,
    "app": "redwoodsdk-books",
    "repo": "https://github.com/MaxwellCohen/redwoodsdk-books",
    "deployments": [
@@ -988,6 +1006,7 @@
    "rank": 10,
    "agenticRank": 5,
    "overallRank": 10,
+   "booksSupported": true,
    "app": "remix3-books",
    "repo": "https://github.com/MaxwellCohen/remix3-books",
    "deployments": [
@@ -1042,6 +1061,7 @@
    "rank": 8,
    "agenticRank": 7,
    "overallRank": 9,
+   "booksSupported": true,
    "app": "void-react-books",
    "repo": "https://github.com/MaxwellCohen/void-react-books",
    "deployments": [
@@ -1085,6 +1105,7 @@
    "rank": 8,
    "agenticRank": 7,
    "overallRank": 9,
+   "booksSupported": true,
    "app": "void-vue-books",
    "repo": "https://github.com/MaxwellCohen/void-vue-books",
    "deployments": [
@@ -1128,6 +1149,7 @@
    "rank": 6,
    "agenticRank": 7,
    "overallRank": 8,
+   "booksSupported": true,
    "app": "void-svelte-books",
    "repo": "https://github.com/MaxwellCohen/void-svelte-books",
    "deployments": [
@@ -1171,6 +1193,7 @@
    "rank": 8,
    "agenticRank": 7,
    "overallRank": 9,
+   "booksSupported": true,
    "app": "void-solid-books",
    "repo": "https://github.com/MaxwellCohen/void-solid-books",
    "deployments": [
@@ -1214,6 +1237,7 @@
    "rank": 4,
    "agenticRank": 2,
    "overallRank": 3,
+   "booksSupported": true,
    "app": "vinext-books",
    "repo": "https://github.com/MaxwellCohen/vinext-books",
    "deployments": [
@@ -1268,6 +1292,7 @@
    "rank": 8,
    "agenticRank": 5,
    "overallRank": 8,
+   "booksSupported": true,
    "app": "octane-books",
    "repo": "https://github.com/MaxwellCohen/octane-books",
    "deployments": [
@@ -1322,6 +1347,7 @@
    "rank": 9,
    "agenticRank": 6,
    "overallRank": 10,
+   "booksSupported": true,
    "app": "mastro-books",
    "repo": "https://github.com/MaxwellCohen/mastro-books",
    "deployments": [
@@ -1358,6 +1384,42 @@
      "note": "No dedicated performance page; closest official page"
     },
     "issues": "https://github.com/mastrojs/mastro/issues"
+   }
+  },
+  {
+   "id": "lastro",
+   "name": "Lastro",
+   "shortName": "Lastro",
+   "group": "additional",
+   "order": 26,
+   "version": "@maxwellcohen/lastro 0.0.1 (npm latest; \"Last place, guaranteed. Ships zero speed by default.\")",
+   "versionNotes": "Lastro is a parody framework with no public site: every docs link below is a lastro.invalid placeholder (the .invalid TLD is reserved and never resolves), and the labels come from its README. The Books comparison is not applicable: Lastro does not support the Books app. It ships no performance feature of any kind, so every row is 🔧 Manual, and the score is the floor of the scale.",
+   "fcpScore": 0,
+   "otherScore": 0,
+   "agenticScore": 0,
+   "total": 0,
+   "completeness": 0,
+   "rank": 13,
+   "agenticRank": 9,
+   "overallRank": 14,
+   "booksSupported": false,
+   "app": null,
+   "repo": null,
+   "deployments": [],
+   "extrasHtml": "<ul>\n<li>The dev server prints &quot;Take your time.&quot; on every request. (<a href=\"https://lastro.invalid/docs/dev-server\" target=\"_blank\" rel=\"noopener\">docs</a>)</li>\n</ul>",
+   "links": {
+    "homepage": "https://lastro.invalid",
+    "package": {
+     "name": "@maxwellcohen/lastro",
+     "url": "https://npmx.dev/package/@maxwellcohen/lastro",
+     "note": null
+    },
+    "performanceGuide": {
+     "url": "https://lastro.invalid/docs/performance",
+     "title": "Performance (eventually)",
+     "note": "Parody framework with no public site; the .invalid TLD never resolves"
+    },
+    "issues": "https://lastro.invalid/issues"
    }
   }
  ],
@@ -7704,6 +7766,241 @@
    "exampleHtml": null,
    "artDirection": null,
    "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "css-inlining",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Lastro links every stylesheet separately, in the order it feels like, so the browser gets to wait for each in turn. Inline by hand, if you can find the build output. (<a href=\"https://lastro.invalid/docs/css-inlining\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro links each stylesheet separately and in no hurry. To inline critical CSS, read the file once and write it into the layout yourself.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { readFileSync } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> \"node:fs\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> css</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> readFileSync</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"dist/app.css\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"utf8\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> const</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Layout</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">body</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> string</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">  `&#x3C;!doctype html>&#x3C;html>&#x3C;head>&#x3C;style>${</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">css</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">}&#x3C;/style>&#x3C;/head>&#x3C;body>${</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">body</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">}&#x3C;/body>&#x3C;/html>`</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/css-inlining\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "font-optimization",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Fonts load late, on purpose, so the page gets a second paint it can call its own. Self-host and preload them yourself. (<a href=\"https://lastro.invalid/docs/fonts\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro loads fonts late on purpose. Self-host the file and preload it by hand.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"html\"><code><span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">link</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> rel</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"preload\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> href</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/fonts/geist.woff2\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> as</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"font\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> type</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"font/woff2\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> crossorigin</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">style</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  @font-face</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">    font-family</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: Geist;</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">    src</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">url</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/fonts/geist.woff2\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">format</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"woff2\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">    font-display</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">swap</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  }</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">style</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/fonts\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "image-pipeline",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Lastro serves the original file at full size, because every pixel matters. Resize and convert images before they reach the repo. (<a href=\"https://lastro.invalid/docs/images\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro serves the original file because every pixel matters. Resize before commit, or run <code>sharp</code> in a build step.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> sharp </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> \"sharp\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">await</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> sharp</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"covers/original.jpg\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  .</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">resize</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ width: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">400</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> })</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  .</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">webp</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ quality: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">75</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> })</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  .</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">toFile</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"public/covers/400.webp\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/images\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": {
+    "label": "manual",
+    "bodyHtml": "<p>No image component, so no <code>&lt;picture&gt;</code> either. Write the markup yourself and serve the originals. (<a href=\"https://lastro.invalid/docs/picture\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+    "exampleHtml": "<p>Lastro has no image component. Write the <code>&lt;picture&gt;</code> yourself, and serve the original as the last fallback.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"html\"><code><span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">picture</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">source</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> media</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"(min-width: 800px)\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> srcset</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/covers/wide.avif\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> type</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"image/avif\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">source</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> srcset</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/covers/narrow.webp\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> type</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"image/webp\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  &#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">img</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> src</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/covers/original.jpg\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> alt</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"Book cover\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> width</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"400\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> height</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"600\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">picture</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/picture\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>"
+   },
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "caching",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Nothing is cached, in case the answer has changed since a moment ago. Set <code>Cache-Control</code> by hand. (<a href=\"https://lastro.invalid/docs/caching\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro caches nothing, in case the answer changed. Set the header on each response.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> const</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> headers</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> () </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> ({</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">  \"Cache-Control\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"public, s-maxage=60, stale-while-revalidate=600\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">});</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/caching\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "route-prefetching",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Lastro never fetches a route before the user asks for it, which it considers presumptuous. Add <code>&lt;link rel=&quot;prefetch&quot;&gt;</code> by hand. (<a href=\"https://lastro.invalid/docs/prefetching\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro never fetches a route before it is asked for. Add the hint on the links that matter.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"html\"><code><span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">a</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> href</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/10145787\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>Book&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">a</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">link</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> rel</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"prefetch\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> href</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/10145787\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/prefetching\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "streaming-ssr",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>The response is held until the last byte is ready, then sent whole. Streaming is described as &quot;rushing&quot;. (<a href=\"https://lastro.invalid/docs/streaming\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro sends the response once the last byte is ready. Write the stream yourself with a <code>Response</code> and a <code>ReadableStream</code>.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> GET</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">() {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> enc</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> TextEncoder</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">();</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> body</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> ReadableStream</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">    async</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> start</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">controller</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      controller.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">enqueue</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(enc.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">encode</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"&#x3C;!doctype html>&#x3C;h1>Books&#x3C;/h1>\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">));</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      controller.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">enqueue</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(enc.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">encode</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">await</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> renderList</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">()));</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">      controller.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">close</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">();</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">    },</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  });</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Response</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(body, { headers: { </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"Content-Type\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"text/html\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } });</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/streaming\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "early-hints",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No <code>Link</code> headers and no 103 response. The server prefers to give a hint once it has finished thinking. (<a href=\"https://lastro.invalid/docs/early-hints\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro sends no <code>Link</code> header. Set one on the response for the CSS and font the page needs.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> const</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> headers</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> () </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> ({</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  Link: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"&#x3C;/assets/app.css>; rel=preload; as=style, &#x3C;/fonts/geist.woff2>; rel=preload; as=font; crossorigin\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">,</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">});</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/early-hints\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "islands",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>The whole page hydrates, eventually, from the top, in a single task. Split and lazy-load components by hand. (<a href=\"https://lastro.invalid/docs/islands\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro hydrates the whole page in one task. Load the heavy widgets only when they scroll into view.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> el</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> document.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">querySelector</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"#reviews\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">!</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> IntersectionObserver</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">async</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> ([</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">entry</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">], </span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">obs</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  if</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">!</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">entry.isIntersecting) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">return</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  obs.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">disconnect</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">();</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  (</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">await</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"./reviews.js\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">mount</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(el);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">observe</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(el);</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/islands\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "render-modes",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Every route renders in the one mode, which is slow. There is no per-route setting. (<a href=\"https://lastro.invalid/docs/render-modes\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro has one render mode, and it is slow. Pick the mode per route in your own server code.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> STATIC</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Set</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">([</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/about\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/contact\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">]);</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> async</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> function</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> handle</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">req</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Request</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  const</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">pathname</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> new</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> URL</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(req.url);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">  return</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> STATIC</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">has</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(pathname) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">?</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> serveFile</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(pathname) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> renderOnDemand</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(req);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">}</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/render-modes\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "reactivity",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>An update re-renders the whole page, with a short pause first to let the user reconsider. (<a href=\"https://lastro.invalid/docs/reactivity\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro re-renders the whole page on every change, after a short pause. For a targeted update, use a signal library of your choice.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { signal, effect } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> \"@preact/signals-core\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">const</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> count</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> signal</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">0</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">effect</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(() </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  document.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">querySelector</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"#count\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">)</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">!</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">.textContent </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> String</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(count.value);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">});</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">count.value</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">++</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/reactivity\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "bundle-analysis",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Lastro reports no bundle sizes, as a kindness. Run a visualizer of your own. (<a href=\"https://lastro.invalid/docs/bundle-analysis\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro reports no bundle sizes, as a kindness. Add a visualizer to the Vite config.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { visualizer } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> \"rollup-plugin-visualizer\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> {</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  plugins: [</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">visualizer</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">({ filename: </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"stats.html\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, gzipSize: </span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">true</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> })],</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">};</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/bundle-analysis\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "third-party-scripts",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Scripts block the parser, in the order written, with no <code>async</code>, <code>defer</code> or worker option. (<a href=\"https://lastro.invalid/docs/scripts\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro loads scripts in order, blocking the parser. Add <code>async</code> or <code>defer</code> yourself, and keep analytics off the critical path.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"html\"><code><span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">script</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> src</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"https://example.com/analytics.js\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> async</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">script</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">script</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> src</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/app.js\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> defer</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">>&#x3C;/</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">script</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/scripts\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "multi-host-deployment",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Lastro deploys to one host, which the maintainers will not name. Write your own adapter for any other. (<a href=\"https://lastro.invalid/docs/deployment\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro deploys to one unnamed host. For any other, export a fetch handler and write a small entry per host.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// worker.ts (Cloudflare)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { handle } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> \"./app\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> default</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { </span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">fetch</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">: (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">req</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Request</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> handle</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(req) };</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// api/index.ts (Vercel)</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">import</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> { handle } </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">from</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> \"../app\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">;</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">export</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> const</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> GET</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\"> =</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">req</span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">:</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> Request</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> handle</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(req);</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/deployment\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "service-worker",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Offline support is the browser&#39;s own offline page, shown quickly. Write a service worker by hand. (<a href=\"https://lastro.invalid/docs/offline\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro offers the browser&#39;s own offline page. Register a small service worker for the shell.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"ts\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// sw.js</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">self.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">addEventListener</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"install\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">e</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  e.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">waitUntil</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(caches.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">open</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"v1\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">then</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">((</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">c</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> c.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">addAll</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">([</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, </span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/app.css\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">]))),</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">self.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">addEventListener</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"fetch\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">, (</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">e</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">  e.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">respondWith</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(caches.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">match</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(e.request).</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">then</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">((</span><span style=\"--shiki-light:#E36209;--shiki-dark:#FFAB70\">r</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">) </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">=></span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\"> r </span><span style=\"--shiki-light:#D73A49;--shiki-dark:#F97583\">??</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> fetch</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(e.request))),</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">// app.js</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">navigator.serviceWorker.</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">register</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">(</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/sw.js\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">);</span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/offline\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "css-splitting",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>One stylesheet for the whole site, delivered with the first page, so no route is left out. (<a href=\"https://lastro.invalid/docs/css-splitting\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Lastro ships one stylesheet for the whole site. Split it per route and link only what the page uses.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"html\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\">&#x3C;!-- /books/[id] --></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">link</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> rel</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"stylesheet\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> href</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/css/base.css\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span>\n<span class=\"line\"><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">&#x3C;</span><span style=\"--shiki-light:#22863A;--shiki-dark:#85E89D\">link</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> rel</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"stylesheet\"</span><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\"> href</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">=</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\">\"/css/book-detail.css\"</span><span style=\"--shiki-light:#24292E;--shiki-dark:#E1E4E8\">></span></span></code></pre>\n<p>Source: <a href=\"https://lastro.invalid/docs/css-splitting\" target=\"_blank\" rel=\"noopener\">Lastro docs</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "per-route-metadata",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Every page has the same <code>&lt;title&gt;</code>, &quot;Lastro&quot;. Render your own <code>&lt;head&gt;</code> per route. (<a href=\"https://lastro.invalid/docs/metadata\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "sitemap",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No sitemap, so crawlers find pages at the same pace as visitors. Write <code>sitemap.xml</code> by hand. (<a href=\"https://lastro.invalid/docs/sitemap\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "robots-txt",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No <code>robots.txt</code> is generated or shipped. Add <code>public/robots.txt</code> by hand. (<a href=\"https://lastro.invalid/docs/robots\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "llm-readable-content",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No <code>llms.txt</code> or markdown output; the framework assumes readers are patient. (<a href=\"https://lastro.invalid/docs/llms\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "no-js-forms",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Forms work only once the JavaScript has loaded, however long that takes. Post to your own endpoint to avoid it. (<a href=\"https://lastro.invalid/docs/forms\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "lastro",
+   "featureId": "coding-agent-support",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No <code>AGENTS.md</code>, skill or plugin. The scaffold does ship a <code>TODO.md</code> that says &quot;later&quot;. (<a href=\"https://lastro.invalid/docs/agents\" target=\"_blank\" rel=\"noopener\">docs</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
   }
  ],
  "ranking": [
@@ -7914,6 +8211,14 @@
    "otherScore": 3,
    "total": 5,
    "completeness": 17
+  },
+  {
+   "rank": 13,
+   "frameworkId": "lastro",
+   "fcpScore": 0,
+   "otherScore": 0,
+   "total": 0,
+   "completeness": 0
   }
  ]
 }
