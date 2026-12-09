@@ -25,7 +25,7 @@ export async function loader() {
     frameworks,
     getFramework,
     hasPort,
-    measured,
+    fcpPairs,
     MAX_SCORE,
   } = await import("../data/index.ts");
   const top = capability.ranking[0];
@@ -102,10 +102,7 @@ export async function loader() {
     otherCount: capability.features.filter((f) => f.group === "other").length,
     agenticCount: capability.features.filter((f) => f.group === "agentic").length,
     max: MAX_SCORE,
-    measuredCount: new Set([
-      ...measured.runs.flatMap((r) => r.samples.map((s) => s.frameworkId)),
-      ...measured.averages.map((a) => a.frameworkId),
-    ]).size,
+    measuredCount: fcpPairs().filter((p) => p.naive != null && p.optimized != null).length,
   };
 }
 
@@ -223,9 +220,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               <NavLink to={{ route: "measured" }} class="link">
                 FCP bands
               </NavLink>{" "}
-              uses mobile Lighthouse runs of the Books demo app in{" "}
-              {data.measuredCount} frameworks to explain why First Contentful
-              Paint (FCP) clusters into bands.{" "}
+              uses our latest PageSpeed Insights run of the{" "}
+              {data.measuredCount} Books ports that have two builds to explain
+              why First Contentful Paint (FCP) clusters into bands.{" "}
               <NavLink to={{ route: "benchmark" }} class="link">
                 Benchmark
               </NavLink>{" "}
@@ -311,7 +308,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 The spec runs against a production build served locally, in
                 Chrome. For bundle analysis and multi-host deployment the spec
                 checks the build output, since there is no page to load. Pass
-                means the spec saw the behaviour below. Fail means it did not,
+                means the spec saw the behavior below. Fail means it did not,
                 and the card shows what it saw instead.
               </p>
             </div>
@@ -348,7 +345,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                     }}
                     class="link"
                   >
-                    {f.framework} {f.feature.toLowerCase()}
+                    {f.feature.charAt(0).toLowerCase() + f.feature.slice(1)} in{" "}
+                    {f.framework}
                   </NavLink>
                 </>
               ))}

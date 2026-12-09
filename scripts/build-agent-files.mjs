@@ -29,6 +29,7 @@ const benchmark = read("src/data/generated/benchmark.json");
 const story = read("content/fcp-story.json");
 const changes = read("content/optimizations.json");
 const benchNotes = read("content/benchmark-notes.json");
+const featureTests = read("src/data/generated/feature-tests.json");
 
 const ORIGIN = (process.env.SITE_URL || site.url).replace(/\/+$/, "");
 const abs = (path) => ORIGIN + path;
@@ -481,12 +482,36 @@ for (const f of features) {
   );
 }
 
+/** Same summary as the "How we test labels" section of the methodology page. */
+function featureTestsMd() {
+  const ports = featureTests.frameworks.length;
+  const results = featureTests.results.filter((r) => r.status !== "n/a");
+  const passed = results.filter((r) => r.status === "pass").length;
+  const failed = results.filter((r) => r.status === "fail");
+  const dates = [...new Set(featureTests.frameworks.map((r) => r.testedAt.slice(0, 10)))].sort();
+  const featName = (id) => features.find((f) => f.id === id).name;
+  const failLinks = failed.map(
+    (r) => {
+      const name = featName(r.featureId);
+      return `[${name.charAt(0).toLowerCase() + name.slice(1)} in ${fwById.get(r.frameworkId).shortName}](${featUrl(r.featureId)}.md)`;
+    },
+  );
+  const list = failLinks.length > 1 ? `${failLinks.slice(0, -1).join(", ")} and ${failLinks.at(-1)}` : failLinks.join("");
+  return [
+    `${ports} Books ports have a \`feature-tests\` branch, with one route per feature under \`/feature-tests/\` and one Playwright spec per feature. The route uses the feature the way the label says: the framework's own API for 1st-party, its flagged option for Experimental, the cited package for Third-party, the framework's agent skill for Skill, and hand-written code for Manual.`,
+    "The spec runs against a production build served locally, in Chrome. For bundle analysis and multi-host deployment the spec checks the build output, since there is no page to load. Pass means the spec saw the behavior the feature's rule describes. Fail means it did not.",
+    `The latest run covers ${ports} ports and ${results.length} cells, on ${dates.join(" and ")}. ${passed} passed and ${failed.length} failed${failed.length ? `: ${list}.` : "."} A test result does not change a label or a score. When a test contradicts a label, we check the vendor docs again and fix the label if the docs support the change.`,
+  ].join("\n\n");
+}
+
 write(
   "methodology.md",
   [
     "# Methodology",
     `How each of the ${frameworks.length} meta-frameworks gets a label for each of the ${features.length} features, how the labels add up to scores and a ranking, and which versions were checked.`,
     methodologyRules().replace(/^### /gm, "## "),
+    "## How we test labels",
+    featureTestsMd(),
     "## Ranking",
     rankingMd(),
     "## Versions checked",

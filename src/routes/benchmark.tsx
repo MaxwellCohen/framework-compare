@@ -265,7 +265,7 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
           <NavLink to={{ route: "measured" }} class="link">
             FCP bands
           </NavLink>{" "}
-          page uses the September Lighthouse runs to explain why FCP clusters into bands.
+          page uses this run's medians to explain why FCP clusters into bands. Its earlier baseline section uses the September runs.
         </p>
       </div>
     </div>
