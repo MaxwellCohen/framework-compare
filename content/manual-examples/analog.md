@@ -1,6 +1,6 @@
 ## picture
 
-NgOptimizedImage can't render `<picture>`, so write the element in a page template with plain `<source>` tags. Files in `public/` are served from the site root.
+Hand-written `<picture>` in the home page template; files under `public/` are served from the site root.
 
 ```ts
 // src/app/pages/index.page.ts
@@ -27,7 +27,7 @@ Source: [Angular image optimization FAQ](https://angular.dev/guide/image-optimiz
 
 ## css-inlining
 
-Analog has no inlining option, so inline the above-the-fold rules in `index.html` yourself and load the full stylesheet without blocking render.
+Critical rules in a `<style>` in `index.html`, with the full sheet loaded via `media="print"` and an `onload` swap.
 
 ```html
 <!-- index.html -->
@@ -48,7 +48,7 @@ Source: [Analog: Migrating an Angular app](https://analogjs.org/docs/guides/migr
 
 ## font-optimization
 
-Install a Fontsource package and import it from the global stylesheet. Vite bundles the font files with hashed names and serves them from your own origin.
+Fontsource import in `src/styles.css`; Vite hashes and serves the files from your origin.
 
 ```css
 /* src/styles.css (npm install @fontsource-variable/open-sans) */
@@ -63,7 +63,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Import `NgOptimizedImage` from `@angular/common` and use `ngSrc`. Width and height are required, `priority` marks the LCP image, and a loader provider builds CDN URLs.
+Home page images with `ngSrc` / `ngSrcset`, and an Imgix loader commented in the app config.
 
 ```ts
 // src/app/pages/index.page.ts
@@ -87,7 +87,7 @@ Source: [Angular: Image optimization](https://angular.dev/guide/image-optimizati
 
 ## caching
 
-List routes under `prerender.routes` to build them as static HTML. Set `staticData: true` on a route to write its server-side data to static files too. Dynamic responses get headers from server middleware.
+`prerender.routes` in the Vite config, including one with `staticData`, plus Cache-Control middleware for `/books/`.
 
 ```ts
 // vite.config.ts
@@ -120,7 +120,7 @@ Source: [Analog: Static site generation](https://analogjs.org/docs/features/serv
 
 ## route-prefetching
 
-`provideFileRouter()` takes Angular router features. `withPreloading(PreloadAllModules)` loads every lazy page chunk after the app starts.
+`provideFileRouter` with `withPreloading(PreloadAllModules)`.
 
 ```ts
 // src/app/app.config.ts
@@ -140,7 +140,7 @@ Source: [Analog: Routing](https://analogjs.org/docs/features/routing/overview), 
 
 ## streaming-ssr
 
-Turn on the experimental flag and export `renderStream` from the server entry. It needs Angular 21+ and Vite 6+.
+`experimental.streaming` in the Vite config and `renderStream` from `main.server.ts`.
 
 ```ts
 // vite.config.ts
@@ -163,7 +163,7 @@ Source: [Analog: Streaming SSR](https://analogjs.org/docs/features/server/stream
 
 ## early-hints
 
-Set a `Link` header by hand in server middleware. Files in `src/server/middleware/` are registered automatically.
+Middleware under `src/server/middleware/` (picked up automatically) that sets a font preconnect and image preload.
 
 ```ts
 // src/server/middleware/preload.ts
@@ -183,7 +183,7 @@ Source: [Analog: Middleware](https://analogjs.org/docs/features/routing/middlewa
 
 ## islands
 
-Enable incremental hydration, then wrap a part of the page in `@defer` with a `hydrate` trigger. It renders on the server and hydrates when it scrolls into view.
+`withIncrementalHydration()` in the app config and a `@defer (hydrate on viewport)` block around reviews.
 
 ```ts
 // src/app/app.config.ts (Angular 21; on by default with provideClientHydration() from Angular 22)
@@ -214,7 +214,7 @@ Source: [Angular: Incremental hydration](https://angular.dev/guide/incremental-h
 
 ## render-modes
 
-Pages render on the server by default. `routeRules` in the Nitro plugin makes matching routes client-only, and `prerender.routes` builds the listed routes as static HTML.
+`prerender.routes` for static HTML and Nitro `routeRules` with `ssr: false` for `/admin/**`.
 
 ```ts
 // vite.config.ts
@@ -240,7 +240,7 @@ Source: [Analog: Server-side rendering](https://analogjs.org/docs/features/serve
 
 ## reactivity
 
-A signal holds the search text. `injectServerFn` returns an Angular resource that refetches when a signal read in its args factory changes.
+Search page where a query signal drives `injectServerFn(searchBooks)`.
 
 ```ts
 // src/app/pages/search.page.ts
@@ -268,7 +268,7 @@ Source: [Analog: Server functions](https://analogjs.org/docs/features/data-fetch
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the Vite config. `vite build` then writes a treemap of the client bundle.
+`rollup-plugin-visualizer` in the Vite plugins list; output is `stats.html`.
 
 ```ts
 // vite.config.ts (npm install -D rollup-plugin-visualizer)
@@ -315,7 +315,7 @@ Source: [Angular: afterNextRender](https://angular.dev/api/core/afterNextRender)
 
 ## multi-host-deployment
 
-Analog builds a Node server by default. Pick another Nitro preset in the Nitro plugin, or with `BUILD_PRESET` at build time.
+`nitro({ preset: 'vercel' })`, or `BUILD_PRESET=cloudflare-pages` at build time.
 
 ```ts
 // vite.config.ts
@@ -380,7 +380,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## css-splitting
 
-Put the styles on the page component. They load with the page's chunk and are in the server HTML. A plain `import './detail.css'` in the page file also splits, but it is missing from the server HTML.
+Page component `styles` so the rules ship with the chunk and the server HTML.
 
 ```ts
 // src/app/pages/[id].page.ts

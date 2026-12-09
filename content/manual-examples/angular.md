@@ -1,6 +1,6 @@
 ## picture
 
-NgOptimizedImage can't render `<picture>`, so write the element in a component template with plain `<source>` tags for format fallback and art direction.
+Hand-written `<picture>` in `hero-image.ts`, with a square crop source and AVIF/WebP fallbacks.
 
 ```ts
 // src/app/home/hero-image.ts
@@ -60,7 +60,7 @@ Source: [afterNextRender](https://angular.dev/api/core/afterNextRender)
 
 ## multi-host-deployment
 
-From the port: one `AngularAppEngine` handler per host, each picked by a build configuration in `angular.json`. Vercel reuses the Node/Express build behind a function.
+The port has one `AngularAppEngine` handler per host, each picked by a build configuration in `angular.json`. Vercel reuses the Node/Express build behind a function.
 
 ```ts
 // angular-books/src/server.cloudflare.ts (Netlify's server.netlify.ts is the same shape)
@@ -89,7 +89,7 @@ Source: [Angular SSR](https://angular.dev/guide/ssr)
 
 ## css-inlining
 
-Critical CSS inlining is part of the production `optimization` setting. Angular inlines the CSS the first page needs and loads the rest of the stylesheet async.
+Production `optimization.styles` with `inlineCritical: true`.
 
 ```json
 // angular.json
@@ -119,7 +119,7 @@ Source: [Angular: Workspace configuration](https://angular.dev/reference/configs
 
 ## font-optimization
 
-Link a Google Fonts stylesheet in `index.html` as usual. With `optimization.fonts.inline` on, the production build downloads that CSS and inlines it into the HTML, removing one render-blocking request.
+Google Fonts `<link>` in `index.html`, with `fonts.inline` on in the production config.
 
 ```html
 <!-- src/index.html -->
@@ -140,7 +140,7 @@ Source: [Angular: Workspace configuration](https://angular.dev/reference/configs
 
 ## image-pipeline
 
-`NgOptimizedImage` with a built-in loader. The loader builds CDN URLs for each `ngSrcset` width; `priority` marks the LCP image and `placeholder` shows a low-res blur from the same CDN.
+`provideImgixLoader` in the app config, and a cover that uses `ngSrcset`, `priority` and `placeholder`.
 
 ```ts
 // src/app/app.config.ts
@@ -169,7 +169,7 @@ Source: [Angular: Getting started with NgOptimizedImage](https://angular.dev/gui
 
 ## caching
 
-Prerender stable pages at build time, and let the HttpClient transfer cache hand SSR responses to the browser so hydration does not fetch them again.
+`RenderMode.Prerender` for `/about`, Cache-Control on the catch-all, and `withHttpTransferCacheOptions` in the app config.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -196,7 +196,7 @@ Source: [Angular: Server and hybrid rendering](https://angular.dev/guide/ssr)
 
 ## route-prefetching
 
-The router preloads nothing by default (`NoPreloading`). Add `withPreloading(PreloadAllModules)` to fetch every lazy route chunk after the app starts. `@defer` blocks take their own `prefetch` trigger.
+`withPreloading(PreloadAllModules)` in the router config, and a `@defer` block that prefetches on idle.
 
 ```ts
 // src/app/app.config.ts
@@ -222,7 +222,7 @@ Source: [Angular: Customizing route behavior](https://angular.dev/guide/routing/
 
 ## islands
 
-Incremental hydration is on by default with `provideClientHydration()`. A `@defer` block with a `hydrate` trigger renders on the server and stays dehydrated until the trigger fires.
+`provideClientHydration()` plus `@defer` blocks that hydrate on viewport or never.
 
 ```ts
 // src/app/app.config.ts
@@ -246,7 +246,7 @@ Source: [Angular: Incremental hydration](https://angular.dev/guide/incremental-h
 
 ## render-modes
 
-Each route picks a render mode in `app.routes.server.ts`: per-request SSR, build-time prerender, or client-only.
+Server, prerender, client, and a prerendered `book/:id` with a server fallback.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -274,7 +274,7 @@ Source: [Angular: Server and hybrid rendering](https://angular.dev/guide/ssr)
 
 ## reactivity
 
-From the Books port's cover component: `input()` and `signal()` hold state, `computed()` derives from them, and the template re-renders only what reads a changed signal.
+In the Books port's cover component, `input()` and `signal()` hold state, `computed()` derives from them, and the template re-renders only what reads a changed signal.
 
 ```ts
 // src/app/book/book-cover.ts
@@ -304,7 +304,7 @@ Source: [Angular: Signals](https://angular.dev/guide/signals)
 
 ## bundle-analysis
 
-`--stats-json` writes `browser-stats.json` (and `server-stats.json` with SSR). Load it into the esbuild analyzer at esbuild.github.io/analyze. Budgets in `angular.json` fail the build when bundles grow.
+`ng build --stats-json` writes `browser-stats.json` for the esbuild analyzer.
 
 ```sh
 ng build --stats-json
@@ -323,7 +323,7 @@ Source: [Angular CLI: ng build](https://angular.dev/cli/build)
 
 ## early-hints
 
-Add a `Link` header to the server route's `headers`. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+A catch-all server route whose `headers` preconnect to the font host. For a hashed built file, read its URL from the build output.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -342,7 +342,7 @@ Source: [Angular SSR: setting headers and status codes](https://angular.dev/guid
 
 ## streaming-ssr
 
-Angular renders the whole document before sending it. To get bytes out sooner, flush a fixed `<head>` from the Express handler while Angular renders, then send the rest of Angular's HTML. The status code and head are fixed before rendering starts.
+Flush a fixed `<head>` from the Express handler while Angular renders, then send the rest of Angular's HTML. The status code and head are fixed before rendering starts.
 
 ```ts
 // src/server.ts
@@ -368,7 +368,7 @@ Source: [Angular: Server-side rendering](https://angular.dev/guide/ssr)
 
 ## service-worker
 
-`ng add @angular/pwa` adds `@angular/service-worker`, registers it in the app config and creates `ngsw-config.json`. The build writes the asset manifest the worker uses.
+`provideServiceWorker` in the app config and a sample `ngsw-config.json`.
 
 ```ts
 // src/app/app.config.ts
@@ -404,7 +404,7 @@ Source: [Angular: Getting started with service workers](https://angular.dev/ecos
 
 ## css-splitting
 
-Put the styles on the component (`styles` or `styleUrl`). They are compiled into the component, so a lazily loaded route brings its styles in its own chunk, and the server HTML has the styles of the components it rendered.
+Component `styles` on a lazily loaded book route.
 
 ```ts
 // src/app/book/book.component.ts

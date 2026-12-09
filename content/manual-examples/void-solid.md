@@ -1,6 +1,6 @@
 ## css-inlining
 
-Void has no option to inline CSS, so import the stylesheet with Vite's `?inline` query and print it in a `<style>` tag. Void does not add a `<link>` for a file imported this way.
+Import the stylesheet with Vite's `?inline` query and set the string on a `<style>` via `innerHTML`. Void adds no `<link>` for that import.
 
 ```tsx
 // pages/about.tsx
@@ -20,7 +20,7 @@ Source: [Vite: Disabling CSS injection into the page](https://vite.dev/guide/fea
 
 ## font-optimization
 
-Install a Fontsource package so the font files become local build assets, then add the preload link from the page's `head`.
+Import a Fontsource package, then preload its `.woff2` from the page's `head` with a `?url` import.
 
 ```ts
 // pages/index.server.ts
@@ -37,7 +37,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Void has no image component. Resize and re-encode at build time with `vite-imagetools` query imports, and write `width`, `height` and `loading` yourself. For remote covers, use `@unpic/solid` with an image CDN.
+Local covers use `vite-imagetools` query imports for the `srcset`; set `width`, `height` and `loading` on the `<img>` yourself.
 
 ```tsx
 // components/Cover.tsx
@@ -55,7 +55,7 @@ Source: [vite-imagetools](https://github.com/JonasKruckenberg/imagetools) · [Un
 
 ## picture
 
-Write the `<picture>` by hand. The `?as=srcset` imports give each `<source>` its own format or crop, and the `<img>` is the fallback.
+Each `?as=srcset` import feeds one `<source>`; the `<img>` is the fallback.
 
 ```tsx
 // components/Cover.tsx
@@ -77,7 +77,7 @@ Source: [vite-imagetools: as=srcset](https://github.com/JonasKruckenberg/imageto
 
 ## caching
 
-On Cloudflare, give a page a revalidate time and Void caches the rendered HTML (ISR); `revalidate({ paths })` from `void/isr` purges it. On Node, Bun and Deno ISR is ignored, so set `Cache-Control` with `routing.headers`.
+This page exports `revalidate = 120` for Cloudflare ISR; the config sets a `Cache-Control` header for Node, Bun and Deno.
 
 ```ts
 // pages/index.server.ts
@@ -101,7 +101,7 @@ Source: [Void: Revalidation](https://void.cloud/guide/edge/revalidation) · [Voi
 
 ## route-prefetching
 
-Add `prefetch` to `<Link>`. It loads the destination's code and runs its loader before the click. Strategies are `hover`, `click`, `mount` and `visible`, and `prefetch.defaultStrategy` on `voidSolid()` turns it on for every link.
+Void's `<Link>` prefetches the target on hover.
 
 ```tsx
 // components/BookLink.tsx
@@ -116,7 +116,7 @@ Source: [Void: Prefetching](https://void.cloud/reference/api/pages#prefetching)
 
 ## streaming-ssr
 
-Wrap a slow value in `defer()`. The page is sent first, and the value follows later in the same response. The Solid page gets an object with `loading`, `value` and `error`.
+The page branches on `reviews.loading` / `error` / `value` from the deferred prop.
 
 ```ts
 // pages/[id].server.ts
@@ -144,7 +144,7 @@ Source: [Void: Deferred props](https://void.cloud/guide/pages-routing/loaders#de
 
 ## early-hints
 
-Void sends no 103 and no preload `Link` header. It only puts `<link rel="modulepreload">` tags in the HTML. Add the header yourself with `routing.headers`.
+This config adds a font preload `Link` header on every path.
 
 ```ts
 // void.config.ts
@@ -159,7 +159,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-Name the page `*.island.tsx` and import each interactive component with an `island` import attribute. Components imported without it render to HTML and ship no JavaScript. Island pages have no client router.
+Only `_counter` is marked as an island (`visible`); `_static-note` stays HTML-only.
 
 ```tsx
 // pages/about.island.tsx
@@ -180,7 +180,7 @@ Source: [Void: Islands](https://void.cloud/guide/pages-routing/islands)
 
 ## render-modes
 
-Pages render on each request by default. A page's `.server.ts` can turn off SSR or prerender it, and `output: 'static'` in `void.config.ts` prerenders every page unless it opts out.
+One companion turns SSR off; the other opts the page into prerender.
 
 ```ts
 // pages/account.server.ts: rendered in the browser only; the loader still runs on the server
@@ -196,7 +196,7 @@ Source: [Void: Pages routing](https://void.cloud/guide/pages-routing/overview) �
 
 ## reactivity
 
-`@void/solid` keeps Solid's signals: a `createSignal` change updates only the bound text, and the component function runs once. The adapter needs `solid-js` ^1.9 (Solid 1).
+A `createSignal` drives the button label.
 
 ```tsx
 // pages/counter.tsx
@@ -212,7 +212,7 @@ Source: [Void: Pages API](https://void.cloud/reference/api/pages) · [Solid: Sig
 
 ## bundle-analysis
 
-Void has no analyze command. Add `rollup-plugin-visualizer` to `vite.config.ts` for the client build.
+Wire `rollup-plugin-visualizer` into the client Vite environment when `ANALYZE` is set.
 
 ```ts
 // vite.config.ts
@@ -234,7 +234,7 @@ Source: [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualiz
 
 ## third-party-scripts
 
-Void has no script-loading strategy. Add the tag from `head` with `defer` or `async`.
+Void's `head` entry loads the analytics script with `defer`.
 
 ```ts
 // pages/layout.server.ts or any page's .server.ts
@@ -249,7 +249,7 @@ Source: [Void: Head](https://void.cloud/guide/pages-routing/head)
 
 ## multi-host-deployment
 
-Set `target` in `void.config.ts`. `cloudflare` (the default) deploys with `void deploy`. `node`, `bun` and `deno` build a Hono server in `dist/ssr` that you host yourself, without ISR, edge prerendering or the D1, KV and R2 bindings. No Vercel or Netlify target is documented.
+`target: 'node'` builds the Hono server; run it with the command below.
 
 ```ts
 // void.config.ts
@@ -268,7 +268,7 @@ Source: [Void: Config](https://void.cloud/reference/config) · [Void: Node.js, B
 
 ## service-worker
 
-Void has no service worker support. Put a hand-written worker in `public/` and register it from client code.
+Import this module from a client component to register `/sw.js`.
 
 ```ts
 // src/register-sw.ts, imported from a client component
@@ -281,7 +281,7 @@ Source: [Void: Static assets](https://void.cloud/guide/edge/static-assets)
 
 ## css-splitting
 
-Import the stylesheet from the page or layout file that uses it. The server HTML links the stylesheets of the matched page and its layouts. Not described in the docs; seen in the port's build manifest.
+Import `detail.css` from the page file so only that route links it.
 
 ```tsx
 // pages/books/[id].tsx

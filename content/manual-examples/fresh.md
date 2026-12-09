@@ -1,6 +1,6 @@
 ## caching
 
-You wrap each query in a TTL cache backed by a host store, and set the HTML Cache-Control in app middleware. This comes from the port.
+Wrap each query in a TTL cache backed by a host store, and set the HTML Cache-Control in app middleware. The port does it this way.
 
 ```ts
 // lib/catalog-cache.server.ts
@@ -29,7 +29,7 @@ Source: [Fresh data fetching](https://usefresh.dev/docs/concepts/data-fetching)
 
 ## picture
 
-You write the `<picture>` markup in a Preact component and put each pre-encoded format and crop in `static/` yourself.
+Write the `<picture>` markup in a Preact component and put each pre-encoded format and crop in `static/` yourself.
 
 ```tsx
 // components/Hero.tsx
@@ -56,7 +56,7 @@ Source: [Fresh static files](https://usefresh.dev/docs/concepts/static-files)
 
 ## css-inlining
 
-You import the stylesheet with Vite's `?inline` suffix in `_app.tsx` and render it in a `<style>` tag. Drop the import from `client.ts` so Vite stops adding the `<link>`.
+Import the stylesheet with Vite's `?inline` suffix in `_app.tsx` and render it in a `<style>` tag. Drop the import from `client.ts` so Vite stops adding the `<link>`.
 
 ```tsx
 // routes/_app.tsx
@@ -85,7 +85,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features#disablin
 
 ## render-modes
 
-Every route still renders on the server. You pick a mode per route with CDN Cache-Control headers in app middleware, adapting the port's `main.ts` middleware.
+Pick a mode per route with CDN Cache-Control headers in app middleware. The code is adapted from the port's `main.ts` middleware.
 
 ```ts
 // main.ts
@@ -131,7 +131,7 @@ Source: [MDN: speculationrules](https://developer.mozilla.org/en-US/docs/Web/HTM
 
 ## third-party-scripts
 
-You write the loading strategy into `<head>` in `_app.tsx`. Use `async` or `defer` on the tag, or inject it at idle time with an inline script, as the port does for its theme script.
+Write the loading strategy into `<head>` in `_app.tsx`. Use `async` or `defer` on the tag, or inject it at idle time with an inline script, as the port does for its theme script.
 
 ```tsx
 // routes/_app.tsx
@@ -158,7 +158,7 @@ Source: [Fresh head](https://usefresh.dev/docs/advanced/head)
 
 ## multi-host-deployment
 
-You write a post-build script that wraps `_fresh/server.js` in each host's entry shape. This comes from the port: an edge function for Netlify, and a Node handler plus Build Output API config for Vercel.
+Write a post-build script that wraps `_fresh/server.js` in each host's entry shape. The port's script writes an edge function for Netlify, and a Node handler plus Build Output API config for Vercel.
 
 ```js
 // scripts/netlify-edge.mjs
@@ -183,7 +183,7 @@ Source: [Fresh deployment](https://usefresh.dev/docs/deployment)
 
 ## font-optimization
 
-The Books port self-hosts Geist with Fontsource packages mapped in `deno.json`. The CSS `@import` brings in the `@font-face` rules, and Vite bundles the font files when `client.ts` imports the stylesheet.
+Geist via Fontsource in `deno.json`, imported from `assets/global.css`.
 
 ```jsonc
 // deno.json
@@ -206,7 +206,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Fresh 2 builds with Vite, so `vite-imagetools` resizes and converts images at build time. The query string on the import picks widths and format, and `as=srcset` returns a ready `srcset` string.
+`vite-imagetools` in the Vite config; the about page imports AVIF and a `srcset` string.
 
 ```ts
 // vite.config.ts
@@ -233,7 +233,7 @@ Source: [Fresh: Static files](https://usefresh.dev/docs/concepts/static-files)
 
 ## islands
 
-Any component in `islands/` ships JS; everything else renders to HTML only. In the Books port the layout is server-only, and just the search box and the mobile drawer hydrate.
+Layout stays server-only; `BookSearch` and the mobile drawer live under `islands/`.
 
 ```tsx
 // routes/_layout.tsx
@@ -264,7 +264,7 @@ Source: [Fresh: Islands](https://usefresh.dev/docs/concepts/islands)
 
 ## reactivity
 
-Preact signals. In the Books port, one module-level signal is shared by two islands: the trigger sets it and the drawer re-renders when it changes.
+Module-level `mobileSidebarOpen` signal shared by the trigger and drawer islands.
 
 ```ts
 // lib/catalog-nav.ts
@@ -291,7 +291,7 @@ Source: [Fresh: Signals](https://usefresh.dev/docs/concepts/signals)
 
 ## bundle-analysis
 
-Fresh has no analyzer. The Vite page suggests `vite-plugin-inspect` for looking at transforms during dev; for bundle sizes, add `rollup-plugin-visualizer` and run `deno task build`.
+`vite-plugin-inspect` for dev transforms, plus `rollup-plugin-visualizer` writing `stats.html` on build.
 
 ```ts
 // vite.config.ts
@@ -313,7 +313,7 @@ Source: [Fresh: Vite](https://usefresh.dev/docs/advanced/vite)
 
 ## service-worker
 
-Put a hand-written worker in `static/` and register it with an inline script in the app wrapper.
+Worker in `static/sw.js`, registered from an inline script in `_app.tsx`.
 
 ```js
 // static/sw.js
@@ -352,7 +352,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Set a `Link` header on HTML responses in an app middleware. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+App middleware that preconnects to the font host on HTML responses. For a hashed built file, read its URL from the Vite manifest.
 
 ```ts
 // main.ts
@@ -402,7 +402,7 @@ Source: [Fresh: Common patterns](https://usefresh.dev/docs/examples/common-patte
 
 ## css-splitting
 
-With the Vite build, import the stylesheet from the route or island that uses it. The server HTML links only the matched route's stylesheets. Not described in the docs; seen in a scratch build.
+Import `./detail.css` from the route file so only that route's HTML links it.
 
 ```tsx
 // routes/[id].tsx

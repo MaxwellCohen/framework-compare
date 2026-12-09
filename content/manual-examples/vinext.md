@@ -1,6 +1,6 @@
 ## css-inlining
 
-Turn on Next's `experimental.inlineCss`. In vinext 1.4.7 only the Node server (`vinext start`) applies it; Workers and Nitro builds still link the stylesheet.
+`experimental.inlineCss: true` in `next.config.ts`.
 
 ```ts
 // next.config.ts
@@ -17,7 +17,7 @@ Source: [vinext compatibility](https://vinext.dev/compatibility) · [Next.js: in
 
 ## font-optimization
 
-Use `next/font/google` as in Next.js. vinext downloads the font at build time, serves it from your own origin with fallback metrics, and adds preload links.
+Load Geist in the root layout with `next/font/google` and apply its CSS variable on `<html>`.
 
 ```tsx
 // app/layout.tsx
@@ -38,7 +38,7 @@ Source: [vinext compatibility](https://vinext.dev/compatibility) · [vinext: mod
 
 ## image-pipeline
 
-Use `next/image`. On Workers, resizing needs the Cloudflare Images binding and `imagesOptimizer()` from `@vinext/cloudflare`; `vinext init --image-optimization=cloudflare-images` sets both up.
+`Cover` uses `next/image`; the init command below wires Cloudflare Images for Workers.
 
 ```tsx
 // features/book/cover.tsx
@@ -57,7 +57,7 @@ Source: [vinext: Cloudflare](https://vinext.dev/docs/deploying/cloudflare) · [v
 
 ## picture
 
-vinext shims `getImageProps()` from `next/image`, so the Next.js art-direction recipe works: call it once per crop and write the `<picture>` by hand.
+Call `getImageProps()` once per crop and assemble the `<picture>` in the component.
 
 ```tsx
 // app/hero.tsx
@@ -82,7 +82,7 @@ Source: [Next.js: getImageProps](https://nextjs.org/docs/app/api-reference/compo
 
 ## caching
 
-Mark a data function with `'use cache'` and set its lifetime with `cacheLife()`. The default store is in memory per isolate; `@vinext/cloudflare` has a Workers KV data adapter for a shared cache.
+This query marks itself `'use cache'` and sets `cacheLife('hours')`.
 
 ```ts
 // features/book/book-queries.ts
@@ -99,7 +99,7 @@ Source: [vinext: Caching](https://vinext.dev/docs/guides/caching)
 
 ## route-prefetching
 
-`next/link` prefetches links as they scroll into view. `router.prefetch()` does it from code.
+Vinext's `<Link>` keeps the default prefetch-on-viewport behavior.
 
 ```tsx
 // features/book/book-link.tsx
@@ -114,7 +114,7 @@ Source: [vinext: module shims](https://github.com/cloudflare/vinext#module-shims
 
 ## streaming-ssr
 
-Nothing to enable. Put a slow server component under `<Suspense>`, or add a `loading.tsx`, and the shell is sent first.
+`Reviews` sits behind `<Suspense>` so the book details can flush first.
 
 ```tsx
 // app/[id]/page.tsx
@@ -137,7 +137,7 @@ Source: [vinext: server features](https://github.com/cloudflare/vinext#server-fe
 
 ## early-hints
 
-Nothing to enable. App Router responses carry a `Link` header from React's preload hints and the `next/font` preloads, so a `priority` image is in it. Cloudflare can send the header as 103 Early Hints when the zone setting is on.
+A `priority` cover on the home page shows up in the response `Link` header.
 
 ```tsx
 // app/page.tsx: this cover is preloaded in the Link response header
@@ -152,7 +152,7 @@ Source: [vinext compatibility](https://vinext.dev/compatibility) · [Cloudflare:
 
 ## islands
 
-App Router components are server components. Only files marked `'use client'` ship JavaScript and hydrate.
+Mark the interactive button file with `'use client'`.
 
 ```tsx
 // features/book/favorite-button.tsx
@@ -169,7 +169,7 @@ Source: [vinext: server features](https://github.com/cloudflare/vinext#server-fe
 
 ## render-modes
 
-Use Next's route segment config. `revalidate` makes a page ISR, `generateStaticParams` prerenders paths, and `dynamic = 'force-dynamic'` renders on each request.
+This dynamic route revalidates hourly and prerenders popular ids via `generateStaticParams`.
 
 ```tsx
 // app/[id]/page.tsx
@@ -184,7 +184,7 @@ Source: [vinext: server features](https://github.com/cloudflare/vinext#server-fe
 
 ## reactivity
 
-React re-renders the component that owns the state. Turn on the React Compiler in the vinext plugin to skip unchanged children; the `reactCompiler` key in `next.config` is ignored.
+Enable the compiler on the vinext plugin in `vite.config.ts` (needs `oxc-transform-react`).
 
 ```ts
 // vite.config.ts
@@ -200,7 +200,7 @@ Source: [vinext: React Compiler](https://github.com/cloudflare/vinext#react-comp
 
 ## bundle-analysis
 
-vinext has no analyze command. Add `rollup-plugin-visualizer` to `vite.config.ts` for the client build.
+Add the visualizer to the client Vite environment when `ANALYZE` is set.
 
 ```ts
 // vite.config.ts
@@ -220,7 +220,7 @@ Source: [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualiz
 
 ## third-party-scripts
 
-Use `next/script` with a `strategy`.
+Load analytics from the root layout with `strategy="lazyOnload"`.
 
 ```tsx
 // app/layout.tsx
@@ -242,7 +242,7 @@ Source: [vinext: module shims](https://github.com/cloudflare/vinext#module-shims
 
 ## multi-host-deployment
 
-Cloudflare Workers is native. For Vercel, Netlify and other hosts, add the Nitro Vite plugin, which picks a preset from the CI environment. The port switches between the two.
+Pick Nitro when a CI host env is set; otherwise use the Cloudflare Vite plugin.
 
 ```ts
 // vite.config.ts
@@ -265,7 +265,7 @@ Source: [vinext: other platforms](https://vinext.dev/docs/deploying/other-platfo
 
 ## service-worker
 
-vinext has no service worker support, and `@serwist/next` hooks the Next.js build that vinext replaces. Put a hand-written worker in `public/` and register it from a client component in the root layout.
+The worker below is network-first; `RegisterServiceWorker` mounts the registration from a client component.
 
 ```js
 // public/sw.js
@@ -304,7 +304,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## css-splitting
 
-Nothing to enable. Import a stylesheet from the page or layout that uses it; Vite builds it with that route's chunk and the App Router links it only there.
+Import `detail.css` from the book page so only that route links it.
 
 ```tsx
 // app/[id]/page.tsx

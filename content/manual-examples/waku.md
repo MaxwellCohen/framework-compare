@@ -1,6 +1,6 @@
 ## picture
 
-There is no image component, so write the `<picture>` in the port's cover component. Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
+Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -73,7 +73,7 @@ export function LazyScript({ src }: { src: string }) {
 
 ## image-pipeline
 
-There is no image component, so the port renders a plain `<img>` and rewrites the Goodreads URL itself. The regex swaps the medium-size token `m` for the large `l`. There is no resizing, `srcset` or format negotiation.
+The rewrite helper and the cover `<img>` that calls it.
 
 ```tsx
 // src/features/book/book-constants.ts
@@ -97,7 +97,7 @@ Source: [Waku: Static assets](https://waku.gg/#static-assets)
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` under `vite.plugins` in `waku.config.ts`. `waku build` then writes a treemap of the bundle to `stats.html`.
+Wire it under `vite.plugins` in `waku.config.ts`. `waku build` writes the treemap to `stats.html`.
 
 ```ts
 // waku.config.ts
@@ -121,7 +121,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script in the root layout.
+The root layout registers it with an inline script.
 
 ```js
 // public/sw.js
@@ -178,7 +178,7 @@ Source: [Hono middleware](https://hono.dev/docs/guides/middleware)
 
 ## streaming-ssr
 
-Make the slow part an async server component and wrap it in `<Suspense>`. Waku sends the page shell with the fallback first, then streams the pagination once its count query resolves.
+`BookPagination` awaits the count query inside `<Suspense>`, so it streams after the shell.
 
 ```tsx
 // src/pages/index.tsx
@@ -210,7 +210,7 @@ Source: [Waku: Redirects and not found](https://waku.gg/guides/redirects-and-not
 
 ## css-splitting
 
-Import the stylesheet from the page or component that uses it. The build writes a stylesheet per page, and the HTML links only the ones for the page it renders. Not described in the docs; seen in a scratch build.
+The detail page imports its own stylesheet.
 
 ```tsx
 // src/pages/[id].tsx

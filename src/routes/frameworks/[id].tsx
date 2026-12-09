@@ -44,6 +44,9 @@ import {
 import type { FeatureGroup, Framework, Label } from "../../data/index.ts";
 import { markdownAlternate, pageLd } from "../../agents.ts";
 
+/** Source-doc marks that still appear in some how-to and gotcha HTML. */
+const SOURCE_MARKS = /[✅\u{1F9EA}\u{1F527}]/u;
+
 function pagerItem(f: Framework | undefined) {
   return f ? { id: f.id, name: f.name, rank: f.rank } : null;
 }
@@ -195,10 +198,15 @@ export async function loader({ params }: LoaderArgs) {
 
   const notes: Record<string, BenchNote[]> = (await import("../../../content/benchmark-notes.json")).default as never;
 
+  const usesSourceMarks = SOURCE_MARKS.test(
+    groups.flatMap((g) => g.rows.flatMap((r) => [r.bodyHtml, r.gotchasHtml ?? ""])).join(""),
+  );
+
   return {
     bench,
     benchNotes: notes[fw.id] ?? [],
     tests,
+    usesSourceMarks,
     framework: {
       id: fw.id,
       name: fw.name,
@@ -237,12 +245,12 @@ export function getStaticPaths() {
 export function head({ data }: HeadArgs<typeof loader>) {
   const { framework: fw, max, count } = data;
   const path = `/frameworks/${fw.id}`;
-  const title = `${fw.name}: ${fw.total}/${max.total} on documented performance features — Framework Compare`;
+  const title = `${fw.name}: ${fw.total}/${max.total} on documented performance features · Framework Compare`;
   const description =
-    `What ${fw.name}'s documentation says it provides for ${max.total / 2} performance features: ` +
-    `${fw.total} of ${max.total} points (${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), ` +
-    `rank ${fw.rank} of ${count}, plus ${fw.agenticScore}/${max.agentic} on agentic and SEO features. How to enable each feature` +
-    (fw.app ? `, and links to the ${fw.app} port.` : `. ${fw.booksSupported ? NO_PORT : notApplicable(fw.name)}.`);
+    `${fw.name}: ${fw.total}/${max.total} on ${max.total / 2} documented performance features ` +
+    `(${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), rank ${fw.rank} of ${count}; ` +
+    `${fw.agenticScore}/${max.agentic} on agentic and SEO. How to enable each feature` +
+    (fw.app ? `, plus the ${fw.app} port.` : `. ${fw.booksSupported ? NO_PORT : notApplicable(fw.name)}.`);
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -262,10 +270,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title={fw.name}
         lede={
           <>
-            {fw.name} scores {fw.total} of {max.total} points. That is {fw.fcpScore} of {max.fcp} on the{" "}
-            {groups[0].rows.length} features that affect first paint (the moment the browser first draws content), and{" "}
-            {fw.otherScore} of {max.other} on the {groups[1].rows.length} other features. Separately, it scores{" "}
-            {fw.agenticScore} of {max.agentic} on the {groups[2].rows.length} agentic and SEO features.
+            {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
+            {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which does
+            not count toward the performance ranking.
           </>
         }
         meta={
@@ -279,7 +286,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   with{" "}
                   {tiedWith.map((o, i) => (
                     <>
-                      {i > 0 && ", "}
+                      {i > 0 && (i === tiedWith.length - 1 ? " and " : ", ")}
                       <FrameworkName framework={o} class="font-normal" />
                     </>
                   ))}
@@ -331,7 +338,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="scorecard"
         title="Scorecard"
-        intro={`All ${data.featureCount} features, in three groups (the agentic and SEO group is scored separately). Each row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and how to enable the feature. Feature names link to ${fw.name}'s entry on that feature's page.`}
+        intro={`All ${data.featureCount} features in three groups. The agentic and SEO group has its own score. Each row has ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. A feature name links to ${fw.name}'s entry on that feature's page.`}
         class="scroll-mt-4"
       >
         <div class="max-w-[56rem]">
@@ -375,16 +382,23 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </div>
             )}
           </div>
+          {data.usesSourceMarks && (
+            <p class="mb-4 max-w-prose text-sm text-ink-3">
+              Quoted text uses the source document's own marks: ✅ means 1st-party, 🧪 means Experimental,
+              Third-party or Skill, and 🔧 means Manual.
+            </p>
+          )}
           <div class="grid gap-6">
             {groups.map((g) => (
               <ScorecardGroup key={g.id} frameworkId={fw.id} {...g} />
             ))}
           </div>
           <p class="mt-4 text-sm text-ink-3">
-            1st-party scores 2 points, Experimental, Third-party and Skill 1, Manual 0.{" "}
+            1st-party scores 2 points. Experimental, Third-party and Skill score 1, and Manual scores 0.{" "}
             <NavLink to={{ route: "methodology", hash: "scoring" }} class="link">
               How scoring works
             </NavLink>
+            .
           </p>
         </div>
       </Section>
@@ -394,7 +408,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "The books demo app built with this framework, and where each branch is deployed."
+            ? "The Books port for this framework and where each branch is deployed."
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -491,8 +505,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Per host
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                The medians above before averaging. Runs is how many measured runs went into each median. Host names link to
-                the deployment.
+                These are the medians above before they were averaged across hosts. Runs is how many measured runs went
+                into each median. Host names link to the deployment.
               </p>
               <HostTable
                 groups={[{ key: fw.id, name: fw.name, rows: data.bench.hostRows }]}

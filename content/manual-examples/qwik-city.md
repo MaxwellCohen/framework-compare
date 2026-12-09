@@ -26,7 +26,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Import the global stylesheet in `root.tsx`. In production Qwik inlines it when it is under `inlineStylesUpToBytes` (20 KB by default). Component styles registered with `useStylesScoped$` load only with the component.
+Import the global stylesheet in `root.tsx`. Production inlines it when it is smaller than `inlineStylesUpToBytes`, which the package documents as 20,000 bytes by default. `useStylesScoped$` loads component styles with the component.
 
 ```tsx
 // src/root.tsx
@@ -59,7 +59,7 @@ Source: [Qwik: Styling](https://qwik.dev/docs/components/styles/)
 
 ## font-optimization
 
-The Qwik cookbook points to Fontsource for self-hosted files and Fontaine for fallback metrics. Install `@fontsource-variable/open-sans` and `fontaine`, import the font in the root layout, and add the Fontaine Vite plugin.
+Install `@fontsource-variable/open-sans` and `fontaine`, import the font in the root layout, and add the Fontaine Vite plugin.
 
 ```tsx
 // src/routes/layout.tsx
@@ -84,7 +84,7 @@ Source: [Qwik: Fonts cookbook](https://qwik.dev/docs/cookbook/fonts/), [Fontsour
 
 ## image-pipeline
 
-Add `?jsx` to a local image import to get a component. It renders an `<img>` with a webp `srcset` (200w to 1200w), `loading="lazy"`, `decoding="async"`, and width/height.
+The import below uses `?quality=80&jsx` and overrides `loading` to `eager`.
 
 ```tsx
 // src/components/hero/hero.tsx
@@ -120,7 +120,7 @@ Source: [Qwik: Caching responses](https://qwik.dev/docs/caching/)
 
 ## route-prefetching
 
-`<Link>` starts prefetching the next page when the user hovers it. Set `prefetch={false}` to turn that off for one link.
+Set `prefetch={false}` on a link that should not prefetch.
 
 ```tsx
 // src/components/nav/nav.tsx
@@ -139,7 +139,7 @@ Source: [Qwik: Routing](https://qwik.dev/docs/routing/)
 
 ## islands
 
-Qwik components do not hydrate. The click handler below is serialized into the HTML and its code chunk loads on the first click. React components can still run as islands through `qwikify$` with a `client:*` prop.
+The click handler is serialized into the HTML and its chunk loads on the first click. React islands still go through `qwikify$` with a `client:*` prop.
 
 ```tsx
 // src/components/counter/counter.tsx
@@ -215,7 +215,7 @@ Source: [Qwik: State](https://qwik.dev/docs/components/state/)
 
 ## bundle-analysis
 
-Qwik has no analyzer of its own. Add `rollup-plugin-visualizer` to the base Vite config; `vite build` then writes a treemap of the client bundles.
+Add `rollup-plugin-visualizer` to the base Vite config so `vite build` writes a treemap of the client bundles.
 
 ```ts
 // vite.config.ts
@@ -237,7 +237,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## third-party-scripts
 
-`qwik add partytown` creates a `QwikPartytown` component. Render it in the head with the globals to forward, and mark scripts `type="text/partytown"` so they run in a web worker.
+Render `QwikPartytown` in the head with the globals to forward, and mark scripts `type="text/partytown"` so they run in a web worker.
 
 ```tsx
 // src/root.tsx
@@ -291,7 +291,7 @@ Source: [Qwik City: caching and response headers](https://qwik.dev/docs/caching/
 
 ## streaming-ssr
 
-Return an async function from `routeLoader$` and render it with `<Resource>`. The HTML above the resource streams first, and the rest follows when the data resolves.
+Returning a function from `routeLoader$` defers the fetch; `<Resource>` streams the fallback first.
 
 ```tsx
 // src/routes/books/[id]/index.tsx
@@ -325,7 +325,7 @@ Source: [Qwik: Streaming deferred loaders](https://qwik.dev/docs/cookbook/stream
 
 ## service-worker
 
-`@qwikdev/pwa` adds a `qwikPwa()` Vite plugin and a `setupPwa()` call in the service worker route. It precaches the built `q-*.js` files, images and `public/` assets.
+Wire `qwikPwa()` in Vite and call `setupPwa()` from `src/routes/service-worker.ts`.
 
 ```ts
 // vite.config.ts (npm install -D @qwikdev/pwa)
@@ -347,7 +347,7 @@ Source: [QwikDev/pwa README](https://github.com/QwikDev/pwa)
 
 ## css-splitting
 
-Load the stylesheet with `useStyles$()` (or `useStylesScoped$()`). The styles are sent only when the component renders. A plain `import './detail.css'` is merged into the app's single stylesheet instead.
+Call `useStyles$()` with a `?inline` import so the sheet loads with this route. A plain `import './detail.css'` merges into the app stylesheet instead.
 
 ```tsx
 // src/routes/[id]/index.tsx

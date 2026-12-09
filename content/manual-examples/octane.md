@@ -1,6 +1,6 @@
 ## css-inlining
 
-Write a scoped `<style>` block beside the markup it styles. The compiler puts the CSS in the component's JavaScript, and the streaming server renderer sends each scoped `<style data-octane>` tag inline with the content that uses it. Page-wide rules stay in a linked `.css` file.
+Write a scoped `<style>` beside the markup it styles. Page-wide rules stay in a linked `.css` file.
 
 ```tsx
 // src/BookCard.tsrx
@@ -27,7 +27,7 @@ Source: [Octane: Styling](https://octanejs.dev/docs/styling) · [Octane: Build t
 
 ## font-optimization
 
-Octane has no font module. Import a Fontsource package from the page's global stylesheet and preload the file you use above the fold with `preload()` from `octane`.
+Import the Fontsource package from the page stylesheet and preload the above-the-fold file with `preload()`.
 
 ```tsx
 // src/Layout.tsrx
@@ -45,7 +45,7 @@ Source: [Octane: Core APIs, roots, resources and library tools](https://octanejs
 
 ## image-pipeline
 
-There is no image component. Write the `<img>` with a CDN `srcset` yourself, or use a community package such as Unpic. On Vercel, `vercel({ images })` passes Vercel's image settings through to the build output.
+The cover below builds the CDN `srcset` on a plain `<img>`.
 
 ```tsx
 // src/Cover.tsrx
@@ -84,7 +84,7 @@ Source: [Octane: Core APIs](https://octanejs.dev/docs/core-apis) · [MDN: pictur
 
 ## caching
 
-`octane/data` caches reads: `fresh` says how long a value is served without asking the server, `keep` how long it stays after the last reader, and `tags` let writes mark it stale. A server render seeds the browser store, so hydration does not fetch again.
+The `read` below sets `fresh`, `keep` and `tags` on a stats contract.
 
 ```ts
 // src/data.ts
@@ -104,7 +104,7 @@ Source: [Octane: Data, how long values last](https://octanejs.dev/docs/data#fres
 
 ## route-prefetching
 
-The built-in app router navigates with full page loads and has no `Link`. For client navigation with preloading, use a router binding such as `@octanejs/tanstack-router`, which keeps TanStack Router's API with an `octane` import.
+With `@octanejs/tanstack-router`, set `defaultPreload: 'intent'` on the router.
 
 ```tsx
 // src/router.tsx
@@ -121,7 +121,7 @@ Source: [Octane: Integrations and bindings, routing](https://octanejs.dev/docs/b
 
 ## streaming-ssr
 
-Streaming is the default for app routes: the shell flushes at the first await and each Suspense boundary streams in when its data resolves. Set `server.render: 'buffered'` only for hosts that break streamed responses.
+Leave `server.render: 'streaming'` (the default). Switch to `'buffered'` only for hosts that break streamed responses.
 
 ```ts
 // octane.config.ts
@@ -139,7 +139,7 @@ Source: [Octane: Core APIs, server rendering](https://octanejs.dev/docs/core-api
 
 ## early-hints
 
-Octane sends no `Link` header or 103. The production handler already adds `<link rel="modulepreload">` and the route's stylesheets to the HTML head; for more, call `preload()` / `preinit()` during render, which also adds head tags.
+Call `preload()` or `preinit()` during render to add more head tags beyond the handler's defaults.
 
 ```tsx
 // src/Home.tsrx
@@ -156,7 +156,7 @@ Source: [Octane: Core APIs, roots, resources and library tools](https://octanejs
 
 ## islands
 
-`<Hydrate>` keeps the server HTML visible and hydrates its children only when the trigger fires; the children get their own chunk. It is experimental. A route with `hydrate: 'islands'` ships no page JavaScript and activates only its `<Hydrate>` islands.
+`Hydrate` below waits until the reviews are near the viewport. The route can also set `hydrate: 'islands'`.
 
 ```tsx
 // src/ProductPage.tsrx
@@ -177,7 +177,7 @@ Source: [Octane: Core APIs, deferred hydration](https://octanejs.dev/docs/core-a
 
 ## render-modes
 
-Every `RenderRoute` renders on the server per request. The per-route choice is hydration (`'full'` or `'islands'`); a static page needs `prerender` from `octane/static` in your own build script.
+Pick `hydrate: 'full'` or `'islands'` per route. A static page needs `prerender` from `octane/static` in your own build script.
 
 ```ts
 // octane.config.ts
@@ -197,7 +197,7 @@ Source: [Octane: Build tools, full app configuration](https://octanejs.dev/docs/
 
 ## reactivity
 
-The compiler already turns components into direct DOM writes. For shared state, `octane/signals` gives writable and derived handles that update only what reads them.
+For shared state, `octane/signals` gives writable and derived handles that update only what reads them.
 
 ```ts
 // src/cart.ts
@@ -214,7 +214,7 @@ Source: [Octane: Signals](https://octanejs.dev/docs/signals)
 
 ## bundle-analysis
 
-Octane has no bundle analyzer; `octane analyze` checks code, not sizes. On Vite, add rollup-plugin-visualizer next to the Octane plugin.
+Add `rollup-plugin-visualizer` next to the Octane plugin in the Vite config.
 
 ```ts
 // vite.config.ts
@@ -231,7 +231,7 @@ Source: [Octane: CLI](https://octanejs.dev/docs/cli) · [rollup-plugin-visualize
 
 ## third-party-scripts
 
-There is no script component or loading strategy. `preinit()` loads a script early as an async `<script>`; anything later (after interaction, idle) is hand-written in an effect.
+`preinit()` loads a script early as an async `<script>`; anything later (idle, after interaction) goes in an effect.
 
 ```tsx
 // src/Analytics.tsrx
@@ -250,7 +250,7 @@ Source: [Octane: Core APIs, roots, resources and library tools](https://octanejs
 
 ## multi-host-deployment
 
-The build runs a Node server by default. Add `@octanejs/adapter-cloudflare` for Workers or `@octanejs/adapter-vercel` for Vercel's Build Output API; there is no Netlify adapter.
+Set `adapter: cloudflare()` or `vercel()` in the config. There is no Netlify adapter.
 
 ```ts
 // octane.config.ts
@@ -268,7 +268,7 @@ Source: [Octane: Build tools, production and preview](https://octanejs.dev/docs/
 
 ## service-worker
 
-Octane has no service worker support. Write the worker yourself and register it from an effect; `octane/data` persistence keeps data in IndexedDB but does not cache pages or assets.
+Register a hand-written worker from a `useEffect` in the layout.
 
 ```tsx
 // src/Layout.tsrx
@@ -286,7 +286,7 @@ Source: [Octane: Data, persistence and offline](https://octanejs.dev/docs/data#p
 
 ## css-splitting
 
-Nothing to enable. Scoped styles travel with each component, so a page sends only the sheets it rendered, and the production handler links each route's and layout's CSS files.
+The scoped styles on `Reviews` ship only on pages that render it.
 
 ```tsx
 // src/Reviews.tsrx: this CSS ships only on pages that render Reviews

@@ -1,6 +1,6 @@
 ## css-inlining
 
-Styles written with `css(...)` and applied through the `mix` prop are collected during server rendering. Remix dedupes them and writes them into `<style data-rmx-style>` tags in the document head.
+The card styles go through the `mix` prop as a `css(...)` object.
 
 ```tsx
 // app/ui/book-card.tsx
@@ -29,7 +29,7 @@ Source: [Remix: Rendering UI, styling with css](https://docs.remix.run/rendering
 
 ## font-optimization
 
-Install Fontsource, allow the package in the asset server, and link its stylesheet. The asset server rewrites the `url()` references in the CSS. The preload is a hand-written `<link>` with a URL from `getHref()`.
+Allow `@fontsource-variable/inter` in `createAssetServer`, then `getHref()` both the CSS and the `.woff2` for the document head.
 
 ```tsx
 // app/assets.ts  (npm i @fontsource-variable/inter)
@@ -55,7 +55,7 @@ Source: [Remix: Files and assets, reference styles, images, and fonts](https://d
 
 ## image-pipeline
 
-The asset server runs named file transforms that the app writes with Sharp. A URL picks the chain, and `createFsFileCache()` keeps the results on disk.
+The `resize` and `webp` transforms below call Sharp; a cover URL asks for both.
 
 ```ts
 // app/assets.ts  (npm i sharp)
@@ -90,7 +90,7 @@ Source: [Remix: Files and assets, transform images and other files](https://docs
 
 ## caching
 
-There is no data or HTML cache, so each action sets `Cache-Control` on its own response. `context.render()` takes a `ResponseInit` for that.
+Pass `Cache-Control` through `context.render()`'s `ResponseInit` in each action.
 
 ```tsx
 // app/actions/books/controller.tsx
@@ -117,7 +117,7 @@ Source: [Remix: Rendering UI, rendering pages through request context](https://d
 
 ## route-prefetching
 
-Add `data-rmx-prefetch` to a link to load the destination on hover or focus (`intent`) or when it scrolls into view (`viewport`). `prefetch()` does the same from code.
+Put `data-rmx-prefetch="intent"` or `"viewport"` on the link, or call `prefetch()` from code.
 
 ```tsx
 // app/ui/book-link.tsx
@@ -141,7 +141,7 @@ Source: [Remix: Interactivity, prefetch links before navigation](https://docs.re
 
 ## streaming-ssr
 
-The `render()` middleware streams the component tree. A `<Frame>` with a `fallback` sends the fallback in the first chunk, then streams the frame route's HTML when it is ready.
+Give `<Frame>` a `fallback` so the first chunk includes it, then the frame route streams in.
 
 ```tsx
 // app/router.ts
@@ -167,7 +167,7 @@ Source: [Remix: Streaming UI with frames, stream a fallback first](https://docs.
 
 ## early-hints
 
-There is no Early Hints API, so set a `Link` preload header yourself on the response the action returns.
+On the show action's `context.render` call, pass a `Link` header that preloads the stylesheet and cover.
 
 ```tsx
 // app/actions/books/controller.tsx
@@ -190,7 +190,7 @@ Source: [Remix: Rendering UI, rendering pages through request context](https://d
 
 ## islands
 
-Pages are server HTML. Only a component wrapped in `clientEntry(import.meta.url, ...)` is loaded and hydrated in the browser, with its props serialized into the page.
+Wrap the interactive control in `clientEntry(import.meta.url, ...)`; its props are serialized into the page.
 
 ```tsx
 // app/actions/books/public/add-to-cart.tsx
@@ -220,7 +220,7 @@ Source: [Remix: Interactivity, hydration boundaries with clientEntry](https://do
 
 ## render-modes
 
-Every route renders per request. To serve one page as static HTML, render it once at startup with `renderToString()` and return the stored string from that route.
+To serve one page as static HTML, render it once at startup with `renderToString()` and return the stored string from that route.
 
 ```tsx
 // app/router.ts
@@ -246,7 +246,7 @@ Source: [Remix: Streaming UI with frames, render the response as a stream](https
 
 ## picture
 
-There is no image component, so write `<picture>` yourself. Resolve each crop and format with `assets.getHref()` transforms in the action and pass the URLs in as props.
+Resolve each crop and format with `assets.getHref()` transforms in the action and pass the URLs into `<picture>` as props.
 
 ```tsx
 // app/ui/hero-image.tsx
@@ -279,7 +279,7 @@ Source: [Remix: Files and assets, transform images and other files](https://docs
 
 ## reactivity
 
-State is a plain variable in setup scope. The component renders again only when you call `handle.update()`.
+Keep state in a plain variable and call `handle.update()` when it changes.
 
 ```tsx
 // app/ui/public/counter.tsx
@@ -307,7 +307,7 @@ Source: [Remix: Interactivity, state, updates, and post-render tasks](https://do
 
 ## bundle-analysis
 
-There is no bundle. The `remix assets` CLI lists every file the browser can reach and explains one URL. It reads the `assets` section of `remix.json` and does not report sizes.
+Configure the `assets` section in `remix.json`, then run `remix assets` or `remix assets inspect`.
 
 ```jsonc
 // remix.json
@@ -331,7 +331,7 @@ Source: [Remix: Files and assets, debug asset URLs with remix assets](https://do
 
 ## third-party-scripts
 
-There is no script loader. Put the `<script>` tag in the document shell's `<head>` with `async` or `defer`.
+Put the `<script>` tag in the document shell's `<head>` with `async` or `defer`.
 
 ```tsx
 // app/actions/document.tsx
@@ -354,7 +354,7 @@ Source: [Remix: Rendering UI, document shells and head content](https://docs.rem
 
 ## multi-host-deployment
 
-The router is a Fetch handler. Node wraps it with `createRequestListener`; Bun, Deno and Workers call `router.fetch` directly.
+Node wraps the handler with `createRequestListener`; Bun, Deno and Workers call `router.fetch` directly.
 
 ```ts
 // server.ts (Node)
@@ -401,7 +401,7 @@ Source: [Remix: Request handling, common middleware](https://docs.remix.run/requ
 
 ## css-splitting
 
-Write the styles with `css(...)` on the component. Only the styles of the components a request renders are written into the page, so each page carries just what it uses. A linked global stylesheet is not split.
+Put `css(...)` on `BookDetail`; only requests that render it get those rules. A linked global stylesheet stays one file.
 
 ```tsx
 // app/ui/book-detail.tsx

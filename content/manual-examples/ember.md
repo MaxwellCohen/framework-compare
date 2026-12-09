@@ -91,7 +91,7 @@ await rm(clientIndex);
 
 ## render-modes
 
-Choose the mode per path in the port's request handler. Server-render the routes that need it. For the rest, return the unrendered template: the same SPA shell the port's Netlify and Cloudflare deploys serve.
+Choose the mode per path in the port's request handler. Server-render the routes that need it. For the rest, return the unrendered template, which is the same SPA shell the port's Netlify and Cloudflare deploys serve.
 
 ```js
 // server/handle-request.js
@@ -178,7 +178,7 @@ There is no script component, so put the loading strategy in `index.html`. This 
 
 ## multi-host-deployment
 
-From the port: each host gets its own entry file and config, written by hand. Vercel runs the SSR handler as a function (`vercel.json` rewrites everything to `/api`). Cloudflare runs a Worker that serves the API and the static SPA shell. Netlify uses `netlify.toml` redirects plus `netlify/functions/api.mjs`.
+In the port, each host gets its own entry file and config, written by hand. Vercel runs the SSR handler as a function (`vercel.json` rewrites everything to `/api`). Cloudflare runs a Worker that serves the API and the static SPA shell. Netlify uses `netlify.toml` redirects plus `netlify/functions/api.mjs`.
 
 ```js
 // api/index.js (Vercel: SSR + API)
@@ -204,7 +204,7 @@ export default {
 
 ## image-pipeline
 
-Add the `@responsive-image/vite-plugin` to the Embroider Vite config. An import ending in `?responsive` is resized at build time, and the `<ResponsiveImage>` component from `@responsive-image/ember` renders the `srcset`.
+Vite plugin in `vite.config.mjs`, then a `?responsive` import rendered with `<ResponsiveImage>`.
 
 ```js
 // vite.config.mjs
@@ -232,7 +232,7 @@ Source: [responsive-image: Image component](https://responsive-image.dev/usage/c
 
 ## bundle-analysis
 
-Embroider points to the community `vite-bundle-visualizer`, a CLI wrapper around `rollup-plugin-visualizer`. It builds with the app's Vite config and writes a treemap.
+`npx vite-bundle-visualizer -c vite.config.mjs -o stats.html`.
 
 ```sh
 # in the app root; Ember's config file is vite.config.mjs
@@ -284,7 +284,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Set a `Link` header on the Fastify reply that sends the rendered page. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Fastify reply that preconnects to the font host. For a hashed built file, read its URL from the Vite manifest.
 
 ```js
 // server.js
@@ -326,7 +326,7 @@ Source: [vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr) · [MDN:
 
 ## css-splitting
 
-Ember builds one `app.css` for every page. To keep a route's styles out of it, import the stylesheet with Vite's `?url` and add the `<link>` when the route is entered. The link is added in the browser, so the server HTML does not have it and the route can paint unstyled first.
+Import the stylesheet with Vite's `?url` in the route and append a `<link>` in `beforeModel`. The server HTML never gets that link.
 
 ```js
 // app/routes/book.js

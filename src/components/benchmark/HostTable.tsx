@@ -102,7 +102,7 @@ export function HostTable({
             <span class="ml-auto">{HEADS[m][0]}</span>
           </MatrixColHeader>
         ))}
-        {status && <MatrixColHeader title="Runs that went into the median, of runs made">Runs</MatrixColHeader>}
+        {status && <MatrixColHeader title="Runs that went into the median, out of the runs made">Runs</MatrixColHeader>}
         {status && <MatrixColHeader>Status</MatrixColHeader>}
       </MatrixHead>
       {groups.map((g) => (

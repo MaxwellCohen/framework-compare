@@ -155,7 +155,7 @@ Source: [React Router: HTTP Headers](https://reactrouter.com/how-to/headers)
 
 ## route-prefetching
 
-Set `prefetch` on `<Link>`. `"intent"` loads the route module and data on hover or focus, `"viewport"` when the link scrolls into view, and `"render"` as soon as it renders. The port wraps `<Link>` in its own `FastLink`.
+The port wraps `<Link>` in `FastLink`, which defaults `prefetch` to `"intent"`.
 
 ```tsx
 // app/components/ui/fast-link.tsx
@@ -338,7 +338,7 @@ Source: [React Router: HTTP headers](https://reactrouter.com/how-to/headers)
 
 ## streaming-ssr
 
-The loader awaits the critical data and returns the slow promise as-is. The component renders that promise with `<Await>` inside `<Suspense>`, so the fallback goes out first.
+Leave `reviews` unawaited in the loader and resolve it in the page with `<Await>`.
 
 ```tsx
 // app/routes/book.tsx
@@ -370,7 +370,7 @@ Source: [React Router: Streaming with Suspense](https://reactrouter.com/how-to/s
 
 ## css-splitting
 
-Import the stylesheet from the route module. It is built with that route's chunk, and `<Links />` in the root route renders the link only when the route matches. Not described in the docs; seen in a scratch build.
+Import the sheet from the route module so `<Links />` only emits it when that route matches. The docs do not describe this; we saw it in a scratch build.
 
 ```tsx
 // app/routes/book.tsx

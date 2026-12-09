@@ -81,7 +81,12 @@ export async function loader({ params }: LoaderArgs) {
     tally,
     testSummary,
     tallyText: LABELS_IN_ORDER.map((l) => `${tally[l]} ${LABEL_TEXT[l]}`).join(", "),
-    usesSourceMarks: SOURCE_MARKS.test(feature.atAGlanceHtml + feature.gotchasHtml + blocks.map((b) => b.bodyHtml).join("")),
+    usesSourceMarks: SOURCE_MARKS.test(
+      (feature.whatHtml ?? "") +
+        (feature.atAGlanceHtml ?? "") +
+        (feature.gotchasHtml ?? "") +
+        blocks.map((b) => b.bodyHtml).join(""),
+    ),
     featureCount: features.length,
     groupCount: featuresInGroup(feature.group).length,
     groupMax: MAX_SCORE[feature.group],
@@ -98,8 +103,8 @@ export function getStaticPaths() {
 export function head({ data }: HeadArgs<typeof loader>) {
   const { feature, blocks, tallyText } = data;
   const path = `/features/${feature.id}`;
-  const title = `${feature.name}: support in ${blocks.length} frameworks — Framework Compare`;
-  const description = `${feature.summary} Documented support across ${blocks.length} meta-frameworks (${tallyText}), with how to enable it in each.`;
+  const title = `${feature.name}: support in ${blocks.length} frameworks · Framework Compare`;
+  const description = `${feature.summary} How to enable it in each of ${blocks.length} frameworks (${tallyText}).`;
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -135,10 +140,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <Tag>{groupText}</Tag>
             <span class="text-sm text-ink-3">
               {feature.group === "fcp"
-                ? `One of ${data.groupCount} features that affect first paint, the moment the browser first draws content. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`
+                ? `One of ${data.groupCount} first-paint features. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
                 : feature.group === "other"
-                  ? `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`
-                  : `One of ${data.groupCount} agentic and SEO features: what crawlers, AI agents and coding agents get from the framework. They have a separate score out of ${data.groupMax} and do not count toward the ranking.`}
+                  ? `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
+                  : `One of ${data.groupCount} agentic and SEO features (crawlers, AI agents, coding agents). Separate score out of ${data.groupMax}; not in the performance total or rank.`}
             </span>
           </>
         }
@@ -185,7 +190,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="frameworks"
         title="How to enable it, by framework"
-        intro={`One card per framework, in the same order on every feature page. Where a framework has no built-in support (Manual), a short example shows how to build it yourself.`}
+        intro={`One card per framework, in the same order on every feature page. Where the label is Manual, the framework has no built-in support, so its card has a short example of building the feature yourself.`}
         class="scroll-mt-4 border-t border-rule"
       >
         <div class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">

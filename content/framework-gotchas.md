@@ -56,10 +56,10 @@ A feature with no section here keeps the source list unchanged.
 ## caching
 
 ### tanstack-start-react
-- TanStack's ISR is a headers pattern, not a framework cache: `s-maxage` plus `stale-while-revalidate` only helps if your CDN honors them.
+- TanStack's ISR sets `s-maxage` plus `stale-while-revalidate` headers and leaves the caching to your CDN, so it only helps if the CDN honors them.
 
 ### tanstack-start-solid
-- TanStack's ISR is a headers pattern, not a framework cache: `s-maxage` plus `stale-while-revalidate` only helps if your CDN honors them.
+- TanStack's ISR sets `s-maxage` plus `stale-while-revalidate` headers and leaves the caching to your CDN, so it only helps if the CDN honors them.
 
 ### astro
 - Vercel ISR in `@astrojs/vercel` ignores query strings (`allowQuery`), so pages driven by search params use the route cache with the adapter's CDN provider instead.
@@ -125,25 +125,25 @@ A feature with no section here keeps the source list unchanged.
 - `nuxt-client` hydration and `Lazy*` hydration only work on SFCs; slot content passed to `nuxt-client` components is not interactive.
 
 ### tanstack-start-react
-- `<Hydrate>` is a newer API: check the linked guide for current behavior.
+- `<Hydrate>` is a newer API, so check the linked guide for current behavior.
 
 ### tanstack-start-solid
-- `<Hydrate>` is a newer API: check the linked guide for current behavior.
+- `<Hydrate>` is a newer API, so check the linked guide for current behavior.
 
 ### pracht
-- Server islands are a newer API: check the linked guide for current behavior.
+- Server islands are a newer API, so check the linked guide for current behavior.
 
 ### void-react
-- Island pages have no client router: links out of them are full page loads.
+- Island pages have no client router, so links out of them are full page loads.
 
 ### void-vue
-- Island pages have no client router: links out of them are full page loads. In the local Vue build the island page's chunk, static component included, still sat in the main pages bundle; the island page itself never requested it.
+- Island pages have no client router, so links out of them are full page loads. In the local Vue build the island page's chunk, static component included, still sat in the main pages bundle; the island page itself never requested it.
 
 ### void-svelte
-- Island pages have no client router: links out of them are full page loads.
+- Island pages have no client router, so links out of them are full page loads.
 
 ### void-solid
-- Island pages have no client router: links out of them are full page loads.
+- Island pages have no client router, so links out of them are full page loads.
 
 ### vinext
 - React `<ViewTransition>` inside a Suspense boundary breaks the vinext 1.4.7 dev server ("Element type is invalid"); production builds are fine, so the port's e2e tests run against `vite preview`.
@@ -167,16 +167,16 @@ A feature with no section here keeps the source list unchanged.
 - `ssr: false` still runs on the client only; `'data-only'` is the middle option.
 
 ### void-react
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### void-vue
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### void-svelte
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### void-solid
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### general
 - Static modes need an adapter that can serve prerendered output on the host you deploy to.
@@ -216,7 +216,7 @@ A feature with no section here keeps the source list unchanged.
 - Nuxt's `partytown` option needs `@nuxtjs/partytown` installed and configured separately.
 
 ### general
-- Without a strategy API, ordering and deferral are your job: put `async`/`defer` and placement choices in the tag yourself.
+- Without a strategy API you order and defer scripts yourself: set `async`/`defer` on the tag and decide where it goes in the document.
 
 ## multi-host-deployment
 
@@ -265,4 +265,4 @@ A feature with no section here keeps the source list unchanged.
 - Mastro treats only `localhost` as development. On `127.0.0.1` the server behaves as in production: it serves `generated/` and does not type-strip `*.client.ts`. So test a production build there, and run `mastro generate --only-pregenerate` first.
 
 ### general
-- Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [section 4](#4-data-and-html-caching)).
+- Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [data and HTML caching](#4-data-and-html-caching)).
