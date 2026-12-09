@@ -86,7 +86,7 @@ Source: [Solid: RFC 11, Server components (experimental)](https://github.com/sol
 
 ## bundle-analysis
 
-Add it to the port's Vite config; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the port's Vite config; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -108,7 +108,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-Register it with an inline script in `Document.tsx`, next to the theme script.
+Register the service worker with an inline script in `Document.tsx`, next to the theme script.
 
 ```js
 // public/sw.js
@@ -148,7 +148,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## css-splitting
 
-Import from the route file that needs it.
+Import the stylesheet from the route that uses it so that route's HTML links only its own CSS.
 
 ```tsx
 // src/routes/[id].tsx

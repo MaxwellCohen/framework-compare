@@ -305,7 +305,7 @@ const lc1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 const benchMethod = (hosts = run?.hosts ?? []) =>
   run
-    ? `We measured on ${run.date} with ${run.tool}, ${run.strategy} strategy, on ${run.paths.map(pathName).join(" and ")}. Each deployment was measured ${run.runsPerTarget} times and we report the median, leaving cold runs out when a warm one exists. A build's figure is the average of its hosts' medians (${hostList(hosts)}). FCP is the Lighthouse estimate for simulated Slow 4G, and Raw FCP, where shown, is the first paint in the real, unthrottled load that the estimate is built from. Builds in the same FCP band (${abs("/measured.md")}) are a tie, whatever order a table puts them in.`
+    ? `On ${run.date} we measured with ${run.tool} (${run.strategy}) on ${run.paths.map(pathName).join(" and ")}. Each deployment was measured ${run.runsPerTarget} times; we report the median and leave cold runs out when a warm one exists. A build's figure is the average of its hosts' medians (${hostList(hosts)}). FCP is the Lighthouse estimate for simulated Slow 4G. Raw FCP, where shown, is the first paint in the real, unthrottled load that estimate is built from. Builds in the same FCP band (${abs("/measured.md")}) are a tie, whatever order a table puts them in.`
     : "No benchmark run has been published yet.";
 
 /** Book list, per framework: baseline build → the optimized build with the lowest LCP. Same as the lead chart on /benchmark. */
@@ -420,7 +420,7 @@ for (const fw of frameworks) {
     `frameworks/${fw.id}.md`,
     [
       `# ${fw.name}`,
-      `${fw.name} scores ${fw.total} of ${MAX.total} points on ${speedCount} speed features: ${fw.fcpScore}/${MAX.fcp} on first-paint levers and ${fw.otherScore}/${MAX.other} on other features. It ranks ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. It also scores ${fw.agenticScore}/${MAX.agentic} on agentic and SEO features, which are counted separately. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
+      `${fw.name} scores ${fw.total} of ${MAX.total} on speed features: ${fw.fcpScore}/${MAX.fcp} first-paint and ${fw.otherScore}/${MAX.other} other. It ranks ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. Its agentic and SEO score is ${fw.agenticScore}/${MAX.agentic}, which does not count toward the ranking. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
       [
         `- Version checked: ${fw.version}`,
         ...(fw.versionNotes ? [`- Version notes: ${fw.versionNotes}`] : []),
@@ -581,7 +581,7 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `First Contentful Paint (FCP) is when the browser first paints text or an image. ${fcpPairs.length} of our Books ports have two builds: one with the framework's default settings (naive) and one optimized. The numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
+    `${fcpPairs.length} of our Books ports have two builds: default settings, and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each band is one more request the browser must finish before it can paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
     fcpSummary(),
     "## Every port, naive vs optimized",
     `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages the hosts, so its FCP figures differ a little from these.`,

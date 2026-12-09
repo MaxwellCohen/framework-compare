@@ -1,6 +1,6 @@
 ## bundle-analysis
 
-Place it after `sveltekit()` in the Vite config; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` after `sveltekit()` in the Vite config; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts

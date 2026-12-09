@@ -106,7 +106,7 @@ Source: [Void: Revalidation](https://void.cloud/guide/edge/revalidation) · [Voi
 
 ## route-prefetching
 
-This `<Link>` prefetches on hover.
+Void's `<Link>` prefetches the target on hover.
 
 ```vue
 <!-- components/BookLink.vue -->
@@ -246,7 +246,7 @@ Source: [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualiz
 
 ## third-party-scripts
 
-This `head` entry loads the analytics script with `defer`.
+Void's `head` entry loads the analytics script with `defer`.
 
 ```ts
 // pages/layout.server.ts or any page's .server.ts

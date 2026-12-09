@@ -1,6 +1,6 @@
 ## islands
 
-Only `LikeButton` is marked `'use client'`.
+Pages stay Server Components by default; only `LikeButton` is marked `'use client'` so the rest ships no component JS.
 
 ```tsx
 // app/[id]/page.tsx (Server Component)

@@ -50,7 +50,7 @@ Source: [React: React Compiler installation](https://react.dev/learn/react-compi
 
 ## bundle-analysis
 
-Add it to the plugin list; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the plugin list; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts

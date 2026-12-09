@@ -99,7 +99,7 @@ Source: [vinext: Caching](https://vinext.dev/docs/guides/caching)
 
 ## route-prefetching
 
-This `<Link>` keeps the default prefetch-on-viewport behavior.
+Vinext's `<Link>` keeps the default prefetch-on-viewport behavior.
 
 ```tsx
 // features/book/book-link.tsx

@@ -63,7 +63,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = `Framework Compare: what ${data.frameworks.length} meta-frameworks do for page speed`;
-  const description = `We read the docs of ${data.frameworks.length} meta-frameworks for ${data.features.filter((f) => f.group !== "agentic").length} page-speed features, from CSS inlining and image handling to prefetching and islands. Each cell says whether the framework ships the feature or you add it yourself, and links the docs.`;
+  const description = `Docs-based labels for ${data.features.filter((f) => f.group !== "agentic").length} page-speed features across ${data.frameworks.length} meta-frameworks, plus Books demo measurements. Each cell says how much the framework ships and links the docs.`;
   return {
     title,
     meta: [
@@ -117,16 +117,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title={`What ${frameworks.length} meta-frameworks do for page speed`}
         lede={
           <>
-            We read the docs of {frameworks.length} meta-frameworks and looked for {features.length} features that
-            make pages load faster: inlined CSS, font and image handling, caching, prefetching, islands and others.
-            Every framework gets one label per feature. <strong>1st-party</strong> ({LABELS["first-party"].points}{" "}
-            points) means the framework ships it and documents it as stable. <strong>Experimental</strong> means it
-            ships behind a flag or is marked unstable, <strong>Third-party</strong> means a package the framework
-            doesn't ship, and <strong>Skill</strong> means an agent skill from the framework team writes the code.
-            Each of those scores {LABELS.experimental.points}. <strong>Manual</strong> scores {LABELS.manual.points},
-            and you write it yourself. The total, out of {maxTotal}, shows how much comes with the framework. It
-            can't show how fast your site will be, so we also ported one small app, Books, to {data.ported} of them
-            and measured it.
+            We read the docs of {frameworks.length} meta-frameworks for {features.length} features that make pages
+            load faster: inlined CSS, fonts, images, caching, prefetching, islands, and more. Each cell gets a label
+            for how much of that feature the framework ships, from <strong>1st-party</strong> (
+            {LABELS["first-party"].points} points) down to <strong>Manual</strong> ({LABELS.manual.points}). The
+            total, out of {maxTotal}, shows how much comes with the framework. Labels do not say how fast a site
+            will be, so we also ported one small app, Books, to {data.ported} of them and measured it.
           </>
         }
         meta={
@@ -179,12 +175,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Performance ranking"
         intro={
           <>
-            Each row adds up one framework's points from the matrix above. Frameworks with the same total share a rank, and ranks don't skip after a tie.
+            Each row adds up one framework's points from the matrix above. Tied frameworks share a rank, and the
+            next total takes the next number (1, 1, 2).
             {data.awaiting > 0 &&
-              ` We scored ${data.awaiting} from ${data.awaiting === 1 ? "its" : "their"} docs before porting Books to ${data.awaiting === 1 ? "it" : "them"}, so ${data.awaiting === 1 ? "it has" : "they have"} no benchmark or FCP data yet.`}
+              ` ${data.awaiting === 1 ? "One framework is" : `${data.awaiting} frameworks are`} scored from docs only, with no Books port yet, so ${data.awaiting === 1 ? "it has" : "they have"} no benchmark or FCP data.`}
             {frameworks
               .filter((f) => !f.booksSupported)
-              .map((f) => ` ${f.name} does not support hosting providers, so it has no Books port, benchmark or FCP data.`)
+              .map((f) => ` ${f.name} does not support hosting providers, so it has no Books port, benchmark, or FCP data.`)
               .join("")}
           </>
         }
@@ -198,11 +195,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Agentic & SEO"
         intro={
           <>
-            These {agenticFeatures.length} features are about being found and read by search crawlers, by AI agents
-            browsing a site and by coding agents building one. They cover per-route metadata, a sitemap, robots.txt,
-            LLM-readable content, forms that work without JavaScript, coding-agent tooling, generated share images and
-            JSON-LD structured data. Labels and points work the same way, for a score out of {max.agentic} that we
-            keep out of the performance ranking. Frameworks are sorted by this score.
+            These {agenticFeatures.length} features cover what search crawlers, AI agents, and coding agents get from
+            a site: per-route metadata, a sitemap, robots.txt, LLM-readable pages, no-JS forms, agent tooling, share
+            images, and JSON-LD. Labels and points work the same way. The score is out of {max.agentic} and stays out
+            of the performance ranking. Frameworks are sorted by this score.
           </>
         }
         actions={<LabelLegend />}

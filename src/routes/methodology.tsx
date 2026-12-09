@@ -214,22 +214,20 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             title="Labels and measured numbers"
           >
             <p class="max-w-prose text-ink-2">
-              The labels, scores and ranks come from vendor documentation. We
-              also measured the Books ports, and those numbers are on two other
-              pages.{" "}
+              The labels, scores, and ranks come from vendor documentation.
+              Measured numbers live on two other pages and never change a label
+              or rank.{" "}
               <NavLink to={{ route: "measured" }} class="link">
                 FCP bands
               </NavLink>{" "}
-              uses our latest PageSpeed Insights run of the{" "}
-              {data.measuredCount} Books ports that have two builds to explain
-              why First Contentful Paint (FCP) clusters into bands. Its
-              baseline section and how-to figures come from the September
-              2026 runs.{" "}
+              explains why First Contentful Paint (FCP) clusters into bands,
+              using the latest run of the {data.measuredCount} Books ports that
+              have two builds. Its baseline section and how-to figures still
+              come from the September 2026 runs.{" "}
               <NavLink to={{ route: "benchmark" }} class="link">
                 Benchmark
               </NavLink>{" "}
-              has our latest PageSpeed Insights run. No label, score or rank
-              uses either of them.
+              has the latest PageSpeed Insights run in full.
             </p>
             {data.unsupported.length > 0 && (
               <p class="mt-3 max-w-prose text-ink-2">
@@ -242,7 +240,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             {data.noPort.length > 0 && (
               <p class="mt-3 max-w-prose text-ink-2">
                 {total - data.noPort.length - data.unsupported.length} of the {total - data.unsupported.length} frameworks that can run the Books demo app have a
-                port of it. We have not ported it yet to:{" "}
+                port of it. No Books port yet for{" "}
                 {data.noPort.join(", ")}. These are labeled and ranked from
                 vendor docs like the rest, and have no deployments, benchmark
                 runs or FCP data.
@@ -474,8 +472,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </p>
               <p>
                 The score counts how many speed features a framework gives you.
-                It cannot tell you how fast its pages are, because no
-                measurement goes into it. For measured numbers, see{" "}
+                No measurement goes into the score, so it says nothing about how
+                fast a framework's pages are. For measured numbers, see{" "}
                 <NavLink to={{ route: "benchmark" }} class="link">
                   Benchmark
                 </NavLink>

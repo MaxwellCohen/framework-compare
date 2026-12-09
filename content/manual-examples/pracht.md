@@ -45,7 +45,7 @@ Source: [Preact: Signals](https://preactjs.com/guide/v11/signals/)
 
 ## service-worker
 
-Register it with an inline script from the shell's `head()`.
+Register the service worker with an inline script from the shell's `head()`.
 
 ```js
 // public/sw.js

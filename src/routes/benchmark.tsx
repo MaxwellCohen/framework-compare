@@ -309,11 +309,11 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Benchmark"
         lede={
           <>
-            We ran PageSpeed Insights against every deployment of the Books demo app on {l.dateText} to see how much
-            faster the same app gets in each meta-framework once it is optimized, and how much of that gain comes from
-            something the framework ships. A target is one build on one host and one page. The pages are the {pathText}.
-            Each figure is the median of {runsText} per target, taken after a warm-up. A run whose document took over{" "}
-            {COLD_DOC_MS} ms counts as cold, and we leave it out of the median when the target has other runs.
+            On {l.dateText} we ran PageSpeed Insights against every Books deployment. The goal is simple: how much
+            faster the same app gets once optimized, and how much of that gain comes from something the framework
+            ships. A target is one build on one host and one page ({pathText}). Each figure is the median of{" "}
+            {runsText} per target after a warm-up. If a run's document took over {COLD_DOC_MS} ms, we treat it as
+            cold and leave it out of the median when the target has other runs.
           </>
         }
         meta={

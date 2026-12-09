@@ -262,11 +262,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title={fw.name}
         lede={
           <>
-            {fw.name} scores {fw.total} of {max.total} points. That is {fw.fcpScore} of {max.fcp} on the{" "}
-            {groups[0].rows.length} features that affect first paint (the moment the browser first draws content), and{" "}
-            {fw.otherScore} of {max.other} on the {groups[1].rows.length} other features. It also scores{" "}
-            {fw.agenticScore} of {max.agentic} on the {groups[2].rows.length} agentic and SEO features, which do not
-            count toward the ranking.
+            {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
+            {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which does
+            not count toward the ranking.
           </>
         }
         meta={
@@ -280,7 +278,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   with{" "}
                   {tiedWith.map((o, i) => (
                     <>
-                      {i > 0 && ", "}
+                      {i > 0 && (i === tiedWith.length - 1 ? " and " : ", ")}
                       <FrameworkName framework={o} class="font-normal" />
                     </>
                   ))}
