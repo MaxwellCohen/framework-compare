@@ -299,9 +299,13 @@ const benchSorted = (path) =>
     .filter((b) => b.path === path)
     .sort((a, b) => (a.fcp ?? Infinity) - (b.fcp ?? Infinity) || fwById.get(a.frameworkId).order - fwById.get(b.frameworkId).order);
 
-const benchMethod = () =>
+const HOST_NAMES = { vercel: "Vercel", netlify: "Netlify", cloudflare: "Cloudflare" };
+const hostList = (hosts) => hosts.map((h) => HOST_NAMES[h] ?? h).join(", ");
+const lc1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+const benchMethod = (hosts = run?.hosts ?? []) =>
   run
-    ? `We measured on ${run.date} with ${run.tool}, ${run.strategy} strategy, on ${run.paths.map(pathName).join(" and ")}. Each deployment was measured ${run.runsPerTarget} times and we report the median, leaving cold runs out when a warm one exists. A build's figure is the average of its hosts' medians (${run.hosts.join(", ")}). FCP is the Lighthouse estimate for simulated Slow 4G, and Raw FCP, where shown, is the first paint in the real, unthrottled load that the estimate is built from. Builds in the same FCP band (${abs("/measured.md")}) are a tie, whatever order a table puts them in.`
+    ? `We measured on ${run.date} with ${run.tool}, ${run.strategy} strategy, on ${run.paths.map(pathName).join(" and ")}. Each deployment was measured ${run.runsPerTarget} times and we report the median, leaving cold runs out when a warm one exists. A build's figure is the average of its hosts' medians (${hostList(hosts)}). FCP is the Lighthouse estimate for simulated Slow 4G, and Raw FCP, where shown, is the first paint in the real, unthrottled load that the estimate is built from. Builds in the same FCP band (${abs("/measured.md")}) are a tie, whatever order a table puts them in.`
     : "No benchmark run has been published yet.";
 
 /** Book list, per framework: baseline build → the optimized build with the lowest LCP. Same as the lead chart on /benchmark. */
@@ -353,7 +357,7 @@ function methodologyRules() {
     "How a cell gets its label:",
     site.labelRules.map((r) => `- ${r}`).join("\n"),
     "### Scoring",
-    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} FCP levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total; equal totals share a rank and the next total takes the next rank (1, 1, 2). The score comes from the labels alone, and none of the measured results on this site go into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling, social images, JSON-LD) and does not count toward the total or the rank.`,
+    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} First Contentful Paint (FCP) levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total; equal totals share a rank and the next total takes the next rank (1, 1, 2). The score comes from the labels alone, and none of the measured results on this site go into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling, social images, JSON-LD) and does not count toward the total or the rank.`,
   ].join("\n\n");
 }
 
@@ -390,11 +394,11 @@ write(
     rankingMd(),
     "## Overall ranking (performance + agentic and SEO)",
     overallMd(),
-    `## Matrix: ${GROUPS.fcp.toLowerCase()}`,
+    `## Matrix: ${lc1(GROUPS.fcp)}`,
     matrixMd("fcp"),
-    `## Matrix: ${GROUPS.other.toLowerCase()}`,
+    `## Matrix: ${lc1(GROUPS.other)}`,
     matrixMd("other"),
-    `## Matrix: ${GROUPS.agentic.toLowerCase()} (separate score, not in the performance ranking)`,
+    `## Matrix: ${lc1(GROUPS.agentic)} (separate score, not in the performance ranking)`,
     matrixMd("agentic"),
     "## Features",
     features.map((f) => `- [${f.name}](${featUrl(f.id)}.md): ${plain(f.summary)}`).join("\n"),
@@ -418,7 +422,8 @@ for (const fw of frameworks) {
       `# ${fw.name}`,
       `${fw.name} scores ${fw.total} of ${MAX.total} points on ${speedCount} speed features: ${fw.fcpScore}/${MAX.fcp} on first-paint levers and ${fw.otherScore}/${MAX.other} on other features. It ranks ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. It also scores ${fw.agenticScore}/${MAX.agentic} on agentic and SEO features, which are counted separately. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
       [
-        `- Version checked: ${fw.version}${fw.versionNotes ? ` (${fw.versionNotes})` : ""}`,
+        `- Version checked: ${fw.version}`,
+        ...(fw.versionNotes ? [`- Version notes: ${fw.versionNotes}`] : []),
         `- Homepage: ${fw.links.homepage}`,
         `- Package: [${fw.links.package.name}](${fw.links.package.url})`,
         `- Performance guide: [${fw.links.performanceGuide.title}](${fw.links.performanceGuide.url})`,
@@ -450,7 +455,7 @@ for (const fw of frameworks) {
             ),
           ]
         : []),
-      ...(builds.length ? [`## Benchmark, ${run.date}`, benchMethod(), benchTable(builds, "page"), `Full run: ${abs("/benchmark.md")}`] : []),
+      ...(builds.length ? [`## Benchmark, ${run.date}`, benchMethod([...new Set(builds.flatMap((b) => b.hosts))]), benchTable(builds, "page"), `Full run: ${abs("/benchmark.md")}`] : []),
       ...(builds.length ? (benchNotes[fw.id] ?? []).flatMap((n) => [`### ${n.title} (${n.date})`, md(n.html)]) : []),
       twinFooter(`/frameworks/${fw.id}`),
     ]
@@ -576,10 +581,10 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `${fcpPairs.length} of our Books ports have two builds: one with the framework's default settings (naive) and one optimized. The numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
+    `First Contentful Paint (FCP) is when the browser first paints text or an image. ${fcpPairs.length} of our Books ports have two builds: one with the framework's default settings (naive) and one optimized. The numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
     fcpSummary(),
     "## Every port, naive vs optimized",
-    `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${run?.hosts.join(", ") ?? ""}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages the hosts, so its FCP figures differ a little from these.`,
+    `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages the hosts, so its FCP figures differ a little from these.`,
     pairTable(fcpPairs, 2),
     "## What each band waits on",
     ...measured.bands.flatMap((b) => [`### ${b.name} (${b.min}–${b.max} s): ${b.anatomyTitle}`, md(story.bands[b.id] ?? b.anatomyHtml)]),

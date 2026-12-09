@@ -323,7 +323,7 @@ Source: [Angular CLI: ng build](https://angular.dev/cli/build)
 
 ## early-hints
 
-A catch-all server route whose `headers` preconnect to the font host. For a hashed built file, read its URL from the Vite manifest.
+A catch-all server route whose `headers` preconnect to the font host. For a hashed built file, read its URL from the build output.
 
 ```ts
 // src/app/app.routes.server.ts

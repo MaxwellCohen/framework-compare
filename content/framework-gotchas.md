@@ -167,16 +167,16 @@ A feature with no section here keeps the source list unchanged.
 - `ssr: false` still runs on the client only; `'data-only'` is the middle option.
 
 ### void-react
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### void-vue
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### void-svelte
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### void-solid
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
 
 ### general
 - Static modes need an adapter that can serve prerendered output on the host you deploy to.
@@ -265,4 +265,4 @@ A feature with no section here keeps the source list unchanged.
 - Mastro treats only `localhost` as development. On `127.0.0.1` the server behaves as in production: it serves `generated/` and does not type-strip `*.client.ts`. So test a production build there, and run `mastro generate --only-pregenerate` first.
 
 ### general
-- Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [section 4](#4-data-and-html-caching)).
+- Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [data and HTML caching](#4-data-and-html-caching)).
