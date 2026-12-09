@@ -116,7 +116,7 @@ Source: [RedwoodSDK: Request Handling, Routing & Responses](https://docs.rwsdk.c
 
 ## route-prefetching
 
-Turn on client navigation and pass `onHydrated` to `initClient`. Then render `<link rel="x-prefetch">` for likely next routes. RedwoodSDK fetches each one after navigation and keeps it in the Cache API.
+Pass `onHydrated` from `initClientNavigation` into `initClient`, then render `<link rel="x-prefetch">` for likely next routes.
 
 ```tsx
 // src/client.tsx
@@ -147,7 +147,7 @@ Source: [RedwoodSDK: Client Side Navigation](https://docs.rwsdk.com/guides/front
 
 ## streaming-ssr
 
-Make a server component async and wrap it in `<Suspense>`. The page shell streams first with the fallback, and the list streams in when the query resolves.
+Wrap the async list in `<Suspense>` so the shell and fallback go out first.
 
 ```tsx
 // src/app/pages/todos/TodoPage.tsx
@@ -198,7 +198,7 @@ Source: [RedwoodSDK: Security](https://docs.rwsdk.com/core/security) · [Cloudfl
 
 ## islands
 
-Pages are server components by default and send no JavaScript. Only the component marked `"use client"` ships code and hydrates.
+Mark the interactive piece with `"use client"`; the page around it stays a server component.
 
 ```tsx
 // src/app/components/LikeButton.tsx
@@ -229,7 +229,7 @@ Source: [RedwoodSDK: React Server Components](https://docs.rwsdk.com/core/react-
 
 ## render-modes
 
-Pass options as the third argument to `render()`. `rscPayload: false` serves a group as static HTML with no hydration, and `ssr: false` renders client components only in the browser.
+Pass `{ rscPayload: false }` or `{ ssr: false }` as the third argument to `render()` for a route group.
 
 ```tsx
 // src/worker.tsx
@@ -251,7 +251,7 @@ Source: [RedwoodSDK: sdk/router](https://docs.rwsdk.com/reference/sdk-router)
 
 ## reactivity
 
-Add the React Compiler as a Babel plugin on `@vitejs/plugin-react`, placed before the Cloudflare and RedwoodSDK plugins. Components then get automatic memoization without `useMemo` or `useCallback`.
+Enable the compiler on `@vitejs/plugin-react` in `vite.config.mts`, ahead of the other plugins.
 
 ```ts
 // vite.config.mts
@@ -346,7 +346,7 @@ Source: [RedwoodSDK: Hosting](https://docs.rwsdk.com/core/hosting)
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it from a client component rendered on every page.
+Register `/sw.js` from a client component mounted on every page.
 
 ```js
 // public/sw.js
@@ -385,7 +385,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## css-splitting
 
-RedwoodSDK links one stylesheet from the Document. To split by hand, give each route group its own Document and link a different stylesheet from each with a `?url` import. `HomePage` and `adminRoutes` stand for your own pages.
+Give each route group its own Document that links a different `?url` stylesheet. `HomePage` and `adminRoutes` stand for your own pages.
 
 ```tsx
 // src/worker.tsx

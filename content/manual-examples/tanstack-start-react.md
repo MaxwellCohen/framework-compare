@@ -1,6 +1,6 @@
 ## picture
 
-Wrap the port's Unpic `<Image>` in a hand-written `<picture>`, and add `<Source>` from `@unpic/react` for each art-directed variant. Pass `<Source>` the same CDN settings the port's `Image` wrapper uses.
+Pass `<Source>` the same CDN settings the port's `Image` wrapper uses.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## reactivity
 
-Add the React Compiler preset through `@rolldown/plugin-babel` next to `viteReact()`. The compiler memoizes components and hooks at build time, so fewer components re-render when state changes.
+Wire `reactCompilerPreset` through `@rolldown/plugin-babel` next to `viteReact()`.
 
 ```ts
 // vite.config.ts
@@ -50,7 +50,7 @@ Source: [React: React Compiler installation](https://react.dev/learn/react-compi
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the plugin list. `vite build` then writes a treemap of the bundle to `stats.html`.
+Add it to the plugin list; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -72,7 +72,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script from the root route's `head`.
+An inline script in the root route's `head` registers it.
 
 ```js
 // public/sw.js

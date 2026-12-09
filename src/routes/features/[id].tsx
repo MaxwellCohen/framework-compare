@@ -98,8 +98,8 @@ export function getStaticPaths() {
 export function head({ data }: HeadArgs<typeof loader>) {
   const { feature, blocks, tallyText } = data;
   const path = `/features/${feature.id}`;
-  const title = `${feature.name}: support in ${blocks.length} frameworks — Framework Compare`;
-  const description = `${feature.summary} Documented support across ${blocks.length} meta-frameworks (${tallyText}), with how to enable it in each.`;
+  const title = `${feature.name}: support in ${blocks.length} frameworks · Framework Compare`;
+  const description = `${feature.summary} How to enable it in each of ${blocks.length} frameworks (${tallyText}).`;
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -185,7 +185,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="frameworks"
         title="How to enable it, by framework"
-        intro={`One card per framework, in the same order on every feature page. Where a framework has no built-in support (Manual), a short example shows how to build it yourself.`}
+        intro={`One card per framework, in the same order on every feature page. A Manual framework has no built-in support, so its card has a short example of building the feature yourself.`}
         class="scroll-mt-4 border-t border-rule"
       >
         <div class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">

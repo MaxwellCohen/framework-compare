@@ -89,7 +89,7 @@ export async function loader() {
 }
 
 export function head({ data }: HeadArgs<typeof loader>) {
-  const title = "Compare frameworks side by side — Framework Compare";
+  const title = "Compare frameworks side by side · Framework Compare";
   const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} web meta-frameworks and see their labels for ${data.features.length} speed, agentic and SEO features side by side, plus a list of the features where they differ.`;
   return {
     title,

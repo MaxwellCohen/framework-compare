@@ -1,6 +1,6 @@
 ## picture
 
-Call `getImageProps()` from `@pracht/image` once per art-directed source, then write the `<picture>` yourself. The loader configured in the port's `src/lib/images.ts` still builds every `srcset` URL.
+Call `getImageProps()` once per art-directed source. The loader in `src/lib/images.ts` still builds every `srcset` URL.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -23,7 +23,7 @@ return (
 
 ## reactivity
 
-Install `@preact/signals`. Passing the signal itself into JSX (`{count}`, not `{count.value}`) binds it straight to the text node, so the component does not re-render when it changes.
+Pass the signal itself into JSX (`{count}`, not `{count.value}`) so it binds to the text node without a re-render.
 
 ```tsx
 // src/components/counter.tsx
@@ -45,7 +45,7 @@ Source: [Preact: Signals](https://preactjs.com/guide/v11/signals/)
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script from the shell's `head()`.
+Register it with an inline script from the shell's `head()`.
 
 ```js
 // public/sw.js

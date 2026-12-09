@@ -15,7 +15,7 @@ Source: [Vite: Disabling CSS injection into the page](https://vite.dev/guide/fea
 
 ## font-optimization
 
-Install a Fontsource package and import it from `+Layout`. The font files are then local build assets, and Vike adds a `<link rel="preload" as="font">` for them.
+Import the Fontsource package from `+Layout` so the files become local build assets.
 
 ```tsx
 // pages/+Layout.tsx
@@ -71,7 +71,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/) · [MDN: the picture eleme
 
 ## caching
 
-`prerender: true` builds pages to HTML. A dynamic page sets `Cache-Control` with `+headersResponse`. On Vercel, a page's `+config` can opt into ISR.
+The snippet turns prerender off for `/search`, sets its `Cache-Control` in `+headersResponse`, and shows a Vercel ISR `+config` for a book page.
 
 ```ts
 // pages/+config.ts
@@ -93,7 +93,7 @@ Source: [Vike: Pre-rendering](https://vike.dev/pre-rendering) · [Vike: headersR
 
 ## route-prefetching
 
-`prefetchStaticAssets` sets when a link's page assets are prefetched. A link can override it with `data-prefetch-static-assets`, and `prefetch()` starts it from code.
+Default prefetch in `+config`, override per link with `data-prefetch-static-assets`, or call `prefetch()`.
 
 ```tsx
 // pages/+config.ts
@@ -115,7 +115,7 @@ Source: [Vike: prefetchStaticAssets](https://vike.dev/prefetchStaticAssets) · [
 
 ## streaming-ssr
 
-Set `stream: true` in `+config`. With `vike-react-query`, a component that calls `useSuspenseQuery()` streams in later, and `withFallback()` gives it a loading fallback.
+With `stream: true` and `vike-react-query`, wrap a `useSuspenseQuery` component in `withFallback()`.
 
 ```tsx
 // pages/+config.ts
@@ -144,7 +144,7 @@ Source: [Vike: stream](https://vike.dev/stream) · [vike-react-query README](htt
 
 ## early-hints
 
-`renderPage()` returns the page's assets in `pageContext.httpResponse.earlyHints`. Pass their `earlyHintLink` values to the runtime's 103 API before sending the body.
+Pass `earlyHints.map((e) => e.earlyHintLink)` to the runtime's 103 API before sending the body.
 
 ```ts
 // server.ts
@@ -189,7 +189,7 @@ Source: [Vike: Render Modes](https://vike.dev/render-modes) · [Vike: +client.js
 
 ## render-modes
 
-Put `ssr` and `prerender` in a directory's `+config`. The setting applies to every page under that directory.
+Put `ssr` and `prerender` in a directory's `+config` so every page under it inherits them.
 
 ```ts
 // pages/+config.ts (all pages: SSR, pre-rendered)
@@ -268,7 +268,7 @@ Source: [Vike: Head tags](https://vike.dev/head-tags) · [Vike: +client.js](http
 
 ## multi-host-deployment
 
-`server: true` uses Vike's built-in server on Node, Bun or Deno. For Cloudflare or Vercel, add that host's Vite plugin.
+`server: true` for Node, Bun or Deno. Cloudflare and Vercel each get their Vite plugin in the config.
 
 ```ts
 // pages/+config.ts (self-host: node ./dist/server/index.mjs)
@@ -292,7 +292,7 @@ Source: [Vike: +server](https://vike.dev/server) · [Vike: Cloudflare](https://v
 
 ## service-worker
 
-Write the worker in `public/sw.js`, which Vite serves at `/sw.js`. Register it from `+client.ts`.
+Put the worker at `public/sw.js` and register it from `+client.ts`.
 
 ```js
 // public/sw.js
@@ -321,7 +321,7 @@ Source: [Vike: Static directory](https://vike.dev/static-directory) · [MDN: Usi
 
 ## css-splitting
 
-Import the stylesheet from the page's `+Page` or `+Layout` file. It is built with that page's chunk, and the server HTML links only the matched page's stylesheets. Vike has no docs page on this; seen in a scratch build.
+Import `./detail.css` from this page's `+Page`. Vike has no docs page on the split; we saw it in a scratch build.
 
 ```tsx
 // pages/@id/+Page.tsx

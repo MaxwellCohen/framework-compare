@@ -143,7 +143,7 @@ export function SiteFooter() {
         <div class="max-w-prose space-y-2">
           <p class="eyebrow">About this data</p>
           <p>
-            Lab measurements are on the{" "}
+            The measured results are on the{" "}
             <NavLink to={{ route: "measured" }} class="link">
               FCP bands
             </NavLink>{" "}
@@ -158,7 +158,7 @@ export function SiteFooter() {
             <NavLink to={{ route: "methodology" }} class="link">
               methodology
             </NavLink>{" "}
-            explains how each label was assigned.
+            page explains how we assign each label.
           </p>
         </div>
         <div class="space-y-2 md:justify-self-end">

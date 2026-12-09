@@ -37,7 +37,7 @@ const LAB: Entry[] = [
   {
     key: "fcpObs",
     short: "Raw FCP",
-    text: "PageSpeed Insights loads the page at full speed, then estimates what FCP would be on Slow 4G. Raw FCP is when that real load first painted. Use it to check the estimate: when two builds' FCP differ by a few tenths but Raw FCP doesn't, the gap comes from the estimate.",
+    text: "PageSpeed Insights loads the page at full speed, then estimates what FCP would be on Slow 4G. Raw FCP is when that real load first painted. Use it to check the estimate. If two builds' FCP differ by a few tenths and their Raw FCP doesn't, the gap comes from the estimate.",
     good: "no set threshold",
     source: { href: "https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md", name: "Lighthouse: throttling" },
   },
@@ -74,7 +74,7 @@ const LAB: Entry[] = [
   {
     key: "tti",
     short: "TTI",
-    text: "The time until the page has loaded its main resources and answers input quickly, no longer part of the score since Lighthouse 10.",
+    text: "The time until the page has loaded its main resources and answers input quickly. It has not been part of the score since Lighthouse 10.",
     good: "under 5 s on mobile",
     source: { href: `${WEB_DEV}tti`, name: "web.dev: TTI" },
   },

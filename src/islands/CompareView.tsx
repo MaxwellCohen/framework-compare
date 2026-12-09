@@ -209,7 +209,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
         id="matrix"
         index="03"
         title="Capability matrix"
-        intro="The full matrix, showing only the frameworks you picked. Each cell links to the steps for enabling that feature in that framework."
+        intro="The matrix from the home page with only the frameworks you picked. Each cell links to how to enable that feature in that framework."
         actions={<LabelLegend />}
       >
         <CompareMatrix

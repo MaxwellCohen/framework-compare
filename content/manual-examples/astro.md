@@ -1,6 +1,6 @@
 ## picture
 
-`<Picture />` handles formats, not breakpoints. Astro's recipe calls `getImage()` once per crop and writes the `<picture>` by hand.
+Astro's recipe calls `getImage()` once per crop and writes the `<picture>` by hand.
 
 ```astro
 ---
@@ -24,7 +24,7 @@ Source: [Astro: build a custom image component](https://docs.astro.build/en/reci
 
 ## css-inlining
 
-`build.inlineStylesheets` controls whether project CSS ships as `<style>` tags or linked files. `'always'` inlines every stylesheet; the default `'auto'` inlines only files under Vite's 4kB `assetsInlineLimit`.
+`'always'` in `astro.config.mjs` inlines every stylesheet.
 
 ```js
 // astro.config.mjs
@@ -41,7 +41,7 @@ Source: [Astro: configuration reference, build.inlineStylesheets](https://docs.a
 
 ## font-optimization
 
-Register the font in the top-level `fonts` config, then render `<Font />` in the layout head. Astro downloads and serves the files itself, and `preload` adds a preload link.
+Config registers the font; the layout head renders `<Font />` with `preload`.
 
 ```js
 // astro.config.mjs
@@ -73,7 +73,7 @@ Source: [Astro: Using custom fonts](https://docs.astro.build/en/guides/fonts/)
 
 ## image-pipeline
 
-`<Image />` from `astro:assets` resizes and converts imported local images at build time. `layout="constrained"` adds a responsive `srcset`, and `image.domains` lets remote images through the same pipeline.
+Cover component with `layout="constrained"`, plus the `image.domains` allowlist for remotes.
 
 ```astro
 ---
@@ -99,7 +99,7 @@ Source: [Astro: Images](https://docs.astro.build/en/guides/images/)
 
 ## caching
 
-Pick a cache provider in the config, then set cache options from an on-demand page. `routeRules` sets defaults for groups of routes, and `cache.invalidate()` purges by tag or path.
+Provider and `routeRules` in the config, `Astro.cache.set` on an on-demand page, and `invalidate` from an API route.
 
 ```js
 // astro.config.mjs
@@ -135,7 +135,7 @@ Source: [Astro: Route caching](https://docs.astro.build/en/guides/caching/)
 
 ## route-prefetching
 
-`prefetch: true` turns on the prefetch script. Links opt in with `data-astro-prefetch` and a strategy, or `prefetchAll` covers every link.
+`prefetchAll` with a `viewport` default, and two links that override per-anchor.
 
 ```js
 // astro.config.mjs
@@ -159,7 +159,7 @@ Source: [Astro: Prefetch](https://docs.astro.build/en/guides/prefetch/)
 
 ## islands
 
-Components render to HTML with no client JS unless a `client:*` directive hydrates them. `server:defer` turns an Astro component into a server island that renders after the page, with fallback content until it arrives.
+A counter with `client:visible`, and an Avatar server island with a fallback slot.
 
 ```astro
 ---
@@ -179,7 +179,7 @@ Source: [Astro: Server islands](https://docs.astro.build/en/guides/server-island
 
 ## render-modes
 
-Pages prerender by default. `export const prerender = false` renders one page on demand; with `output: 'server'`, `prerender = true` opts a page back into static output.
+One dynamic page opted out of prerender.
 
 ```astro
 ---
@@ -195,7 +195,7 @@ Source: [Astro: On-demand rendering](https://docs.astro.build/en/guides/on-deman
 
 ## reactivity
 
-`.astro` components have no client state. Add a UI framework integration (here Solid via `astro add solid`) and use its signals inside an island.
+Solid signal counter mounted with `client:load`.
 
 ```tsx
 // src/components/Counter.tsx
@@ -219,7 +219,7 @@ Source: [Astro: @astrojs/solid-js](https://docs.astro.build/en/guides/integratio
 
 ## bundle-analysis
 
-Astro's recipe adds `rollup-plugin-visualizer` as a Vite plugin. `astro build` then writes `stats.html`. The report covers the whole site, not each page.
+Plugin in the Vite config; `astro build` writes `stats.html` for the whole site.
 
 ```js
 // astro.config.mjs
@@ -237,7 +237,7 @@ Source: [Astro: Analyze bundle size](https://docs.astro.build/en/recipes/analyze
 
 ## third-party-scripts
 
-Install the integration with `npx astro add partytown`, then mark scripts `type="text/partytown"` so they run in a web worker. `forward` exposes globals such as `dataLayer.push` to the worker.
+`forward` lists globals such as `dataLayer.push` for the worker; scripts use `type="text/partytown"`.
 
 ```js
 // astro.config.mjs
@@ -258,7 +258,7 @@ Source: [Astro: @astrojs/partytown](https://docs.astro.build/en/guides/integrati
 
 ## multi-host-deployment
 
-The Books port picks an official adapter from the build environment and falls back to Node. Each adapter is installed with `astro add <name>`.
+The Books port picks the adapter from the build environment and falls back to Node.
 
 ```js
 // astro.config.mjs
@@ -282,7 +282,7 @@ Source: [Astro: @astrojs/node](https://docs.astro.build/en/guides/integrations-g
 
 ## early-hints
 
-Set a `Link` header on HTML responses in the middleware. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Middleware that preconnects to the font host. For a hashed built file, read its URL from the Vite manifest.
 
 ```ts
 // src/middleware.ts
@@ -303,7 +303,7 @@ Source: [Astro middleware](https://docs.astro.build/en/guides/middleware/)
 
 ## streaming-ssr
 
-On-demand pages stream by default. Put a slow fetch in its own component: the HTML above it is sent while it waits.
+`BookDetail` renders above; `Reviews` awaits its own fetch while the HTML above it has already gone out.
 
 ```astro
 ---
@@ -333,7 +333,7 @@ Source: [Astro: On-demand rendering, HTML streaming](https://docs.astro.build/en
 
 ## service-worker
 
-Add the `@vite-pwa/astro` integration, which generates a Workbox worker and precache manifest at build time. Register it from the main layout.
+Integration in the config; register from the layout with `virtual:pwa-register`.
 
 ```js
 // astro.config.mjs (npm install -D @vite-pwa/astro)
@@ -366,7 +366,7 @@ Source: [Vite PWA: Astro](https://vite-pwa-org.netlify.app/frameworks/astro)
 
 ## css-splitting
 
-Nothing to configure. Styles a page imports, and the `<style>` blocks of the components it uses, go into that page's CSS chunk. Styles shared by several pages are split into shared chunks.
+A page-level CSS import and a scoped `<style>` block, both ending up in that page's chunk.
 
 ```astro
 ---

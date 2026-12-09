@@ -1,6 +1,6 @@
 ## picture
 
-Write the same `<picture>` as the React port, with `Source` from `@unpic/solid` around the port's `<Image>` wrapper. Solid uses `class` instead of `className`.
+`Source` from `@unpic/solid` wraps the port's `<Image>`. Solid uses `class` instead of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## third-party-scripts
 
-Use the root route's `head().scripts`, which the port already uses for its theme script. Since there is no loading-strategy option, add a small inline loader that injects the third-party tag once the page has loaded.
+There is no loading-strategy option, so a small inline loader injects the third-party tag once the page has loaded.
 
 ```tsx
 // src/routes/__root.tsx
@@ -49,7 +49,7 @@ export const Route = createRootRoute({
 
 ## caching
 
-Give a route a `headers` function to set `Cache-Control` on its document response. Add `prerender` to `tanstackStart()` for pages that should be built ahead of time.
+A route `headers` function sets `Cache-Control` on the document response.
 
 ```tsx
 // src/routes/$id.tsx
@@ -70,7 +70,7 @@ Source: [TanStack Start: Incremental Static Regeneration (ISR)](https://tanstack
 
 ## route-prefetching
 
-`defaultPreload: 'intent'` makes every router `<Link>` preload its route on hover or focus. The port's `FastLink` is a plain `<a>`, so it calls `router.preloadRoute()` itself on the same events.
+The router sets `defaultPreload: 'intent'`; `FastLink` calls `preloadRoute` on the same events.
 
 ```tsx
 // src/router.tsx
@@ -125,7 +125,7 @@ Source: [Solid: Reactivity](https://docs.solidjs.com/concepts/reactivity)
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the plugin list. `vite build` then writes a treemap of the bundle to `stats.html`.
+Drop it into the plugin list; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -147,7 +147,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## multi-host-deployment
 
-The port picks one host plugin at build time: `@cloudflare/vite-plugin` on Cloudflare, `@netlify/vite-plugin-tanstack-start` on Netlify, and Nitro everywhere else (Vercel included).
+Build time picks `@cloudflare/vite-plugin`, `@netlify/vite-plugin-tanstack-start`, or Nitro (Vercel included).
 
 ```ts
 // vite.config.ts
@@ -179,7 +179,7 @@ Source: [TanStack Start: Hosting](https://tanstack.com/start/latest/docs/framewo
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script from the root route's `head`.
+An inline script in the root route's `head` registers it.
 
 ```js
 // public/sw.js
@@ -218,7 +218,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## streaming-ssr
 
-The server entry renders with `defaultStreamHandler`. A loader returns a slow promise without awaiting it, and `<Await>` shows its fallback until the promise resolves and the rest of the HTML streams in.
+Server entry uses `defaultStreamHandler`. The loader awaits the book and streams reviews through `<Await>`.
 
 ```tsx
 // src/server.ts
@@ -258,7 +258,7 @@ Source: [TanStack Start: Server Entry Point](https://tanstack.com/start/latest/d
 
 ## early-hints
 
-Pass `onEarlyHints` to `handler.fetch()` in the server entry. It receives the manifest's preload links, which you send with the runtime's 103 API. `responseLinkHeader: true` puts them in a `Link` header instead.
+Forward the manifest links from `onEarlyHints` with the runtime's 103 API, or set `responseLinkHeader: true`.
 
 ```tsx
 // src/server.ts
@@ -285,7 +285,7 @@ Source: [TanStack Start: Early Hints](https://tanstack.com/start/latest/docs/fra
 
 ## css-splitting
 
-Import the stylesheet from the route that needs it. Start records the CSS each route chunk emits, and `HeadContent` links it only when that route matches. This is the React guide's example with the Solid router package and `class`.
+This is the React guide's example with the Solid router package and `class`.
 
 ```tsx
 // src/routes/index.tsx
