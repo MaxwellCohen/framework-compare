@@ -222,7 +222,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </NavLink>{" "}
               uses our latest PageSpeed Insights run of the{" "}
               {data.measuredCount} Books ports that have two builds to explain
-              why First Contentful Paint (FCP) clusters into bands.{" "}
+              why First Contentful Paint (FCP) clusters into bands. Its
+              baseline section and how-to figures come from the September
+              2026 runs.{" "}
               <NavLink to={{ route: "benchmark" }} class="link">
                 Benchmark
               </NavLink>{" "}
