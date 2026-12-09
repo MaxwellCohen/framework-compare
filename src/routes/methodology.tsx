@@ -382,7 +382,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </p>
               <p>
                 To check a score by hand, read down a framework’s column in the
-                matrix and add the points. Here is {data.example.name}’s FCP
+                matrix and add the points. Here is {data.example.name}’s
                 first-paint score:
               </p>
             </div>

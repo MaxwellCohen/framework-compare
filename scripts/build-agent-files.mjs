@@ -581,7 +581,7 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `${fcpPairs.length} of our Books ports have two builds: default settings (naive), and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each band is one more request the browser must finish before it can paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
+    `${fcpPairs.length} of our Books ports have two builds: default settings (naive) and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each band is one more request the browser must finish before it can paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
     fcpSummary(),
     "## Every port, naive vs optimized",
     `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages the hosts, so its FCP figures differ a little from these.`,
@@ -902,7 +902,7 @@ write(
     matrixMd("fcp", false),
     `### ${GROUPS.other}`,
     matrixMd("other", false),
-    `### ${GROUPS.agentic} (separate score, not in the ranking)`,
+    `### ${GROUPS.agentic} (separate score, not in the performance ranking)`,
     matrixMd("agentic", false),
     "## Every cell, with sources",
     "One line per framework × feature: the label, the first paragraph of the how-to, and up to three of the links it cites. The full page linked under each feature heading has the complete how-to and the code.",

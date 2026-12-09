@@ -86,7 +86,7 @@ export function RankingTable({
   return (
     <Matrix label={`Completeness ranking of all ${rows.length} frameworks`}>
       <MatrixHead corner="Rank and framework">
-        <MatrixColHeader title={`Points from the ${max.fcp / 2} FCP levers, out of ${max.fcp}`}>FCP levers</MatrixColHeader>
+        <MatrixColHeader title={`Points from the ${max.fcp / 2} first-paint levers, out of ${max.fcp}`}>First paint</MatrixColHeader>
         <MatrixColHeader title={`Points from the ${max.other / 2} other features, out of ${max.other}`}>Other features</MatrixColHeader>
         <MatrixColHeader title={`Sum of the two scores, out of ${maxTotal}`}>Total</MatrixColHeader>
         <MatrixColHeader title={`Total divided by ${maxTotal}, rounded to a whole percent`}>Completeness</MatrixColHeader>

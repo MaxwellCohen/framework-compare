@@ -140,7 +140,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <PageHeader
         eyebrow="FCP bands"
         title={`Why First Contentful Paint comes in ${data.bands.length} bands`}
-        lede={`${n} of our Books ports have two builds: default settings (naive), and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${data.bands.length} bands. Each band is one more request the browser must finish before it can paint.`}
+        lede={`${n} of our Books ports have two builds: default settings (naive) and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${data.bands.length} bands. Each band is one more request the browser must finish before it can paint.`}
         meta={
           <>
             <Tag>Mobile Lighthouse</Tag>
