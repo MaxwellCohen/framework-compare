@@ -81,7 +81,12 @@ export async function loader({ params }: LoaderArgs) {
     tally,
     testSummary,
     tallyText: LABELS_IN_ORDER.map((l) => `${tally[l]} ${LABEL_TEXT[l]}`).join(", "),
-    usesSourceMarks: SOURCE_MARKS.test(feature.atAGlanceHtml + feature.gotchasHtml + blocks.map((b) => b.bodyHtml).join("")),
+    usesSourceMarks: SOURCE_MARKS.test(
+      (feature.whatHtml ?? "") +
+        (feature.atAGlanceHtml ?? "") +
+        (feature.gotchasHtml ?? "") +
+        blocks.map((b) => b.bodyHtml).join(""),
+    ),
     featureCount: features.length,
     groupCount: featuresInGroup(feature.group).length,
     groupMax: MAX_SCORE[feature.group],
@@ -138,7 +143,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 ? `One of ${data.groupCount} first-paint features. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
                 : feature.group === "other"
                   ? `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
-                  : `One of ${data.groupCount} agentic and SEO features (crawlers, AI agents, coding agents). Separate score out of ${data.groupMax}; not in the performance ranking.`}
+                  : `One of ${data.groupCount} agentic and SEO features (crawlers, AI agents, coding agents). Separate score out of ${data.groupMax}; not in the performance total or rank.`}
             </span>
           </>
         }

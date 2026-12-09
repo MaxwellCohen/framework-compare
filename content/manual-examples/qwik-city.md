@@ -215,7 +215,7 @@ Source: [Qwik: State](https://qwik.dev/docs/components/state/)
 
 ## bundle-analysis
 
-Qwik has no analyzer of its own. Add `rollup-plugin-visualizer` to the base Vite config; `vite build` then writes a treemap of the client bundles.
+Add `rollup-plugin-visualizer` to the base Vite config so `vite build` writes a treemap of the client bundles.
 
 ```ts
 // vite.config.ts

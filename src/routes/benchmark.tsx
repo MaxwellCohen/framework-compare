@@ -309,10 +309,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Benchmark"
         lede={
           <>
-            On {l.dateText} we ran PageSpeed Insights against every Books deployment. The goal is simple: how much
-            faster the same app gets once optimized, and how much of that gain comes from something the framework
-            ships. A target is one build on one host and one page ({pathText}). Each figure is the median of{" "}
-            {runsText} per target after a warm-up. If a run's document took over {COLD_DOC_MS} ms, we treat it as
+            On {l.dateText} we ran PageSpeed Insights against every Books deployment. The run measures how much
+            faster each meta-framework gets once optimized, and how much of that gain comes from features the
+            framework ships. A target is one build on one host and one page ({pathText}). Each figure is the median
+            of {runsText} per target after a warm-up. If a run's document took over {COLD_DOC_MS} ms, we treat it as
             cold and leave it out of the median when the target has other runs.
           </>
         }
@@ -386,13 +386,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={ANCHOR}
         intro={
           <>
-            Each framework has two builds of the same Books app, one on its default settings and one optimized. Each row
-            compares them on the {pathName(l.homePath).toLowerCase()} page ({l.homePath}) for First Contentful Paint (FCP),
-            when the first text or image appears, and Largest Contentful Paint (LCP), when the largest image or block of
-            text appears. The tags under each name list what the optimized build changes. A solid tag
-            uses something the framework ships, such as an image component or a config option. A dashed tag is
-            hand-written or comes from a general library, so it would work in any framework. Frameworks are sorted by their
-            optimized LCP, fastest first.
+            Each framework has two builds of the same Books app: default settings (baseline) and optimized. Each row
+            compares them on the {pathName(l.homePath).toLowerCase()} page ({l.homePath}). First Contentful Paint
+            (FCP) is when the first text or image appears. Largest Contentful Paint (LCP) is when the largest image or
+            text block appears. The tags under each name list what the optimized build changes. A solid tag uses
+            something the framework ships; a dashed tag is hand-written or from a general library. Frameworks are
+            sorted by optimized LCP, fastest first.
           </>
         }
       >

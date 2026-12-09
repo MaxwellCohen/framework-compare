@@ -196,7 +196,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         intro={
           <>
             These {agenticFeatures.length} features cover what search crawlers, AI agents, and coding agents get from
-            a site: per-route metadata, a sitemap, robots.txt, LLM-readable pages, no-JS forms, agent tooling, share
+            a site: per-route metadata, a sitemap, robots.txt, LLM-readable pages, no-JS forms, agent tooling, social
             images, and JSON-LD. Labels and points work the same way. The score is out of {max.agentic} and stays out
             of the performance ranking. Frameworks are sorted by this score.
           </>

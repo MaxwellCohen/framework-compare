@@ -357,7 +357,7 @@ function methodologyRules() {
     "How a cell gets its label:",
     site.labelRules.map((r) => `- ${r}`).join("\n"),
     "### Scoring",
-    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} First Contentful Paint (FCP) levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total; equal totals share a rank and the next total takes the next rank (1, 1, 2). The score comes from the labels alone, and none of the measured results on this site go into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling, social images, JSON-LD) and does not count toward the total or the rank.`,
+    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} first-paint levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total; equal totals share a rank and the next total takes the next rank (1, 1, 2). The score comes from the labels alone, and none of the measured results on this site go into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling, social images, JSON-LD). It does not count toward the performance total or the performance rank; the overall ranking on the home page adds it.`,
   ].join("\n\n");
 }
 
@@ -420,7 +420,7 @@ for (const fw of frameworks) {
     `frameworks/${fw.id}.md`,
     [
       `# ${fw.name}`,
-      `${fw.name} scores ${fw.total} of ${MAX.total} on speed features: ${fw.fcpScore}/${MAX.fcp} first-paint and ${fw.otherScore}/${MAX.other} other. It ranks ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. Its agentic and SEO score is ${fw.agenticScore}/${MAX.agentic}, which does not count toward the ranking. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
+      `${fw.name} scores ${fw.total} of ${MAX.total} on speed features: ${fw.fcpScore}/${MAX.fcp} first-paint and ${fw.otherScore}/${MAX.other} other. It ranks ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. Its agentic and SEO score is ${fw.agenticScore}/${MAX.agentic}, which does not count toward the performance ranking. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
       [
         `- Version checked: ${fw.version}`,
         ...(fw.versionNotes ? [`- Version notes: ${fw.versionNotes}`] : []),
@@ -581,7 +581,7 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `${fcpPairs.length} of our Books ports have two builds: default settings, and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each band is one more request the browser must finish before it can paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
+    `${fcpPairs.length} of our Books ports have two builds: default settings (naive), and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each band is one more request the browser must finish before it can paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
     fcpSummary(),
     "## Every port, naive vs optimized",
     `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages the hosts, so its FCP figures differ a little from these.`,

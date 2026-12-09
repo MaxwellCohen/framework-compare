@@ -90,7 +90,7 @@ Source: [Remix: Files and assets, transform images and other files](https://docs
 
 ## caching
 
-There is no data or HTML cache, so each action sets `Cache-Control` on its own response. `context.render()` takes a `ResponseInit` for that.
+Pass `Cache-Control` through `context.render()`'s `ResponseInit` in each action.
 
 ```tsx
 // app/actions/books/controller.tsx
@@ -220,7 +220,7 @@ Source: [Remix: Interactivity, hydration boundaries with clientEntry](https://do
 
 ## render-modes
 
-Every route renders per request. To serve one page as static HTML, render it once at startup with `renderToString()` and return the stored string from that route.
+To serve one page as static HTML, render it once at startup with `renderToString()` and return the stored string from that route.
 
 ```tsx
 // app/router.ts
@@ -246,7 +246,7 @@ Source: [Remix: Streaming UI with frames, render the response as a stream](https
 
 ## picture
 
-There is no image component, so write `<picture>` yourself. Resolve each crop and format with `assets.getHref()` transforms in the action and pass the URLs in as props.
+Resolve each crop and format with `assets.getHref()` transforms in the action and pass the URLs into `<picture>` as props.
 
 ```tsx
 // app/ui/hero-image.tsx
@@ -331,7 +331,7 @@ Source: [Remix: Files and assets, debug asset URLs with remix assets](https://do
 
 ## third-party-scripts
 
-There is no script loader. Put the `<script>` tag in the document shell's `<head>` with `async` or `defer`.
+Put the `<script>` tag in the document shell's `<head>` with `async` or `defer`.
 
 ```tsx
 // app/actions/document.tsx

@@ -261,6 +261,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                       Label
                     </th>
                     <th scope="col" class="eyebrow px-4 py-2 font-normal">
+                      Points
+                    </th>
+                    <th scope="col" class="eyebrow px-4 py-2 font-normal">
                       Meaning
                     </th>
                   </tr>
@@ -308,8 +311,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 The spec runs against a production build served locally, in
                 Chrome. For bundle analysis and multi-host deployment the spec
                 checks the build output, since there is no page to load. Pass
-                means the spec saw the behavior below. Fail means it did not,
-                and the card shows what it saw instead.
+                means the spec saw the behavior below. Fail means it did not;
+                the framework's card on that feature page shows what it saw
+                instead.
               </p>
             </div>
             <dl class="mt-5 max-w-prose divide-y divide-rule rounded-sm border border-rule-strong bg-surface text-sm">
@@ -364,20 +368,22 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           >
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
-                1st-party is worth 2 points, Experimental, Third-party and
-                Skill are worth 1 each, and Manual is worth 0. The {data.fcpCount} FCP levers add up
-                to a score out of {data.max.fcp}, and the {data.otherCount}{" "}
-                other features to a score out of {data.max.other}. Every feature
-                counts the same. The {data.agenticCount} agentic and SEO
-                features (metadata, sitemap, robots.txt, LLM-readable content,
-                no-JS forms, coding-agent tooling, social images and JSON-LD) have their own score out
-                of {data.max.agentic}. We show it next to the others and leave
-                it out of the total, the completeness percentage and the rank.
+                1st-party is worth 2 points. Experimental, Third-party and Skill
+                are worth 1 each, and Manual is worth 0. The {data.fcpCount}{" "}
+                first-paint levers add up to a score out of {data.max.fcp}, and
+                the {data.otherCount} other features to a score out of{" "}
+                {data.max.other}. Every feature counts the same. The{" "}
+                {data.agenticCount} agentic and SEO features (metadata, sitemap,
+                robots.txt, LLM-readable content, no-JS forms, coding-agent
+                tooling, social images, and JSON-LD) have their own score out of{" "}
+                {data.max.agentic}. We show it next to the others and leave it
+                out of the performance total, the completeness percentage, and
+                the performance rank.
               </p>
               <p>
                 To check a score by hand, read down a framework’s column in the
                 matrix and add the points. Here is {data.example.name}’s FCP
-                levers score:
+                first-paint score:
               </p>
             </div>
             <div class="mt-5 max-w-prose overflow-x-auto rounded-sm border border-rule-strong bg-surface">
@@ -385,7 +391,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 <thead>
                   <tr class="border-b border-rule-strong text-left">
                     <th scope="col" class="eyebrow px-4 py-2 font-normal">
-                      {data.example.name}, FCP levers
+                      {data.example.name}, first-paint
                     </th>
                     <th scope="col" class="eyebrow px-4 py-2 font-normal">
                       Label

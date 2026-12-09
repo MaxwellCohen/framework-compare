@@ -44,6 +44,9 @@ import {
 import type { FeatureGroup, Framework, Label } from "../../data/index.ts";
 import { markdownAlternate, pageLd } from "../../agents.ts";
 
+/** Source-doc marks that still appear in some how-to and gotcha HTML. */
+const SOURCE_MARKS = /[✅\u{1F9EA}\u{1F527}]/u;
+
 function pagerItem(f: Framework | undefined) {
   return f ? { id: f.id, name: f.name, rank: f.rank } : null;
 }
@@ -195,10 +198,15 @@ export async function loader({ params }: LoaderArgs) {
 
   const notes: Record<string, BenchNote[]> = (await import("../../../content/benchmark-notes.json")).default as never;
 
+  const usesSourceMarks = SOURCE_MARKS.test(
+    groups.flatMap((g) => g.rows.flatMap((r) => [r.bodyHtml, r.gotchasHtml ?? ""])).join(""),
+  );
+
   return {
     bench,
     benchNotes: notes[fw.id] ?? [],
     tests,
+    usesSourceMarks,
     framework: {
       id: fw.id,
       name: fw.name,
@@ -264,7 +272,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <>
             {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
             {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which does
-            not count toward the ranking.
+            not count toward the performance ranking.
           </>
         }
         meta={
@@ -374,6 +382,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </div>
             )}
           </div>
+          {data.usesSourceMarks && (
+            <p class="mb-4 max-w-prose text-sm text-ink-3">
+              Quoted text uses the source document's own marks: ✅ means 1st-party, 🧪 means Experimental,
+              Third-party or Skill, and 🔧 means Manual.
+            </p>
+          )}
           <div class="grid gap-6">
             {groups.map((g) => (
               <ScorecardGroup key={g.id} frameworkId={fw.id} {...g} />
@@ -384,6 +398,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <NavLink to={{ route: "methodology", hash: "scoring" }} class="link">
               How scoring works
             </NavLink>
+            .
           </p>
         </div>
       </Section>

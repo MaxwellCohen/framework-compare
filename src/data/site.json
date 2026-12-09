@@ -20,7 +20,7 @@
       "text": "Third-party",
       "short": "3rd",
       "points": 1,
-      "description": "It comes from a plugin or package the framework does not ship."
+      "description": "Provided by a plugin or package outside the framework."
     },
     "skill": {
       "text": "Skill",
