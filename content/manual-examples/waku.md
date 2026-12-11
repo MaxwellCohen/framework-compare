@@ -73,7 +73,7 @@ export function LazyScript({ src }: { src: string }) {
 
 ## image-pipeline
 
-The rewrite helper and the cover `<img>` that calls it.
+`getLargeBookImageUrl` swaps Goodreads' `m` cover segment for `l`; the cover `<img>` calls it before rendering `src`.
 
 ```tsx
 // src/features/book/book-constants.ts
@@ -121,7 +121,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-The root layout registers it with an inline script.
+`_layout.tsx` registers `public/sw.js` with an inline script, after the `load` event.
 
 ```js
 // public/sw.js
@@ -210,7 +210,7 @@ Source: [Waku: Redirects and not found](https://waku.gg/guides/redirects-and-not
 
 ## css-splitting
 
-The detail page imports its own stylesheet.
+The detail page imports `./detail.css`, so Vite links it only on that page.
 
 ```tsx
 // src/pages/[id].tsx

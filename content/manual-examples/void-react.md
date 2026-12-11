@@ -1,6 +1,6 @@
 ## css-inlining
 
-Import the stylesheet with Vite's `?inline` query and put the string in a `<style href precedence>` tag; React 19 hoists it into `<head>`, and Void adds no `<link>` for that import.
+Import the stylesheet with Vite's `?inline` query and put the string in a `<style href precedence>` tag. React 19 hoists it into `<head>`. Void adds no `<link>` for that import.
 
 ```tsx
 // pages/about.tsx
@@ -37,7 +37,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Local covers use `vite-imagetools` query imports for the `srcset`; set `width`, `height` and `loading` on the `<img>` yourself.
+Local covers use `vite-imagetools` query imports for the `srcset`; set `width`, `height` and `loading` on the `<img>`.
 
 ```tsx
 // components/Cover.tsx
@@ -165,7 +165,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-Only `_counter` is marked as an island (`visible`); `_static-note` stays HTML-only.
+`_counter` is marked as an island (`visible`). `_static-note` ships as HTML only.
 
 ```tsx
 // pages/about.island.tsx

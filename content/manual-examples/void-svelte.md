@@ -153,7 +153,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-Only `_Counter` is marked as an island (`visible`); `_StaticNote` stays HTML-only.
+`_Counter` is marked as an island (`visible`). `_StaticNote` ships as HTML only.
 
 ```svelte
 <!-- pages/about.island.svelte -->

@@ -37,7 +37,7 @@ const LAB: Entry[] = [
   {
     key: "fcpObs",
     short: "Raw FCP",
-    text: "PageSpeed Insights loads the page at full speed, then estimates what FCP would be on Slow 4G. Raw FCP is when that real load first painted. Use it to check the estimate. If two builds' FCP differ by a few tenths and their Raw FCP doesn't, the gap comes from the estimate.",
+    text: "PageSpeed Insights loads the page unthrottled, then estimates Slow 4G FCP. Raw FCP is that unthrottled first paint. When two builds differ in FCP but match in Raw FCP, the gap comes from the estimate.",
     good: "no set threshold",
     source: { href: "https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md", name: "Lighthouse: throttling" },
   },
@@ -82,7 +82,7 @@ const LAB: Entry[] = [
     key: "doc",
     short: "Doc",
     text: "The time from Lighthouse sending the HTML request to receiving the last byte, so it covers TTFB plus the download.",
-    good: "TTFB of 0.8 s or less",
+    good: "no set threshold (TTFB good is 0.8 s or less)",
     source: { href: `${WEB_DEV}ttfb`, name: "web.dev: TTFB" },
   },
 ];
@@ -92,7 +92,7 @@ const FIELD: Entry[] = [
     key: "inp",
     short: "INP",
     cwv: true,
-    text: "The delay from a click, tap or key press to the next frame, for the slowest interaction of a visit.",
+    text: "The delay from a click, tap, or key press to the next frame for the worst interaction (ignoring 1 outlier per 50).",
     good: "200 ms or less",
     source: { href: `${WEB_DEV}inp`, name: "web.dev: INP" },
   },

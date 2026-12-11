@@ -1,6 +1,6 @@
 ## third-party-scripts
 
-Write the tags in the port's `Document.tsx`, next to its inline theme script. For a lazy strategy, add an inline loader that injects the third-party script once the page is idle.
+Write the tags in the solid-books `Document.tsx`, next to its inline theme script. For a lazy strategy, add an inline loader that injects the third-party script once the page is idle.
 
 ```tsx
 // src/Document.tsx
@@ -25,7 +25,7 @@ export default function Document(props: ParentProps) {
 
 ## picture
 
-Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
+A `<source media="(min-width: 768px)">` swaps in the large cover; below that the `<img>` keeps the medium one.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -86,7 +86,7 @@ Source: [Solid: RFC 11, Server components (experimental)](https://github.com/sol
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the port's Vite config; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the solid-books Vite config; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts

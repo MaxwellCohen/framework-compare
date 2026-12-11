@@ -144,7 +144,7 @@
     { "label": "React Compiler", "feature": "reactivity", "framework": true }
   ],
   "octane": [
-    { "label": "Island hydration (hydrate: 'islands' + <Hydrate>)", "feature": "render-modes", "framework": true },
+    { "label": "Island hydration (hydrate: 'islands' + <Hydrate>)", "feature": "islands", "framework": true },
     { "label": "Font preload with preload()", "feature": "font-optimization", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
     { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false },

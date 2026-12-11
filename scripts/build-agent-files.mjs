@@ -203,7 +203,7 @@ const plain = (text) => text.replace(/<[^<>\s][^<>]*>/g, (tag) => `\`${tag}\``);
 /** The FCP summary and band table, as on /measured. */
 const fcpSummary = () =>
   [
-    `FCP values bunch into ${measured.bands.length} groups with gaps between them. Each group matches how many requests have to finish one after another before the page can paint. Take one request out of that chain and the app drops a whole band.`,
+    `FCP values cluster into ${measured.bands.length} bands with gaps between them. Each band matches how many sequential requests must finish before the page paints. Removing one request from that chain drops the app by a band. Band labels round FCP to 0.1 s before matching ranges; a value below the first range counts in the fastest band, one above the last range in the slowest, and a value in a gap shows as "between" two bands.`,
     bandsTable(),
   ].join("\n\n");
 
@@ -305,7 +305,7 @@ const lc1 = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 
 const benchMethod = (hosts = run?.hosts ?? []) =>
   run
-    ? `On ${run.date} we measured with ${run.tool} (${run.strategy}) on ${run.paths.map(pathName).join(" and ")}. Each deployment was measured ${run.runsPerTarget} times; we report the median and leave cold runs out when a warm one exists. A build's figure is the average of its hosts' medians (${hostList(hosts)}). FCP is the Lighthouse estimate for simulated Slow 4G. Raw FCP, where shown, is the first paint in the real, unthrottled load that estimate is built from. Builds in the same FCP band (${abs("/measured.md")}) are a tie, whatever order a table puts them in.`
+    ? `Dataset dated ${run.date} (incremental runs; unchanged deployments keep prior measurements up to 28 days old). Measured with ${run.tool}, ${run.strategy} strategy, on these Books pages: ${run.paths.map(pathName).join(" and ")}. Each target aims for ${run.runsPerTarget} warm runs after warm-up fetches and one discarded run. We report the median and drop cold runs (document time over 1000 ms) when a warm run exists. A build's figure averages its deployed hosts' medians (${hostList(hosts)}). FCP is Lighthouse's Slow 4G estimate. Raw FCP is the unthrottled first paint behind that estimate. Builds in the same FCP band (${abs("/measured.md")}) are a tie.`
     : "No benchmark run has been published yet.";
 
 /** Book list, per framework: baseline build → the optimized build with the lowest LCP. Same as the lead chart on /benchmark. */
@@ -322,7 +322,7 @@ function gainsTable() {
     .sort((a, b) => a.opt.lcp - b.opt.lcp || fwById.get(a.id).order - fwById.get(b.id).order);
   const pair = (k, r) => `${seconds(r.base?.[k])} → ${seconds(r.opt[k])}`;
   return tableMd(
-    ["Framework", "Optimized build", "FCP, default → optimized", "LCP, default → optimized", "What the optimized build changes (framework features in bold)"],
+    ["Framework", "Optimized build", "FCP, default → optimized", "LCP, default → optimized", "What the optimized build changes (bold = framework API or package)"],
     rows.map((r) => [
       fwById.get(r.id)?.name ?? r.id,
       buildName(r.opt),
@@ -338,9 +338,9 @@ function benchmarkBody(level = "##") {
   return [
     benchMethod(),
     `${level} What the optimized build saves in each framework, ${pathName("/")}`,
-    "This table puts each framework's build on default settings next to its optimized build. Changes in bold use an API or package the framework ships; the rest are hand-written or come from general libraries. Rows are sorted by optimized LCP, fastest first.",
+    "This table compares each framework's default build with its optimized build. Bold marks a framework API or official package (which may be a general helper even when the matrix cell is Third-party or Manual). Other changes are hand-written or community packages. Rows sort by optimized LCP, fastest first.",
     gainsTable(),
-    ...run.paths.flatMap((p) => [`${level} Medians, ${pathName(p)}, fastest FCP first`, benchTable(benchSorted(p))]),
+    ...run.paths.flatMap((p) => [`${level} Medians, ${pathName(p)}, fastest FCP first\n\nHost-averaged medians for this page. Performance is Lighthouse's 0-100 score; LCP is Largest Contentful Paint; TBT is Total Blocking Time; CLS is Cumulative Layout Shift.`, benchTable(benchSorted(p))]),
   ].join("\n\n");
 }
 
@@ -357,7 +357,7 @@ function methodologyRules() {
     "How a cell gets its label:",
     site.labelRules.map((r) => `- ${r}`).join("\n"),
     "### Scoring",
-    `Each feature scores 2, 1 or 0 points by its label, and every feature counts the same. ${speedCount} speed features are ranked: ${MAX.fcp / 2} first-paint levers (max ${MAX.fcp}) and ${MAX.other / 2} other features (max ${MAX.other}), ${MAX.total} points in total. Completeness is total / ${MAX.total}, rounded to a whole percent. Frameworks are ranked by total; equal totals share a rank and the next total takes the next rank (1, 1, 2). The score comes from the labels alone, and none of the measured results on this site go into it. A separate agentic and SEO score covers ${MAX.agentic / 2} more features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent tooling, social images, JSON-LD). It does not count toward the performance total or the performance rank; the overall ranking on the home page adds it.`,
+    `Each feature scores 2, 1, or 0 points by its label. All ${speedCount} speed features count equally: ${MAX.fcp / 2} first-paint levers (max ${MAX.fcp}) and ${MAX.other / 2} other speed features (max ${MAX.other}), totaling ${MAX.total}. Completeness is total divided by ${MAX.total}, rounded to a whole percent. Equal totals share a rank, and the next total takes the next number (1, 1, 2). Scores come from docs labels alone; measured results never change them. A separate score covers ${MAX.agentic / 2} agentic and SEO features (max ${MAX.agentic}: metadata, sitemap, robots.txt, LLM-readable content, no-JS forms, coding-agent support, social images, JSON-LD). It stays out of the speed total and rank; the overall ranking on the home page adds it.`,
   ].join("\n\n");
 }
 
@@ -376,7 +376,7 @@ function write(path, content) {
 // Generated directories are rebuilt from scratch so a removed id leaves no stale file.
 for (const dir of ["api", "frameworks", "features"]) rmSync(join(OUT, dir), { recursive: true, force: true });
 
-const summary = `${site.name} compares ${speedCount} speed features, plus ${MAX.agentic / 2} agentic and SEO features scored separately, across ${frameworks.length} web meta-frameworks (${frameworks.map((f) => f.name).join(", ")}). Each framework × feature cell has one of five labels (1st-party, Experimental, Third-party, Skill, Manual), taken from the vendor's own documentation and linked to it. Labels score 2, 1, 1, 1 and 0 points, which add up to a score out of ${MAX.total} and a ranking. The site also has lab measurements of the same Books demo app, ported to ${frameworks.filter((f) => f.repo).length} of them.`;
+const summary = `${site.name} compares ${speedCount} speed features and ${MAX.agentic / 2} separately scored agentic and SEO features across ${frameworks.length} web meta-frameworks. Frameworks covered: ${frameworks.map((f) => f.name).join(", ")}. Each framework-feature cell has one of five labels (1st-party, Experimental, Third-party, Skill, Manual) from vendor docs, with a source link. The labels score 2, 1, 1, 1 and 0 points, in that order. A framework's speed cells add up to a score out of ${MAX.total} and a rank. The site also measures the Books demo, a book-list app ported to ${frameworks.filter((f) => f.repo).length} frameworks. Lastro is a parody built to finish last; it blocks deploys to Vercel, Netlify and Cloudflare, so it has no port.`;
 
 // --- Markdown twins --------------------------------------------------------
 
@@ -390,11 +390,11 @@ write(
     "## Labels",
     labelKey(),
     `How labels are assigned: ${abs("/methodology.md")}`,
-    "## Performance ranking",
+    "## Performance ranking\n\nThis table counts speed features alone. Each score shows its maximum. Completeness is Total as a percent of its maximum.",
     rankingMd(),
-    "## Overall ranking (performance + agentic and SEO)",
+    "## Overall ranking (performance + agentic and SEO)\n\nAdds the speed score and the agentic and SEO score. Each score shows its maximum.",
     overallMd(),
-    `## Matrix: ${lc1(GROUPS.fcp)}`,
+    `## Matrix: ${lc1(GROUPS.fcp)}\n\nFirst-paint levers are the features tied most directly to initial render and navigation speed. Each cell shows the framework's label.`,
     matrixMd("fcp"),
     `## Matrix: ${lc1(GROUPS.other)}`,
     matrixMd("other"),
@@ -420,16 +420,16 @@ for (const fw of frameworks) {
     `frameworks/${fw.id}.md`,
     [
       `# ${fw.name}`,
-      `${fw.name} scores ${fw.total} of ${MAX.total} on speed features: ${fw.fcpScore}/${MAX.fcp} first-paint and ${fw.otherScore}/${MAX.other} other. It ranks ${fw.rank} of ${frameworks.length}${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. Its agentic and SEO score is ${fw.agenticScore}/${MAX.agentic}, which does not count toward the performance ranking. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
+      `${fw.name} scores ${fw.total} of ${MAX.total} on speed features: ${fw.fcpScore}/${MAX.fcp} first-paint levers and ${fw.otherScore}/${MAX.other} other speed features. Its performance rank is ${fw.rank} across ${frameworks.length} frameworks (equal scores share a rank)${tied.length ? `, tied with ${tied.length > 1 ? `${tied.slice(0, -1).join(", ")} and ${tied.at(-1)}` : tied[0]}` : ""}. Its agentic and SEO score is ${fw.agenticScore}/${MAX.agentic}, scored separately from the performance ranking. Labels: ${tallyText(tallyOf(cells.filter((c) => c.frameworkId === fw.id)))}.`,
       [
         `- Version checked: ${fw.version}`,
         ...(fw.versionNotes ? [`- Version notes: ${fw.versionNotes}`] : []),
         `- Homepage: ${fw.links.homepage}`,
         `- Package: [${fw.links.package.name}](${fw.links.package.url})`,
-        `- Performance guide: [${fw.links.performanceGuide.title}](${fw.links.performanceGuide.url})`,
+        `- Performance / docs: [${fw.links.performanceGuide.title}](${fw.links.performanceGuide.url})`,
         `- Issue tracker: ${fw.links.issues}`,
         fw.repo ? `- Books demo port: [${fw.app}](${fw.repo})` : null,
-        fw.booksSupported ? null : `- Books demo port: Not applicable (${fw.name} does not support hosting providers)`,
+        fw.booksSupported ? null : `- Books demo port: Not applicable (${fw.name} is a parody framework built to finish last; it blocks Vercel, Netlify and Cloudflare)`,
       ]
         .filter(Boolean)
         .join("\n"),
@@ -445,7 +445,7 @@ for (const fw of frameworks) {
         `## ${GROUPS[g]}`,
         ...features.filter((f) => f.group === g).map((f) => cellMd(cellOf(fw.id, f.id), `### ${f.name}`)),
       ]),
-      ...(fw.extrasHtml ? ["## Other performance features", md(fw.extrasHtml)] : []),
+      ...(fw.extrasHtml ? ["## Other features (not scored)\n\nListed for reference. They do not change a framework's label or score.", md(fw.extrasHtml)] : []),
       ...(fw.deployments.length
         ? [
             "## Deployments of the Books demo",
@@ -503,9 +503,9 @@ function featureTestsMd() {
   );
   const list = failLinks.length > 1 ? `${failLinks.slice(0, -1).join(", ")} and ${failLinks.at(-1)}` : failLinks.join("");
   return [
-    `${ports} Books ports have a \`feature-tests\` branch, with one route per feature under \`/feature-tests/\` and one Playwright spec per feature. The route uses the feature the way the label says: the framework's own API for 1st-party, its flagged option for Experimental, the cited package for Third-party, the framework's agent skill for Skill, and hand-written code for Manual.`,
-    "The spec runs against a production build served locally, in Chrome. For bundle analysis and multi-host deployment the spec checks the build output, since there is no page to load. Pass means the spec saw the behavior the feature's rule describes. Fail means it did not.",
-    `The latest run covers ${ports} ports and ${results.length} cells, on ${dates.join(" and ")}. ${passed} passed and ${failed.length} failed${failed.length ? `: ${list}.` : "."} A test result does not change a label or a score. When a test contradicts a label, we check the vendor docs again and fix the label if the docs support the change.`,
+    `${ports} Books ports have a \`feature-tests\` branch covering most speed features. The other speed features and all agentic and SEO features have no tests yet. Each tested feature has a Playwright test (an automated browser check), usually against a route under \`/feature-tests/\`. Each test uses the framework's API for 1st-party, its flagged option for Experimental, the cited package for Third-party, or hand-written code for Manual. No Skill cell has a test yet.`,
+    "Each test runs in Chrome against a local production build. For bundle analysis and multi-host deployment, the test checks the build output instead of loading a page. Pass means the test saw the behavior the feature rule describes. Fail means it did not.",
+    `The latest run covers ${ports} ports and ${results.length} cells (one framework and one feature each), on ${dates.join(" and ")}. ${passed} passed and ${failed.length} failed${failed.length ? `: ${list}.` : "."} Some tested cells have a different label now than when they were tested; the label shown is the current one. A test result does not change a label or score by itself. When a test contradicts a label, we recheck the vendor docs and update the label if the docs support it.`,
   ].join("\n\n");
 }
 
@@ -570,10 +570,10 @@ const earlierPairs = measured.averages
   .filter((p) => p.optimized != null);
 const pairTable = (pairs, digits) =>
   tableMd(
-    ["Port", "Naive FCP", "Optimized FCP", "Band"],
+    ["Port", "Default FCP", "Optimized FCP", "Band"],
     pairs.map((p) => {
       const [a, b] = [bandLabel(p.naive), bandLabel(p.optimized)];
-      return [fwName(p.frameworkId), `${p.naive.toFixed(digits)} s`, `${p.optimized.toFixed(digits)} s`, a === b ? `${b} either way` : `${a} → ${b}`];
+      return [fwName(p.frameworkId), `${p.naive.toFixed(digits)} s`, `${p.optimized.toFixed(digits)} s`, a === b ? `${b} in both builds` : `${a} → ${b}`];
     }),
   );
 
@@ -581,10 +581,10 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `${fcpPairs.length} of our Books ports have two builds: default settings (naive) and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each band is one more request the browser must finish before it can paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4× CPU throttle.`,
+    `${fcpPairs.length} Books ports have two builds: a default build (branch \`main\`) and an optimized build. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands, one per sequential request before first paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4x CPU throttle.`,
     fcpSummary(),
-    "## Every port, naive vs optimized",
-    `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages the hosts, so its FCP figures differ a little from these.`,
+    "## Every port, default vs optimized",
+    `Home-page FCP from the latest benchmark dataset. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows sort by slowest default band first, then by name; order inside a band is not a speed ranking. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages hosts instead of taking their median, so its FCP figures differ slightly.`,
     pairTable(fcpPairs, 2),
     "## What each band waits on",
     ...measured.bands.flatMap((b) => [`### ${b.name} (${b.min}–${b.max} s): ${b.anatomyTitle}`, md(story.bands[b.id] ?? b.anatomyHtml)]),
@@ -602,7 +602,7 @@ write(
     [
       `- ${md(story.tieHtml)}`,
       "- These are lab numbers from mobile Lighthouse on a cold, throttled first load. Real users with warm caches, faster connections or repeat visits see different numbers.",
-      "- FCP only covers the first load. Prefetching, navigating on pointer-down and keeping data in memory make an app feel faster after the first page, and FCP doesn’t capture any of them.",
+      "- FCP measures the first load. Prefetching, navigating on pointer-down, and keeping data in memory speed up later navigations, which FCP does not capture.",
       "- One host can sit a band higher than the others. A cold cache or a cold worker adds a step on that host alone, so a single build can show up in two bands. The medians above smooth that out, and the benchmark data shows each host.",
       "- Inlined CSS isn't cached separately. It downloads again with every HTML response, which suits small stylesheets and hurts large ones.",
     ].join("\n"),
@@ -615,7 +615,7 @@ write(
   [
     run ? `# Benchmark: PageSpeed Insights run of ${run.date}` : "# Benchmark",
     benchmarkBody("##"),
-    run ? `Per-host medians for all ${run.targets.length} deployments: ${abs("/api/benchmark.json")}` : "",
+    run ? `Per-host medians for all ${run.targets.length} targets (one deployment on one page each): ${abs("/api/benchmark.json")}` : "",
     twinFooter("/benchmark"),
   ].join("\n\n"),
 );
@@ -739,7 +739,7 @@ write("api/index.json", {
       description: `The ${frameworks.length} meta-frameworks with version checked, scores, rank, vendor links and Books demo deployments.`,
       schema: {
         count: "number",
-        maxScore: "{ fcp, other, total }: the highest possible scores",
+        maxScore: "{ fcp, other, agentic, total }: the highest possible scores",
         "frameworks[]": {
           id: ID,
           name: "string",
@@ -757,9 +757,9 @@ write("api/index.json", {
           labelCounts: "{ first-party, experimental, third-party, skill, manual }: cells per label",
           homepage: "string. URL of the framework's homepage.",
           package: "{ name, url }: the main package and its npmx.dev page (jsr.io when the package is not on npm)",
-          performanceGuide: "{ url, title }: the vendor's performance guide",
+          performanceGuide: "{ url, title }: the vendor's performance guide, or closest official page when none exists",
           issues: "string. URL of the issue tracker.",
-          demo: "{ booksSupported (false = the framework does not support hosting providers, so the Books comparison is not applicable), app (null without a port), repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
+          demo: "{ booksSupported (false = the framework blocks Vercel, Netlify and Cloudflare, so the Books comparison is not applicable), app (null without a port), repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
           url: "string. HTML page.",
           markdownUrl: "string. Markdown version of the page.",
         },
@@ -805,21 +805,21 @@ write("api/index.json", {
     },
     {
       url: abs("/api/benchmark.json"),
-      description: "The latest PageSpeed Insights run of the Books demo ports: medians per deployment and averages per build.",
+      description: "The latest PageSpeed Insights dataset of the Books demo ports: medians per target (deployment and page) and averages per build.",
       schema: {
         run: "{ date, startedAt, finishedAt, tool, strategy, runsPerTarget, aborted, paths[], hosts[] } | null when no run is published",
         units: "object. Unit of each metric key.",
         "builds[]": "{ frameworkId, branch, build, path, hosts[], perf, fcp, fcpObs, lcp, lcpObs, tbt, si, cls, doc }: the average of the hosts' medians. Any metric can be null.",
-        "targets[]": "{ frameworkId, app, branch, build, host, path, url, median: { perf, fcp, fcpObs?, lcp, lcpObs?, tbt, si, cls, doc } | null, runs, usedRuns, coldSuspect, error, measuredAt? (ISO time this target was measured; targets can differ after a one-framework re-run) }: one deployment and page",
+        "targets[]": "{ frameworkId, app, branch, build, host, path, url, median: { perf, fcp, fcpObs?, lcp, lcpObs?, tbt, si, tti, cls, doc } | null, runs, usedRuns, coldSuspect, error, measuredAt? (ISO time this target was measured; targets can differ after a one-framework re-run) }: one deployment and page",
         "history[]": "{ date, targets, withData }: every run, oldest first",
       },
     },
     {
       url: abs("/api/fcp-bands.json"),
-      description: `The ${measured.bands.length} FCP bands, where each port's naive and optimized builds land, and the earlier single Lighthouse runs.`,
+      description: `The ${measured.bands.length} FCP bands, where each paired port's default and optimized builds land, and the earlier September 2026 Lighthouse runs.`,
       schema: {
         "bands[]": "{ id, name, minSeconds, maxSeconds, shape }",
-        "pairs[]": "{ frameworkId, naiveSeconds, optimizedSeconds, naiveBand, optimizedBand }: home-page FCP from the latest benchmark run, median across hosts. naive = default settings. Bands are band ids, or null for a value in the gap between two bands.",
+        "pairs[]": "{ frameworkId, naiveSeconds, optimizedSeconds, naiveBand, optimizedBand }: home-page FCP from the latest benchmark dataset, median across hosts. naiveSeconds is the default build (branch main). Bands are band ids, or null for gap values.",
         runDate: "string | null. Date of the benchmark run behind pairs[].",
         "runs[]": "Earlier single Lighthouse runs, read from screenshots. { date, title, samples[]: { frameworkId, rowLabel, build, fcp: { vercel, netlify, cloudflare } in seconds or null } }",
         url: "string",
@@ -846,8 +846,8 @@ write(
     "## Pages",
     [
       `- [Matrix and ranking](${abs("/index.md")}): every label, plus the ranking of all ${frameworks.length} meta-frameworks`,
-      `- [Methodology](${abs("/methodology.md")}): what each label means, how scores and ranks are calculated, versions checked`,
-      `- [FCP bands](${abs("/measured.md")}): why First Contentful Paint clusters into ${measured.bands.length} bands, naive vs optimized for every port`,
+      `- [Methodology](${abs("/methodology.md")}): label rules, scoring, feature tests, ranking, and versions checked`,
+      `- [FCP bands](${abs("/measured.md")}): why First Contentful Paint clusters into ${measured.bands.length} bands, default vs optimized for ports with two builds`,
       `- [Benchmark](${abs("/benchmark.md")}): ${run ? `PageSpeed Insights medians from the run of ${run.date}` : "PageSpeed Insights medians"}`,
       `- [Compare](${abs("/compare")}): interactive side-by-side view of 2 to 4 frameworks (HTML only)`,
     ].join("\n"),
@@ -861,8 +861,8 @@ write(
       `- [Frameworks](${abs("/api/frameworks.json")}): versions, scores, ranks, vendor links, demo deployments`,
       `- [Features](${abs("/api/features.json")}): groups, summaries, label counts`,
       `- [Matrix](${abs("/api/matrix.json")}): all ${cells.length} cells with label, points and source URLs`,
-      `- [Benchmark](${abs("/api/benchmark.json")}): medians per deployment and per build`,
-      `- [FCP bands](${abs("/api/fcp-bands.json")}): band ranges and where each port's naive and optimized builds land`,
+      `- [Benchmark](${abs("/api/benchmark.json")}): medians per target and per build`,
+      `- [FCP bands](${abs("/api/fcp-bands.json")}): band ranges and where each paired port's default and optimized builds land`,
     ].join("\n"),
     "## Optional",
     [

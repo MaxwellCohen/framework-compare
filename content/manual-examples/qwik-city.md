@@ -1,6 +1,6 @@
 ## picture
 
-The `?jsx` image import only emits an `<img>`, so write `<picture>` in JSX yourself, with files served from `public/`. Qwik uses HTML attribute names such as `srcset`.
+The `?jsx` image import emits an `<img>`, not a `<picture>`, so write the `<picture>` by hand in JSX, with files served from `public/`. Qwik uses HTML attribute names such as `srcset`.
 
 ```tsx
 // src/components/hero-image/hero-image.tsx
@@ -139,7 +139,7 @@ Source: [Qwik: Routing](https://qwik.dev/docs/routing/)
 
 ## islands
 
-The click handler is serialized into the HTML and its chunk loads on the first click. React islands still go through `qwikify$` with a `client:*` prop.
+The click handler is serialized into the HTML and its chunk loads on the first click. React islands go through `qwikify$` with a `client:*` prop.
 
 ```tsx
 // src/components/counter/counter.tsx
@@ -255,7 +255,7 @@ Source: [Qwik: Partytown](https://qwik.dev/docs/integrations/partytown/)
 
 ## multi-host-deployment
 
-`qwik add express` (or `vercel-edge`, `netlify-edge`, `cloudflare-pages`) writes an adapter config that extends the base Vite config. The Books port keeps one per host under `adapters/`.
+`qwik add express` (or `vercel-edge`, `netlify-edge`, `cloudflare-pages`) writes an adapter config that extends the base Vite config. The qwik-books port keeps one per host under `adapters/`.
 
 ```ts
 // adapters/express/vite.config.ts

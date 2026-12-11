@@ -1,6 +1,6 @@
 ## picture
 
-Pass `<Source>` the same CDN settings the port's `Image` wrapper uses.
+`<Source>` takes the same `size` object as the tanstack-books `Image` wrapper, plus a `media` query and the large cover.
 
 ```tsx
 // src/features/book/components/book-cover.tsx

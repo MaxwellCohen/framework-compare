@@ -86,7 +86,7 @@ export async function loader({ params }: LoaderArgs) {
         test: getCellTest(fw.id, feature.id),
         comparison:
           (same === 1
-            ? `${text}: the only framework of ${count} with this label. `
+            ? `${text}: 1 of ${count} frameworks has this label. `
             : `${text}, like ${same - 1} of the other ${count - 1} frameworks. `) +
           (higher === 0
             ? "None scores higher."
@@ -245,9 +245,9 @@ export function getStaticPaths() {
 export function head({ data }: HeadArgs<typeof loader>) {
   const { framework: fw, max, count } = data;
   const path = `/frameworks/${fw.id}`;
-  const title = `${fw.name}: ${fw.total}/${max.total} on documented performance features · Framework Compare`;
+  const title = `${fw.name}: ${fw.total}/${max.total} on speed features · Framework Compare`;
   const description =
-    `${fw.name}: ${fw.total}/${max.total} on ${max.total / 2} documented performance features ` +
+    `${fw.name}: ${fw.total}/${max.total} on ${max.total / 2} speed features ` +
     `(${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), rank ${fw.rank} of ${count}; ` +
     `${fw.agenticScore}/${max.agentic} on agentic and SEO. How to enable each feature` +
     (fw.app ? `, plus the ${fw.app} port.` : `. ${fw.booksSupported ? NO_PORT : notApplicable(fw.name)}.`);
@@ -374,7 +374,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                       {data.tests.repo}@{data.tests.shortCommit}
                     </span>
                   </ExternalLink>
-                  .{" "}
+                  . Each test checked the label its cell had on that date.{" "}
                   <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                     How we test labels
                   </NavLink>
@@ -465,9 +465,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           title="Latest benchmark"
           intro={
             <>
-              Mobile Lighthouse lab results from PageSpeed Insights on{" "}
-              <time dateTime={data.bench.date}>{data.bench.dateText}</time>: the median of {data.bench.runsPerTarget}{" "}
-              {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host, averaged across the hosts listed. The{" "}
+              Mobile Lighthouse lab results from PageSpeed Insights, from the benchmark dataset dated{" "}
+              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A host that was not measured again that day keeps its earlier figures. The plan is {data.bench.runsPerTarget}{" "}
+              {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host. Each build's
+              figure is the mean of the medians from the hosts listed. The{" "}
               <NavLink to={{ route: "benchmark", hash: "metrics" }} class="link">
                 benchmark page
               </NavLink>{" "}

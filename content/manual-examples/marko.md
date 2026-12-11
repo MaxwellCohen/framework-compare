@@ -29,7 +29,7 @@ Source: [Marko native tags](https://markojs.com/docs/reference/native-tag)
 
 ## css-inlining
 
-Replace the layout's side-effect CSS import with a Vite `?inline` import, then write it out with `<html-style>`. The port uses the same `$!{…}` form for its theme script in `<html-script>`.
+Replace the layout's side-effect CSS import with a Vite `?inline` import, then write it out with `<html-style>`. The marko-books port uses the same `$!{…}` form for its theme script in `<html-script>`.
 
 ```marko
 // src/routes/+layout.marko
@@ -53,7 +53,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features#disablin
 
 ## render-modes
 
-Tag a route with a mode in `+meta.json`, and the root middleware turns it into CDN Cache-Control. The code is adapted from the port's `+middleware.ts`.
+Tag a route with a mode in `+meta.json`, and the root middleware turns it into CDN Cache-Control. The code is adapted from the marko-books `+middleware.ts`.
 
 ```ts
 // src/routes/about/+meta.json   →  { "render": "static" }

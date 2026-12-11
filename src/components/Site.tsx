@@ -187,14 +187,14 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Frameworks" class="md:col-span-2 border-t border-rule pt-6">
-          <p class="eyebrow mb-3">Frameworks, with their performance guides and issue trackers</p>
+          <p class="eyebrow mb-3">Frameworks, with their docs (performance guide where one exists) and issue trackers</p>
           <ul class="grid gap-x-8 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
             {frameworkLinks.map((f) => (
               <li key={f.id} class="flex flex-wrap items-baseline gap-x-2">
                 <NavLink to={{ route: "framework", id: f.id as FrameworkId }} class="link font-semibold text-ink">
                   {f.shortName}
                 </NavLink>
-                <ExternalLink href={f.guide}>Performance guide</ExternalLink>
+                <ExternalLink href={f.guide}>Performance / docs</ExternalLink>
                 <span aria-hidden="true" class="text-ink-3">·</span>
                 <ExternalLink href={f.issues}>Issues</ExternalLink>
               </li>

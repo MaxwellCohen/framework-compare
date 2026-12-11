@@ -1,6 +1,6 @@
 ## picture
 
-`Source` from `@unpic/solid` wraps the port's `<Image>`. Solid uses `class` instead of `className`.
+`Source` from `@unpic/solid` wraps the tanstack-solid-books `<Image>`. Solid uses `class` instead of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## third-party-scripts
 
-There is no loading-strategy option, so a small inline loader injects the third-party tag once the page has loaded.
+No script-loading strategy is documented, so a small inline loader injects the third-party tag once the page has loaded.
 
 ```tsx
 // src/routes/__root.tsx
@@ -285,7 +285,7 @@ Source: [TanStack Start: Early Hints](https://tanstack.com/start/latest/docs/fra
 
 ## css-splitting
 
-This is the React guide's example with the Solid router package and `class`.
+`index.tsx` imports `../styles/home.css`, so the sheet is linked only when that route matches.
 
 ```tsx
 // src/routes/index.tsx

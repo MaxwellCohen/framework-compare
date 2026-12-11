@@ -1,6 +1,6 @@
 ## picture
 
-Call `getImageProps()` once per art-directed source. The loader in `src/lib/images.ts` still builds every `srcset` URL.
+Call `getImageProps()` once per art-directed source. The loader in `src/lib/images.ts` builds every `srcset` URL.
 
 ```tsx
 // src/features/book/components/book-cover.tsx

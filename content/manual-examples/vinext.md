@@ -152,7 +152,7 @@ Source: [vinext compatibility](https://vinext.dev/compatibility) · [Cloudflare:
 
 ## islands
 
-Mark the interactive button file with `'use client'`.
+`'use client'` at the top of `favorite-button.tsx` makes `FavoriteButton` a Client Component; the rest of the page stays a Server Component.
 
 ```tsx
 // features/book/favorite-button.tsx
