@@ -15,5 +15,5 @@ export {
 export { Prose } from "./Prose.tsx";
 export { Container, PageHeader, Section, Card, Callout, Breadcrumbs, Tag, NoPortTag, NO_PORT, NOT_APPLICABLE, notApplicable, Pager } from "./Page.tsx";
 export { FrameworkName, FrameworkChip, FeatureName, FeatureChip, featureNo } from "./Chips.tsx";
-export { DotChart, BarChart, type ChartSeries, type DotChartRow } from "./Chart.tsx";
+export { DotChart, BarChart, StackedBarChart, type ChartSeries, type DotChartRow, type StackedBarRow } from "./Chart.tsx";
 export { SiteHeader, SiteFooter, ThemeToggle, REPO_URL } from "./Site.tsx";

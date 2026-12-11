@@ -801,6 +801,55 @@
     background: var(--color-ink-2);
   }
   /* dot markers: shape + colour per series; 2px surface ring where they overlap */
+  /* Stacked bar (StackedBarChart): segments share the bar by flex-grow, with a
+     2px paper gap between them and a rounded data end. */
+  .chart-stack {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    display: flex;
+    gap: 2px;
+    width: var(--x);
+    min-width: 3px;
+    height: 0.875rem;
+    transform: translateY(-50%);
+  }
+  /* Room at the end of the plot for the total printed after the longest bar. */
+  .chart-stacked .chart-plot {
+    margin-inline-end: 2.75rem;
+  }
+  .chart-stack-total {
+    position: absolute;
+    left: calc(var(--x) + 0.5rem);
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+  }
+  .chart-seg {
+    flex: 1 1 0;
+    min-width: 2px;
+    background: var(--series);
+  }
+  .chart-seg:last-child {
+    border-radius: 0 4px 4px 0;
+  }
+  .chart-seg:hover {
+    filter: brightness(1.15);
+  }
+  .chart-swatch {
+    border-radius: 2px;
+    rotate: none;
+    scale: none;
+  }
+  .seg-1 {
+    --series: var(--color-series-1);
+  }
+  .seg-2 {
+    --series: var(--color-series-2);
+  }
+  .seg-3 {
+    --series: var(--color-series-3);
+  }
   .chart-dot {
     position: absolute;
     left: var(--x);

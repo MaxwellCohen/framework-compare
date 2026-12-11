@@ -31,6 +31,7 @@ const NAV: NavItem[] = [
   { label: "Compare", to: { route: "compare" }, match: "/compare" },
   { label: "FCP bands", to: { route: "measured" }, match: "/measured" },
   { label: "Benchmark", to: { route: "benchmark" }, match: "/benchmark" },
+  { label: "Dependencies", to: { route: "dependencies" }, match: "/dependencies" },
   { label: "Methodology", to: { route: "methodology" }, match: "/methodology" },
 ];
 

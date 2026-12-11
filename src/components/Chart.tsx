@@ -246,3 +246,78 @@ export function BarChart({
     </Frame>
   );
 }
+
+export interface StackedBarRow {
+  key: string;
+  label: ComponentChildren;
+  /** One count per series id, drawn left to right in series order. */
+  values: Record<string, number>;
+}
+
+/**
+ * Stacked horizontal bars: one bar per row, one segment per series, the total
+ * printed at the end — e.g. a framework's production, development and compiled
+ * dependencies. Hovering a segment shows its series and count; screen readers
+ * get the breakdown as text. At most three series, like DotChart.
+ */
+export function StackedBarChart({
+  rows,
+  series,
+  title,
+  caption,
+  max,
+}: {
+  rows: StackedBarRow[];
+  series: ChartSeries[];
+  title?: ComponentChildren;
+  caption?: ComponentChildren;
+  /** Axis maximum. Defaults to the largest total. */
+  max?: number;
+}) {
+  const total = (r: StackedBarRow) => series.reduce((s, x) => s + (r.values[x.id] ?? 0), 0);
+  const top = max ?? Math.max(1, ...rows.map(total));
+  const legend = (
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2" aria-label="Series">
+      {series.map((s, i) => (
+        <li key={s.id} class="flex items-center gap-1.5">
+          <span class={`chart-key chart-swatch seg-${i + 1}`} aria-hidden="true" />
+          {s.label}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <Frame title={title} caption={caption} legend={legend}>
+      <div class="chart chart-stacked" role="list">
+        {rows.map((row) => {
+          const t = total(row);
+          return (
+            <div key={row.key} class="chart-row" role="listitem">
+              <div class="chart-label">{row.label}</div>
+              <div class="chart-plot" aria-hidden="true">
+                <span class="chart-stack" style={{ "--x": `${((t / top) * 100).toFixed(2)}%` }}>
+                  {series.map((s, i) => {
+                    const v = row.values[s.id] ?? 0;
+                    return v > 0 ? (
+                      <span key={s.id} class={`chart-seg seg-${i + 1}`} style={{ flexGrow: v }} title={`${s.label}: ${v}`} />
+                    ) : null;
+                  })}
+                </span>
+                <span class="chart-stack-total num text-xs font-semibold text-ink" style={{ "--x": `${((t / top) * 100).toFixed(2)}%` }}>
+                  {t}
+                </span>
+              </div>
+              <div class="sr-only">
+                {t}
+                <span>
+                  {": "}
+                  {series.map((s) => `${s.label} ${row.values[s.id] ?? 0}`).join(", ")}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Frame>
+  );
+}

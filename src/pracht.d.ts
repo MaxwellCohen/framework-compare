@@ -47,6 +47,13 @@ declare module "@pracht/core" {
         searchOutput: RouteSearchOutput<typeof import("./routes/benchmark")>;
         data: RouteLoaderData<typeof import("./routes/benchmark")>;
       };
+      "dependencies": {
+        path: "/dependencies";
+        params: Record<never, never>;
+        search: RouteSearchInput<typeof import("./routes/dependencies")>;
+        searchOutput: RouteSearchOutput<typeof import("./routes/dependencies")>;
+        data: RouteLoaderData<typeof import("./routes/dependencies")>;
+      };
       "methodology": {
         path: "/methodology";
         params: Record<never, never>;
