@@ -24,7 +24,7 @@ Use the CLI to generate new files:
 
 ## Project structure
 
-This app uses **manifest routing**.
+This app uses manifest routing: routes are listed in `src/routes.ts`, not inferred from files in `src/routes/`.
 
 - `src/routes.ts` — route manifest (defines all routes and shells)
 - `src/routes/` — route components and loaders
@@ -37,19 +37,19 @@ This app uses **manifest routing**.
 
 ## Conventions
 
-- Navigate by route id, not by path: `<Link route="home">`, `href("home")`, `navigate({ route: "home" })`. Dynamic routes take their segments through `params`. `<Link href>` is a type error — the id survives a path change and `pracht typegen` types both the id and its params. Use a plain `<a href>` for external and user-provided URLs.
+- Navigate by route id, not by path: `<Link route="home">`, `href("home")`, `navigate({ route: "home" })`. Dynamic routes take their segments through `params`. `<Link href>` is a type error: the id survives a path change and `pracht typegen` types both the id and its params. Use a plain `<a href>` for external and user-provided URLs.
 - The dev and typecheck scripts generate route, API, and capability types before running. `pracht dev` keeps them in sync while you work.
 - Load what a page needs to render in its `loader`, not in a `useEffect` or a fetch during render: navigation requests loader data and the route's code together. In a loader, `await` a real prerequisite, then `Promise.all` the calls that do not depend on each other. `defer()` only what the page can render without.
 
 ## Agent tooling
 
 - `.claude/skills/` — the 4 core pracht skills (pracht-scaffold, pracht-debug, pracht-deploy, upgrade-pracht); invoke with `/<skill-name>`
-- More skills — audits, testing scaffolds, and the `add-*` integrations — are published at https://pracht.resynapse.dev/.well-known/agent-skills/index.json. Run `pracht skills list` to see the catalog and `pracht skills add <name...>` to install one; do not hand-write a SKILL.md that already exists there.
+- More skills (audits, testing scaffolds, the `add-*` integrations) are published at https://pracht.resynapse.dev/.well-known/agent-skills/index.json. Run `pracht skills list` to see the catalog and `pracht skills add <name...>` to install one; do not hand-write a SKILL.md that already exists there.
 - `.mcp.json` — registers the `pracht dev-mcp` server so MCP clients can inspect the app graph, run doctor/verify, and scaffold natively
 
 ## Adding a framework or a Books port
 
-Follow `ADDING-A-FRAMEWORK.md` step by step. A framework touches the comparison doc, the books-demo README, `scripts/build-data.mjs` (`FRAMEWORKS`, `APPS`), `scripts/import-feature-tests.mjs`, `src/data/types.ts`, `content/framework-links.json`, `content/manual-examples/`, `content/optimizations.json` and the benchmark, and skipping one either fails the data script or leaves the framework missing from a page.
+Follow `ADDING-A-FRAMEWORK.md` step by step. A framework touches the comparison doc, the books-demo README, `scripts/build-data.mjs` (`FRAMEWORKS`, `APPS`), `scripts/import-feature-tests.mjs`, `src/data/types.ts`, `content/framework-links.json`, `content/manual-examples/`, `content/optimizations.json` and the benchmark. Skipping one either fails the data script or leaves the framework missing from a page.
 
 ## For agents reading the site
 

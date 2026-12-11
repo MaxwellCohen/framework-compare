@@ -1,6 +1,6 @@
 ## caching
 
-Wrap each query in a TTL cache backed by a host store, and set the HTML Cache-Control in app middleware. The port does it this way.
+Wrap each query in a TTL cache backed by a host store, and set the HTML Cache-Control in app middleware.
 
 ```ts
 // lib/catalog-cache.server.ts
@@ -85,7 +85,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features#disablin
 
 ## render-modes
 
-Pick a mode per route with CDN Cache-Control headers in app middleware. The code is adapted from the port's `main.ts` middleware.
+Pick a mode per route with CDN Cache-Control headers in app middleware.
 
 ```ts
 // main.ts
@@ -109,7 +109,7 @@ Source: [Fresh data fetching (response headers)](https://usefresh.dev/docs/conce
 
 ## route-prefetching
 
-Add a Speculation Rules block to `_app.tsx`. Supporting browsers prefetch same-origin pages on hover, and other browsers ignore it. The prefetch only helps full-page navigations, so it does not speed up links that use Fresh partials (`f-client-nav`).
+Add a Speculation Rules block to `_app.tsx`; supporting browsers prefetch same-origin pages on hover and the rest ignore it. It only helps full-page navigations, not links that use Fresh partials (`f-client-nav`).
 
 ```tsx
 // routes/_app.tsx

@@ -23,7 +23,7 @@ A feature with no section here keeps the source list unchanged.
 ## font-optimization
 
 ### nuxt
-- `@nuxt/fonts` reads Tailwind v4's `--font-*` theme variables, so the family name must be written there literally (not `var(--font-geist-sans)`) for it to resolve, download and preload the font.
+- `@nuxt/fonts` reads Tailwind v4's `--font-*` theme variables, so the family name must be a literal there (not `var(--font-geist-sans)`) before it can resolve, download and preload the font.
 
 ### angular
 - The critical CSS inliner (Beasties) inlines and preloads `@font-face` only for families written literally. Tailwind v4's `font-family: var(--font-sans)` hides the name, so put the font tokens in `@theme inline`.
@@ -104,17 +104,17 @@ A feature with no section here keeps the source list unchanged.
 ## route-prefetching
 
 ### tanstack-start-react
-- Preloading is off until you set `defaultPreload`.
+- Links do not preload until you set `defaultPreload`.
 - `defaultPreloadStaleTime: 0` makes data loaded on hover stale at once, so the click loads it again. Use 0 only when an outside cache such as TanStack Query handles reuse.
 
 ### tanstack-start-solid
-- Preloading is off until you set `defaultPreload`.
+- Links do not preload until you set `defaultPreload`.
 
 ### waku
-- Preloading is off until you pass a prop to the link.
+- Links do not preload until you pass a prop to them.
 
 ### sveltekit
-- Needs the `data-sveltekit-preload-data` attribute somewhere (the starter template adds it).
+- Preloading only starts once a `data-sveltekit-preload-data` attribute is present (the starter template adds it).
 
 ### general
 - Prefetching spends bandwidth on routes the user may never visit; `intent` (hover/focus) is the conservative setting.
@@ -158,13 +158,13 @@ A feature with no section here keeps the source list unchanged.
 ## render-modes
 
 ### next
-- With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported; other segment config such as `maxDuration` and `ensureStatic` remains. Do not expect `export const dynamic` to work.
+- With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported; other segment config such as `maxDuration` and `ensureStatic` still works. Do not expect `export const dynamic` to work.
 
 ### tanstack-start-react
-- `ssr: false` still runs on the client only; `'data-only'` is the middle option.
+- `ssr: false` renders on the client only; `'data-only'` is the middle option.
 
 ### tanstack-start-solid
-- `ssr: false` still runs on the client only; `'data-only'` is the middle option.
+- `ssr: false` renders on the client only; `'data-only'` is the middle option.
 
 ### void-react
 - With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
@@ -238,22 +238,22 @@ A feature with no section here keeps the source list unchanged.
 ### void-react
 - On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, the build stops if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-vue
 - On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, the build stops if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-svelte
 - On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, the build stops if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-solid
 - On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, the build stops if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### octane
 - There is no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or `"none"`: the SPA and 404-page modes stop navigation misses from reaching Octane SSR.

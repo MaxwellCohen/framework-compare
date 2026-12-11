@@ -179,7 +179,7 @@ Source: [Astro: Server islands](https://docs.astro.build/en/guides/server-island
 
 ## render-modes
 
-One dynamic page opted out of prerender.
+`export const prerender = false` in `[id].astro` renders each request on the server instead of at build time.
 
 ```astro
 ---

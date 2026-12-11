@@ -25,7 +25,7 @@ export default function Document(props: ParentProps) {
 
 ## picture
 
-Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
+A `<source media="(min-width: 768px)">` swaps in the large cover; below that the `<img>` keeps the medium one.
 
 ```tsx
 // src/features/book/components/book-cover.tsx

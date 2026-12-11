@@ -1,6 +1,6 @@
 ## css-inlining
 
-In the layout, read the stylesheet once when the module loads and write it into a `<style>`. The file is trusted app code, so `unsafeInnerHtml` is safe here.
+In the layout, read the stylesheet once when the module loads and write it into a `<style>`. `unsafeInnerHtml` skips escaping, which is safe because `routes/styles.css` is app code, not user input.
 
 ```ts
 // components/Layout.ts

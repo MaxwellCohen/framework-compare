@@ -2,8 +2,8 @@
 
 Use this checklist when the site gains a framework, or when a framework that is
 already scored gets a Books port. Each step names the file to change and the
-check that catches a missed step. Work top to bottom; later steps read the
-output of earlier ones.
+check that catches a missed step. Run them in order: later steps read what
+earlier ones wrote.
 
 There are two cases:
 

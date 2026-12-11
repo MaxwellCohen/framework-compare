@@ -102,14 +102,14 @@ and carries JSON-LD (helpers in `src/agents.ts`).
 - `npm run typecheck`
 - `npm run preview`
 
-`pracht build` writes the whole site to `dist/client`. Upload that directory to any static host — there is no server to run. Configure the host to serve `index.html` for directory URLs and to use `404.html` as its error document.
+`pracht build` writes the whole site to `dist/client`. Upload that directory to any static host. There is no server to run. Configure the host to serve `index.html` for directory URLs and to use `404.html` as its error document.
 
 A static export runs no server, so API routes, middleware, and `ssr`/`isg` routes are build errors. Fetch live data from the browser instead, or switch to a serverful adapter.
 
 ## Files
 
-- `src/routes.ts` defines your app manifest.
-- `src/routes/home.tsx` is the first page.
+- `src/routes.ts` defines the route manifest: path, id, shell, render mode and hydration per route.
+- `src/routes/home.tsx` serves `/` (id `home`).
 - `src/routes/not-found.tsx` is the not-found page, wired via `notFound`.
 - `tsconfig.json` — server-capable whole-project TypeScript checks.
 - `tsconfig.client.json` — browser-conditioned checks for routes, shells, islands, and their imports.
@@ -120,7 +120,7 @@ A static export runs no server, so API routes, middleware, and `ssr`/`isg` route
 
 `.claude/skills/` holds the 4 core skills: `/pracht-scaffold`, `/pracht-debug`, `/pracht-deploy`, `/upgrade-pracht`.
 
-The rest of the catalog — audits, testing scaffolds, and the `add-*` integrations — is published at [`/.well-known/agent-skills/index.json`](https://pracht.resynapse.dev/.well-known/agent-skills/index.json). Install what you need:
+The rest of the catalog (audits, testing scaffolds, the `add-*` integrations) is published at [`/.well-known/agent-skills/index.json`](https://pracht.resynapse.dev/.well-known/agent-skills/index.json). Install what you need:
 
 ```bash
 pracht skills list
@@ -129,7 +129,7 @@ pracht skills add audit-loaders add-db
 
 ## Navigating
 
-Pracht navigates by route id, not by path: `<Link route="home">`, `href("home")`, `navigate({ route: "home" })`. Dynamic routes take their segments through `params`. The id survives a path change, and `pracht typegen` types both the id and its params — so `<Link href>` is a compile error. Use a plain `<a href>` for external and user-provided URLs.
+Pracht navigates by route id, not by path: `<Link route="home">`, `href("home")`, `navigate({ route: "home" })`. Dynamic routes take their segments through `params`. The id survives a path change, and `pracht typegen` types both the id and its params, so `<Link href>` is a compile error. Use a plain `<a href>` for external and user-provided URLs.
 
 ## Checks
 

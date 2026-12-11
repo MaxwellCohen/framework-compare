@@ -285,7 +285,7 @@ Source: [TanStack Start: Early Hints](https://tanstack.com/start/latest/docs/fra
 
 ## css-splitting
 
-This is the React guide's example with the Solid router package and `class`.
+`index.tsx` imports `../styles/home.css`, so the sheet is linked only when that route matches.
 
 ```tsx
 // src/routes/index.tsx
