@@ -12,9 +12,10 @@ prerendered static export.
 ## Data
 
 The site's content comes from three markdown files in the books-demo repo
-(`framework-feature-comparison.md`, `fcp-groupings.md`, `README.md`).
-`scripts/build-data.mjs` parses them into `src/data/generated/*.json`, which is
-committed, so `npm run build` needs nothing outside this repo.
+(`framework-feature-comparison.md`, `fcp-groupings.md`, and `README.md`, whose
+deployments table supplies the deploy URLs). `scripts/build-data.mjs` parses
+them into `src/data/generated/*.json`, which is committed, so `npm run build`
+needs nothing outside this repo.
 
 To regenerate, run from a books-demo checkout that has this repo inside it, or
 point at the sources explicitly:
@@ -25,18 +26,20 @@ BENCH_SOURCE_DIR=/path/to/books-demo npm run data
 BENCH_SOURCE_DIR=/path/to/books-demo BENCH_SOURCE_REF=docs/comparison-doc-revisions npm run data
 ```
 
-`BENCH_SOURCE_REF` reads the files from a git ref without checking it out. The
-committed data was generated from `docs/comparison-doc-revisions` (the
-accuracy-reviewed comparison). The script validates structure, scores and links
-and refuses to write on any mismatch.
+`BENCH_SOURCE_REF` reads the files from a git ref without checking it out.
+`npm run data:reviewed` sets it to `docs/comparison-doc-revisions`, the ref the
+committed data was generated from (the accuracy-reviewed comparison). The
+script validates structure, scores and links and refuses to write on any
+mismatch.
 
 ## Benchmark
 
 The Benchmark page shows our own lab measurements. `bench/cwv-bench.mjs` runs
 PageSpeed Insights (mobile Lighthouse) against every deployment listed in
-`capability.json`: each framework's builds on Vercel, Netlify and Cloudflare,
-for `/` and `/10145787`. It does three measured runs per target and keeps the
-median, after warming each target and discarding cold runs.
+`src/data/generated/capability.json`: each framework's builds on Vercel,
+Netlify and Cloudflare, for `/` and `/10145787`. It does three measured runs
+per target and keeps the median, after warming each target and discarding cold
+runs.
 
 ```bash
 cp bench/.env.example bench/.env   # set PSI_API_KEY
@@ -73,14 +76,14 @@ needs a `PSI_API_KEY` repository secret.
 
 ## Adding a framework
 
-See [ADDING-A-FRAMEWORK.md](ADDING-A-FRAMEWORK.md) for the full checklist:
-scoring it in the comparison doc, building and deploying the Books port, registering
-it here and benchmarking it.
+See [ADDING-A-FRAMEWORK.md](ADDING-A-FRAMEWORK.md) for the full checklist, in
+four parts: score the framework in the comparison doc, build a Books port and
+deploy it on three hosts, register the port here, measure it.
 
 ## Files for agents and crawlers
 
-`scripts/build-agent-files.mjs` runs before `pracht build` and writes these into
-`public/` from `src/data/generated/*.json`:
+`scripts/build-agent-files.mjs` writes these into `public/` from
+`src/data/generated/*.json`; `npm run dev` and `npm run build` both run it first:
 
 - `/llms.txt` and `/llms-full.txt` ([llmstxt.org](https://llmstxt.org) format);
 - `/api/index.json`, a catalog that describes `/api/frameworks.json`,
@@ -90,17 +93,18 @@ it here and benchmarking it.
   `/features/<id>.md`, `/methodology.md`, `/measured.md`, `/benchmark.md`);
 - `/sitemap.xml`.
 
-The outputs are gitignored. Set `SITE_URL` to build them for another origin; the
-default is the `url` in `src/data/site.json`. Each page's `head` links its twin
-and carries JSON-LD (helpers in `src/agents.ts`).
+The outputs are gitignored; `public/robots.txt` is hand-written and committed.
+Set `SITE_URL` to build them for another origin; the default is the `url` in
+`src/data/site.json`. Each page's `head` links its twin and carries JSON-LD
+(helpers in `src/agents.ts`).
 
 ## Commands
 
 - `npm install`
-- `npm run dev`
-- `npm run build`
-- `npm run typecheck`
-- `npm run preview`
+- `npm run dev` writes the agent files, runs typegen, then starts the dev server.
+- `npm run build` writes the agent files, then runs `pracht build`.
+- `npm run typecheck` runs typegen, then `tsrs` against `tsconfig.json` and `tsconfig.client.json`.
+- `npm run preview` builds and serves the production output locally.
 
 `pracht build` writes the whole site to `dist/client`. Upload that directory to any static host. There is no server to run. Configure the host to serve `index.html` for directory URLs and to use `404.html` as its error document.
 
@@ -111,14 +115,14 @@ A static export runs no server, so API routes, middleware, and `ssr`/`isg` route
 - `src/routes.ts` defines the route manifest: path, id, shell, render mode and hydration per route.
 - `src/routes/home.tsx` serves `/` (id `home`).
 - `src/routes/not-found.tsx` is the not-found page, wired via `notFound`.
-- `tsconfig.json` — server-capable whole-project TypeScript checks.
-- `tsconfig.client.json` — browser-conditioned checks for routes, shells, islands, and their imports.
+- `tsconfig.json` runs server-capable whole-project TypeScript checks.
+- `tsconfig.client.json` runs the same checks with the `browser` condition, limited to routes, shells, islands, and their imports.
 - `src/styles/global.css` is the Tailwind CSS entry, imported by the shell.
-- `.claude/skills/` and `.mcp.json` wire up the pracht Claude Code skills and MCP server.
+- `.mcp.json` registers `pracht dev-mcp`, which serves the resolved app graph, diagnostics and scaffolding to MCP clients.
 
 ## Skills
 
-`.claude/skills/` holds the 4 core skills: `/pracht-scaffold`, `/pracht-debug`, `/pracht-deploy`, `/upgrade-pracht`.
+`.claude/skills/` holds four pracht skills: `/pracht-scaffold`, `/pracht-debug`, `/pracht-deploy`, `/upgrade-pracht`.
 
 The rest of the catalog (audits, testing scaffolds, the `add-*` integrations) is published at [`/.well-known/agent-skills/index.json`](https://pracht.resynapse.dev/.well-known/agent-skills/index.json). Install what you need:
 
@@ -136,4 +140,4 @@ Pracht navigates by route id, not by path: `<Link route="home">`, `href("home")`
 - The dev and typecheck scripts generate route, API, and capability types before running.
 - `pracht verify` validates routes and constraints.
 - `pracht plan --write` commits an app-graph snapshot to `.pracht/`; `pracht plan` diffs against it.
-- `pracht report` prints a PR-ready summary of both.
+- `pracht report` prints a PR-ready summary of the plan diff, the verify results and each route's client JS budget from the last build.

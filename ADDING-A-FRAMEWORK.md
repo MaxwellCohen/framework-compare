@@ -8,9 +8,9 @@ earlier ones wrote.
 There are two cases:
 
 - **A. New framework, scored from docs only.** Do part 1, then the build checks at the end of part 4.
-- **B. A Books port for a framework.** This can be a framework that is already
-  scored but has no port (the case for Analog, Vike, RedwoodSDK and Remix 3
-  until they got ports in November 2026) or a new one. Do part 1 if it is new, then parts 2, 3 and 4.
+- **B. A Books port for a framework.** Either a framework that is already
+  scored but has no port (Analog, Vike, RedwoodSDK and Remix 3 until they got
+  ports in November 2026) or a new one. Do part 1 if it is new, then parts 2, 3 and 4.
 
 The `books-demo` repo is the parent folder of this one (`../`). Part 1 edits its markdown
 sources, part 2 creates a repo next to the other ports, and parts 3 and 4 run here.
@@ -54,9 +54,9 @@ A new framework goes in the **Additional frameworks** part of the doc:
 
 ## 2. Build the port
 
-The port is a copy of the same Books app (book list at `/`, detail at `/<id>`,
-Postgres through `POSTGRES_URL`, the preview catalog when it is unset). Copy the
-closest existing port so markup and styles match.
+The port is the same Books app in another framework (`/` book list, `/<id>`
+detail, Postgres through `POSTGRES_URL`, the preview catalog when it is unset).
+Copy the closest existing port so markup and styles match.
 
 - [ ] New public repo `MaxwellCohen/<x>-books`, cloned to `books-demo/<x>-books`.
 - [ ] Branch `main`: the baseline build. Framework defaults, no tuning.
@@ -94,8 +94,8 @@ closest existing port so markup and styles match.
       remove `port: false` from its `FRAMEWORKS` entry.
 - [ ] `scripts/import-feature-tests.mjs`: add the same line to its `APPS`.
 - [ ] If the port uses branch names other than `main` / `optimized`, add them
-      to `BRANCH_ORDER` and `BRANCH_NAMES` in `src/data/index.ts` (see the
-      `next` entry), or the build shows the raw branch name.
+      to `BRANCH_ORDER` and `BRANCH_NAME` in `src/data/index.ts`, or the build
+      shows the raw branch name as the build label.
 - [ ] `content/optimizations.json`: one `{ label, feature, framework }` entry
       per change in the port's `OPTIMIZATIONS.md`. `framework: true` only for
       an API, config option or official package the framework ships. These
@@ -112,10 +112,10 @@ closest existing port so markup and styles match.
 
 - [ ] Benchmark the new port alone and import it:
       `npm run bench -- --framework <id>` (about 10 minutes; check the
-      targets first with `--dry-run`). It merges the port onto the newest
-      imported run and keeps every other framework's results. Importing a
-      run by hand without `--merge` replaces the file, and the site would
-      show only the new port. It then rebuilds
+      targets first with `--dry-run`). The import merges the port onto the newest
+      run and keeps every other framework's results. Importing a run by hand
+      without `--merge` replaces the file, so the site would show only the new
+      port. The import then rebuilds
       `src/data/generated/benchmark.json`, which fails on a `frameworkId` it
       does not know. The next full run (`npm run bench`, or Monday's
       `.github/workflows/benchmark.yml`) picks the port up by itself.

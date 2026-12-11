@@ -9,7 +9,7 @@ A feature with no section here keeps the source list unchanged.
 ## css-inlining
 
 ### nuxt
-- Nuxt keeps `inlineStyles` off in dev so stylesheet HMR still works; check the production build.
+- Nuxt turns `inlineStyles` off in dev so stylesheet HMR works; verify inlining in the production build.
 
 ### vinext
 - vinext 1.4.7 accepts `experimental.inlineCss`, but only the Node `vinext start` server loads the inline-CSS manifest. Workers and Nitro (Vercel, Netlify) builds still link the stylesheet, so the port leaves the flag off.
@@ -18,7 +18,7 @@ A feature with no section here keeps the source list unchanged.
 - Only scoped `<style>` blocks are inlined. Global rules (`body`, resets, `@font-face`) belong in a linked `.css` file, and scoped CSS travels inside the compiled JavaScript, so PostCSS and `build.cssMinify` never see it.
 
 ### general
-- A `?inline` import puts the whole stylesheet in every HTML response, so it only suits small stylesheets.
+- A `?inline` import puts the full stylesheet into every HTML response, so use it only for small stylesheets.
 
 ## font-optimization
 
@@ -131,7 +131,7 @@ A feature with no section here keeps the source list unchanged.
 - `<Hydrate>` is a newer API, so check the linked guide for current behavior.
 
 ### pracht
-- Server islands are a newer API, so check the linked guide for current behavior.
+- Server islands are a newer API; check the linked guide before relying on a particular behavior.
 
 ### void-react
 - Island pages have no client router, so links out of them are full page loads.
@@ -158,7 +158,7 @@ A feature with no section here keeps the source list unchanged.
 ## render-modes
 
 ### next
-- With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported; other segment config such as `maxDuration` and `ensureStatic` still works. Do not expect `export const dynamic` to work.
+- With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported, so `export const dynamic` stops working. Other segment config such as `maxDuration` and `ensureStatic` still works.
 
 ### tanstack-start-react
 - `ssr: false` renders on the client only; `'data-only'` is the middle option.
@@ -202,7 +202,7 @@ A feature with no section here keeps the source list unchanged.
 ## bundle-analysis
 
 ### astro
-- Astro's recipe warns that a visualizer report may not match what the client downloads.
+- Astro's recipe warns that a visualizer report does not always match what the client downloads, so check a report against the built output before trusting it.
 
 ### general
 - Run the analyzer against a production build; development bundles are not representative.
@@ -210,7 +210,7 @@ A feature with no section here keeps the source list unchanged.
 ## third-party-scripts
 
 ### next
-- Next's `worker` strategy is experimental and `pages/`-only.
+- Next's `worker` strategy is experimental and only covers `pages/`.
 
 ### nuxt
 - Nuxt's `partytown` option needs `@nuxtjs/partytown` installed and configured separately.
