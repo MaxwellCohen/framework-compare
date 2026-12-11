@@ -51,7 +51,7 @@ const METRIC_COLS: { key: LabMetric; label: string; title: string }[] = [
   { key: "cls", label: "CLS", title: "Cumulative Layout Shift" },
   { key: "si", label: "SI", title: "Speed Index, seconds" },
   { key: "tti", label: "TTI", title: "Time to Interactive, seconds" },
-  { key: "doc", label: "Doc", title: "Document request time (about TTFB), milliseconds" },
+  { key: "doc", label: "Doc", title: "Document request time (TTFB plus HTML download), milliseconds" },
 ];
 
 /** Column sets for the /benchmark toggle. Every set keeps the score. */

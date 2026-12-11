@@ -29,7 +29,7 @@ Source: [Fresh data fetching](https://usefresh.dev/docs/concepts/data-fetching)
 
 ## picture
 
-Write the `<picture>` markup in a Preact component and put each pre-encoded format and crop in `static/` yourself.
+Write the `<picture>` markup in a Preact component, and put each pre-encoded format and crop in `static/`.
 
 ```tsx
 // components/Hero.tsx
@@ -109,7 +109,7 @@ Source: [Fresh data fetching (response headers)](https://usefresh.dev/docs/conce
 
 ## route-prefetching
 
-Add a Speculation Rules block to `_app.tsx`; supporting browsers prefetch same-origin pages on hover and the rest ignore it. It only helps full-page navigations, not links that use Fresh partials (`f-client-nav`).
+Add a Speculation Rules block to `_app.tsx`. Supporting browsers prefetch same-origin pages on hover; the others ignore it. It covers full-page navigations. Links that use Fresh partials (`f-client-nav`) do not get the prefetch.
 
 ```tsx
 // routes/_app.tsx
@@ -131,7 +131,7 @@ Source: [MDN: speculationrules](https://developer.mozilla.org/en-US/docs/Web/HTM
 
 ## third-party-scripts
 
-Write the loading strategy into `<head>` in `_app.tsx`. Use `async` or `defer` on the tag, or inject it at idle time with an inline script, as the port does for its theme script.
+Write the loading strategy into `<head>` in `_app.tsx`. Use `async` or `defer` on the tag, or inject it at idle time with an inline script, as the fresh-books port does for its theme script.
 
 ```tsx
 // routes/_app.tsx
@@ -158,7 +158,7 @@ Source: [Fresh head](https://usefresh.dev/docs/advanced/head)
 
 ## multi-host-deployment
 
-Write a post-build script that wraps `_fresh/server.js` in each host's entry shape. The port's script writes an edge function for Netlify, and a Node handler plus Build Output API config for Vercel.
+Write a post-build script that wraps `_fresh/server.js` in each host's entry shape. The fresh-books script writes an edge function for Netlify, and a Node handler plus Build Output API config for Vercel.
 
 ```js
 // scripts/netlify-edge.mjs
@@ -369,7 +369,7 @@ Source: [Fresh middleware](https://usefresh.dev/docs/concepts/middleware)
 
 ## streaming-ssr
 
-Write the route handler yourself and return a `ReadableStream` of HTML. The shell and a placeholder go out first. When the query resolves, the handler sends the rendered grid and a small script that swaps it in. This page skips Fresh's layouts and islands.
+Write a route handler that returns a `ReadableStream` of HTML. The shell and a placeholder go out first. When the query resolves, the handler sends the rendered grid and a small script that swaps it in. This page skips Fresh's layouts and islands.
 
 ```tsx
 // routes/books.tsx

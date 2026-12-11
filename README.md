@@ -1,24 +1,37 @@
 # Framework Compare
 
-A static reference site comparing web meta-frameworks on 12 performance features:
-what each framework's documentation says it provides (1st-party, Experimental,
-Third-party, Skill or Manual), the resulting capability scores and ranking, and the
-Lighthouse FCP measurements from the
-[books-demo](https://github.com/MaxwellCohen/books-demo) ports.
+A static reference site comparing 27 web meta-frameworks on 15 speed features,
+with 8 agentic and SEO features scored separately. It's for engineers choosing a
+framework and for maintainers checking how theirs is labeled.
+
+For each feature, the site reports what the framework's documentation says it
+provides: 1st-party, Experimental, Third-party, Skill or Manual. Fixed rules turn
+those labels into scores and a ranking. The site separately shows Lighthouse FCP
+(First Contentful Paint) measurements of the Books ports, which are versions of
+one app from the [books-demo](https://github.com/MaxwellCohen/books-demo) repo.
 
 Built with [Pracht](https://pracht.resynapse.dev/) (Preact + Vite) as a fully
 prerendered static export.
 
 ## Data
 
-The site's content comes from three markdown files in the books-demo repo
-(`framework-feature-comparison.md`, `fcp-groupings.md`, and `README.md`, whose
-deployments table supplies the deploy URLs). `scripts/build-data.mjs` parses
-them into `src/data/generated/*.json`, which is committed, so `npm run build`
-needs nothing outside this repo.
+The site's content comes from three markdown files in the books-demo repo:
 
-To regenerate, run from a books-demo checkout that has this repo inside it, or
-point at the sources explicitly:
+- `framework-feature-comparison.md` (the comparison doc) holds every label and score.
+- `fcp-groupings.md` holds the FCP write-up.
+- `README.md` has the deployments table, which supplies the deploy URLs.
+
+`scripts/build-data.mjs` (the data script) parses them, plus the files in
+`content/`, into `src/data/generated/*.json`. That output is committed, so
+`npm run build` needs nothing outside this repo.
+
+To regenerate the committed data, run `npm run data:reviewed`. It reads the three
+files from the books-demo branch `docs/comparison-doc-revisions`.
+
+By default, the data script expects this repo to sit inside a books-demo checkout.
+If yours is elsewhere, set `BENCH_SOURCE_DIR`. `BENCH_SOURCE_REF` reads the files
+from a git ref without checking it out. Without it, the script reads the files on
+disk.
 
 ```bash
 npm run data                                   # sources from ../
@@ -26,59 +39,77 @@ BENCH_SOURCE_DIR=/path/to/books-demo npm run data
 BENCH_SOURCE_DIR=/path/to/books-demo BENCH_SOURCE_REF=docs/comparison-doc-revisions npm run data
 ```
 
-`BENCH_SOURCE_REF` reads the files from a git ref without checking it out.
-`npm run data:reviewed` sets it to `docs/comparison-doc-revisions`, the ref the
-committed data was generated from (the accuracy-reviewed comparison). The
-script validates structure, scores and links and refuses to write on any
-mismatch.
+The script validates structure, scores and links, and writes nothing if it finds
+a mismatch.
 
 ## Benchmark
 
 The Benchmark page shows our own lab measurements. `bench/cwv-bench.mjs` runs
 PageSpeed Insights (mobile Lighthouse) against every deployment listed in
-`src/data/generated/capability.json`: each framework's builds on Vercel,
-Netlify and Cloudflare, for `/` and `/10145787`. It does three measured runs
-per target and keeps the median, after warming each target and discarding cold
-runs.
+`src/data/generated/capability.json`. Most Books ports have two builds on Vercel,
+Netlify and Cloudflare. The Void ports have one build, on Cloudflare. Lastro has
+no port.
+
+A target is one build on one host and one page (`/` or `/10145787`). The script
+warms each target, takes three measured runs and keeps the median. It retries a
+cold run (a slow server response) up to twice, and leaves cold runs out of the
+median when it has a warm one.
+
+You need a PageSpeed Insights API key to run it:
 
 ```bash
 cp bench/.env.example bench/.env   # set PSI_API_KEY
 npm run bench                      # measure changed deployments, import, rebuild data
-npm run bench -- --all             # measure every deployment (about an hour)
+npm run bench -- --all             # measure every deployment (about 2 hours)
 npm run bench -- --framework solidstart  # re-measure one framework (ids or app names, comma-separated)
-node bench/cwv-bench.mjs --help    # options: --framework, --filter, --hosts, --paths, --runs…
+node bench/cwv-bench.mjs --help    # options: --framework, --filter, --hosts, --paths, --runs, --dry-run…
 npm run bench:import [results-dir] # import a run made earlier
 node scripts/import-bench.mjs --merge <dir>  # import a narrowed run made earlier
 ```
 
-A narrowed run (`--framework`, `--filter`, `--hosts` or `--paths`) is merged
-onto the newest imported run: only the targets it measured are replaced, and
-each target keeps a `measuredAt` time. The Actions workflow takes the same
-`framework` input.
+### Merge or replace
 
-Runs are incremental. Before measuring, the bench fetches each deployment's
-home page once and fingerprints its build from the hashed JS/CSS URLs in the
-HTML. A target whose fingerprint matches its result in the newest imported run
-is skipped, unless that result is older than `--max-age-days` (28) or had an
-error. Skipped targets keep their results through the merge, and targets of
-deployments no longer listed in `capability.json` are dropped. When nothing
-changed the bench makes no PSI calls and imports nothing. `--all` (the
-workflow's `all` input) measures everything.
+`npm run bench` imports its own results. It merges them if you narrowed the run
+(`--framework`, `--filter`, `--hosts` or `--paths`) or it skipped any target.
+When you import a run by hand, choose the mode yourself:
+
+- With `--merge`, the targets in your run replace the same targets in the newest
+  imported run. Every other target keeps its result and its `measuredAt` time.
+- Without `--merge`, the imported file holds your run and nothing else. Leave it
+  out only if the run measured every target. Otherwise the site loses the rest.
+
+A merge also drops targets whose deployments are no longer listed in
+`capability.json` or `bench/extra-sites.json`.
+
+### Incremental runs
+
+Before measuring, the script fetches each deployment's home page once. It
+fingerprints the build from the hashed JS and CSS URLs in the HTML. It skips a
+target if the fingerprint matches the newest imported result.
+
+It measures the target anyway if that result is older than `--max-age-days` (28),
+had an error, or came entirely from cold runs. If nothing needs measuring, it
+makes no PageSpeed Insights calls and imports nothing. `--all` measures
+everything.
 
 Runs are kept in `content/benchmarks/<date>.json`, and
 `scripts/build-bench-data.mjs` builds `src/data/generated/benchmark.json` from
 them (newest run shown, older ones kept as history). It does not need the
 markdown sources.
 
-`.github/workflows/benchmark.yml` does the same every Monday, or on demand
-from the Actions tab, and commits the results, which redeploys the site. It
-needs a `PSI_API_KEY` repository secret.
+`.github/workflows/benchmark.yml` runs the benchmark every Monday, or on demand
+from the Actions tab. It commits the results, which redeploys the site. It takes
+`framework`, `all` and `runs` inputs, and needs a `PSI_API_KEY` repository secret.
 
 ## Adding a framework
 
-See [ADDING-A-FRAMEWORK.md](ADDING-A-FRAMEWORK.md) for the full checklist, in
-four parts: score the framework in the comparison doc, build a Books port and
-deploy it on three hosts, register the port here, measure it.
+See [ADDING-A-FRAMEWORK.md](ADDING-A-FRAMEWORK.md) for the full checklist. It
+has four parts:
+
+1. Score the framework in the comparison doc.
+2. Build a Books port and deploy it on three hosts.
+3. Register the port here.
+4. Measure it.
 
 ## Files for agents and crawlers
 
@@ -122,7 +153,7 @@ A static export runs no server, so API routes, middleware, and `ssr`/`isg` route
 
 ## Skills
 
-`.claude/skills/` holds four pracht skills: `/pracht-scaffold`, `/pracht-debug`, `/pracht-deploy`, `/upgrade-pracht`.
+`.claude/skills/` holds four pracht skills: `/pracht-scaffold`, `/pracht-debug`, `/pracht-deploy`, `/upgrade-pracht`. It also holds two writing skills: `/copywriting` and `/copy-editing`.
 
 The rest of the catalog (audits, testing scaffolds, the `add-*` integrations) is published at [`/.well-known/agent-skills/index.json`](https://pracht.resynapse.dev/.well-known/agent-skills/index.json). Install what you need:
 
@@ -139,5 +170,5 @@ Pracht navigates by route id, not by path: `<Link route="home">`, `href("home")`
 
 - The dev and typecheck scripts generate route, API, and capability types before running.
 - `pracht verify` validates routes and constraints.
-- `pracht plan --write` commits an app-graph snapshot to `.pracht/`; `pracht plan` diffs against it.
+- `pracht plan --write` writes an app-graph snapshot to `.pracht/`, which you commit. `pracht plan` diffs the current graph against a base git ref.
 - `pracht report` prints a PR-ready summary of the plan diff, the verify results and each route's client JS budget from the last build.

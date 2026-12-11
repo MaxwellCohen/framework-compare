@@ -24,7 +24,7 @@ Source: [Mastro: Routing, unprocessed static files](https://mastrojs.github.io/d
 
 ## font-optimization
 
-Copy the Fontsource `.woff2` into `routes/_assets/` for fingerprinting, write the `@font-face` yourself, and preload it with `asset()`.
+Copy the Fontsource `.woff2` into `routes/_assets/` for fingerprinting, write the `@font-face`, and preload it with `asset()`.
 
 ```ts
 // components/Layout.ts

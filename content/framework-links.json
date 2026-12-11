@@ -85,7 +85,7 @@
   },
   "fresh": {
     "homepage": "https://usefresh.dev",
-    "package": { "name": "@fresh/core", "url": "https://jsr.io/@fresh/core", "note": "Published on JSR, not npm, so there is no npmx.dev page" },
+    "package": { "name": "@fresh/core", "url": "https://jsr.io/@fresh/core", "note": "Published on JSR rather than npm, so there is no npmx.dev page" },
     "performanceGuide": { "url": "https://fresh.deno.dev/docs/concepts/islands", "title": "Islands | Fresh docs", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/freshframework/fresh/issues"
   },
@@ -104,7 +104,7 @@
   "redwoodsdk": {
     "homepage": "https://rwsdk.com",
     "package": { "name": "rwsdk" },
-    "performanceGuide": { "url": "https://docs.rwsdk.com/guides/optimize/react-compiler", "title": "React Compiler | RedwoodSDK Docs", "note": "The only page in the Optimize guides; closest official page" },
+    "performanceGuide": { "url": "https://docs.rwsdk.com/guides/optimize/react-compiler", "title": "React Compiler | RedwoodSDK Docs", "note": "The one page in the Optimize guides; closest official page" },
     "issues": "https://github.com/redwoodjs/sdk/issues"
   },
   "remix": {

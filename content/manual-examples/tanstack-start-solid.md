@@ -1,6 +1,6 @@
 ## picture
 
-`Source` from `@unpic/solid` wraps the port's `<Image>`. Solid uses `class` instead of `className`.
+`Source` from `@unpic/solid` wraps the tanstack-solid-books `<Image>`. Solid uses `class` instead of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## third-party-scripts
 
-There is no loading-strategy option, so a small inline loader injects the third-party tag once the page has loaded.
+No script-loading strategy is documented, so a small inline loader injects the third-party tag once the page has loaded.
 
 ```tsx
 // src/routes/__root.tsx

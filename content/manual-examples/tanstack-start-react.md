@@ -1,6 +1,6 @@
 ## picture
 
-`<Source>` takes the same `size` object as the port's `Image` wrapper, plus a `media` query and the large cover.
+`<Source>` takes the same `size` object as the tanstack-books `Image` wrapper, plus a `media` query and the large cover.
 
 ```tsx
 // src/features/book/components/book-cover.tsx

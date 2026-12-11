@@ -50,7 +50,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/)
 
 ## picture
 
-Vike has no image component, so write `<picture>` in the page. With `@unpic/react`, each `<Source>` gets a `media` query and its own crop, and `<Image>` is the fallback.
+No first-party `<picture>` component is documented, so write the `<picture>` by hand in the page. With `@unpic/react`, each `<Source>` gets a `media` query and its own crop, and `<Image>` is the fallback.
 
 ```tsx
 // pages/book/@id/BookCover.tsx
@@ -321,7 +321,7 @@ Source: [Vike: Static directory](https://vike.dev/static-directory) · [MDN: Usi
 
 ## css-splitting
 
-Import `./detail.css` from this page's `+Page`. Vike has no docs page on the split; we saw it in a scratch build.
+Import `./detail.css` from this page's `+Page`. The docs do not describe the split; we saw it in a scratch build.
 
 ```tsx
 // pages/@id/+Page.tsx

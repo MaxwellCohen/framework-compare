@@ -140,9 +140,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <Tag>{groupText}</Tag>
             <span class="text-sm text-ink-3">
               {feature.group === "fcp"
-                ? `One of ${data.groupCount} first-paint features. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
+                ? `One of ${data.groupCount} first-paint levers. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
                 : feature.group === "other"
-                  ? `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
+                  ? `One of ${data.groupCount} speed features outside the first-paint levers. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
                   : `One of ${data.groupCount} agentic and SEO features (crawlers, AI agents, coding agents). Separate score out of ${data.groupMax}; not in the performance total or rank.`}
             </span>
           </>
@@ -190,7 +190,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="frameworks"
         title="How to enable it, by framework"
-        intro={`One card per framework, in the same order on every feature page. Where the label is Manual, the framework has no built-in support, so its card has a short example of building the feature yourself.`}
+        intro={`One card per framework, in the same order on every feature page. Cards for speed features include code, from the framework's Books port or written for this site. Cards for agentic and SEO features link the docs and mostly have no code.`}
         class="scroll-mt-4 border-t border-rule"
       >
         <div class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">

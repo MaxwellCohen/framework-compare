@@ -258,7 +258,7 @@ Source: [Astro: @astrojs/partytown](https://docs.astro.build/en/guides/integrati
 
 ## multi-host-deployment
 
-The Books port picks the adapter from the build environment and falls back to Node.
+The astro-books port picks the adapter from the build environment and falls back to Node.
 
 ```js
 // astro.config.mjs

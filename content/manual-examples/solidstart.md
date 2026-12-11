@@ -1,6 +1,6 @@
 ## third-party-scripts
 
-Write the tags in the port's `Document.tsx`, next to its inline theme script. For a lazy strategy, add an inline loader that injects the third-party script once the page is idle.
+Write the tags in the solid-books `Document.tsx`, next to its inline theme script. For a lazy strategy, add an inline loader that injects the third-party script once the page is idle.
 
 ```tsx
 // src/Document.tsx
@@ -86,7 +86,7 @@ Source: [Solid: RFC 11, Server components (experimental)](https://github.com/sol
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the port's Vite config; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the solid-books Vite config; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts

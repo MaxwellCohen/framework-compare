@@ -31,7 +31,7 @@ Source: [Angular image optimization FAQ](https://angular.dev/guide/image-optimiz
 
 ## third-party-scripts
 
-Put the loading strategy in the tag yourself: `async` in `src/index.html` for early scripts, or `afterNextRender` to inject one after the first browser render.
+Put the loading strategy in the tag: `async` in `src/index.html` for early scripts, or `afterNextRender` to inject one after the first browser render.
 
 ```ts
 // src/index.html: loads in parallel, runs as soon as it arrives
@@ -60,7 +60,7 @@ Source: [afterNextRender](https://angular.dev/api/core/afterNextRender)
 
 ## multi-host-deployment
 
-The port has one `AngularAppEngine` handler per host, each picked by a build configuration in `angular.json`. Vercel reuses the Node/Express build behind a function.
+The angular-books port has one `AngularAppEngine` handler per host, each picked by a build configuration in `angular.json`. Vercel reuses the Node/Express build behind a function.
 
 ```ts
 // angular-books/src/server.cloudflare.ts (Netlify's server.netlify.ts is the same shape)
@@ -274,7 +274,7 @@ Source: [Angular: Server and hybrid rendering](https://angular.dev/guide/ssr)
 
 ## reactivity
 
-In the Books port's cover component, `input()` and `signal()` hold state, `computed()` derives from them, and the template re-renders only what reads a changed signal.
+In the angular-books cover component, `input()` and `signal()` hold state, `computed()` derives from them, and a change updates the DOM bindings that read the changed signal.
 
 ```ts
 // src/app/book/book-cover.ts

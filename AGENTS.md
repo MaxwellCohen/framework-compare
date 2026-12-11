@@ -49,7 +49,7 @@ This app uses manifest routing: routes are listed in `src/routes.ts`, not inferr
 
 ## Adding a framework or a Books port
 
-Follow `ADDING-A-FRAMEWORK.md` step by step. A framework touches the comparison doc, the books-demo README, `scripts/build-data.mjs` (`FRAMEWORKS`, `APPS`), `scripts/import-feature-tests.mjs`, `src/data/types.ts`, `content/framework-links.json`, `content/manual-examples/`, `content/optimizations.json` and the benchmark. Skipping one either fails the data script or leaves the framework missing from a page.
+Follow `ADDING-A-FRAMEWORK.md` step by step. A framework touches the comparison doc, the books-demo README, `scripts/build-data.mjs` (`FRAMEWORKS`, `APPS`), `scripts/import-feature-tests.mjs`, `src/data/types.ts`, `content/framework-links.json`, `content/manual-examples/`, `content/framework-gotchas.md`, `content/optimizations.json` and the benchmark. Extra deployments also go in `bench/extra-sites.json`. Skipping a required step either fails the data script or leaves information missing from a page.
 
 ## For agents reading the site
 
