@@ -252,8 +252,6 @@ export interface StackedBarRow {
   label: ComponentChildren;
   /** One count per series id, drawn left to right in series order. */
   values: Record<string, number>;
-  /** Drawn as a continuation of the row above (no divider), e.g. a framework's optimized build under its default build. */
-  joined?: boolean;
 }
 
 /**
@@ -294,7 +292,7 @@ export function StackedBarChart({
         {rows.map((row) => {
           const t = total(row);
           return (
-            <div key={row.key} class={row.joined ? "chart-row chart-row-joined" : "chart-row"} role="listitem">
+            <div key={row.key} class="chart-row" role="listitem">
               <div class="chart-label">{row.label}</div>
               <div class="chart-plot" aria-hidden="true">
                 <span class="chart-stack" style={{ "--x": `${((t / top) * 100).toFixed(2)}%` }}>

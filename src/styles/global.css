@@ -818,10 +818,6 @@
   .chart-stacked .chart-plot {
     margin-inline-end: 2.75rem;
   }
-  .chart-row-joined {
-    border-top: 0;
-    padding-top: 0;
-  }
   .chart-stack-total {
     position: absolute;
     left: calc(var(--x) + 0.5rem);
