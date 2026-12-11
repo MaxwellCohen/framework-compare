@@ -51,6 +51,22 @@
       "streaming": null
     },
     {
+      "file": "./routes/dependencies.tsx",
+      "hydration": "islands",
+      "id": "dependencies",
+      "loaderCache": null,
+      "loaderFile": null,
+      "middleware": [],
+      "path": "/dependencies",
+      "prefetch": null,
+      "render": "ssg",
+      "revalidate": null,
+      "shell": "public",
+      "shellFile": "./shells/public.tsx",
+      "speculation": "prefetch",
+      "streaming": null
+    },
+    {
       "file": "./routes/features/[id].tsx",
       "hydration": "islands",
       "id": "feature",

@@ -100,6 +100,11 @@ closest existing port so markup and styles match.
       per change in the port's `OPTIMIZATIONS.md`. `framework: true` only for
       an API, config option or official package the framework ships. These
       become the chips under the Benchmark lead chart.
+- [ ] Dependency tracker: add `"<x>-books": "<id>"` to `APPS` in
+      `scripts/build-deps-data.mjs`, and a `frameworks.<id>` entry (`core`
+      package, `firstParty` patterns, `compiledDir` if the core package
+      vendors other packages in one folder) to `content/framework-packages.json`.
+      Then run `npm run data:deps`; it fails on a framework with no `core`.
 - [ ] Extra deployments that are not in the README table (another branch
       you want benchmarked) go in `bench/extra-sites.json`.
 - [ ] In the comparison doc, take the framework out of the "no Books port yet"

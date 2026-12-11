@@ -7,11 +7,13 @@
 import capabilityJson from "./generated/capability.json";
 import measuredJson from "./generated/measured.json";
 import benchmarkJson from "./generated/benchmark.json";
+import dependenciesJson from "./generated/dependencies.json";
 import featureTestsJson from "./generated/feature-tests.json";
 import type {
   BenchBuild,
   BenchmarkData,
   CapabilityData,
+  DependencyData,
   Cell,
   Feature,
   FeatureGroup,
@@ -32,6 +34,7 @@ export type * from "./types.ts";
 export const capability = capabilityJson as unknown as CapabilityData;
 export const measured = measuredJson as unknown as MeasuredData;
 export const benchmark = benchmarkJson as unknown as BenchmarkData;
+export const dependencies = dependenciesJson as unknown as DependencyData;
 export const featureTests = featureTestsJson as unknown as FeatureTestData;
 
 export const frameworks: Framework[] = capability.frameworks;

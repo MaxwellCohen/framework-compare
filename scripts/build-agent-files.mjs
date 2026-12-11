@@ -26,6 +26,7 @@ const site = read("src/data/site.json");
 const capability = read("src/data/generated/capability.json");
 const measured = read("src/data/generated/measured.json");
 const benchmark = read("src/data/generated/benchmark.json");
+const deps = read("src/data/generated/dependencies.json");
 const story = read("content/fcp-story.json");
 const changes = read("content/optimizations.json");
 const benchNotes = read("content/benchmark-notes.json");
@@ -620,6 +621,100 @@ write(
   ].join("\n\n"),
 );
 
+// --- Dependencies ----------------------------------------------------------
+
+const depSum = (c) => c.prod + c.dev;
+const depRows = deps.ports
+  .map((p) => ({ p, name: fwById.get(p.frameworkId)?.name ?? p.frameworkId, adjusted: depSum(p.optimization.adjusted) }))
+  .sort((a, b) => a.adjusted - b.adjusted || a.name.localeCompare(b.name));
+const depChip = (d) => `${d.name}${d.scope === "dev" ? " (dev)" : ""}`;
+const depList = (list) => (list.length ? list.map(depChip).join(", ") : "none");
+
+function dependenciesBody(level = "##") {
+  const h = (t) => `${level} ${t}`;
+  const compare = tableMd(
+    ["Framework", "First-party pkgs", "Core package", "Core own deps (prod)", "Core compiled", "Direct prod", "Direct dev", "Transitive prod", "Transitive all", "Duplicates", "First-party added (free, prod/dev)", "Outside added (counted, prod/dev)", "Outside installs", "Adjusted prod", "Adjusted dev"],
+    depRows.map(({ p, name }) => {
+      const o = p.optimized;
+      const delta = (now, before) => (now === before ? `${now}` : `${now} (${now > before ? "+" : "−"}${Math.abs(now - before)})`);
+      return [
+        name,
+        `${depSum(o.firstParty)} (${o.firstParty.prod}+${o.firstParty.dev})`,
+        o.core ? `${o.core.package} ${o.core.version}` : "none",
+        o.core ? (o.core.prod ?? "n/a") : "–",
+        o.core ? o.core.compiled : "–",
+        delta(o.app.prod, p.baseline.app.prod),
+        delta(o.app.dev, p.baseline.app.dev),
+        o.app.transitive.prod,
+        o.app.transitive.all,
+        o.app.duplicates,
+        `${p.optimization.firstPartyAdded.prod}/${p.optimization.firstPartyAdded.dev}`,
+        `${p.optimization.outsideAdded.prod}/${p.optimization.outsideAdded.dev}`,
+        p.optimization.outsideInstalled,
+        p.optimization.adjusted.prod,
+        p.optimization.adjusted.dev,
+      ];
+    }),
+  );
+  const firstParty = [...depRows]
+    .sort((a, b) => depSum(a.p.optimized.firstParty) - depSum(b.p.optimized.firstParty) || a.name.localeCompare(b.name))
+    .map(({ p, name }) => {
+      const o = p.optimized;
+      const pkgs = o.dependencies.filter((d) => d.category === "first-party");
+      return `- **${name}**: ${depSum(o.firstParty)} ${depSum(o.firstParty) === 1 ? "package" : "packages"}, ${o.firstParty.transitive} transitive. ${depList(pkgs)}`;
+    })
+    .join("\n");
+  const added = depRows
+    .map(({ p, name }) => {
+      const op = p.optimization;
+      if (!op.added.length && !op.removed.length) return `- **${name}**: no change`;
+      const free = op.added.filter((d) => d.category === "first-party");
+      const counted = op.added.filter((d) => d.category !== "first-party");
+      return [
+        `- **${name}**`,
+        `  - Framework, not counted: ${depList(free)}`,
+        `  - Counted: ${counted.length ? counted.map((d) => `${depChip(d)} [${d.category}]`).join(", ") : "none"}`,
+        ...(op.removed.length ? [`  - Removed: ${depList(op.removed)}`] : []),
+      ].join("\n");
+    })
+    .join("\n");
+  const compiled = tableMd(
+    ["Framework", "In core", "Whole graph, prod", "Whole graph, all", "Top carriers"],
+    [...depRows]
+      .sort((a, b) => (b.p.optimized.core?.compiled ?? 0) - (a.p.optimized.core?.compiled ?? 0) || b.p.optimized.compiled.all - a.p.optimized.compiled.all || a.name.localeCompare(b.name))
+      .map(({ p, name }) => {
+        const c = p.optimized.compiled;
+        return [name, p.optimized.core ? p.optimized.core.compiled : "–", c.prod, c.all, c.carriers.slice(0, 3).map((x) => `${x.package} ${x.count}`).join(", ") || "none"];
+      }),
+  );
+  const nuxt = deps.ports.find((p) => p.frameworkId === "nuxt");
+  return [
+    `The same Books app is built in each framework, once with default settings (the main branch) and once optimized. The split follows e18e's framework-performance tracker (https://github.com/e18e/framework-performance), applied to a real app: the core package of the framework, the first-party packages the app installs, and the whole app. Our addition is the optimization add-ons, what the optimized build installs that the default build does not. A first-party package added for an optimization is the framework's own feature and is not counted against it. A third-party library or host SDK is counted. Adjusted = the optimized build's direct dependencies minus the first-party packages it added. Counted from the lockfiles on ${deps.generatedAt}.`,
+    h("Optimized builds side by side"),
+    `Sorted by adjusted direct dependencies (prod plus dev), fewest first. A number in brackets is the change from the default build. Own deps are the core package's declared production dependencies; n/a means the registry does not list them.`,
+    compare,
+    h("Where the framework comes in"),
+    `The framework team's packages the optimized build installs directly, fewest first. Transitive is every package the lockfile resolves under them.`,
+    firstParty,
+    h("What the optimized build adds"),
+    `Packages in the optimized build that the default build does not have. First-party ones are the framework's own feature and are not counted.`,
+    added,
+    h("Compiled dependencies"),
+    `Some packages ship other packages inside their own files, so no lockfile lists them. Next.js ships its dependencies pre-bundled inside the next package (dist/compiled). Vite inlines its dependencies and lists them in its LICENSE.md. We count them as extra packages, once for the core package and once across everything installed. A carrier is the installed package that holds the compiled copies, with the number found in it.`,
+    compiled,
+    h("Caveats"),
+    [
+      `- Nuxt's optimized branch is a different, larger app than its default build, so its add-ons include unrelated packages${nuxt ? ` (${nuxt.optimization.added.length} added)` : ""}.`,
+      "- Fresh runs on Deno, so prod and dev are split by a heuristic (vite, tailwind and type packages are dev). Its core package comes from jsr, so its own dependencies are unknown.",
+      "- React, Vue, Preact and rxjs count as third-party, as in e18e.",
+      `- The whole-graph compiled scan reads the published files of each installed package from jsDelivr: compiled or vendor folders that have their own package.json or licence, and licence lists of bundled dependencies. jsDelivr would not list ${deps.unscanned.length} packages (native workerd binaries and one preview tarball), so those are not scanned.`,
+      `- Counts come from origin/main and origin/optimized of each port repo, at the commits in ${abs("/api/dependencies.json")}. Data date: ${deps.generatedAt}.`,
+    ].join("\n"),
+  ].join("\n\n");
+}
+
+write("dependencies.md", ["# Dependencies", dependenciesBody("##"), twinFooter("/dependencies")].join("\n\n"));
+
 // --- JSON ------------------------------------------------------------------
 
 const labelsJson = LABEL_ORDER.map((id) => ({ id, text: LABELS[id].text, points: LABELS[id].points, description: LABELS[id].description }));
@@ -684,6 +779,8 @@ write("api/matrix.json", {
     url: cellUrl(c),
   })),
 });
+
+write("api/dependencies.json", deps);
 
 write("api/benchmark.json", {
   run: run && {
@@ -815,6 +912,24 @@ write("api/index.json", {
       },
     },
     {
+      url: abs("/api/dependencies.json"),
+      description: "Dependency counts of each Books port, default and optimized build, split as in e18e's framework-performance tracker, plus what the optimization adds.",
+      schema: {
+        generatedAt: "string. Date the lockfiles were counted.",
+        unscanned: "string[]. Installed name@version entries whose published files could not be listed, so their compiled dependencies are not counted.",
+        "ports[]": "{ frameworkId, app, baseline, optimized, optimization }: one per Books port. baseline is the main branch, optimized the optimized branch.",
+        "ports[].baseline / optimized": "{ commit, lockfile, app, core, firstParty, host, thirdParty, compiled, dependencies[] }: one build",
+        app: "{ prod, dev, transitive: { prod, all }, duplicates }: direct dependencies, packages the lockfile resolves under them, and names installed at more than one version",
+        core: "{ package, version, prod, dev, transitive, compiled } | null: the framework's main package. prod and dev are its own declared dependencies (null when unknown, as for Fresh on jsr). transitive: packages under it. compiled: packages vendored in its published files.",
+        firstParty: "{ prod, dev, transitive, duplicates }: the framework team's packages the app installs directly (prod, dev), the packages under them, and duplicates among them",
+        host: "{ prod, dev }: direct host SDKs (for example @netlify/blobs)",
+        thirdParty: "{ prod, dev }: every other direct dependency. React, Vue, Preact and rxjs count here.",
+        compiled: "{ prod, all, carriers[]: { package, count } }: compiled or vendored packages across the installed graph, under production dependencies and under all, and the packages that hold the most",
+        "dependencies[]": "{ name, version, scope: 'prod' | 'dev', category: 'first-party' | 'host' | 'third-party' }: every direct dependency",
+        optimization: "{ added[], removed[], firstPartyAdded: { prod, dev }, outsideAdded: { prod, dev }, outsideInstalled, adjusted: { prod, dev } }. added and removed are dependency entries (optimized vs baseline). firstPartyAdded is not counted against the framework. outsideAdded (host and third-party) is. outsideInstalled is how many packages only the outside add-ons install. adjusted is the optimized build's direct dependencies minus firstPartyAdded.",
+      },
+    },
+    {
       url: abs("/api/fcp-bands.json"),
       description: `The ${measured.bands.length} FCP bands, where each port's naive and optimized builds land, and the earlier single Lighthouse runs.`,
       schema: {
@@ -831,7 +946,7 @@ write("api/index.json", {
     llmsTxt: abs("/llms.txt"),
     llmsFullTxt: abs("/llms-full.txt"),
     sitemap: abs("/sitemap.xml"),
-    markdownPages: "Add .md to a page URL: /index.md, /frameworks/<id>.md, /features/<id>.md, /methodology.md, /measured.md, /benchmark.md",
+    markdownPages: "Add .md to a page URL: /index.md, /frameworks/<id>.md, /features/<id>.md, /methodology.md, /measured.md, /benchmark.md, /dependencies.md",
   },
 });
 
@@ -849,6 +964,7 @@ write(
       `- [Methodology](${abs("/methodology.md")}): what each label means, how scores and ranks are calculated, versions checked`,
       `- [FCP bands](${abs("/measured.md")}): why First Contentful Paint clusters into ${measured.bands.length} bands, naive vs optimized for every port`,
       `- [Benchmark](${abs("/benchmark.md")}): ${run ? `PageSpeed Insights medians from the run of ${run.date}` : "PageSpeed Insights medians"}`,
+      `- [Dependencies](${abs("/dependencies.md")}): packages each Books port installs, default and optimized build, split into core, first-party and whole app`,
       `- [Compare](${abs("/compare")}): interactive side-by-side view of 2 to 4 frameworks (HTML only)`,
     ].join("\n"),
     "## Frameworks",
@@ -863,10 +979,11 @@ write(
       `- [Matrix](${abs("/api/matrix.json")}): all ${cells.length} cells with label, points and source URLs`,
       `- [Benchmark](${abs("/api/benchmark.json")}): medians per deployment and per build`,
       `- [FCP bands](${abs("/api/fcp-bands.json")}): band ranges and where each port's naive and optimized builds land`,
+      `- [Dependencies](${abs("/api/dependencies.json")}): dependency counts per port, default and optimized build`,
     ].join("\n"),
     "## Optional",
     [
-      `- [Full text](${abs("/llms-full.txt")}): the matrix with a source link per cell, FCP bands, benchmark medians and methodology in one file`,
+      `- [Full text](${abs("/llms-full.txt")}): the matrix with a source link per cell, FCP bands, benchmark medians, dependency counts and methodology in one file`,
       `- [Sitemap](${abs("/sitemap.xml")}): every HTML page`,
       `- [Site source](${site.repo}): the Pracht app and the data scripts`,
       `- [Comparison source](${site.sourceRepo}): the markdown the labels are parsed from, and the Books demo ports`,
@@ -923,12 +1040,15 @@ write(
     `## Benchmark${run ? `, run of ${run.date}` : ""}`,
     benchmarkBody("###"),
     `Per-host medians: ${abs("/api/benchmark.json")}`,
+    "## Dependencies",
+    dependenciesBody("###"),
+    `Full data: ${abs("/api/dependencies.json")}`,
   ].join("\n\n"),
 );
 
 // --- sitemap.xml -----------------------------------------------------------
 
-const routes = ["/", ...features.map((f) => `/features/${f.id}`), ...frameworks.map((f) => `/frameworks/${f.id}`), "/compare", "/measured", "/benchmark", "/methodology"];
+const routes = ["/", ...features.map((f) => `/features/${f.id}`), ...frameworks.map((f) => `/frameworks/${f.id}`), "/compare", "/measured", "/benchmark", "/dependencies", "/methodology"];
 write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((r) => `  <url><loc>${abs(r)}</loc></url>`).join("\n")}\n</urlset>`,
