@@ -62,7 +62,7 @@ export async function loader() {
 }
 
 export function head({ data }: HeadArgs<typeof loader>) {
-  const title = `Framework Compare: what ${data.frameworks.length} meta-frameworks do for page speed`;
+  const title = "Framework Compare: what meta-frameworks do to make your web app great";
   const description = `Docs-based labels for ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks, with agentic and SEO features scored separately, plus measurements of the Books ports. Each cell says how much the framework ships and links the docs.`;
   return {
     title,
@@ -114,10 +114,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
     <>
       <PageHeader
         eyebrow="Meta-framework speed features"
-        title={`What ${frameworks.length} meta-frameworks do for page speed`}
+        title="What meta-frameworks do to make your web app great"
         lede={
           <>
-            We read the docs of {frameworks.length} meta-frameworks for {features.length} speed features,
+            We analyzed the docs of {frameworks.length} meta-frameworks for {features.length} speed features,
             such as inlined CSS, fonts, images, caching, prefetching and islands. Each cell gets a label
             for how much of that feature the framework ships, from <strong>1st-party</strong> (
             {LABELS["first-party"].points} points) down to <strong>Manual</strong> ({LABELS.manual.points}). The
@@ -145,12 +145,6 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         id="matrix"
         index="01"
         title="Capability matrix"
-        intro={
-          <>
-            Features run down the side and frameworks run across the top, highest score first. Click a cell to see
-            how to turn that feature on in that framework.
-          </>
-        }
         actions={<LabelLegend />}
       >
         <CapabilityMatrix
@@ -160,9 +154,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           label={`Capability matrix: ${features.length} features by ${frameworks.length} frameworks`}
         />
         <p class="mt-3 max-w-prose text-sm text-ink-2">
-          The {fcpCount} first-paint levers are the features we judge closest to first paint. They
-          are worth up to {fcpCount * maxPoints} points, and the {otherCount} other features are worth up
-          to {otherCount * maxPoints}. To look at a few frameworks side by side, use{" "}
+          First paint is the moment the browser first draws something on screen. {fcpCount} features affect it the
+          most, and together they can earn {fcpCount * maxPoints} points. The other {otherCount} features can
+          earn {otherCount * maxPoints}. To put a few frameworks side by side, open{" "}
           <NavLink to={{ route: "compare" }} class="link">
             Compare
           </NavLink>
@@ -176,13 +170,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Performance ranking"
         intro={
           <>
-            Each row adds up one framework's points from the matrix above. Completeness is the total as a percentage
-            of the maximum. Tied frameworks share a rank, and the next total takes the next number (1, 1, 2).
+            Each row totals one framework's points from the matrix above. Complete shows that total as a share of
+            the {maxTotal} points on offer. Frameworks with the same total share a rank, and the next total gets
+            the next number (1, 1, 2).
             {data.awaiting > 0 &&
-              ` ${data.awaiting === 1 ? "One framework is" : `${data.awaiting} frameworks are`} scored from docs only, with no Books port yet, so ${data.awaiting === 1 ? "it has" : "they have"} no benchmark or FCP data.`}
+              ` ${data.awaiting === 1 ? "One framework has" : `${data.awaiting} frameworks have`} no Books port yet, so ${data.awaiting === 1 ? "its score comes" : "their scores come"} from the docs alone, with no benchmark or FCP data.`}
             {frameworks
               .filter((f) => !f.booksSupported)
-              .map((f) => ` ${f.name} is a parody framework built to finish last. Its build exits on Vercel, Netlify and Cloudflare, so it has no Books port, benchmark, or FCP data.`)
+              .map((f) => ` ${f.name} is a parody framework built to come last. Its build fails on Vercel, Netlify and Cloudflare on purpose, so it has no Books port, benchmark, or FCP data.`)
               .join("")}
           </>
         }
