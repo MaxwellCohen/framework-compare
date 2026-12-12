@@ -281,7 +281,7 @@ function benchTable(builds, first = "framework") {
     [first === "page" ? "Page" : "Framework", "Build", "Branch", "Hosts", "Performance", "FCP", ...(raw ? ["Raw FCP"] : []), "LCP", "TBT", "CLS"],
     builds.map((b) => [
       first === "page" ? pathName(b.path) : (fwById.get(b.frameworkId)?.name ?? b.frameworkId),
-      buildName(b),
+      b.branch === "main" ? "default" : buildName(b),
       `\`${b.branch}\``,
       b.hosts.join(", "),
       n(b.perf),
@@ -376,7 +376,7 @@ function write(path, content) {
 // Generated directories are rebuilt from scratch so a removed id leaves no stale file.
 for (const dir of ["api", "frameworks", "features"]) rmSync(join(OUT, dir), { recursive: true, force: true });
 
-const summary = `${site.name} compares ${speedCount} speed features and ${MAX.agentic / 2} separately scored agentic and SEO features across ${frameworks.length} web meta-frameworks. Frameworks covered: ${frameworks.map((f) => f.name).join(", ")}. Each framework-feature cell has one of five labels (1st-party, Experimental, Third-party, Skill, Manual) from vendor docs, with a source link. The labels score 2, 1, 1, 1 and 0 points, in that order. A framework's speed cells add up to a score out of ${MAX.total} and a rank. The site also measures the Books demo, a book-list app ported to ${frameworks.filter((f) => f.repo).length} frameworks. Lastro is a parody built to finish last; it blocks deploys to Vercel, Netlify and Cloudflare, so it has no port.`;
+const summary = `${site.name} compares ${speedCount} speed features and ${MAX.agentic / 2} separately scored agentic and SEO features across ${frameworks.length} web meta-frameworks. Frameworks covered: ${frameworks.map((f) => f.name).join(", ")}. Each cell links to the documentation behind its label. A 1st-party feature earns 2 points. Experimental, Third-party and Skill each earn 1 point. Manual earns 0. We rank frameworks by their total across the ${speedCount} speed features, out of ${MAX.total} points. The site also measures the Books demo, a book-list app ported to ${frameworks.filter((f) => f.repo).length} frameworks. Lastro is a parody built to finish last; it blocks deploys to Vercel, Netlify and Cloudflare, so it has no port.`;
 
 // --- Markdown twins --------------------------------------------------------
 
@@ -581,7 +581,7 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `${fcpPairs.length} Books ports have two builds: a default build (branch \`main\`) and an optimized build. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands, one per sequential request before first paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4x CPU throttle.`,
+    `Of ${frameworks.filter((f) => f.repo).length} Books ports, ${fcpPairs.length} have FCP results for both the default build (branch \`main\`) and the optimized build. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${measured.bands.length} bands. Each request that has to wait for another can delay first paint. Numbers come from mobile Lighthouse on simulated Slow 4G with a 4x CPU throttle.`,
     fcpSummary(),
     "## Every port, default vs optimized",
     `Home-page FCP from the latest benchmark dataset. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows sort by slowest default band first, then by name; order inside a band is not a speed ranking. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages hosts instead of taking their median, so its FCP figures differ slightly.`,

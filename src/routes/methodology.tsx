@@ -194,7 +194,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <PageHeader
         eyebrow="Reference"
         title="Methodology"
-        lede={`Each of the ${total} frameworks gets a label for each of the ${data.featureCount} features, taken from its own documentation. This page covers how we assign the labels, how they add up to scores and a ranking, how we test them, and which versions we checked.`}
+        lede={`We check each framework's documentation for ${data.featureCount} features. See how we label support, calculate scores and rank all ${total} frameworks. You can also check which versions we reviewed and how we tested the labels.`}
         meta={
           <>
             <Tag>From vendor documentation</Tag>
@@ -214,9 +214,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             title="Labels and measured numbers"
           >
             <p class="max-w-prose text-ink-2">
-              The labels, scores, and ranks come from vendor documentation.
-              Measured numbers live on two other pages and never change a label
-              or rank.{" "}
+              We rank frameworks by documented feature support. Load times don't affect the rankings.{" "}
               <NavLink to={{ route: "measured" }} class="link">
                 FCP bands
               </NavLink>{" "}
