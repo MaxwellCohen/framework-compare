@@ -632,28 +632,20 @@ const depList = (list) => (list.length ? list.map(depChip).join(", ") : "none");
 
 function dependenciesBody(level = "##") {
   const h = (t) => `${level} ${t}`;
+  const full = (build) => build.app.resolved.all + build.compiled.all;
   const compare = tableMd(
-    ["Framework", "First-party pkgs", "Core package", "Core own deps (prod)", "Core compiled", "Direct prod", "Direct dev", "Transitive prod", "Transitive all", "Duplicates", "First-party added (free, prod/dev)", "Outside added (counted, prod/dev)", "Outside installs", "Adjusted prod", "Adjusted dev"],
+    ["Framework", "Base direct", "Optimized direct", "Base tree + bundled", "Optimized tree + bundled", "Adjusted direct"],
+    depRows.map(({ p, name, adjusted }) => [
+      name, depSum(p.baseline.app), depSum(p.optimized.app), full(p.baseline), full(p.optimized), adjusted,
+    ]),
+  );
+  const breakdown = tableMd(
+    ["Framework", "Direct prod/dev", "Transitive prod/all", "Duplicates", "Official added prod/dev", "External added prod/dev", "Exclusive to external add-ons"],
     depRows.map(({ p, name }) => {
-      const o = p.optimized;
-      const delta = (now, before) => (now === before ? `${now}` : `${now} (${now > before ? "+" : "−"}${Math.abs(now - before)})`);
-      return [
-        name,
-        `${depSum(o.firstParty)} (${o.firstParty.prod}+${o.firstParty.dev})`,
-        o.core ? `${o.core.package} ${o.core.version}` : "none",
-        o.core ? (o.core.prod ?? "n/a") : "–",
-        o.core ? o.core.compiled : "–",
-        delta(o.app.prod, p.baseline.app.prod),
-        delta(o.app.dev, p.baseline.app.dev),
-        o.app.transitive.prod,
-        o.app.transitive.all,
-        o.app.duplicates,
-        `${p.optimization.firstPartyAdded.prod}/${p.optimization.firstPartyAdded.dev}`,
-        `${p.optimization.outsideAdded.prod}/${p.optimization.outsideAdded.dev}`,
-        p.optimization.outsideInstalled,
-        p.optimization.adjusted.prod,
-        p.optimization.adjusted.dev,
-      ];
+      const { app } = p.optimized;
+      const { firstPartyAdded, outsideAdded, outsideInstalled } = p.optimization;
+      const split = (d) => `${d.prod}/${d.dev}`;
+      return [name, split(app), `${app.transitive.prod}/${app.transitive.all}`, app.duplicates, split(firstPartyAdded), split(outsideAdded), outsideInstalled];
     }),
   );
   const firstParty = [...depRows]
@@ -661,19 +653,20 @@ function dependenciesBody(level = "##") {
     .map(({ p, name }) => {
       const o = p.optimized;
       const pkgs = o.dependencies.filter((d) => d.category === "first-party");
-      return `- **${name}**: ${depSum(o.firstParty)} ${depSum(o.firstParty) === 1 ? "package" : "packages"}, ${o.firstParty.transitive} transitive. ${depList(pkgs)}`;
+      const core = o.core ? `${o.core.package} ${o.core.version} (${o.core.prod ?? "unknown"} prod, ${o.core.dev ?? "unknown"} dev)` : "unknown";
+      return `- **${name}**: core ${core}. ${depSum(o.firstParty)} ${depSum(o.firstParty) === 1 ? "package" : "packages"}, ${o.firstParty.transitive} transitive. ${depList(pkgs)}`;
     })
     .join("\n");
   const added = depRows
     .map(({ p, name }) => {
       const op = p.optimization;
-      if (!op.added.length && !op.removed.length) return `- **${name}**: no change`;
+      if (!op.added.length && !op.removed.length) return `- **${name}**: no direct packages added or removed`;
       const free = op.added.filter((d) => d.category === "first-party");
       const counted = op.added.filter((d) => d.category !== "first-party");
       return [
         `- **${name}**`,
-        `  - Framework, not counted: ${depList(free)}`,
-        `  - Counted: ${counted.length ? counted.map((d) => `${depChip(d)} [${d.category}]`).join(", ") : "none"}`,
+        `  - Official: ${depList(free)}`,
+        `  - External: ${counted.length ? counted.map((d) => `${depChip(d)} [${d.category}]`).join(", ") : "none"}`,
         ...(op.removed.length ? [`  - Removed: ${depList(op.removed)}`] : []),
       ].join("\n");
     })
@@ -689,25 +682,26 @@ function dependenciesBody(level = "##") {
   );
   const nuxt = deps.ports.find((p) => p.frameworkId === "nuxt");
   return [
-    `The same Books app is built in each framework, once with default settings (the main branch) and once optimized. The split follows e18e's framework-performance tracker (https://github.com/e18e/framework-performance), applied to a real app: the core package of the framework, the first-party packages the app installs, and the whole app. Our addition is the optimization add-ons, what the optimized build installs that the default build does not. A first-party package added for an optimization is the framework's own feature and is not counted against it. A third-party library or host SDK is counted. Adjusted = the optimized build's direct dependencies minus the first-party packages it added. Counted from the lockfiles on ${deps.generatedAt}.`,
-    h("Optimized builds side by side"),
-    `Sorted by adjusted direct dependencies (prod plus dev), fewest first. A number in brackets is the change from the default build. Own deps are the core package's declared production dependencies; n/a means the registry does not list them.`,
+    `We compared the main and optimized branches of each Books app on ${deps.generatedAt}. We follow the [e18e framework tracker](https://github.com/e18e/framework-performance) and also track external add-ons.`,
+    h("Base vs. optimized"),
+    "The full tree counts each resolved package version once, including direct dependencies. We add each distinct bundled package name once. Rows are sorted by adjusted direct count, which excludes newly added official packages from the optimized total.",
     compare,
-    h("Where the framework comes in"),
-    `The framework team's packages the optimized build installs directly, fewest first. Transitive is every package the lockfile resolves under them.`,
-    firstParty,
-    h("What the optimized build adds"),
-    `Packages in the optimized build that the default build does not have. First-party ones are the framework's own feature and are not counted.`,
+    h("What changed in the optimized build"),
+    "Transitive counts exclude direct dependencies. The last column counts packages reachable only through new external add-ons, including the add-ons themselves.",
+    breakdown,
     added,
-    h("Compiled dependencies"),
-    `Some packages ship other packages inside their own files, so no lockfile lists them. Next.js ships its dependencies pre-bundled inside the next package (dist/compiled). Vite inlines its dependencies and lists them in its LICENSE.md. We count them as extra packages, once for the core package and once across everything installed. A carrier is the installed package that holds the compiled copies, with the number found in it.`,
+    h("The framework itself"),
+    "Each entry shows the core package’s own dependencies, followed by the official packages the optimized app declares and the additional packages they pull in.",
+    firstParty,
+    h("Bundled packages"),
+    "A carrier is a package that includes other packages in its published files. For example, Next.js ships code in dist/compiled and Vite lists bundled dependencies in LICENSE.md.",
     compiled,
     h("Caveats"),
     [
       `- Nuxt's optimized branch is a different, larger app than its default build, so its add-ons include unrelated packages${nuxt ? ` (${nuxt.optimization.added.length} added)` : ""}.`,
       "- Fresh runs on Deno, so prod and dev are split by a heuristic (vite, tailwind and type packages are dev). Its core package comes from jsr, so its own dependencies are unknown.",
       "- React, Vue, Preact and rxjs count as third-party, as in e18e.",
-      `- The whole-graph compiled scan reads the published files of each installed package from jsDelivr: compiled or vendor folders that have their own package.json or licence, and licence lists of bundled dependencies. jsDelivr would not list ${deps.unscanned.length} packages (native workerd binaries and one preview tarball), so those are not scanned.`,
+      `- The whole-graph compiled scan reads the published files of each installed package from jsDelivr: compiled or vendor folders that have their own package.json or licence, and licence lists of bundled dependencies. jsDelivr would not list ${deps.unscanned.length} packages, so those are not scanned.`,
       `- Counts come from origin/main and origin/optimized of each port repo, at the commits in ${abs("/api/dependencies.json")}. Data date: ${deps.generatedAt}.`,
     ].join("\n"),
   ].join("\n\n");
@@ -919,7 +913,7 @@ write("api/index.json", {
         unscanned: "string[]. Installed name@version entries whose published files could not be listed, so their compiled dependencies are not counted.",
         "ports[]": "{ frameworkId, app, baseline, optimized, optimization }: one per Books port. baseline is the main branch, optimized the optimized branch.",
         "ports[].baseline / optimized": "{ commit, lockfile, app, core, firstParty, host, thirdParty, compiled, dependencies[] }: one build",
-        app: "{ prod, dev, transitive: { prod, all }, duplicates }: direct dependencies, packages the lockfile resolves under them, and names installed at more than one version",
+        app: "{ prod, dev, resolved: { prod, all }, transitive: { prod, all }, duplicates }. prod and dev count direct declarations. resolved counts distinct package versions including direct dependencies. transitive excludes direct roots. duplicates counts names with multiple versions.",
         core: "{ package, version, prod, dev, transitive, compiled } | null: the framework's main package. prod and dev are its own declared dependencies (null when unknown, as for Fresh on jsr). transitive: packages under it. compiled: packages vendored in its published files.",
         firstParty: "{ prod, dev, transitive, duplicates }: the framework team's packages the app installs directly (prod, dev), the packages under them, and duplicates among them",
         host: "{ prod, dev }: direct host SDKs (for example @netlify/blobs)",

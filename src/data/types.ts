@@ -484,7 +484,7 @@ export interface DepEntry {
 export interface DepBuild {
   commit: string;
   lockfile: string;
-  app: { prod: number; dev: number; transitive: { prod: number; all: number }; duplicates: number };
+  app: { prod: number; dev: number; resolved: { prod: number; all: number }; transitive: { prod: number; all: number }; duplicates: number };
   /** The framework's main package. `prod`/`dev` are null when unknown (Fresh on jsr). */
   core: {
     package: string;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10",
+  "generatedAt": "2026-12-13",
   "unscanned": [
     "@cloudflare/workerd-darwin-64@1.20260911.1",
     "@cloudflare/workerd-darwin-64@1.20261123.1",
@@ -23,6 +23,10 @@
         "app": {
           "prod": 19,
           "dev": 22,
+          "resolved": {
+            "prod": 159,
+            "all": 994
+          },
           "transitive": {
             "prod": 140,
             "all": 953
@@ -320,6 +324,10 @@
         "app": {
           "prod": 19,
           "dev": 22,
+          "resolved": {
+            "prod": 159,
+            "all": 994
+          },
           "transitive": {
             "prod": 140,
             "all": 953
@@ -638,6 +646,10 @@
         "app": {
           "prod": 11,
           "dev": 2,
+          "resolved": {
+            "prod": 671,
+            "all": 671
+          },
           "transitive": {
             "prod": 660,
             "all": 658
@@ -771,6 +783,10 @@
         "app": {
           "prod": 18,
           "dev": 15,
+          "resolved": {
+            "prod": 815,
+            "all": 1129
+          },
           "transitive": {
             "prod": 797,
             "all": 1096
@@ -1177,6 +1193,10 @@
         "app": {
           "prod": 3,
           "dev": 24,
+          "resolved": {
+            "prod": 3,
+            "all": 434
+          },
           "transitive": {
             "prod": 0,
             "all": 407
@@ -1386,6 +1406,10 @@
         "app": {
           "prod": 11,
           "dev": 25,
+          "resolved": {
+            "prod": 135,
+            "all": 502
+          },
           "transitive": {
             "prod": 124,
             "all": 466
@@ -1716,6 +1740,10 @@
         "app": {
           "prod": 14,
           "dev": 15,
+          "resolved": {
+            "prod": 85,
+            "all": 486
+          },
           "transitive": {
             "prod": 71,
             "all": 457
@@ -1941,6 +1969,10 @@
         "app": {
           "prod": 16,
           "dev": 16,
+          "resolved": {
+            "prod": 87,
+            "all": 491
+          },
           "transitive": {
             "prod": 71,
             "all": 459
@@ -2221,6 +2253,10 @@
         "app": {
           "prod": 20,
           "dev": 17,
+          "resolved": {
+            "prod": 374,
+            "all": 987
+          },
           "transitive": {
             "prod": 354,
             "all": 950
@@ -2494,6 +2530,10 @@
         "app": {
           "prod": 25,
           "dev": 17,
+          "resolved": {
+            "prod": 396,
+            "all": 994
+          },
           "transitive": {
             "prod": 371,
             "all": 952
@@ -2844,6 +2884,10 @@
         "app": {
           "prod": 17,
           "dev": 12,
+          "resolved": {
+            "prod": 402,
+            "all": 971
+          },
           "transitive": {
             "prod": 385,
             "all": 942
@@ -3069,6 +3113,10 @@
         "app": {
           "prod": 22,
           "dev": 12,
+          "resolved": {
+            "prod": 424,
+            "all": 978
+          },
           "transitive": {
             "prod": 402,
             "all": 944
@@ -3371,6 +3419,10 @@
         "app": {
           "prod": 7,
           "dev": 18,
+          "resolved": {
+            "prod": 147,
+            "all": 443
+          },
           "transitive": {
             "prod": 140,
             "all": 418
@@ -3572,6 +3624,10 @@
         "app": {
           "prod": 12,
           "dev": 18,
+          "resolved": {
+            "prod": 253,
+            "all": 540
+          },
           "transitive": {
             "prod": 241,
             "all": 510
@@ -3850,6 +3906,10 @@
         "app": {
           "prod": 21,
           "dev": 19,
+          "resolved": {
+            "prod": 261,
+            "all": 456
+          },
           "transitive": {
             "prod": 240,
             "all": 416
@@ -4141,6 +4201,10 @@
         "app": {
           "prod": 25,
           "dev": 19,
+          "resolved": {
+            "prod": 329,
+            "all": 518
+          },
           "transitive": {
             "prod": 304,
             "all": 474
@@ -4498,6 +4562,10 @@
         "app": {
           "prod": 12,
           "dev": 52,
+          "resolved": {
+            "prod": 192,
+            "all": 1226
+          },
           "transitive": {
             "prod": 180,
             "all": 1162
@@ -4937,6 +5005,10 @@
         "app": {
           "prod": 16,
           "dev": 52,
+          "resolved": {
+            "prod": 263,
+            "all": 1275
+          },
           "transitive": {
             "prod": 247,
             "all": 1207
@@ -5442,6 +5514,10 @@
         "app": {
           "prod": 12,
           "dev": 4,
+          "resolved": {
+            "prod": 921,
+            "all": 986
+          },
           "transitive": {
             "prod": 909,
             "all": 970
@@ -5593,6 +5669,10 @@
         "app": {
           "prod": 16,
           "dev": 4,
+          "resolved": {
+            "prod": 923,
+            "all": 988
+          },
           "transitive": {
             "prod": 907,
             "all": 968
@@ -5810,6 +5890,10 @@
         "app": {
           "prod": 16,
           "dev": 12,
+          "resolved": {
+            "prod": 115,
+            "all": 395
+          },
           "transitive": {
             "prod": 99,
             "all": 367
@@ -6025,6 +6109,10 @@
         "app": {
           "prod": 20,
           "dev": 12,
+          "resolved": {
+            "prod": 200,
+            "all": 475
+          },
           "transitive": {
             "prod": 180,
             "all": 443
@@ -6306,6 +6394,10 @@
         "app": {
           "prod": 6,
           "dev": 15,
+          "resolved": {
+            "prod": 76,
+            "all": 2115
+          },
           "transitive": {
             "prod": 70,
             "all": 2094
@@ -6491,6 +6583,10 @@
         "app": {
           "prod": 10,
           "dev": 15,
+          "resolved": {
+            "prod": 163,
+            "all": 2164
+          },
           "transitive": {
             "prod": 153,
             "all": 2139
@@ -6742,6 +6838,10 @@
         "app": {
           "prod": 16,
           "dev": 12,
+          "resolved": {
+            "prod": 116,
+            "all": 533
+          },
           "transitive": {
             "prod": 100,
             "all": 505
@@ -6957,6 +7057,10 @@
         "app": {
           "prod": 20,
           "dev": 12,
+          "resolved": {
+            "prod": 198,
+            "all": 610
+          },
           "transitive": {
             "prod": 178,
             "all": 578
@@ -7238,6 +7342,10 @@
         "app": {
           "prod": 10,
           "dev": 7,
+          "resolved": {
+            "prod": 333,
+            "all": 380
+          },
           "transitive": {
             "prod": 323,
             "all": 363
@@ -7391,6 +7499,10 @@
         "app": {
           "prod": 14,
           "dev": 7,
+          "resolved": {
+            "prod": 390,
+            "all": 437
+          },
           "transitive": {
             "prod": 376,
             "all": 416
@@ -7610,6 +7722,10 @@
         "app": {
           "prod": 8,
           "dev": 5,
+          "resolved": {
+            "prod": 41,
+            "all": 150
+          },
           "transitive": {
             "prod": 33,
             "all": 137
@@ -7739,6 +7855,10 @@
         "app": {
           "prod": 12,
           "dev": 5,
+          "resolved": {
+            "prod": 110,
+            "all": 219
+          },
           "transitive": {
             "prod": 98,
             "all": 202
@@ -7934,6 +8054,10 @@
         "app": {
           "prod": 14,
           "dev": 12,
+          "resolved": {
+            "prod": 197,
+            "all": 850
+          },
           "transitive": {
             "prod": 183,
             "all": 824
@@ -8141,6 +8265,10 @@
         "app": {
           "prod": 18,
           "dev": 12,
+          "resolved": {
+            "prod": 278,
+            "all": 867
+          },
           "transitive": {
             "prod": 260,
             "all": 837
@@ -8414,6 +8542,10 @@
         "app": {
           "prod": 16,
           "dev": 13,
+          "resolved": {
+            "prod": 31,
+            "all": 849
+          },
           "transitive": {
             "prod": 15,
             "all": 820
@@ -8647,6 +8779,10 @@
         "app": {
           "prod": 20,
           "dev": 14,
+          "resolved": {
+            "prod": 115,
+            "all": 926
+          },
           "transitive": {
             "prod": 95,
             "all": 892
@@ -8957,6 +9093,10 @@
         "app": {
           "prod": 20,
           "dev": 20,
+          "resolved": {
+            "prod": 515,
+            "all": 709
+          },
           "transitive": {
             "prod": 495,
             "all": 669
@@ -9244,6 +9384,10 @@
         "app": {
           "prod": 24,
           "dev": 21,
+          "resolved": {
+            "prod": 619,
+            "all": 807
+          },
           "transitive": {
             "prod": 595,
             "all": 762
@@ -9608,6 +9752,10 @@
         "app": {
           "prod": 7,
           "dev": 6,
+          "resolved": {
+            "prod": 214,
+            "all": 405
+          },
           "transitive": {
             "prod": 207,
             "all": 392
@@ -9733,6 +9881,10 @@
         "app": {
           "prod": 11,
           "dev": 6,
+          "resolved": {
+            "prod": 296,
+            "all": 485
+          },
           "transitive": {
             "prod": 285,
             "all": 468
@@ -9924,6 +10076,10 @@
         "app": {
           "prod": 7,
           "dev": 5,
+          "resolved": {
+            "prod": 7,
+            "all": 219
+          },
           "transitive": {
             "prod": 0,
             "all": 207
@@ -10043,6 +10199,10 @@
         "app": {
           "prod": 11,
           "dev": 5,
+          "resolved": {
+            "prod": 93,
+            "all": 301
+          },
           "transitive": {
             "prod": 82,
             "all": 285

@@ -22,12 +22,6 @@ interface Chip {
 const chipOf = (d: DepEntry): Chip => ({ name: d.name, scope: d.scope, category: d.category });
 const sum = (c: { prod: number; dev: number }) => c.prod + c.dev;
 
-function mode(values: number[]): number {
-  const counts = new Map<number, number>();
-  for (const v of values) counts.set(v, (counts.get(v) ?? 0) + 1);
-  return [...counts].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0]?.[0] ?? 0;
-}
-
 /** Everything the page prints, already grouped and sorted. */
 export async function loader() {
   const { dependencies, frameworks } = await import("../data/index.ts");
@@ -41,28 +35,21 @@ export async function loader() {
       const op = p.optimization;
       return {
         framework: { id: p.frameworkId, name: f?.name ?? p.frameworkId, shortName: f?.shortName ?? p.frameworkId },
-        order: f?.order ?? 999,
         firstPartyCount: sum(o.firstParty),
         firstParty: o.firstParty,
         firstPartyChips: o.dependencies.filter((d) => d.category === "first-party").map(chipOf),
         core: o.core,
         app: o.app,
-        baseDirect: { prod: b.app.prod, dev: b.app.dev },
         baseApp: b.app,
         added: op.added.map(chipOf),
         removed: op.removed.map(chipOf),
         firstPartyAdded: op.firstPartyAdded,
         outsideAdded: op.outsideAdded,
         outsideInstalled: op.outsideInstalled,
-        adjusted: op.adjusted,
-        adjustedTotal: sum(op.adjusted),
         compiled: o.compiled,
         baselineCompiled: b.compiled,
-        optimizedCommit: o.commit,
-        baselineCommit: b.commit,
       };
-    })
-    .sort((a, b) => a.adjustedTotal - b.adjustedTotal || a.framework.name.localeCompare(b.framework.name));
+    });
 
   const nuxt = rows.find((r) => r.framework.id === "nuxt");
   const nuxtPort = nuxt ? dependencies.ports.find((p) => p.frameworkId === "nuxt") : undefined;
@@ -74,14 +61,12 @@ export async function loader() {
     nuxtOutside: nuxt ? sum(nuxt.outsideAdded) : 0,
     nextCompiled: rows.find((r) => r.framework.id === "next")?.core?.compiled ?? 0,
     noCoreDeps: rows.filter((r) => !r.core || r.core.prod == null).map((r) => r.framework.name),
-    /** The most common count of packages a Vite release inlines, across the ports. */
-    viteCompiled: mode(dependencies.ports.flatMap((p) => p.optimized.compiled.carriers.filter((c) => c.package.startsWith("vite@")).map((c) => c.count))),
   };
 }
 
 export function head({ data }: HeadArgs<typeof loader>) {
-  const title = "Dependencies: what each Books port installs · Framework Compare";
-  const description = `How many packages each framework's Books demo app depends on, in its default build and its optimized build, as of ${data.generatedAt}. Follows e18e's split into the framework core, first-party packages and the whole app, plus what the optimization adds.`;
+  const title = "Base vs. optimized dependencies · Framework Compare";
+  const description = "Compare production, development and bundled dependencies across Books apps. See which optimizations use official framework packages and which add external libraries.";
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -115,14 +100,21 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
   const addedTotal = (r: Row) => sum(r.firstPartyAdded) + sum(r.outsideAdded);
   const addedRows = [...rows].sort((a, b) => sum(a.outsideAdded) - sum(b.outsideAdded) || addedTotal(a) - addedTotal(b) || byName(a, b));
   const directRows = [...rows].sort((a, b) => sum(a.app) - sum(b.app) || byName(a, b));
-  const installed = (r: Row) => r.app.transitive.all + r.compiled.all;
-  const installedGrowth = (r: Row) => installed(r) - (r.baseApp.transitive.all + r.baselineCompiled.all);
+  const installed = (r: Row) => r.app.resolved.all + r.compiled.all;
   const installedRows = [...rows].sort((a, b) => installed(a) - installed(b) || byName(a, b));
   const withAdds = addedRows.filter((r) => r.added.length || r.removed.length);
   const noAdds = addedRows.filter((r) => !r.added.length && !r.removed.length);
   const counted = (c: DepCategory) => c !== "first-party";
   const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "±0");
-  const sub = "text-base font-semibold text-ink";
+  const comparison = (r: Row, base: number, full: number) => (
+    <>
+      <FrameworkName framework={r.framework} />
+      <span class="num block text-xs text-ink-2">
+        <span class="sr-only">Base </span>{base} → <span class="sr-only">optimized </span>{full} ({signed(full - base)})
+      </span>
+    </>
+  );
+  const sub = "cursor-pointer text-base font-semibold text-ink";
 
   return (
     <>
@@ -131,94 +123,79 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Dependencies"
         lede={
           <>
-            How many packages the Books demo app installs in each framework, counted from the lockfiles on {data.generatedAt}.
-            The page answers three questions in order: what the framework itself brings, what its optimized build adds, and
-            what the whole app installs. The split follows the <ExternalLink href={E18E}>e18e framework-performance tracker</ExternalLink>.{" "}
-            <a class="link" href="#method">How it is counted</a> is at the end.
+            Compare the base and optimized versions of each Books app. See which packages each app adds and
+            how many more dependencies those packages bring in.{" "}
+            <a class="link" href="#additions">View add-ons</a> · <a class="link" href="#first-party">Explore framework packages</a> ·{" "}
+            <a class="link" href="#method">Method</a>
           </>
         }
       />
 
       <Section
-        id="first-party"
-        title="1. The framework itself"
+        id="whole-app"
+        title="1. Base vs. optimized"
         class="border-t border-rule"
-        intro="What the framework's main package depends on, and how many of the framework team's packages the app installs. One package is a different story from twenty."
+        intro="Each row shows the base count → optimized count (net change). The bars break down the optimized build, from fewest packages to most."
       >
         <div class="grid max-w-[64rem] gap-12">
           <StackedBarChart
-            title="Core package dependencies"
+            title="Direct dependencies"
             series={[
               { id: "prod", label: "Production" },
               { id: "dev", label: "Development" },
+            ]}
+            rows={directRows.map((r) => ({
+              key: r.framework.id,
+              label: comparison(r, sum(r.baseApp), sum(r.app)),
+              values: { prod: r.app.prod, dev: r.app.dev },
+            }))}
+            caption="Direct dependencies are the packages the app lists in its manifest. The net change includes removals. See section 2 for the individual additions."
+          />
+          <StackedBarChart
+            title="Full dependency tree and bundled packages"
+            series={[
+              { id: "prod", label: "Production" },
+              { id: "dev", label: "Development only" },
               { id: "compiled", label: "Compiled / vendored" },
             ]}
-            rows={coreRows.map((r) => ({
+            rows={installedRows.map((r) => ({
               key: r.framework.id,
-              label: (
-                <>
-                  <FrameworkName framework={r.framework} />
-                  <span class="num ml-1.5 text-2xs text-ink-3">{r.core!.package}</span>
-                </>
-              ),
-              values: { prod: r.core!.prod ?? 0, dev: r.core!.dev ?? 0, compiled: r.core!.compiled },
+              label: comparison(r, r.baseApp.resolved.all + r.baselineCompiled.all, installed(r)),
+              values: {
+                prod: r.app.resolved.prod,
+                dev: r.app.resolved.all - r.app.resolved.prod,
+                compiled: r.compiled.all,
+              },
             }))}
-            caption={
-              <>
-                What the main package declares, plus the packages bundled inside its published files. Next.js ships{" "}
-                {data.nextCompiled} packages pre-built in <code>next/dist/compiled</code>. The same split as e18e.
-                {data.noCoreDeps.length > 0 && <> Not shown: {data.noCoreDeps.join(", ")} (its core package's dependencies are not published on npm).</>}
-              </>
-            }
+            caption="The lockfile counts each package version once, including direct dependencies. Shared packages count toward production. We add each distinct bundled package name once. These totals measure dependencies, not browser download size."
           />
-          <div>
-            <h3 class={sub}>Framework packages the app installs</h3>
-            <p class="mt-1 text-sm text-ink-3">
-              Solid chips are production dependencies, outlined chips are dev. Transitive is every package the lockfile resolves
-              under them. Fewest first.
-            </p>
-            <ul class="mt-3 grid gap-0 border-t border-rule">
-              {byFirstParty.map((r) => (
-                <li key={r.framework.id} class="grid gap-x-6 gap-y-2 border-b border-rule py-3 sm:grid-cols-[12rem_minmax(0,1fr)_9rem]">
-                  <div>
-                    <FrameworkName framework={r.framework} />
-                  </div>
-                  <Chips chips={r.firstPartyChips} label={`First-party packages of ${r.framework.name}`} />
-                  <p class="num text-sm text-ink-2 sm:text-right">
-                    {r.firstPartyCount} {r.firstPartyCount === 1 ? "package" : "packages"}
-                    <span class="block text-ink-3">{r.firstParty.transitive} transitive</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </Section>
 
       <Section
         id="additions"
-        title="2. What optimizing adds"
+        title="2. What changed in the optimized build"
         class="border-t border-rule"
-        intro="Packages in the optimized build that the default build does not have. Framework packages are the framework's own features and are not counted against it. Host SDKs and third-party libraries, such as Fontsource, are counted."
+        intro="The bars show all new direct dependencies. We separate official framework packages from external add-ons such as fonts and hosting SDKs."
       >
         <div class="grid max-w-[64rem] gap-12">
           <StackedBarChart
             title="Direct dependencies added by the optimized build"
             series={[
-              { id: "framework", label: "Framework packages (not counted)" },
-              { id: "outside", label: "Outside packages (counted)" },
+              { id: "framework", label: "Official packages" },
+              { id: "outside", label: "External add-ons" },
             ]}
             rows={addedRows.map((r) => ({
               key: r.framework.id,
               label: <FrameworkName framework={r.framework} />,
               values: { framework: sum(r.firstPartyAdded), outside: sum(r.outsideAdded) },
             }))}
-            caption={`Sorted by counted packages, fewest first. Nuxt's optimized branch is a larger app, so most of its ${data.nuxtAdded} additions are not optimizations.`}
+            caption={`Sorted by external add-ons. Nuxt’s optimized branch contains a larger app, so its ${data.nuxtAdded} additions include unrelated changes.`}
           />
-          <div>
-            <h3 class={sub}>Which packages</h3>
+          <details>
+            <summary class={sub}>Packages added and removed</summary>
             <p class="mt-1 text-sm text-ink-3">
-              Solid chip: framework package, not counted. Dashed chip: outside package, counted. Dev packages are marked.
+              Dashed borders mark external add-ons. The exclusive count includes those add-ons and their dependencies only when no other direct dependency already brings them in.
             </p>
             <div class="mt-3 grid gap-0 border-t border-rule">
               {withAdds.map((r) => (
@@ -226,7 +203,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   <div>
                     <FrameworkName framework={r.framework} />
                     <p class="num mt-1 text-xs text-ink-3">
-                      not counted {sum(r.firstPartyAdded)} · counted {sum(r.outsideAdded)}
+                      {sum(r.firstPartyAdded)} official · {sum(r.outsideAdded)} external
+                      <span class="block">{r.outsideInstalled} exclusive to external add-ons</span>
                     </p>
                   </div>
                   <div class="grid content-start gap-2">
@@ -236,7 +214,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                           <li
                             key={c.name}
                             class={chipClass(counted(c.category), c.scope === "dev")}
-                            title={counted(c.category) ? `${c.category}, counted` : "first-party, framework feature, not counted"}
+                            title={c.category === "host" ? "Hosting SDK" : counted(c.category) ? "External library" : "Official package"}
                           >
                             {c.name}
                             {c.scope === "dev" && <span class="ml-1 text-2xs text-ink-3">dev</span>}
@@ -260,7 +238,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </div>
             {noAdds.length > 0 && (
               <p class="mt-3 text-sm text-ink-3">
-                No change in dependencies:{" "}
+                No direct packages added or removed:{" "}
                 {noAdds.map((r, i) => (
                   <>
                     {i > 0 && ", "}
@@ -270,58 +248,64 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 .
               </p>
             )}
-          </div>
+          </details>
         </div>
       </Section>
 
       <Section
-        id="whole-app"
-        title="3. The whole app"
+        id="first-party"
+        title="3. The framework itself"
         class="border-t border-rule"
-        intro="The optimized build of each app: what its package.json lists, and everything that list installs. Fewest first."
+        intro="Some frameworks ship as one package. Others split features across several. The chart covers the core package alone. Expand the list below to see every official package the optimized app uses."
       >
         <div class="grid max-w-[64rem] gap-12">
           <StackedBarChart
-            title="Direct dependencies"
-            series={[
-              { id: "framework", label: "Framework packages" },
-              { id: "other", label: "Other packages" },
-              { id: "addons", label: "Optimization add-ons" },
-            ]}
-            rows={directRows.map((r) => ({
-              key: r.framework.id,
-              label: <FrameworkName framework={r.framework} />,
-              values: {
-                framework: r.firstPartyCount,
-                other: sum(r.app) - r.firstPartyCount - sum(r.outsideAdded),
-                addons: sum(r.outsideAdded),
-              },
-            }))}
-            caption="Prod and dev dependencies in package.json. Optimization add-ons are the counted packages from section 2."
-          />
-          <StackedBarChart
-            title="Installed packages"
+            title="Core package dependencies"
             series={[
               { id: "prod", label: "Production" },
-              { id: "dev", label: "Development only" },
+              { id: "dev", label: "Development" },
               { id: "compiled", label: "Compiled / vendored" },
             ]}
-            rows={installedRows.map((r) => ({
+            rows={coreRows.map((r) => ({
               key: r.framework.id,
               label: (
                 <>
                   <FrameworkName framework={r.framework} />
-                  <span class="num ml-1.5 text-2xs text-ink-3">{signed(installedGrowth(r))} vs default</span>
+                  <span class="num ml-1.5 text-2xs text-ink-3">{r.core!.package}</span>
                 </>
               ),
-              values: {
-                prod: r.app.transitive.prod,
-                dev: r.app.transitive.all - r.app.transitive.prod,
-                compiled: r.compiled.all,
-              },
+              values: { prod: r.core!.prod ?? 0, dev: r.core!.dev ?? 0, compiled: r.core!.compiled },
             }))}
-            caption={`Everything the lockfile installs, plus packages bundled inside any installed package. Most compiled packages are the ${data.viteCompiled} or so that each Vite release inlines; Next.js does not use Vite, and its ${data.nextCompiled} sit inside the next package.`}
+            caption={
+              <>
+                The core package lists its own production and development dependencies. Its development tools
+                may never reach the app. Bundled code also counts, including {data.nextCompiled} packages in{" "}
+                <code>next/dist/compiled</code>.
+                {data.noCoreDeps.length > 0 && <> We couldn’t verify core dependencies for {data.noCoreDeps.join(", ")}.</>}
+              </>
+            }
           />
+          <details>
+            <summary class={sub}>Official packages each app uses</summary>
+            <p class="mt-1 text-sm text-ink-3">
+              The dev label marks development tools. The transitive count shows how many additional packages
+              these official dependencies pull in together.
+            </p>
+            <ul class="mt-3 grid gap-0 border-t border-rule">
+              {byFirstParty.map((r) => (
+                <li key={r.framework.id} class="grid gap-x-6 gap-y-2 border-b border-rule py-3 sm:grid-cols-[12rem_minmax(0,1fr)_9rem]">
+                  <div>
+                    <FrameworkName framework={r.framework} />
+                  </div>
+                  <Chips chips={r.firstPartyChips} label={`First-party packages of ${r.framework.name}`} />
+                  <p class="num text-sm text-ink-2 sm:text-right">
+                    {r.firstPartyCount} {r.firstPartyCount === 1 ? "package" : "packages"}
+                    <span class="block text-ink-3">{r.firstParty.transitive} transitive</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </Section>
 
@@ -329,40 +313,29 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         <div class="grid max-w-[64rem] gap-6 text-ink-2">
           <div class="grid gap-3">
             <p>
-              The same Books app is built in each framework, once with default settings (the <Tag>main</Tag> branch) and once
-              optimized. We count what each build declares and what its lockfile resolves, split as e18e does: the{" "}
-              <strong>core</strong> package, the <strong>first-party</strong> packages and the <strong>whole app</strong>. The{" "}
-              <strong>optimization add-ons</strong> are our own addition. For how the builds were measured for speed, see the{" "}
-              <NavLink to={{ route: "benchmark" }} class="link">
-                benchmark
-              </NavLink>
-              .
+              On {data.generatedAt}, we compared each app’s <Tag>main</Tag> and <Tag>optimized</Tag> branches.
+              We follow the <ExternalLink href={E18E}>e18e framework tracker</ExternalLink> and also track external
+              add-ons. The adjusted count in the data excludes newly added official packages. Version changes and
+              removals can also affect the totals. See the <NavLink to={{ route: "benchmark" }} class="link">benchmark</NavLink> for performance results.
             </p>
           </div>
-          <Callout kind="caveat" title="Read the numbers with these in mind">
+          <Callout kind="caveat" title="Limits of the comparison">
             <ul class="list-disc pl-5">
               <li>
-                Nuxt's optimized branch is a different, larger app than its default build, so its additions include unrelated
-                packages ({data.nuxtAdded} added, {data.nuxtOutside} of them counted).
+                Of Nuxt’s {data.nuxtAdded} additions, {data.nuxtOutside} come from outside Nuxt. The branch
+                comparison alone can’t tell us which ones an optimization required.
               </li>
               <li>
-                Fresh runs on Deno and lists no prod or dev split. We split it by a heuristic: vite, tailwind and type packages
-                are dev. Its core package comes from jsr, so its own dependencies are unknown.
+                Fresh uses Deno. We classify Vite, Tailwind and type packages as development tools and the rest
+                as production dependencies. We lack a dependency breakdown for its core package on JSR.
               </li>
-              <li>React, Vue, Preact and rxjs count as third-party, as in e18e, even where the framework is built on them.</li>
+              <li>We classify React, Vue, Preact and RxJS as external libraries, even when a framework relies on them.</li>
               <li>
-                The compiled scan reads the published files of each installed package from jsDelivr. It looks for compiled or
-                vendor folders that have their own package.json or licence, and for licence lists of bundled dependencies.
-                jsDelivr would not list {data.unscanned.length} packages (native workerd binaries and one preview tarball), so
-                those are not scanned.
+                We scan published packages for bundled code using vendor directories and license notices.
+                We couldn’t inspect {data.unscanned.length} packages, so the bundled counts may be low.
               </li>
               <li>
-                Counts come from <code>origin/main</code> and <code>origin/optimized</code> of each port repo, at the commits in
-                the data. The full data is in{" "}
-                <a class="link" href="/api/dependencies.json">
-                  /api/dependencies.json
-                </a>
-                .
+                <a class="link" href="/api/dependencies.json">Download the counts, package lists and source commits (JSON)</a>
               </li>
             </ul>
           </Callout>

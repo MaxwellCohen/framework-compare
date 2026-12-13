@@ -399,7 +399,7 @@ const ports = [];
 for (const [app, fwId] of Object.entries(APPS)) {
   const repo = resolve(SOURCE_DIR, app);
   if (!existsSync(repo)) {
-    console.warn(`warn: ${app} not found in ${SOURCE_DIR}, skipped`);
+    problem(`${app} not found in ${SOURCE_DIR}`);
     continue;
   }
   const builds = {};
@@ -506,6 +506,7 @@ function summarize(fwId, b) {
     app: {
       prod: count(deps, "prod"),
       dev: count(deps, "dev"),
+      resolved: { prod: appProd.keys.size, all: appAll.keys.size },
       transitive: { prod: appProd.count, all: appAll.count },
       duplicates: duplicates(appAll.keys),
     },
@@ -535,7 +536,6 @@ function summarize(fwId, b) {
     /** Unique packages vendored inside anything installed (prod graph, and prod + dev). */
     compiled: { prod: vProd.names.size, all: vAll.names.size, carriers: vAll.carriers.slice(0, 10) },
     dependencies: deps,
-    _keys: appAll.keys,
   };
 }
 
@@ -558,7 +558,6 @@ const out = ports.map(({ app, fwId, builds }) => {
   const outsideInstalled = [...outsideKeys].filter((k) => !restKeys.has(k)).length;
 
   const strip = (d) => ({ name: d.name, scope: d.scope, category: d.category });
-  for (const b of [baseline, optimized]) delete b._keys;
   return {
     frameworkId: fwId,
     app,
