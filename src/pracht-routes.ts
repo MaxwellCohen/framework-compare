@@ -28,6 +28,10 @@ export const routes = [
     path: "/benchmark",
   },
   {
+    id: "dependencies",
+    path: "/dependencies",
+  },
+  {
     id: "methodology",
     path: "/methodology",
   },
