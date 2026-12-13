@@ -248,6 +248,7 @@ export function BarChart({
 }
 
 export interface StackedBarRow {
+  details?: ComponentChildren;
   key: string;
   label: ComponentChildren;
   /** One count per series id, drawn left to right in series order. */
@@ -314,6 +315,7 @@ export function StackedBarChart({
                   {series.map((s) => `${s.label} ${row.values[s.id] ?? 0}`).join(", ")}
                 </span>
               </div>
+              {row.details}
             </div>
           );
         })}
