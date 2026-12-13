@@ -110,7 +110,7 @@ export function head() {
   const title =
     "Methodology · Framework Compare";
   const description =
-    "How we label what each framework supports, how the labels add up to scores and a ranking, what the feature tests check, and which versions we read. Every label links to the vendor’s own documentation.";
+    "How we label what each framework supports, how the labels add up to scores and a ranking, what the feature tests check, and which versions we read. Every label links to the vendor's own documentation.";
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -194,7 +194,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <PageHeader
         eyebrow="Reference"
         title="Methodology"
-        lede={`Each of the ${total} frameworks gets a label for each of the ${data.featureCount} features, taken from its own documentation. This page covers how we assign the labels, how they add up to scores and a ranking, how we test them, and which versions we checked.`}
+        lede={`We check each framework's documentation for ${data.featureCount} features. See how we label support, calculate scores and rank all ${total} frameworks. You can also check which versions we reviewed and how we tested the labels.`}
         meta={
           <>
             <Tag>From vendor documentation</Tag>
@@ -214,15 +214,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             title="Labels and measured numbers"
           >
             <p class="max-w-prose text-ink-2">
-              The labels, scores, and ranks come from vendor documentation.
-              Measured numbers live on two other pages and never change a label
-              or rank.{" "}
+              We rank frameworks by documented feature support. Load times don't affect the rankings.{" "}
               <NavLink to={{ route: "measured" }} class="link">
                 FCP bands
               </NavLink>{" "}
               explains why First Contentful Paint (FCP) clusters into bands,
               using the latest run of the {data.measuredCount} Books ports that
-              have two builds. Its baseline section and how-to figures still
+              have two builds. Its Baseline band section and how-to figures
               come from the September 2026 runs.{" "}
               <NavLink to={{ route: "benchmark" }} class="link">
                 Benchmark
@@ -231,10 +229,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </p>
             {data.unsupported.length > 0 && (
               <p class="mt-3 max-w-prose text-ink-2">
-                {data.unsupported.join(" and ")} {data.unsupported.length === 1 ? "does" : "do"} not support hosting
-                providers, so {data.unsupported.length === 1 ? "it has" : "they have"} no Books port. We label and rank{" "}
+                {data.unsupported.join(" and ")} {data.unsupported.length === 1 ? "does" : "do"} not build on
+                Vercel, Netlify or Cloudflare, so {data.unsupported.length === 1 ? "it has" : "they have"} no Books port. We label and rank{" "}
                 {data.unsupported.length === 1 ? "it" : "them"} from vendor docs like the rest, without
-                deployments, benchmark runs or FCP data.
+                deployments, benchmark runs or FCP data. Lastro is a parody framework built to finish last.
               </p>
             )}
             {data.noPort.length > 0 && (
@@ -299,13 +297,16 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
                 {data.tests.ports} Books ports have a <code>feature-tests</code>{" "}
-                branch, with one route per feature under{" "}
-                <code>/feature-tests/</code> and one Playwright spec per
-                feature. The route uses the feature the way the label says: the
-                framework’s own API for 1st-party, its flagged option for
-                Experimental, the cited package for Third-party, the
-                framework’s agent skill for Skill, and hand-written code for
-                Manual.
+                branch. Their tests cover the speed features listed below. Streaming
+                SSR, Early Hints, service workers, CSS code splitting and the
+                agentic and SEO features have no test. Most tested features
+                have a route under{" "}
+                <code>/feature-tests/</code>, and each has one Playwright spec,
+                an automated browser test. The route uses the feature the way
+                the label says: the framework's own API for 1st-party, its
+                flagged option for Experimental, the cited package for
+                Third-party, and hand-written code for Manual. No Skill cell
+                has a test.
               </p>
               <p>
                 The spec runs against a production build served locally, in
@@ -354,10 +355,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   </NavLink>
                 </>
               ))}
-              {data.tests.failed.length ? "." : ""} A test result does not
-              change a label or a score. When a test contradicts a label, we
-              check the vendor docs again and fix the label if the docs support
-              the change.
+              {data.tests.failed.length ? "." : ""} Each test checked the label
+              its cell had on the run date, and some labels have changed since.
+              For example, the Angular font test ran against a 1st-party label,
+              and that cell is now Third-party. A
+              test result alone does not change a label or a score. When a test
+              contradicts a label, we read the vendor docs again and change the
+              label if the docs support it.
             </p>
           </DocSection>
 
@@ -375,14 +379,16 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 {data.max.other}. Every feature counts the same. The{" "}
                 {data.agenticCount} agentic and SEO features (metadata, sitemap,
                 robots.txt, LLM-readable content, no-JS forms, coding-agent
-                tooling, social images, and JSON-LD) have their own score out of{" "}
+                support, social images, and JSON-LD) have their own score out of{" "}
                 {data.max.agentic}. We show it next to the others and leave it
                 out of the performance total, the completeness percentage, and
-                the performance rank.
+                the performance rank. The home page also has an overall
+                ranking that adds this score to the total, with the same tie
+                rule.
               </p>
               <p>
-                To check a score by hand, read down a framework’s column in the
-                matrix and add the points. Here is {data.example.name}’s
+                To check a score by hand, read down a framework's column in the
+                matrix and add the points. Here is {data.example.name}'s
                 first-paint score:
               </p>
             </div>
@@ -489,7 +495,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <h3 class="mt-8 mb-3 font-semibold text-ink">The ranking</h3>
             <RankingTable rows={data.ranking} max={data.max} />
             <p class="mt-2 max-w-prose text-xs text-ink-3">
-              “=” marks a tied rank. Each name links to that framework’s page.
+              "=" marks a tied rank. Each name links to that framework's page.
             </p>
           </DocSection>
 

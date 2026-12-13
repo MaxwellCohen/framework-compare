@@ -288,7 +288,7 @@ Source: [rollup-plugin-visualizer](https://github.com/btd/rollup-plugin-visualiz
 
 ## third-party-scripts
 
-Write the loading strategy yourself: `async` in `index.html` for early scripts, or `afterNextRender` to inject one in the browser after the first render.
+Write the loading strategy by hand: `async` in `index.html` for early scripts, or `afterNextRender` to inject one after the first browser render.
 
 ```ts
 // index.html: loads in parallel, runs as soon as it arrives

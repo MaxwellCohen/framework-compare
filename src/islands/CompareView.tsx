@@ -156,7 +156,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
         id="scores"
         index="02"
         title="Scores"
-        intro={`Points for documented capability: up to ${fcpMax} from the first-paint levers and ${otherMax} from the other features. A higher score does not mean a faster site.`}
+        intro={`Speed points from vendor docs: up to ${fcpMax} from first-paint levers and ${otherMax} from other speed features. Each card also shows the separate agentic and SEO score. A higher score does not mean a faster site.`}
       >
         <ul class={`grid gap-3 ${COLS[picked.length] ?? COLS[4]}`}>
           {picked.map((fw) => (

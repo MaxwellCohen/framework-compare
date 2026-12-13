@@ -1,6 +1,6 @@
 ## picture
 
-There is no image component, so write the `<picture>` by hand in a server component. Wide screens get a landscape crop and narrow screens get a square one, both served from `public/`. React spells the attribute `srcSet`.
+No first-party `<picture>` component is documented, so write the `<picture>` by hand in a server component. Wide screens get a landscape crop and narrow screens get a square one, both served from `public/`. React spells the attribute `srcSet`.
 
 ```tsx
 // src/app/components/Hero.tsx
@@ -299,7 +299,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## third-party-scripts
 
-Write the tags in the Document yourself. An external script gets `async`, and an inline snippet needs the per-request `rw.nonce` to pass the CSP. Add the script's host to `script-src` in `src/app/headers.ts`.
+Write the tags in the Document. An external script gets `async`, and an inline snippet needs the per-request `rw.nonce` to pass the CSP. Add the script's host to `script-src` in `src/app/headers.ts`.
 
 ```tsx
 // src/app/Document.tsx

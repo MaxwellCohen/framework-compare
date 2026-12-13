@@ -21,6 +21,7 @@ export async function loader() {
     });
 
   return {
+    portCount: frameworks.filter(hasPort).length,
     bands: measured.bands,
     story,
     pairs: pairs.map((p) => ({ frameworkId: p.frameworkId, naive: p.naive!, optimized: p.optimized! })),
@@ -34,7 +35,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = `Why FCP comes in ${data.bands.length} bands · Framework Compare`;
-  const description = `${data.pairs.length} of the Books ports have two builds, one with default settings and one optimized. On mobile Lighthouse, First Contentful Paint falls into ${data.bands.length} bands, and each band is one more request the browser waits for before it can paint.`;
+  const description = `Compare load times for the default and optimized builds of ${data.pairs.length} Books ports. See why First Contentful Paint clusters into ${data.bands.length} bands in mobile Lighthouse tests.`;
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -94,13 +95,13 @@ function pairGroups(pairs: Pair[], fw: Map<FrameworkId, Fw>, bands: Band[]): Lan
       return {
         key: p.frameworkId,
         label: <FrameworkName framework={fw.get(p.frameworkId)!} />,
-        note: from === to ? `${to} either way` : `${from} → ${to}`,
+        note: from === to ? `${to} in both builds` : `${from} → ${to}`,
         lanes: [{ key: "fcp", series: 0, from: p.naive, value: p.optimized }],
       };
     });
 }
 
-const BUILDS = { hollow: "default settings (naive)", filled: "optimized" };
+const BUILDS = { hollow: "default", filled: "optimized" };
 
 export function Component({ data }: RouteComponentProps<typeof loader>) {
   const fw = new Map(data.frameworks.map((f) => [f.id, f]));
@@ -140,12 +141,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <PageHeader
         eyebrow="FCP bands"
         title={`Why First Contentful Paint comes in ${data.bands.length} bands`}
-        lede={`${n} of our Books ports have two builds: default settings (naive) and optimized. First Contentful Paint (FCP) is when the browser first draws text or an image. Across these builds, FCP falls into ${data.bands.length} bands. Each band is one more request the browser must finish before it can paint.`}
+        lede={`First Contentful Paint (FCP) is the time until the browser first draws text or an image. Books is a book-list app built with ${data.portCount} frameworks. For ${n} of those Books ports, we measured FCP with the framework's default settings and again after optimization. Benchmark also covers ports with a single build.`}
         meta={
           <>
             <Tag>Mobile Lighthouse</Tag>
             <Tag>Simulated Slow 4G, 4× CPU throttle</Tag>
-            <Tag>{n} ports, naive vs optimized</Tag>
+            <Tag>{n} ports, default vs optimized</Tag>
           </>
         }
       />
@@ -165,9 +166,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section id="bands" title={`The ${data.bands.length} bands`} class={ANCHOR}>
         <div class="max-w-prose">
           <p>
-            The FCP values fall into {data.bands.length} groups with gaps between them. Which group a build lands in depends
-            on how many requests have to finish, one after another, before the page can paint. If you take one request out
-            of that chain, the app drops a whole band.
+            The results cluster into {data.bands.length} bands. When the browser has to finish one request before
+            it can start the next, the delays add up. Removing a request from that chain can move a build into a faster band.
           </p>
         </div>
         <div class="my-6 max-w-[64rem]">
@@ -187,29 +187,29 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               ),
               range: { min: b.min, max: b.max },
             }))}
-            caption={`FCP in seconds, mobile Lighthouse (simulated Slow 4G, 4× CPU throttle). Each bar is a band’s approximate range, and under each name is what the page waits for before it can paint. Every FCP chart on this page uses the same ${FCP_DOMAIN[0]}–${FCP_DOMAIN[1]} s axis.`}
+            caption={`FCP in seconds, mobile Lighthouse (simulated Slow 4G, 4× CPU throttle). Each bar is a band's approximate range, and under each name is what the page waits for before it can paint. A build's band comes from its FCP rounded to 0.1 s. A value below the Fast range counts as Fast, and one above the Baseline range counts as Baseline. A value in a gap is listed as between two bands. Every FCP chart on this page uses the same ${FCP_DOMAIN[0]}–${FCP_DOMAIN[1]} s axis.`}
           />
         </div>
       </Section>
 
       <Section
         id="ports"
-        title="Every port, naive vs optimized"
+        title="Every port, default vs optimized"
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Each row is one port. The hollow marker is its build with the framework’s default settings and the filled marker
-            is its optimized build. The line between them shows how far optimizing moved it.{" "}
+            Each row compares two builds of the same app. The hollow marker shows FCP for the default build and the filled marker
+            shows optimized FCP.{" "}
             {typicalNaive != null && (
               <>
-                With default settings most ports paint at about {typicalNaive.toFixed(1)} s, in {bandLabel(typicalNaive, data.bands)}.{" "}
+                With default settings, the ports outside the fastest band have a median of about {typicalNaive.toFixed(1)} s, in {bandLabel(typicalNaive, data.bands)}.{" "}
               </>
             )}
-            Optimized, every port paints at about {typicalOptimized.toFixed(1)} s, in {optimizedBands.join(" or ")}.
+            Optimized, the median port paints at about {typicalOptimized.toFixed(1)} s, and every port is in {optimizedBands.join(" or ")}.
             {fastByDefault.length > 0 && (
               <>
                 {" "}
-                {list(fastByDefault)} {fastByDefault.length === 1 ? "is" : "are"} already in {data.bands[0].name} with default
+                {list(fastByDefault)} {fastByDefault.length === 1 ? "is" : "are"} in {data.bands[0].name} with default
                 settings.
               </>
             )}
@@ -229,9 +229,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             legend={<RunLegend hosts={false} builds={BUILDS} />}
             caption={
               <>
-                Home-page FCP in seconds, mobile Lighthouse through PageSpeed Insights. Each figure is the median across{" "}
-                {data.hosts.length} hosts of each host’s median run. Rows are sorted by band, slowest naive band first, then by
-                name, so the order inside a band says nothing about speed. Per-host numbers and the other metrics are on <NavLink to={{ route: "benchmark" }} class="link">Benchmark</NavLink>, which averages the hosts, so its FCP figures differ a little from these.
+                Times are in seconds for the Books home page in mobile Lighthouse tests. We take the median run on each
+                host, then the median across {data.hosts.length} hosts.{" "}
+                <NavLink to={{ route: "benchmark" }} class="link">Benchmark</NavLink> averages the host medians instead,
+                so its figures can differ. We sort by the default build's band, slowest first. Treat results in the same band as tied.
               </>
             }
           />
@@ -246,13 +247,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             const earlierNaive = inBand(data.earlier, "naive", b);
             const earlierOptimized = inBand(data.earlier, "optimized", b);
             const lines = [
-              naive.length > 0 && <>Naive: {who(naive)}.</>,
+              naive.length > 0 && <>Default: {who(naive)}.</>,
               optimized.length > 0 && <>Optimized: {who(optimized)}.</>,
               naive.length + optimized.length === 0 && earlierNaive.length > 0 && (
                 <>
                   No current build. The{" "}
                   <NavLink to={{ route: "measured", hash: "baseline-builds" }} class="link">
-                    earlier naive builds
+                    earlier default builds
                   </NavLink>{" "}
                   of {list(earlierNaive)} landed here.
                 </>
@@ -286,7 +287,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 <Prose size="sm" html={data.story.bands[b.id as keyof typeof data.story.bands] ?? b.anatomyHtml} />
                 {lines.length === 0 && (
                   <p class="mt-3 border-t border-rule pt-3 text-sm text-ink-2">
-                    No build on this page lands here, though single runs do when a host’s cache or worker is cold.
+                    No build on this page lands here, though single runs do when a host's cache or worker is cold.
                   </p>
                 )}
                 {lines.length > 0 && (
@@ -317,8 +318,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               named={false}
               paired
               valueHeader="FCP, s"
-              legend={<RunLegend hosts={false} builds={{ hollow: "earlier naive build", filled: "earlier optimized build" }} />}
-              caption="FCP in seconds, mobile Lighthouse, average of one run on each of three hosts."
+              legend={<RunLegend hosts={false} builds={{ hollow: "earlier default build", filled: "earlier optimized build" }} />}
+              caption="FCP in seconds, mobile Lighthouse, September 2026. Each figure is the average of one run on each of three hosts."
             />
             <div class="min-w-0">
               <Prose size="sm" html={data.story.earlierHtml} />
@@ -352,15 +353,15 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               connections or repeat visits see different numbers.
             </li>
             <li>
-              FCP only covers the first load. Prefetching, navigating on pointer-down and keeping data in memory make an app
-              feel faster after the first page, and FCP doesn’t capture any of them.
+              FCP only covers the first load. Prefetching, navigating on pointer-down and keeping data in
+              memory make an app feel faster after the first page, and FCP doesn't capture any of them.
             </li>
             <li>
               One host can sit a band higher than the others. A cold cache or a cold worker adds a step on that host alone,
               so a single build can show up in two bands. The medians above smooth that out, and Benchmark shows each host.
             </li>
             <li>
-              Inlined CSS isn’t cached separately. It downloads again with every HTML response, which suits small stylesheets
+              Inlined CSS isn't cached separately. It downloads again with every HTML response, which suits small stylesheets
               and hurts large ones.
             </li>
           </ul>

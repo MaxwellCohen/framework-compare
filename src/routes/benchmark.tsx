@@ -7,7 +7,7 @@ import { MetricGuide } from "../components/benchmark/MetricGuide.tsx";
 import { rangeDomain } from "../components/benchmark/RangeChart.tsx";
 import { LaneChart, type LaneGroup } from "../components/measured/LaneChart.tsx";
 import { StatusKey } from "../components/benchmark/parts.tsx";
-import { COLD_DOC_MS, hostName, listText, longDate, pathName, utcTime } from "../components/benchmark/format.ts";
+import { COLD_DOC_MS, hostName, listText, longDate, pathName } from "../components/benchmark/format.ts";
 import { ANCHOR, JumpNav, RunLegend } from "../components/measured/parts.tsx";
 import BenchTable from "../islands/BenchTable.tsx";
 import type { FrameworkId } from "../data/types.ts";
@@ -63,7 +63,7 @@ export async function loader() {
     .map((id) => {
       const f = fwById.get(id);
       const builds = home.filter((b) => b.frameworkId === id);
-      const base = builds.find((b) => benchBuildName(b.branch) === "baseline");
+      const base = builds.find((b) => benchBuildName(b.branch) === "default");
       const opt = builds
         .filter((b) => b !== base && b.lcp != null)
         .sort((a, b) => a.lcp! - b.lcp! || benchBranchRank(a.branch) - benchBranchRank(b.branch))[0];
@@ -172,8 +172,7 @@ export async function loader() {
     latest: {
       date: run.date,
       dateText: longDate(run.date),
-      started: utcTime(run.startedAt),
-      finished: utcTime(run.finishedAt),
+      firstDate: run.startedAt?.slice(0, 10),
       tool: run.tool,
       strategy: run.strategy,
       runsPerTarget: run.runsPerTarget,
@@ -201,9 +200,9 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const l = data.latest;
-  const title = l ? `Benchmark: PageSpeed Insights run of ${l.dateText} · Framework Compare` : "Benchmark · Framework Compare";
+  const title = l ? `Benchmark: PageSpeed Insights results as of ${l.dateText} · Framework Compare` : "Benchmark · Framework Compare";
   const description = l
-    ? `We ran PageSpeed Insights (mobile Lighthouse) against the Books demo app in each framework on ${l.dateText}. Performance score, FCP, LCP, TBT, CLS, Speed Index, TTI and document time for ${l.withData} of ${l.targetCount} deployments. This is lab data from one benchmark run in one location, and the numbers vary from run to run.`
+    ? `PageSpeed Insights (mobile Lighthouse) results for the Books ports, as of ${l.dateText}. Performance score, FCP, LCP, TBT, CLS, Speed Index, TTI and document time for ${l.withData} of ${l.targetCount} targets. A target is one build on one host and one page. This is lab data merged from several runs, and the numbers vary from run to run.`
     : "Our own PageSpeed Insights benchmark of the Books demo app in each framework. No run has been published yet.";
   return {
     title,
@@ -237,7 +236,9 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
         <p>
           <code class="num text-sm">bench:import</code> copies the newest run under <code class="num text-sm">bench/results</code> to{" "}
           <code class="num text-sm">content/benchmarks/&lt;date&gt;.json</code> and rebuilds this page's data. The newest file is
-          shown here; older files stay listed below.
+          shown here; older files stay listed below. A run narrowed with --hosts or --framework has fewer targets. Import
+          it with node scripts/import-bench.mjs --merge, followed by the run folder. Merging keeps every other target from
+          the newest file. Without --merge, the new file holds the narrowed run alone. npm run bench merges a narrowed run for you.
         </p>
       </div>
       <div class="grid content-start gap-4">
@@ -265,7 +266,7 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
           <NavLink to={{ route: "measured" }} class="link">
             FCP bands
           </NavLink>{" "}
-          page uses this run's medians to explain why FCP clusters into bands. Its earlier baseline section uses the September runs.
+          page uses this run's medians to explain why FCP clusters into bands. Its Baseline band section uses the September 2026 runs.
         </p>
       </div>
     </div>
@@ -309,22 +310,21 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Benchmark"
         lede={
           <>
-            On {l.dateText} we ran PageSpeed Insights against every Books deployment. The run measures how much
-            faster each meta-framework gets once optimized, and how much of that gain comes from features the
-            framework ships. A target is one build on one host and one page ({pathText}). Each figure is the median
-            of {runsText} per target after a warm-up. If a run's document took over {COLD_DOC_MS} ms, we treat it as
-            cold and leave it out of the median when the target has other runs.
+            We use PageSpeed Insights to compare default and optimized builds of the Books app. The latest update was {l.dateText}.
+            We keep earlier results for deployments we didn't retest. We test the {pathText}. Each page on a given build
+            and host counts as one target. After a warm-up, we aim for {runsText} per target. We flag a run as cold if the
+            document takes more than {COLD_DOC_MS} ms to load. We exclude cold runs unless every run was cold.
+            For each page and build, we average the hosts' median results.
           </>
         }
         meta={
           <>
             <Tag>{l.tool}</Tag>
             <Tag>{l.strategy === "mobile" ? "Mobile emulation" : l.strategy}</Tag>
-            <Tag>Lab data, one location</Tag>
+            <Tag>Lab data</Tag>
             <Tag>
+              {l.firstDate && l.firstDate !== l.date && `${l.firstDate} to `}
               <time dateTime={l.date}>{l.date}</time>
-              {l.started && ` · ${l.started}`}
-              {l.finished && `–${l.finished}`}
             </Tag>
           </>
         }
@@ -386,11 +386,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={ANCHOR}
         intro={
           <>
-            Each framework has two builds of the same Books app: default settings (baseline) and optimized. Each row
-            compares them on the {pathName(l.homePath).toLowerCase()} page ({l.homePath}). First Contentful Paint
+            Each row compares the default build with the optimized build on the {pathName(l.homePath).toLowerCase()} page ({l.homePath}).
+            We include only frameworks with results for both builds. First Contentful Paint
             (FCP) is when the first text or image appears. Largest Contentful Paint (LCP) is when the largest image or
             text block appears. The tags under each name list what the optimized build changes. A solid tag uses
-            something the framework ships; a dashed tag is hand-written or from a general library. Frameworks are
+            an API or package the framework ships; a dashed tag is hand-written or uses a library from outside the
+            framework. A tag describes the change and is separate from the feature's label. Frameworks are
             sorted by optimized LCP, fastest first.
           </>
         }
@@ -419,7 +420,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                               <a
                                 href={`${href("feature", { params: { id: c.feature } })}`}
                                 class={chipClass(c.framework)}
-                                title={c.framework ? "Uses an API or package the framework ships" : "Hand-written, or a library that isn’t part of the framework"}
+                                title={c.framework ? "Uses an API or package the framework ships" : "Hand-written, or a library that isn't part of the framework"}
                               >
                                 {c.label}
                               </a>
@@ -442,7 +443,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               valueHeader="Default → optimized, s"
               legend={
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <RunLegend hosts={false} bands={false} builds={{ hollow: "default settings", filled: "optimized" }} />
+                  <RunLegend hosts={false} bands={false} builds={{ hollow: "default", filled: "optimized" }} />
                   <span class="flex items-center gap-1.5 text-xs text-ink-2">
                     <span class={chipClass(true)}>framework feature</span>
                     <span class={chipClass(false)}>hand-written or library</span>
@@ -451,8 +452,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               }
               caption={
                 <>
-                  Seconds, mobile Lighthouse through PageSpeed Insights. Each value is the median of {runsText} per host,
-                  averaged across {l.hosts.length} hosts. Lower is better. Where a framework has more than one optimized build,
+                  Seconds, mobile Lighthouse through PageSpeed Insights. The plan is {runsText} per host. Each value is the
+                  mean of the hosts' medians, across up to {l.hosts.length} hosts. Lower is better. Where a framework has more than one optimized build,
                   the row shows the one with the lowest LCP. Every build and host is in the tables below.
                 </>
               }
@@ -469,12 +470,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Each row is one page of one build, with the {l.hosts.length} hosts averaged together. Perf is Lighthouse’s score out of
+            Each row shows one page of one build, averaged across the hosts listed in the Hosts column. Perf is Lighthouse's score out of
             100, so higher is better. In every other metric column, lower is better. Times are in seconds, except TBT and
             Doc, which are in milliseconds.{" "}
             {l.tableRows.some((r) => r.fcpObs != null) && (
               <>
-                FCP is Lighthouse’s estimate for Slow 4G. Raw FCP is the first paint in the real, unthrottled load that
+                FCP is Lighthouse's estimate for Slow 4G. Raw FCP is the first paint in the real, unthrottled load that
                 the estimate is built from.{" "}
               </>
             )}
@@ -482,8 +483,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <NavLink to={{ route: "measured", hash: "caveats" }} class="link">
               FCP band
             </NavLink>{" "}
-            are a tie, whatever order the FCP column puts them in. Click a column heading to sort by it, and use the
-            Columns buttons to show fewer columns on a small screen.{" "}
+            count as tied even when their times differ. Select a column heading to sort. Use Columns to hide metrics.{" "}
             <a href="#metrics" class="link">
               Each metric is explained below
             </a>
@@ -508,9 +508,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            This table lists every target in the run, before averaging. Runs shows how many of the measured runs went
-            into the median. A cold suspect had every run over {COLD_DOC_MS} ms for the document, which usually means the
-            host was starting up. Doc is that document time. Host names link to the deployment.
+            Each row shows one target before we average across hosts. Runs counts the results included in the median.
+            Doc measures how long the document took to load. A "cold suspect" means every run exceeded {COLD_DOC_MS} ms
+            for the document, possibly because the host was starting up. Select a host name to open the deployment.
           </>
         }
       >

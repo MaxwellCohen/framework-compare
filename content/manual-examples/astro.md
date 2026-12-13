@@ -179,7 +179,7 @@ Source: [Astro: Server islands](https://docs.astro.build/en/guides/server-island
 
 ## render-modes
 
-One dynamic page opted out of prerender.
+`export const prerender = false` in `[id].astro` renders each request on the server instead of at build time.
 
 ```astro
 ---
@@ -258,7 +258,7 @@ Source: [Astro: @astrojs/partytown](https://docs.astro.build/en/guides/integrati
 
 ## multi-host-deployment
 
-The Books port picks the adapter from the build environment and falls back to Node.
+The astro-books port picks the adapter from the build environment and falls back to Node.
 
 ```js
 // astro.config.mjs

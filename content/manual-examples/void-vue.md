@@ -1,6 +1,6 @@
 ## css-inlining
 
-Vue templates cannot hold `<style>`, so render the `?inline` CSS with `h()`. Void adds no `<link>` for a file imported that way.
+Vue templates cannot hold `<style>`, so render the `?inline` CSS with `h()`. Void adds no `<link>` for that import.
 
 ```vue
 <!-- pages/about.vue -->
@@ -40,7 +40,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Local covers use `vite-imagetools` query imports for the `srcset`; set `width`, `height` and `loading` on the `<img>` yourself.
+Local covers use `vite-imagetools` query imports for the `srcset`; set `width`, `height` and `loading` on the `<img>`.
 
 ```vue
 <!-- components/Cover.vue -->
@@ -169,7 +169,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-Only `_Counter` is marked as an island (`visible`); `_StaticNote` stays HTML-only.
+`_Counter` is marked as an island (`visible`). `_StaticNote` ships as HTML only.
 
 ```vue
 <!-- pages/about.island.vue -->

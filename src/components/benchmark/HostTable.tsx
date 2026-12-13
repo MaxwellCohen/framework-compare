@@ -42,7 +42,7 @@ const HEADS: Record<(typeof METRICS)[number], [string, string]> = {
   cls: ["CLS", "Cumulative Layout Shift"],
   si: ["SI", "Speed Index, seconds"],
   tti: ["TTI", "Time to Interactive, seconds"],
-  doc: ["Doc", "Document request time as seen by Lighthouse (about TTFB), milliseconds"],
+  doc: ["Doc", "Document request time in Lighthouse (TTFB plus HTML download), milliseconds"],
 };
 
 function Status({ r, coldMs }: { r: HostTableRow; coldMs: number }) {

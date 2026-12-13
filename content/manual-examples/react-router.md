@@ -1,6 +1,6 @@
 ## picture
 
-There is no image component, so write `<picture>` in a route or component, with files served from `public/`. React spells the attribute `srcSet`.
+No first-party `<picture>` component is documented, so write the `<picture>` by hand in a route or component, with files served from `public/`. React spells the attribute `srcSet`.
 
 ```tsx
 // app/features/home/hero-image.tsx
@@ -26,7 +26,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Import the stylesheet with Vite's `?inline` query instead of the port's `?url`, and render it in a `<style>` in the root `Layout`. The string also ships in the client bundle, so keep it small.
+Import the stylesheet with Vite's `?inline` query instead of `?url`, and render it in a `<style>` in the root `Layout`. The string also ships in the client bundle, so keep it small.
 
 ```tsx
 // app/root.tsx
@@ -55,7 +55,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features.html#dis
 
 ## third-party-scripts
 
-`<Scripts />` only renders the app runtime, so write the tags yourself: `async` in `Layout` for early scripts, or inject in a `useEffect` after hydration.
+`<Scripts />` renders the app runtime alone, so add third-party tags to `Layout` by hand: `async` for early scripts, or inject them in a `useEffect` after hydration.
 
 ```tsx
 // app/root.tsx
@@ -92,7 +92,7 @@ Source: [React: the script component](https://react.dev/reference/react-dom/comp
 
 ## font-optimization
 
-The port installs Fontsource's variable Geist packages and imports them at the top of the global stylesheet. The packages ship the `@font-face` rules and self-hosted font files, and Vite bundles them like any other CSS import.
+The react-router-books port installs Fontsource's variable Geist packages and imports them at the top of the global stylesheet. The packages ship the `@font-face` rules and self-hosted font files, and Vite bundles them like any other CSS import.
 
 ```css
 /* app/styles/global.css */
@@ -155,7 +155,7 @@ Source: [React Router: HTTP Headers](https://reactrouter.com/how-to/headers)
 
 ## route-prefetching
 
-The port wraps `<Link>` in `FastLink`, which defaults `prefetch` to `"intent"`.
+The react-router-books port wraps `<Link>` in `FastLink`, which defaults `prefetch` to `"intent"`.
 
 ```tsx
 // app/components/ui/fast-link.tsx
@@ -258,7 +258,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## multi-host-deployment
 
-The port picks a host plugin from environment variables at build time. Cloudflare uses `@cloudflare/vite-plugin`, Netlify uses its own React Router plugin, and Vercel uses the `vercelPreset()` in `react-router.config.ts`.
+The react-router-books port picks a host plugin from environment variables at build time. Cloudflare uses `@cloudflare/vite-plugin`, Netlify uses its own React Router plugin, and Vercel uses the `vercelPreset()` in `react-router.config.ts`.
 
 ```ts
 // vite.config.ts
@@ -370,7 +370,7 @@ Source: [React Router: Streaming with Suspense](https://reactrouter.com/how-to/s
 
 ## css-splitting
 
-Import the sheet from the route module so `<Links />` only emits it when that route matches. The docs do not describe this; we saw it in a scratch build.
+Import the sheet from the route module so `<Links />` only emits it when that route matches. The styling page does not describe this; we saw it in a scratch build.
 
 ```tsx
 // app/routes/book.tsx

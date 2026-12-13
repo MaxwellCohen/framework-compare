@@ -262,7 +262,7 @@ export const NOT_APPLICABLE = "Not applicable";
 
 /** Long form for a framework that cannot run the Books app: "Not applicable: Lastro does not support hosting providers". */
 export function notApplicable(name: string): string {
-  return `${NOT_APPLICABLE}: ${name} does not support hosting providers`;
+  return `${NOT_APPLICABLE}: ${name} is a parody framework that blocks Vercel, Netlify and Cloudflare`;
 }
 
 /** `name` set = the framework does not support the Books app: the tag reads "N/A" with the long form as its tooltip. */

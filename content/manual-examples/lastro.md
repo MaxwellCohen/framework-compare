@@ -1,6 +1,6 @@
 ## css-inlining
 
-Loader reads `styles/critical.css`; the page dumps it into a `<style>` tag.
+Loader reads `styles/critical.css`; the page writes it into a `<style>` tag.
 
 ```ts
 // pages/index.server.ts
@@ -82,7 +82,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## route-prefetching
 
-Build error from a `prefetch` prop on `<___ChainComponent>`.
+A `prefetch` prop on `<___ChainComponent>` fails the build.
 
 ```tsx
 <___ChainComponent href="/about/" prefetch>About</___ChainComponent>
@@ -177,7 +177,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## picture
 
-Build error from a hand-written `<picture>`.
+A hand-written `<picture>` fails the build.
 
 ```tsx
 <picture>
@@ -231,7 +231,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## third-party-scripts
 
-Build error from an `async` script tag.
+An `async` script tag fails the build.
 
 ```tsx
 <script src="https://example.com/analytics.js" async />
@@ -313,7 +313,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## per-route-metadata
 
-`useHeadache` after hydration, with a body `<meta>` so the description is at least in the server HTML.
+`useHeadache` runs after hydration, with a body `<meta>` so the description is present in the server HTML.
 
 ```tsx
 // pages/about.tsx

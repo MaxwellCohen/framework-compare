@@ -35,7 +35,7 @@ Source: [RFC 1099: renderComponent](https://github.com/emberjs/rfcs/blob/main/te
 
 ## picture
 
-Replace the `<img>` in the port's cover component with a hand-written `<picture>`. Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
+Replace the `<img>` in the ember-books cover component with a hand-written `<picture>`. Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
 
 ```gjs
 // app/components/book/book-cover.gjs
@@ -66,7 +66,7 @@ import { EMPTY_IMAGE_URL, getLargeBookImageUrl } from '../../lib/book/book-const
 
 ## css-inlining
 
-The port's build step already rewrites the HTML template. Extend it to swap the built stylesheet `<link>` for a `<style>` tag. The Node, Vercel, Netlify and Cloudflare deploys all use that template, so they all get the inlined CSS.
+The ember-books build step rewrites the HTML template, and on the optimized branch it swaps the built stylesheet `<link>` for a `<style>` tag. The Node, Vercel, Netlify and Cloudflare deploys all use that template, so they all get the inlined CSS.
 
 ```js
 // scripts/prepare-server-template.mjs
@@ -91,7 +91,7 @@ await rm(clientIndex);
 
 ## render-modes
 
-Choose the mode per path in the port's request handler. Server-render the routes that need it. For the rest, return the unrendered template, which is the same SPA shell the port's Netlify and Cloudflare deploys serve.
+Choose the mode per path in the request handler. Server-render the routes that need it. For the rest, return the unrendered template, which is the same SPA shell the ember-books Netlify and Cloudflare deploys serve.
 
 ```js
 // server/handle-request.js
@@ -157,7 +157,7 @@ export default modifier((element, [id, searchParams]) => {
 
 ## third-party-scripts
 
-There is no script component, so put the loading strategy in `index.html`. This one waits for the `load` event and an idle moment before it injects the tag, like Next's `lazyOnload`.
+No script-loading strategy is documented, so write one in `index.html`. This one waits for the `load` event and an idle moment before it injects the tag, like Next's `lazyOnload`.
 
 ```html
 <!-- index.html -->
@@ -178,7 +178,7 @@ There is no script component, so put the loading strategy in `index.html`. This 
 
 ## multi-host-deployment
 
-In the port, each host gets its own entry file and config, written by hand. Vercel runs the SSR handler as a function (`vercel.json` rewrites everything to `/api`). Cloudflare runs a Worker that serves the API and the static SPA shell. Netlify uses `netlify.toml` redirects plus `netlify/functions/api.mjs`.
+In the ember-books port, each host gets its own entry file and config, written by hand. Vercel runs the SSR handler as a function (`vercel.json` rewrites everything to `/api`). Cloudflare runs a Worker that serves the API and the static SPA shell. Netlify uses `netlify.toml` redirects plus `netlify/functions/api.mjs`.
 
 ```js
 // api/index.js (Vercel: SSR + API)

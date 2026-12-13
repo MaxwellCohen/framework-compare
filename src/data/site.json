@@ -20,7 +20,7 @@
       "text": "Third-party",
       "short": "3rd",
       "points": 1,
-      "description": "Provided by a plugin or package outside the framework."
+      "description": "A community package or host service outside the framework supplies the whole feature."
     },
     "skill": {
       "text": "Skill",
@@ -37,9 +37,9 @@
   },
   "labelRules": [
     "A label describes the framework. If the framework ships the feature, the cell is 1st-party even where our Books port wired it by hand.",
-    "A feature you opt into scores the same as one that is on by default. An official package from the framework team counts as 1st-party, so @nuxt/image, @sveltejs/enhanced-img and next/image all score the same.",
-    "Third-party means a community package or a host service provides the whole feature. A building block the app still has to assemble does not count. The cell names the package or service. Partytown counts only where the framework's own docs point to it.",
-    "Manual means nothing covers the feature, so the app wires it by hand or goes without.",
-    "Every cell links the vendor docs behind its label. For Manual and Third-party cells that is the docs page on the topic, which documents no first-party option."
+    "A feature you opt into scores the same as one that is on by default. An official package from the framework team counts as 1st-party, so @nuxt/image, @sveltejs/enhanced-img and next/image all score the same. A feature behind an experimental flag or marked unstable, alpha, or RC by its docs is Experimental.",
+    "Third-party means a community package or host service provides the whole feature. A building block the app must assemble does not count. The cell names the package or service. Framework-agnostic packages (Fontsource, Unpic, rollup-plugin-visualizer) count without a vendor docs link. Partytown (runs third-party scripts in a web worker) counts when the framework's docs point to it.",
+    "Skill means the framework team publishes an official agent skill that writes the code. Manual means nothing covers the feature, so the app wires it by hand or goes without.",
+    "Every cell links its source: vendor docs where they cover the topic, or the framework's starter template, repository, or community package where vendor docs do not."
   ]
 }

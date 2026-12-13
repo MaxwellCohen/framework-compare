@@ -1,6 +1,6 @@
 ## css-inlining
 
-In the layout, read the stylesheet once when the module loads and write it into a `<style>`. The file is trusted app code, so `unsafeInnerHtml` is safe here.
+In the layout, read the stylesheet once when the module loads and write it into a `<style>`. `unsafeInnerHtml` skips escaping, which is safe because `routes/styles.css` is app code, not user input.
 
 ```ts
 // components/Layout.ts
@@ -24,7 +24,7 @@ Source: [Mastro: Routing, unprocessed static files](https://mastrojs.github.io/d
 
 ## font-optimization
 
-Copy the Fontsource `.woff2` into `routes/_assets/` for fingerprinting, write the `@font-face` yourself, and preload it with `asset()`.
+Copy the Fontsource `.woff2` into `routes/_assets/` for fingerprinting, write the `@font-face`, and preload it with `asset()`.
 
 ```ts
 // components/Layout.ts
