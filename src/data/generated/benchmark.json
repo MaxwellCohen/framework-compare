@@ -1,12 +1,12 @@
 {
  "latest": {
-  "date": "2026-12-02",
+  "date": "2026-12-13",
   "startedAt": "2026-11-26T19:17:50.377Z",
-  "finishedAt": "2026-12-02T22:20:41.626Z",
+  "finishedAt": "2026-12-13T21:51:44.126Z",
   "tool": "PageSpeed Insights v5 (Lighthouse lab run)",
   "strategy": "mobile",
   "runsPerTarget": 3,
-  "psiRequests": 2297,
+  "psiRequests": 2335,
   "aborted": false,
   "paths": [
    "/",
@@ -6662,18 +6662,18 @@
     "path": "/",
     "url": "https://next-books-olive.vercel.app/",
     "median": {
-     "perf": 96,
-     "fcp": 908,
-     "lcp": 2777,
-     "tbt": 16,
-     "si": 1535,
-     "tti": 2815,
+     "perf": 98,
+     "fcp": 1051,
+     "lcp": 2327,
+     "tbt": 1,
+     "si": 1339,
+     "tti": 2950,
      "cls": 0,
-     "doc": 103,
-     "fcpObs": 240,
-     "lcpObs": 721
+     "doc": 99,
+     "fcpObs": 244,
+     "lcpObs": 566
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:44:34.933Z",
     "fingerprint": "797bf51c8db091ec",
     "runs": 3,
     "usedRuns": 3,
@@ -6688,18 +6688,18 @@
     "path": "/10145787",
     "url": "https://next-books-olive.vercel.app/10145787",
     "median": {
-     "perf": 99,
-     "fcp": 758,
-     "lcp": 2183,
-     "tbt": 25,
-     "si": 1020,
-     "tti": 2189,
+     "perf": 100,
+     "fcp": 762,
+     "lcp": 1576,
+     "tbt": 14,
+     "si": 873,
+     "tti": 2082,
      "cls": 0,
-     "doc": 107,
-     "fcpObs": 343,
-     "lcpObs": 458
+     "doc": 128,
+     "fcpObs": 222,
+     "lcpObs": 353
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:44:34.933Z",
     "fingerprint": "797bf51c8db091ec",
     "runs": 3,
     "usedRuns": 3,
@@ -6714,18 +6714,18 @@
     "path": "/",
     "url": "https://max-next-books.netlify.app/",
     "median": {
-     "perf": 95,
-     "fcp": 917,
-     "lcp": 2813,
-     "tbt": 10,
-     "si": 3206,
-     "tti": 2852,
-     "cls": 0,
-     "doc": 204,
-     "fcpObs": 1388,
-     "lcpObs": 1522
+     "perf": 99,
+     "fcp": 905,
+     "lcp": 2033,
+     "tbt": 14,
+     "si": 1677,
+     "tti": 2654,
+     "cls": 0.003,
+     "doc": 238,
+     "fcpObs": 457,
+     "lcpObs": 863
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:44:34.933Z",
     "fingerprint": "36c4c5494f733db6",
     "runs": 3,
     "usedRuns": 3,
@@ -6740,18 +6740,18 @@
     "path": "/10145787",
     "url": "https://max-next-books.netlify.app/10145787",
     "median": {
-     "perf": 98,
-     "fcp": 920,
-     "lcp": 2335,
-     "tbt": 24,
-     "si": 2848,
-     "tti": 2343,
-     "cls": 0,
-     "doc": 204,
-     "fcpObs": 1382,
-     "lcpObs": 1445
+     "perf": 100,
+     "fcp": 907,
+     "lcp": 1657,
+     "tbt": 0,
+     "si": 1356,
+     "tti": 1717,
+     "cls": 0.003,
+     "doc": 249,
+     "fcpObs": 465,
+     "lcpObs": 506
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:44:34.933Z",
     "fingerprint": "36c4c5494f733db6",
     "runs": 3,
     "usedRuns": 3,
@@ -6766,18 +6766,18 @@
     "path": "/",
     "url": "https://next-books-optimized.vercel.app/",
     "median": {
-     "perf": 98,
-     "fcp": 925,
-     "lcp": 2401,
-     "tbt": 29,
-     "si": 1298,
-     "tti": 2401,
+     "perf": 99,
+     "fcp": 922,
+     "lcp": 2115,
+     "tbt": 9,
+     "si": 1111,
+     "tti": 2721,
      "cls": 0,
-     "doc": 209,
-     "fcpObs": 353,
-     "lcpObs": 544
+     "doc": 151,
+     "fcpObs": 250,
+     "lcpObs": 527
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:47:33.307Z",
     "fingerprint": "866dbba4652d5e5a",
     "runs": 3,
     "usedRuns": 3,
@@ -6792,18 +6792,18 @@
     "path": "/10145787",
     "url": "https://next-books-optimized.vercel.app/10145787",
     "median": {
-     "perf": 98,
-     "fcp": 923,
-     "lcp": 2265,
-     "tbt": 58,
-     "si": 2458,
-     "tti": 2266,
+     "perf": 100,
+     "fcp": 920,
+     "lcp": 1726,
+     "tbt": 23,
+     "si": 962,
+     "tti": 2236,
      "cls": 0,
-     "doc": 178,
-     "fcpObs": 1361,
-     "lcpObs": 1400
+     "doc": 144,
+     "fcpObs": 269,
+     "lcpObs": 340
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:47:33.307Z",
     "fingerprint": "866dbba4652d5e5a",
     "runs": 3,
     "usedRuns": 3,
@@ -6818,18 +6818,18 @@
     "path": "/",
     "url": "https://next-books-max-optimized.netlify.app/",
     "median": {
-     "perf": 94,
-     "fcp": 922,
-     "lcp": 3002,
-     "tbt": 17,
-     "si": 2894,
-     "tti": 3047,
+     "perf": 99,
+     "fcp": 919,
+     "lcp": 2101,
+     "tbt": 5,
+     "si": 1257,
+     "tti": 2706,
      "cls": 0,
-     "doc": 413,
-     "fcpObs": 1356,
-     "lcpObs": 1507
+     "doc": 227,
+     "fcpObs": 363,
+     "lcpObs": 510
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:47:33.307Z",
     "fingerprint": "15a1cd5980816b4b",
     "runs": 3,
     "usedRuns": 3,
@@ -6844,18 +6844,18 @@
     "path": "/10145787",
     "url": "https://next-books-max-optimized.netlify.app/10145787",
     "median": {
-     "perf": 97,
+     "perf": 99,
      "fcp": 1083,
-     "lcp": 2478,
-     "tbt": 68,
-     "si": 2894,
-     "tti": 2485,
-     "cls": 0,
-     "doc": 302,
-     "fcpObs": 1477,
-     "lcpObs": 1508
+     "lcp": 1811,
+     "tbt": 23,
+     "si": 1617,
+     "tti": 2257,
+     "cls": 0.001,
+     "doc": 268,
+     "fcpObs": 463,
+     "lcpObs": 614
     },
-    "measuredAt": "2026-12-02T22:16:25.047Z",
+    "measuredAt": "2026-12-13T21:47:33.307Z",
     "fingerprint": "15a1cd5980816b4b",
     "runs": 3,
     "usedRuns": 3,
@@ -7033,16 +7033,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 96,
-    "fcp": 912,
-    "lcp": 2790,
-    "tbt": 12,
-    "si": 2104,
-    "tti": 2828,
-    "cls": 0,
-    "doc": 169,
-    "fcpObs": 661,
-    "lcpObs": 963
+    "perf": 98,
+    "fcp": 956,
+    "lcp": 2380,
+    "tbt": 8,
+    "si": 1529,
+    "tti": 2807,
+    "cls": 0.001,
+    "doc": 179,
+    "fcpObs": 352,
+    "lcpObs": 691
    },
    {
     "frameworkId": "next",
@@ -7053,16 +7053,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 99,
-    "fcp": 812,
-    "lcp": 2256,
-    "tbt": 34,
-    "si": 1837,
-    "tti": 2261,
-    "cls": 0,
-    "doc": 260,
-    "fcpObs": 809,
-    "lcpObs": 940
+    "perf": 100,
+    "fcp": 809,
+    "lcp": 1828,
+    "tbt": 22,
+    "si": 1290,
+    "tti": 2017,
+    "cls": 0.001,
+    "doc": 282,
+    "fcpObs": 463,
+    "lcpObs": 592
    },
    {
     "frameworkId": "next",
@@ -7073,16 +7073,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 95,
-    "fcp": 924,
-    "lcp": 2776,
-    "tbt": 20,
-    "si": 2317,
-    "tti": 2804,
+    "perf": 97,
+    "fcp": 922,
+    "lcp": 2381,
+    "tbt": 9,
+    "si": 1709,
+    "tti": 2797,
     "cls": 0,
-    "doc": 259,
-    "fcpObs": 1084,
-    "lcpObs": 1214
+    "doc": 177,
+    "fcpObs": 718,
+    "lcpObs": 876
    },
    {
     "frameworkId": "next",
@@ -7093,16 +7093,16 @@
      "netlify",
      "vercel"
     ],
-    "perf": 98,
-    "fcp": 977,
-    "lcp": 2331,
-    "tbt": 63,
-    "si": 2555,
-    "tti": 2334,
+    "perf": 99,
+    "fcp": 976,
+    "lcp": 1929,
+    "tbt": 36,
+    "si": 1630,
+    "tti": 2248,
     "cls": 0,
-    "doc": 383,
-    "fcpObs": 1311,
-    "lcpObs": 1414
+    "doc": 360,
+    "fcpObs": 609,
+    "lcpObs": 762
    },
    {
     "frameworkId": "nuxt",
@@ -11978,6 +11978,781 @@
      "fcp": 977,
      "lcp": 2331,
      "perf": 98
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1532,
+     "lcp": 4257,
+     "perf": 84
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2569,
+     "perf": 96
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 927,
+     "lcp": 3151,
+     "perf": 93
+    },
+    {
+     "frameworkId": "nuxt",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 930,
+     "lcp": 1631,
+     "perf": 100
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1519,
+     "lcp": 4256,
+     "perf": 85
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 942,
+     "lcp": 3319,
+     "perf": 89
+    },
+    {
+     "frameworkId": "sveltekit",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 874,
+     "lcp": 2193,
+     "perf": 99
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4256,
+     "perf": 84
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 935,
+     "lcp": 2754,
+     "perf": 94
+    },
+    {
+     "frameworkId": "solidstart",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 934,
+     "lcp": 1756,
+     "perf": 100
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1519,
+     "lcp": 4657,
+     "perf": 82
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2890,
+     "perf": 94
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 930,
+     "lcp": 2751,
+     "perf": 94
+    },
+    {
+     "frameworkId": "tanstack-start-react",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 926,
+     "lcp": 1862,
+     "perf": 99
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1518,
+     "lcp": 4356,
+     "perf": 84
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1518,
+     "lcp": 2578,
+     "perf": 97
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 930,
+     "lcp": 2601,
+     "perf": 96
+    },
+    {
+     "frameworkId": "tanstack-start-solid",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 929,
+     "lcp": 2051,
+     "perf": 99
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4155,
+     "perf": 86
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2558,
+     "perf": 97
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 984,
+     "lcp": 3078,
+     "perf": 93
+    },
+    {
+     "frameworkId": "pracht",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 819,
+     "lcp": 1407,
+     "perf": 100
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1551,
+     "lcp": 4639,
+     "perf": 82
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2941,
+     "perf": 94
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 913,
+     "lcp": 3059,
+     "perf": 92
+    },
+    {
+     "frameworkId": "waku",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 910,
+     "lcp": 2267,
+     "perf": 98
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1510,
+     "lcp": 4205,
+     "perf": 85
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1517,
+     "lcp": 2628,
+     "perf": 96
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 1081,
+     "lcp": 3563,
+     "perf": 90
+    },
+    {
+     "frameworkId": "ember",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 776,
+     "lcp": 2066,
+     "perf": 99
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1528,
+     "lcp": 4355,
+     "perf": 85
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1517,
+     "lcp": 2568,
+     "perf": 96
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 2055,
+     "perf": 98
+    },
+    {
+     "frameworkId": "astro",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 925,
+     "lcp": 1255,
+     "perf": 100
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1510,
+     "lcp": 4605,
+     "perf": 83
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1518,
+     "lcp": 2972,
+     "perf": 94
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 908,
+     "lcp": 4206,
+     "perf": 85
+    },
+    {
+     "frameworkId": "react-router",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 913,
+     "lcp": 2525,
+     "perf": 97
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 3552,
+     "perf": 90
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 921,
+     "lcp": 1856,
+     "perf": 100
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "main",
+     "path": "/",
+     "fcp": 784,
+     "lcp": 3759,
+     "perf": 89
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 780,
+     "lcp": 2057,
+     "perf": 99
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 802,
+     "lcp": 3909,
+     "perf": 87
+    },
+    {
+     "frameworkId": "angular",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 784,
+     "lcp": 2221,
+     "perf": 99
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1513,
+     "lcp": 4261,
+     "perf": 85
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2568,
+     "perf": 97
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 964,
+     "lcp": 3355,
+     "perf": 92
+    },
+    {
+     "frameworkId": "marko",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 921,
+     "lcp": 1768,
+     "perf": 99
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 923,
+     "lcp": 3605,
+     "perf": 90
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 871,
+     "lcp": 1812,
+     "perf": 100
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1511,
+     "lcp": 4361,
+     "perf": 83
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2772,
+     "perf": 95
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3905,
+     "perf": 88
+    },
+    {
+     "frameworkId": "analog",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 909,
+     "lcp": 1939,
+     "perf": 99
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1527,
+     "lcp": 4605,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2762,
+     "perf": 95
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 970,
+     "lcp": 4558,
+     "perf": 82
+    },
+    {
+     "frameworkId": "vike",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 914,
+     "lcp": 2929,
+     "perf": 95
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1521,
+     "lcp": 4558,
+     "perf": 83
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2977,
+     "perf": 94
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3955,
+     "perf": 88
+    },
+    {
+     "frameworkId": "redwoodsdk",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 1015,
+     "lcp": 2630,
+     "perf": 96
+    },
+    {
+     "frameworkId": "void-react",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1512,
+     "lcp": 4056,
+     "perf": 87
+    },
+    {
+     "frameworkId": "void-react",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1507,
+     "lcp": 2558,
+     "perf": 97
+    },
+    {
+     "frameworkId": "void-vue",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1507,
+     "lcp": 4355,
+     "perf": 85
+    },
+    {
+     "frameworkId": "void-vue",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1509,
+     "lcp": 2560,
+     "perf": 96
+    },
+    {
+     "frameworkId": "void-svelte",
+     "branch": "main",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 3455,
+     "perf": 91
+    },
+    {
+     "frameworkId": "void-svelte",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 766,
+     "lcp": 1655,
+     "perf": 100
+    },
+    {
+     "frameworkId": "void-solid",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1512,
+     "lcp": 4059,
+     "perf": 85
+    },
+    {
+     "frameworkId": "void-solid",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2438,
+     "perf": 97
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "main",
+     "path": "/",
+     "fcp": 914,
+     "lcp": 4503,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 861,
+     "lcp": 2854,
+     "perf": 95
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 913,
+     "lcp": 4552,
+     "perf": 83
+    },
+    {
+     "frameworkId": "vinext",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 909,
+     "lcp": 3053,
+     "perf": 93
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1527,
+     "lcp": 4506,
+     "perf": 84
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1623,
+     "lcp": 2770,
+     "perf": 95
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 909,
+     "lcp": 3355,
+     "perf": 91
+    },
+    {
+     "frameworkId": "octane",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 905,
+     "lcp": 1717,
+     "perf": 100
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1514,
+     "lcp": 4305,
+     "perf": 85
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1530,
+     "lcp": 2581,
+     "perf": 96
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 938,
+     "lcp": 3359,
+     "perf": 91
+    },
+    {
+     "frameworkId": "mastro",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 845,
+     "lcp": 1673,
+     "perf": 100
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "targets": 272,
+   "withData": 272,
+   "builds": [
+    {
+     "frameworkId": "qwik-city",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1606,
+     "lcp": 4153,
+     "perf": 85
+    },
+    {
+     "frameworkId": "qwik-city",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1508,
+     "lcp": 2559,
+     "perf": 97
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4255,
+     "perf": 84
+    },
+    {
+     "frameworkId": "fresh",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1510,
+     "lcp": 2488,
+     "perf": 97
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "main",
+     "path": "/",
+     "fcp": 1509,
+     "lcp": 4357,
+     "perf": 84
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 1513,
+     "lcp": 2663,
+     "perf": 96
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 905,
+     "lcp": 4062,
+     "perf": 87
+    },
+    {
+     "frameworkId": "remix",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 906,
+     "lcp": 2284,
+     "perf": 98
+    },
+    {
+     "frameworkId": "next",
+     "branch": "main",
+     "path": "/",
+     "fcp": 956,
+     "lcp": 2380,
+     "perf": 98
+    },
+    {
+     "frameworkId": "next",
+     "branch": "main",
+     "path": "/10145787",
+     "fcp": 809,
+     "lcp": 1828,
+     "perf": 100
+    },
+    {
+     "frameworkId": "next",
+     "branch": "optimized",
+     "path": "/",
+     "fcp": 922,
+     "lcp": 2381,
+     "perf": 97
+    },
+    {
+     "frameworkId": "next",
+     "branch": "optimized",
+     "path": "/10145787",
+     "fcp": 976,
+     "lcp": 1929,
+     "perf": 99
     },
     {
      "frameworkId": "nuxt",
