@@ -1,0 +1,26 @@
+{
+  "_comment": "Package rules for the dependency tracker (scripts/build-deps-data.mjs), split the way e18e's framework-performance tracker splits them (github.com/e18e/framework-performance). 'core' is the framework's main package (e18e frameworkPackage where e18e tracks it). 'firstParty' lists the packages the framework's own team publishes; a pattern is an exact name or a prefix ending in '*'. Like e18e, the UI library underneath (React, Vue, Preact, Angular under Analog) is not first-party unless the same team ships it. 'host' packages are SDKs, adapters and CLIs from Vercel, Netlify or Cloudflare. Everything else is third-party. 'compiledDir' is where a core package keeps vendored copies of other packages, one folder each (as e18e's per-framework counters read them); without it, a core package's compiled count comes from the generic scan and Nuxt-style inlinedDependencies. A first-party package the optimized build adds is not counted as an outside add-on.",
+  "host": ["@vercel/*", "vercel", "vite-plugin-vercel", "@netlify/*", "netlify-cli", "@cloudflare/*", "wrangler", "@opennextjs/*"],
+  "frameworks": {
+    "next": { "core": "next", "compiledDir": "dist/compiled", "firstParty": ["next", "@next/*", "eslint-config-next"] },
+    "nuxt": { "core": "nuxt", "firstParty": ["nuxt", "@nuxt/*", "@nuxtjs/*"] },
+    "sveltekit": { "core": "@sveltejs/kit", "firstParty": ["@sveltejs/*", "svelte", "svelte-check"] },
+    "solidstart": { "core": "solid-js", "firstParty": ["solid-js", "@solidjs/*", "filesystem-routing"] },
+    "tanstack-start-react": { "core": "@tanstack/react-start", "firstParty": ["@tanstack/*"] },
+    "tanstack-start-solid": { "core": "@tanstack/solid-start", "firstParty": ["@tanstack/*"] },
+    "pracht": { "core": "@pracht/core", "firstParty": ["@pracht/*"] },
+    "waku": { "core": "waku", "firstParty": ["waku"] },
+    "ember": { "core": "ember-source", "firstParty": ["ember-*", "@ember/*", "@embroider/*", "@glimmer/*", "@warp-drive/*"] },
+    "astro": { "core": "astro", "compiledDir": "dist/assets/utils/vendor", "firstParty": ["astro", "@astrojs/*"] },
+    "react-router": { "core": "@react-router/dev", "firstParty": ["react-router", "@react-router/*"] },
+    "qwik-city": { "core": "@builder.io/qwik-city", "firstParty": ["@builder.io/qwik", "@builder.io/qwik-city", "@qwik.dev/*"] },
+    "angular": { "core": "@angular/core", "firstParty": ["@angular/*"] },
+    "marko": { "core": "@marko/run", "firstParty": ["marko", "@marko/*"] },
+    "fresh": { "core": "@fresh/core", "firstParty": ["@fresh/*", "fresh"] },
+    "vike": { "core": "vike", "firstParty": ["vike", "vike-*"] },
+    "analog": { "core": "@analogjs/platform", "firstParty": ["@analogjs/*"] },
+    "redwoodsdk": { "core": "rwsdk", "firstParty": ["rwsdk"] },
+    "remix": { "core": "remix", "firstParty": ["remix", "@remix-run/*"] },
+    "mastro": { "core": "@mastrojs/mastro", "firstParty": ["@mastrojs/*"] }
+  }
+}

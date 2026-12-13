@@ -181,6 +181,11 @@ and styles match.
       to `bench/extra-sites.json`.
 - [ ] Run `npm run data:reviewed`. It fails if a framework without `port: false`
       has no README rows, or if one with `port: false` has them.
+- [ ] Dependency tracker: add `"<x>-books": "<id>"` to `APPS` in
+      `scripts/build-deps-data.mjs`, and a `frameworks.<id>` entry (`core`
+      package, `firstParty` patterns, `compiledDir` if the core package
+      vendors other packages in one folder) to `content/framework-packages.json`.
+      Then run `npm run data:deps`; it fails on a framework with no `core`.
 
 ## 4. Measure it and check the site
 
