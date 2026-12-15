@@ -122,8 +122,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <noscript>
         <Container class="pt-6">
           <p class="border-l-[3px] border-rule-strong bg-sunken px-4 py-3 text-ink-2">
-            Changing the selection needs JavaScript. Without it, this page compares the top three frameworks by
-            rank. The{" "}
+            Enable JavaScript to change the selection. Otherwise, you'll see the three highest-ranked frameworks. The{" "}
             <NavLink to={{ route: "home", hash: "matrix" }} class="underline underline-offset-2">
               full matrix
             </NavLink>{" "}

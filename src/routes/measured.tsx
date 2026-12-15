@@ -21,6 +21,7 @@ export async function loader() {
     });
 
   return {
+    portCount: frameworks.filter(hasPort).length,
     bands: measured.bands,
     story,
     pairs: pairs.map((p) => ({ frameworkId: p.frameworkId, naive: p.naive!, optimized: p.optimized! })),
@@ -100,7 +101,7 @@ function pairGroups(pairs: Pair[], fw: Map<FrameworkId, Fw>, bands: Band[]): Lan
     });
 }
 
-const BUILDS = { hollow: "default build", filled: "optimized build" };
+const BUILDS = { hollow: "default", filled: "optimized" };
 
 export function Component({ data }: RouteComponentProps<typeof loader>) {
   const fw = new Map(data.frameworks.map((f) => [f.id, f]));
@@ -140,7 +141,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <PageHeader
         eyebrow="FCP bands"
         title={`${data.bands.length} first-paint bands in the Books ports`}
-        lede={`First Contentful Paint (FCP) measures when the browser first draws text or an image. The charts compare default and optimized builds for ${n} Books ports. The ${data.bands.length} bands show how waiting for requests in sequence can delay first paint.`}
+        lede={`First Contentful Paint (FCP) measures when the browser first draws text or an image. The charts compare default and optimized builds for ${n} Books ports. The ${data.bands.length} bands show how waiting for requests in sequence can delay first paint. Benchmark also covers ports with a single build.`}
         meta={
           <>
             <Tag>Mobile Lighthouse</Tag>
@@ -197,7 +198,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Each row compares the book list page in the two builds.{" "}
+            Each row compares the book list page in the two builds. The hollow marker shows the default build and the
+            filled marker the optimized build.{" "}
             {typicalNaive != null && (
               <>
                 Default builds outside Fast have a median FCP of {typicalNaive.toFixed(1)} s, in {bandLabel(typicalNaive, data.bands)}.{" "}

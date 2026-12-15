@@ -7,7 +7,7 @@ import { MetricGuide } from "../components/benchmark/MetricGuide.tsx";
 import { rangeDomain } from "../components/benchmark/RangeChart.tsx";
 import { LaneChart, type LaneGroup } from "../components/measured/LaneChart.tsx";
 import { StatusKey } from "../components/benchmark/parts.tsx";
-import { COLD_DOC_MS, hostName, listText, longDate, pathName, utcTime } from "../components/benchmark/format.ts";
+import { COLD_DOC_MS, hostName, listText, longDate, pathName } from "../components/benchmark/format.ts";
 import { ANCHOR, JumpNav, RunLegend } from "../components/measured/parts.tsx";
 import BenchTable from "../islands/BenchTable.tsx";
 import type { FrameworkId } from "../data/types.ts";
@@ -63,7 +63,7 @@ export async function loader() {
     .map((id) => {
       const f = fwById.get(id);
       const builds = home.filter((b) => b.frameworkId === id);
-      const base = builds.find((b) => benchBuildName(b.branch) === "baseline");
+      const base = builds.find((b) => benchBuildName(b.branch) === "default");
       const opt = builds
         .filter((b) => b !== base && b.lcp != null)
         .sort((a, b) => a.lcp! - b.lcp! || benchBranchRank(a.branch) - benchBranchRank(b.branch))[0];
@@ -172,8 +172,7 @@ export async function loader() {
     latest: {
       date: run.date,
       dateText: longDate(run.date),
-      started: utcTime(run.startedAt),
-      finished: utcTime(run.finishedAt),
+      firstDate: run.startedAt?.slice(0, 10),
       tool: run.tool,
       strategy: run.strategy,
       runsPerTarget: run.runsPerTarget,
@@ -315,7 +314,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             PageSpeed Insights results for the Books ports through {l.dateText}. The dataset combines new results with
             earlier results for targets that the latest run skipped. Each target is one build on one host and one page ({pathText}).
             We plan {runsText} per target after warm-up and report the median. We flag runs whose document request exceeds {COLD_DOC_MS} ms
-            as possibly cold. When a target also has unflagged runs, its median uses those runs.
+            as possibly cold. When a target also has unflagged runs, its median uses those runs. A build's figure
+            averages its hosts' medians.
           </>
         }
         meta={
@@ -324,9 +324,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <Tag>{l.strategy === "mobile" ? "Mobile emulation" : l.strategy}</Tag>
             <Tag>Lab data</Tag>
             <Tag>
+              {l.firstDate && l.firstDate !== l.date && `${l.firstDate} to `}
               <time dateTime={l.date}>{l.date}</time>
-              {l.started && ` · ${l.started}`}
-              {l.finished && `–${l.finished}`}
             </Tag>
           </>
         }
@@ -388,8 +387,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={ANCHOR}
         intro={
           <>
-            Each row shows a Books port's optimized {pathName(l.homePath).toLowerCase()} page ({l.homePath}), with default
-            results where available. The tables call the default build &quot;baseline&quot;.
+            Each row compares a Books port's default and optimized builds on the {pathName(l.homePath).toLowerCase()} page ({l.homePath}).
+            We include only frameworks with results for both builds.
             First Contentful Paint (FCP) measures when the first text or image appears.
             Largest Contentful Paint (LCP) measures when the largest image, text block, or video in the viewport appears.
             The tags link to features used in the optimized build. A solid tag marks an API or package the framework ships.
@@ -445,7 +444,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               valueHeader="Default → optimized, s"
               legend={
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-                  <RunLegend hosts={false} bands={false} builds={{ hollow: "default build", filled: "optimized build" }} />
+                  <RunLegend hosts={false} bands={false} builds={{ hollow: "default", filled: "optimized" }} />
                   <span class="flex items-center gap-1.5 text-xs text-ink-2">
                     <span class={chipClass(true)}>framework feature</span>
                     <span class={chipClass(false)}>hand-written or library</span>
