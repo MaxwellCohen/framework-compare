@@ -90,7 +90,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Compare frameworks side by side · Framework Compare";
-  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} web meta-frameworks and see their labels for ${data.features.length} speed, agentic and SEO features side by side, plus a list of the features where they differ.`;
+  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} meta-frameworks and compare their labels for ${data.features.length} speed, agentic and SEO features, including a list of the features where those labels differ.`;
   return {
     title,
     meta: [
@@ -109,19 +109,20 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Compare frameworks side by side"
         lede={
           <>
-            Choose {MIN_PICK} to {MAX_PICK} frameworks to compare scores and see where feature support differs.
-            The labels come from framework documentation. They don't predict page speed. The{" "}
+            Pick {MIN_PICK} to {MAX_PICK} frameworks and you get their scores, their columns of the capability matrix
+            and the features where their labels differ. We took each label from the framework's own docs, and we measured
+            page speed on the Books ports. The{" "}
             <NavLink to={{ route: "methodology" }} class="link">
               Methodology
             </NavLink>{" "}
-            page explains how labels are scored.
+            page shows how those labels turn into scores.
           </>
         }
       />
       <noscript>
         <Container class="pt-6">
           <p class="border-l-[3px] border-rule-strong bg-sunken px-4 py-3 text-ink-2">
-            Enable JavaScript to change the selection. Otherwise, you'll see the three highest-ranked frameworks. The{" "}
+            Without JavaScript you'll see the three highest-ranked frameworks and can't change the pick. The{" "}
             <NavLink to={{ route: "home", hash: "matrix" }} class="underline underline-offset-2">
               full matrix
             </NavLink>{" "}

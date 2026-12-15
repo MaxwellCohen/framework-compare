@@ -1,6 +1,6 @@
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` after `sveltekit()` in the Vite config; `vite build` writes `stats.html`.
+Put `rollup-plugin-visualizer` after `sveltekit()` in the Vite config. After `vite build`, open `stats.html` to see the bundle.
 
 ```ts
 // vite.config.ts
@@ -22,7 +22,7 @@ Source: [SvelteKit: Performance](https://svelte.dev/docs/kit/performance)
 
 ## third-party-scripts
 
-Add the Vite plugin and print the Partytown snippet in the root layout. Tag scripts `type="text/partytown"`.
+Add the Vite plugin and print the Partytown snippet in the root layout. Mark the scripts you want to run in the worker with `type="text/partytown"`.
 
 ```js
 // vite.config.js

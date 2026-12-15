@@ -1,6 +1,6 @@
 ## caching
 
-Wrap each query in a TTL cache backed by a host store, and set the HTML Cache-Control in app middleware.
+Put a TTL cache around each query and back it with the host's store. Set Cache-Control for the HTML in app middleware.
 
 ```ts
 // lib/catalog-cache.server.ts
@@ -85,7 +85,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features#disablin
 
 ## render-modes
 
-Pick a mode per route with CDN Cache-Control headers in app middleware.
+Set CDN Cache-Control in app middleware so you can give different routes different cache policies.
 
 ```ts
 // main.ts
@@ -109,7 +109,7 @@ Source: [Fresh data fetching (response headers)](https://usefresh.dev/docs/conce
 
 ## route-prefetching
 
-Add a Speculation Rules block to `_app.tsx`. Supporting browsers prefetch same-origin pages on hover; the others ignore it. It covers full-page navigations. Links that use Fresh partials (`f-client-nav`) do not get the prefetch.
+Put Speculation Rules in `_app.tsx` so browsers that support them can prefetch same-origin pages on hover, while other browsers ignore the block. The rules apply to full-page navigations, so links that use Fresh partials (`f-client-nav`) skip them.
 
 ```tsx
 // routes/_app.tsx
@@ -131,7 +131,7 @@ Source: [MDN: speculationrules](https://developer.mozilla.org/en-US/docs/Web/HTM
 
 ## third-party-scripts
 
-Write the loading strategy into `<head>` in `_app.tsx`. Use `async` or `defer` on the tag, or inject it at idle time with an inline script, as the fresh-books port does for its theme script.
+In `_app.tsx`, put early scripts in `<head>` with `async` or `defer`. To wait until the browser is idle, inject the tag with an inline script, as we do for the theme in fresh-books.
 
 ```tsx
 // routes/_app.tsx
@@ -158,7 +158,7 @@ Source: [Fresh head](https://usefresh.dev/docs/advanced/head)
 
 ## multi-host-deployment
 
-Write a post-build script that wraps `_fresh/server.js` in each host's entry shape. The fresh-books script writes an edge function for Netlify, and a Node handler plus Build Output API config for Vercel.
+Wrap `_fresh/server.js` after the build so each host gets an entry it can run. In fresh-books that means an edge function for Netlify and a Node handler with Build Output API config for Vercel.
 
 ```js
 // scripts/netlify-edge.mjs
@@ -183,7 +183,7 @@ Source: [Fresh deployment](https://usefresh.dev/docs/deployment)
 
 ## font-optimization
 
-Geist via Fontsource in `deno.json`, imported from `assets/global.css`.
+Declare Geist from Fontsource in `deno.json` and import it in `assets/global.css`.
 
 ```jsonc
 // deno.json
@@ -206,7 +206,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-`vite-imagetools` in the Vite config; the about page imports AVIF and a `srcset` string.
+Add `vite-imagetools` to the Vite config so the about page can import AVIF and a `srcset` string.
 
 ```ts
 // vite.config.ts
@@ -233,7 +233,7 @@ Source: [Fresh: Static files](https://usefresh.dev/docs/concepts/static-files)
 
 ## islands
 
-Layout stays server-only; `BookSearch` and the mobile drawer live under `islands/`.
+Keep the layout on the server. Put `BookSearch` and the mobile drawer under `islands/` so those pieces can run in the browser.
 
 ```tsx
 // routes/_layout.tsx
@@ -264,7 +264,7 @@ Source: [Fresh: Islands](https://usefresh.dev/docs/concepts/islands)
 
 ## reactivity
 
-Module-level `mobileSidebarOpen` signal shared by the trigger and drawer islands.
+Keep `mobileSidebarOpen` at module scope so the trigger and drawer islands can read the same signal.
 
 ```ts
 // lib/catalog-nav.ts
@@ -291,7 +291,7 @@ Source: [Fresh: Signals](https://usefresh.dev/docs/concepts/signals)
 
 ## bundle-analysis
 
-`vite-plugin-inspect` for dev transforms, plus `rollup-plugin-visualizer` writing `stats.html` on build.
+Use `vite-plugin-inspect` to see transforms in dev. On a build, `rollup-plugin-visualizer` writes `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -313,7 +313,7 @@ Source: [Fresh: Vite](https://usefresh.dev/docs/advanced/vite)
 
 ## service-worker
 
-Worker in `static/sw.js`, registered from an inline script in `_app.tsx`.
+Put the worker in `static/sw.js` and register it with an inline script in `_app.tsx`.
 
 ```js
 // static/sw.js
@@ -352,7 +352,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-App middleware that preconnects to the font host on HTML responses. For a hashed built file, read its URL from the Vite manifest.
+Set the hint in app middleware so HTML responses can preconnect to the font host. For a built file, get the hashed URL from the Vite manifest.
 
 ```ts
 // main.ts
@@ -369,7 +369,7 @@ Source: [Fresh middleware](https://usefresh.dev/docs/concepts/middleware)
 
 ## streaming-ssr
 
-Write a route handler that returns a `ReadableStream` of HTML. The shell and a placeholder go out first. When the query resolves, the handler sends the rendered grid and a small script that swaps it in. This page skips Fresh's layouts and islands.
+Return a `ReadableStream` from the route handler so the shell and a placeholder can go out while the query runs. When the grid is ready, send its HTML and a small script to swap it in. This page bypasses Fresh's layouts and islands.
 
 ```tsx
 // routes/books.tsx

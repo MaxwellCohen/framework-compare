@@ -1,6 +1,6 @@
 ## picture
 
-Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
+Write the `<picture>` by hand. Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -26,7 +26,7 @@ return (
 
 ## css-inlining
 
-In the root layout, import the stylesheet with Vite's `?inline` query instead of as a side effect. Render it as a React 19 `<style>` with `href` and `precedence`, and React hoists it into `<head>`. The CSS string also travels in the RSC payload, so keep it small.
+Use Vite's `?inline` query in the root layout to get the CSS as a string, and put it in a React 19 `<style>` with `href` and `precedence` so React hoists it into `<head>`. Keep the sheet small, because it also travels in the RSC payload.
 
 ```tsx
 // src/pages/_layout.tsx
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 ## third-party-scripts
 
-React 19 hoists an `<script async src>` rendered anywhere into `<head>` and deduplicates it. For a lazy strategy, write a small client component that injects the tag after load.
+React 19 hoists `<script async src>` into `<head>` wherever you render it, and deduplicates the tag. If the script can wait, inject it from a small client component after load.
 
 ```tsx
 // src/components/lazy-script.tsx
@@ -73,7 +73,7 @@ export function LazyScript({ src }: { src: string }) {
 
 ## image-pipeline
 
-`getLargeBookImageUrl` swaps Goodreads' `m` cover segment for `l`; the cover `<img>` calls it before rendering `src`.
+Before rendering `src` on the cover `<img>`, call `getLargeBookImageUrl` to swap Goodreads' `m` cover segment for `l`.
 
 ```tsx
 // src/features/book/book-constants.ts
@@ -97,7 +97,7 @@ Source: [Waku: Static assets](https://waku.gg/#static-assets)
 
 ## bundle-analysis
 
-Wire it under `vite.plugins` in `waku.config.ts`. `waku build` writes the treemap to `stats.html`.
+Add the visualizer under `vite.plugins` in `waku.config.ts`, then run `waku build` to write the treemap to `stats.html`.
 
 ```ts
 // waku.config.ts
@@ -121,7 +121,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-`_layout.tsx` registers `public/sw.js` with an inline script, after the `load` event.
+Use an inline script in `_layout.tsx` to register `public/sw.js` after the `load` event.
 
 ```js
 // public/sw.js
@@ -160,7 +160,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Add a Hono middleware that sets a `Link` header on HTML responses. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Add a Hono middleware that sets a `Link` header on HTML responses to preconnect to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```ts
 // src/middleware/link-header.ts
@@ -178,7 +178,7 @@ Source: [Hono middleware](https://hono.dev/docs/guides/middleware)
 
 ## streaming-ssr
 
-`BookPagination` awaits the count query inside `<Suspense>`, so it streams after the shell.
+Put `BookPagination` inside `<Suspense>` so the shell can go out while the count query runs.
 
 ```tsx
 // src/pages/index.tsx

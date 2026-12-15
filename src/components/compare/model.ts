@@ -58,7 +58,7 @@ export function parseSelection(
   if (valid.length < MIN_PICK) {
     return {
       ids: fallback,
-      note: `The URL did not name at least ${MIN_PICK} known frameworks, so this is the default comparison.`,
+      note: `The URL named fewer than ${MIN_PICK} known frameworks, so you're seeing the default comparison.`,
     };
   }
   const notes: string[] = [];

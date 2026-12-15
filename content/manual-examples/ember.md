@@ -1,6 +1,6 @@
 ## islands
 
-Serve the page with a small entry instead of `app/entry.js`. Then mount each interactive component into its placeholder with `renderComponent` from `@ember/renderer`. The rest of the page stays static HTML.
+Serve the page with a small entry instead of `app/entry.js`, then mount each interactive component into its placeholder with `renderComponent` from `@ember/renderer`. The rest of the page stays static HTML.
 
 ```gjs
 // app/islands.js (the only <script type="module"> on a static page)
@@ -66,7 +66,7 @@ import { EMPTY_IMAGE_URL, getLargeBookImageUrl } from '../../lib/book/book-const
 
 ## css-inlining
 
-The ember-books build step rewrites the HTML template, and on the optimized branch it swaps the built stylesheet `<link>` for a `<style>` tag. The Node, Vercel, Netlify and Cloudflare deploys all use that template, so they all get the inlined CSS.
+All four deploys (Node, Vercel, Netlify and Cloudflare) serve the ember-books build's HTML template. On the optimized branch, the build step swaps the stylesheet's `<link>` for a `<style>` tag in that template, so the CSS arrives with the HTML.
 
 ```js
 // scripts/prepare-server-template.mjs
@@ -91,7 +91,7 @@ await rm(clientIndex);
 
 ## render-modes
 
-Choose the mode per path in the request handler. Server-render the routes that need it. For the rest, return the unrendered template, which is the same SPA shell the ember-books Netlify and Cloudflare deploys serve.
+Decide what to render in the request handler: server-render the paths that need it and return the template for the others. In ember-books, that template is the SPA shell we serve on Netlify and Cloudflare.
 
 ```js
 // server/handle-request.js
@@ -122,7 +122,7 @@ export async function handleFetch(request, options = {}) {
 
 ## route-prefetching
 
-Write an `ember-modifier` that starts the book request on hover or focus and caches the promise. The route's `model` hook then reads the same cached promise. `<LinkTo>` passes the modifier through to its `<a>`.
+Start the book request on hover or focus with an `ember-modifier` and cache the promise so the route's `model` hook can reuse it. `<LinkTo>` passes the modifier through to its `<a>`.
 
 ```gjs
 // app/lib/book/load-catalog.js
@@ -157,7 +157,7 @@ export default modifier((element, [id, searchParams]) => {
 
 ## third-party-scripts
 
-No script-loading strategy is documented, so write one in `index.html`. This one waits for the `load` event and an idle moment before it injects the tag, like Next's `lazyOnload`.
+The docs leave script loading to you, so in `index.html`, wait for the `load` event and then for the browser to go idle before injecting the tag. That matches the timing of Next's `lazyOnload`.
 
 ```html
 <!-- index.html -->
@@ -204,7 +204,7 @@ export default {
 
 ## image-pipeline
 
-Vite plugin in `vite.config.mjs`, then a `?responsive` import rendered with `<ResponsiveImage>`.
+Add the Vite plugin to `vite.config.mjs`. Then import the file with `?responsive` and pass it to `<ResponsiveImage>`.
 
 ```js
 // vite.config.mjs
@@ -232,7 +232,7 @@ Source: [responsive-image: Image component](https://responsive-image.dev/usage/c
 
 ## bundle-analysis
 
-`npx vite-bundle-visualizer -c vite.config.mjs -o stats.html`.
+Run `npx vite-bundle-visualizer -c vite.config.mjs -o stats.html` to see what's in the bundle.
 
 ```sh
 # in the app root; Ember's config file is vite.config.mjs
@@ -284,7 +284,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Fastify reply that preconnects to the font host. For a hashed built file, read its URL from the Vite manifest.
+Use a Fastify reply to preconnect to the font host. A hint for a built file needs the hashed URL from the Vite manifest.
 
 ```js
 // server.js
@@ -298,7 +298,7 @@ Source: [Fastify Reply: `.header()`](https://fastify.dev/docs/latest/Reference/R
 
 ## streaming-ssr
 
-Return a `ReadableStream` from the request handler. It sends the top of the HTML template right away, then waits for the Ember render and sends the rest. The status code is fixed at 200 once the first chunk is out.
+A `ReadableStream` lets the request handler send the top of the template while Ember renders. Once the first chunk goes out, the status is fixed at 200 and the rest follows when the render finishes.
 
 ```js
 // server/handle-request.js

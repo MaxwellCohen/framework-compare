@@ -1,6 +1,6 @@
 ## css-inlining
 
-Import the stylesheet with Vite's `?inline` query and set the string on a `<style>` via `innerHTML`. Void adds no `<link>` for that import.
+Use Vite's `?inline` query to get the stylesheet as text, then put that string in a `<style>` with `innerHTML`. Void leaves out the stylesheet `<link>` for that import.
 
 ```tsx
 // pages/about.tsx
@@ -77,7 +77,7 @@ Source: [vite-imagetools: as=srcset](https://github.com/JonasKruckenberg/imageto
 
 ## caching
 
-This page exports `revalidate = 120` for Cloudflare ISR; the config sets a `Cache-Control` header for Node, Bun and Deno.
+Export `revalidate = 120` for ISR on Cloudflare. On Node, Bun and Deno, set the `Cache-Control` header in the config.
 
 ```ts
 // pages/index.server.ts
@@ -116,7 +116,7 @@ Source: [Void: Prefetching](https://void.cloud/reference/api/pages#prefetching)
 
 ## streaming-ssr
 
-The page branches on `reviews.loading` / `error` / `value` from the deferred prop.
+Use the deferred prop's `reviews.loading` to show the loading state, then read `error` or `value` when it settles.
 
 ```ts
 // pages/[id].server.ts
@@ -144,7 +144,7 @@ Source: [Void: Deferred props](https://void.cloud/guide/pages-routing/loaders#de
 
 ## early-hints
 
-This config adds a font preload `Link` header on every path.
+Set the font preload in the config to send a `Link` header on every path.
 
 ```ts
 // void.config.ts
@@ -159,7 +159,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-`_counter` is marked as an island (`visible`). `_static-note` ships as HTML only.
+Mark `_counter` as an island with `visible` so it hydrates when it comes into view. `_static-note` ships as HTML only.
 
 ```tsx
 // pages/about.island.tsx
@@ -180,7 +180,7 @@ Source: [Void: Islands](https://void.cloud/guide/pages-routing/islands)
 
 ## render-modes
 
-One companion turns SSR off; the other opts the page into prerender.
+Use one companion file to turn SSR off, and the other to tell Void to prerender the page.
 
 ```ts
 // pages/account.server.ts: rendered in the browser only; the loader still runs on the server
@@ -196,7 +196,7 @@ Source: [Void: Pages routing](https://void.cloud/guide/pages-routing/overview) Â
 
 ## reactivity
 
-A `createSignal` drives the button label.
+Read a `createSignal` in the button label so the text follows the count.
 
 ```tsx
 // pages/counter.tsx
@@ -249,7 +249,7 @@ Source: [Void: Head](https://void.cloud/guide/pages-routing/head)
 
 ## multi-host-deployment
 
-`target: 'node'` builds the Hono server; run it with the command below.
+Set `target: 'node'` to build the Hono server for Node, then use the command below to run it.
 
 ```ts
 // void.config.ts

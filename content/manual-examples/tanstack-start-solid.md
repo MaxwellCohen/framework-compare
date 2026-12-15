@@ -1,6 +1,6 @@
 ## picture
 
-`Source` from `@unpic/solid` wraps the tanstack-solid-books `<Image>`. Solid uses `class` instead of `className`.
+Use `Source` from `@unpic/solid` to serve the large cover on wide screens, and let the tanstack-solid-books `<Image>` handle the fallback. In Solid, write `class` in place of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## third-party-scripts
 
-No script-loading strategy is documented, so a small inline loader injects the third-party tag once the page has loaded.
+The docs leave script timing to you, so here an inline loader waits for the page to load and then injects the third-party tag.
 
 ```tsx
 // src/routes/__root.tsx
@@ -49,7 +49,7 @@ export const Route = createRootRoute({
 
 ## caching
 
-A route `headers` function sets `Cache-Control` on the document response.
+Set `Cache-Control` in the route's `headers` function so it goes out with the document response.
 
 ```tsx
 // src/routes/$id.tsx
@@ -70,7 +70,7 @@ Source: [TanStack Start: Incremental Static Regeneration (ISR)](https://tanstack
 
 ## route-prefetching
 
-The router sets `defaultPreload: 'intent'`; `FastLink` calls `preloadRoute` on the same events.
+Set `defaultPreload: 'intent'` on the router. Our `FastLink` also calls `preloadRoute` itself on focus and mouse enter.
 
 ```tsx
 // src/router.tsx
@@ -101,7 +101,7 @@ Source: [TanStack Router: Preloading](https://tanstack.com/router/latest/docs/fr
 
 ## reactivity
 
-`createSignal` returns a getter and a setter. Reading `quantity()` in JSX subscribes that text node, so a click updates only that node. The component function does not run again.
+`createSignal` gives you a getter and a setter, and when you call `setQuantity`, Solid updates the quantity and subtotal without rerunning the component function.
 
 ```tsx
 import { createSignal } from 'solid-js'
@@ -125,7 +125,7 @@ Source: [Solid: Reactivity](https://docs.solidjs.com/concepts/reactivity)
 
 ## bundle-analysis
 
-Drop it into the plugin list; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the plugin list. After `vite build`, open `stats.html` to inspect the bundles.
 
 ```ts
 // vite.config.ts
@@ -147,7 +147,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## multi-host-deployment
 
-Build time picks `@cloudflare/vite-plugin`, `@netlify/vite-plugin-tanstack-start`, or Nitro (Vercel included).
+The config picks `@cloudflare/vite-plugin` for Cloudflare and `@netlify/vite-plugin-tanstack-start` for Netlify. Everything else, including Vercel, goes through Nitro.
 
 ```ts
 // vite.config.ts
@@ -179,7 +179,7 @@ Source: [TanStack Start: Hosting](https://tanstack.com/start/latest/docs/framewo
 
 ## service-worker
 
-An inline script in the root route's `head` registers it.
+Register the service worker from an inline script in the root route's `head`.
 
 ```js
 // public/sw.js
@@ -218,7 +218,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## streaming-ssr
 
-Server entry uses `defaultStreamHandler`. The loader awaits the book and streams reviews through `<Await>`.
+The server entry uses `defaultStreamHandler`. In the loader, wait for the book so it can render first, then stream the reviews with `<Await>`.
 
 ```tsx
 // src/server.ts
@@ -258,7 +258,7 @@ Source: [TanStack Start: Server Entry Point](https://tanstack.com/start/latest/d
 
 ## early-hints
 
-Forward the manifest links from `onEarlyHints` with the runtime's 103 API, or set `responseLinkHeader: true`.
+Take the manifest links from `onEarlyHints` and pass them to the runtime's 103 API. You can also put the links on the response with `responseLinkHeader: true`.
 
 ```tsx
 // src/server.ts

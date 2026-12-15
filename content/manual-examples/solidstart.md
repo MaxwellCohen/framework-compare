@@ -1,6 +1,6 @@
 ## third-party-scripts
 
-Write the tags in the solid-books `Document.tsx`, next to its inline theme script. For a lazy strategy, add an inline loader that injects the third-party script once the page is idle.
+Put the script tags in the solid-books `Document.tsx` beside its inline theme script. If a third-party script can wait, inject it with an inline loader once the page is idle.
 
 ```tsx
 // src/Document.tsx
@@ -25,7 +25,7 @@ export default function Document(props: ParentProps) {
 
 ## picture
 
-A `<source media="(min-width: 768px)">` swaps in the large cover; below that the `<img>` keeps the medium one.
+Use a `<source media="(min-width: 768px)">` to give wide screens the large cover. The fallback `<img>` keeps the medium one on narrower screens.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -55,7 +55,7 @@ import { imageSrcset } from "@/lib/image-cdn";
 
 ## islands
 
-Turn it on with `serverFunctions: { components: true }` on `@solidjs/vite-plugin`. Only the client components passed as props or children hydrate.
+Enable `serverFunctions: { components: true }` on `@solidjs/vite-plugin`. Hydration is limited to the client components passed as props or children.
 
 ```tsx
 // src/routes/story.tsx
@@ -86,7 +86,7 @@ Source: [Solid: RFC 11, Server components (experimental)](https://github.com/sol
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the solid-books Vite config; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the solid-books Vite config. Run `vite build` to write `stats.html`.
 
 ```ts
 // vite.config.ts

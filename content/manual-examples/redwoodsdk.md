@@ -1,6 +1,6 @@
 ## picture
 
-No first-party `<picture>` component is documented, so write the `<picture>` by hand in a server component. Wide screens get a landscape crop and narrow screens get a square one, both served from `public/`. React spells the attribute `srcSet`.
+The RedwoodSDK docs leave the `<picture>` markup to you, so write the `<picture>` in a server component and serve both crops from `public/`, with the landscape crop for wide screens and the square one for narrow screens. Use React's `srcSet` spelling.
 
 ```tsx
 // src/app/components/Hero.tsx
@@ -23,7 +23,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Import the stylesheet with Vite's `?inline` query instead of `?url`, and write it into a `<style>` in the Document. The Document renders only on the server, so the CSS string does not ship in a client bundle.
+Use Vite's `?inline` query to get the stylesheet as text (`?url` would give you a URL), then write it into a `<style>` in the Document. The Document runs only on the server, so the CSS string stays out of the client bundle.
 
 ```tsx
 // src/app/Document.tsx
@@ -50,7 +50,7 @@ Source: [RedwoodSDK: Tailwind CSS](https://docs.rwsdk.com/guides/frontend/tailwi
 
 ## font-optimization
 
-Install a Fontsource package and import it at the top of the stylesheet. The package ships the `@font-face` rules and self-hosted font files, and Vite bundles them like any other CSS import.
+Import the Fontsource package at the top of the stylesheet to pick up its `@font-face` rules and local font files. Vite bundles them like any other CSS import.
 
 ```css
 /* src/app/styles.css */
@@ -66,7 +66,7 @@ Source: [Fontsource: Installing fonts](https://fontsource.org/docs/getting-start
 
 ## image-pipeline
 
-Turn on Cloudflare Images transformations for the zone, then build `/cdn-cgi/image/<OPTIONS>/<SOURCE>` URLs by hand. This helper writes a `srcSet` that asks Cloudflare for each width in the best format the browser accepts.
+Enable Cloudflare Images transformations for your zone, then build the `/cdn-cgi/image/<OPTIONS>/<SOURCE>` URLs by hand. The helper writes a `srcSet` with the widths you need and lets Cloudflare choose the best format the browser supports.
 
 ```tsx
 // src/app/components/CfImage.tsx
@@ -91,7 +91,7 @@ Source: [Cloudflare Images: Transform via URL](https://developers.cloudflare.com
 
 ## caching
 
-Put a small handler in front of the page in the route's array and set `Cache-Control` on `response.headers`. The browser and Cloudflare's edge then cache the HTML for that route.
+Give the route a small handler before the page and set `Cache-Control` on `response.headers` so the browser and Cloudflare's edge can cache the HTML.
 
 ```tsx
 // src/worker.tsx
@@ -116,7 +116,7 @@ Source: [RedwoodSDK: Request Handling, Routing & Responses](https://docs.rwsdk.c
 
 ## route-prefetching
 
-Pass `onHydrated` from `initClientNavigation` into `initClient`, then render `<link rel="x-prefetch">` for likely next routes.
+Pass `onHydrated` from `initClientNavigation` into `initClient`. Then use `<link rel="x-prefetch">` to mark the routes a reader might visit next.
 
 ```tsx
 // src/client.tsx
@@ -174,7 +174,7 @@ Source: [RedwoodSDK: React Server Components](https://docs.rwsdk.com/core/react-
 
 ## early-hints
 
-Add a middleware that sets a `Link` header on every response. This one preloads a font from `public/`, whose URL does not change between builds. Cloudflare can turn `Link` preload headers into 103 Early Hints when Early Hints is on for the zone.
+Set a `Link` header in middleware if you want the hint on every response. This example preloads a font from `public/`, so it can use the same URL on every build. Cloudflare can send that `Link` preload as 103 Early Hints when Early Hints is on for the zone.
 
 ```ts
 // src/app/headers.ts
@@ -198,7 +198,7 @@ Source: [RedwoodSDK: Security](https://docs.rwsdk.com/core/security) · [Cloudfl
 
 ## islands
 
-Mark the interactive piece with `"use client"`; the page around it stays a server component.
+Put `"use client"` on the interactive piece. The surrounding page stays a server component.
 
 ```tsx
 // src/app/components/LikeButton.tsx
@@ -229,7 +229,7 @@ Source: [RedwoodSDK: React Server Components](https://docs.rwsdk.com/core/react-
 
 ## render-modes
 
-Pass `{ rscPayload: false }` or `{ ssr: false }` as the third argument to `render()` for a route group.
+Choose the render behavior for a route group in the third argument to `render()`. With `{ rscPayload: false }` and a Document without a client script, the `/docs` routes serve HTML without hydration. With `{ ssr: false }`, client components render only in the browser.
 
 ```tsx
 // src/worker.tsx
@@ -277,7 +277,7 @@ Source: [RedwoodSDK: React Compiler](https://docs.rwsdk.com/guides/optimize/reac
 
 ## bundle-analysis
 
-RedwoodSDK builds with Vite, so add `rollup-plugin-visualizer` to the plugins. The build writes `stats.html` with a treemap of the bundles.
+Add `rollup-plugin-visualizer` to RedwoodSDK's Vite plugins. Open `stats.html` after the build to see what's in the bundles.
 
 ```ts
 // vite.config.mts
@@ -299,7 +299,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## third-party-scripts
 
-Write the tags in the Document. An external script gets `async`, and an inline snippet needs the per-request `rw.nonce` to pass the CSP. Add the script's host to `script-src` in `src/app/headers.ts`.
+Put the tags in the Document. Give the external script `async` and allow its host in `script-src` in `src/app/headers.ts`. An inline snippet needs the request's `rw.nonce` to pass the CSP.
 
 ```tsx
 // src/app/Document.tsx
@@ -324,7 +324,7 @@ Source: [RedwoodSDK: Security](https://docs.rwsdk.com/core/security) · [Redwood
 
 ## multi-host-deployment
 
-The documented build targets Cloudflare Workers through `@cloudflare/vite-plugin`, and `pnpm release` deploys it. Staging and production are Wrangler environments. Another host would need an adapter you write yourself.
+The documented setup builds for Cloudflare Workers with `@cloudflare/vite-plugin` and deploys with `pnpm release`. Pick staging or production through Wrangler environments. For another host, you'd write your own adapter.
 
 ```ts
 // vite.config.mts

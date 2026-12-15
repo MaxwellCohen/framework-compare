@@ -50,7 +50,7 @@
   "ember": {
     "homepage": "https://emberjs.com",
     "package": { "name": "ember-source" },
-    "performanceGuide": { "url": "https://guides.emberjs.com/release/ember-inspector/render-performance/", "title": "Rendering Performance - Ember Inspector - Ember Guides", "note": "No general performance guide in current Ember Guides; closest official page" },
+    "performanceGuide": { "url": "https://guides.emberjs.com/release/ember-inspector/render-performance/", "title": "Rendering Performance - Ember Inspector - Ember Guides", "note": "Covers render timing in Ember Inspector" },
     "issues": "https://github.com/emberjs/ember.js/issues"
   },
   "astro": {
@@ -68,7 +68,7 @@
   "qwik-city": {
     "homepage": "https://qwik.dev",
     "package": { "name": "@builder.io/qwik-city" },
-    "performanceGuide": { "url": "https://qwik.dev/docs/guides/bundle/", "title": "Bundle Optimization | Guides 📚 Qwik Documentation", "note": "No single performance page; closest official page" },
+    "performanceGuide": { "url": "https://qwik.dev/docs/guides/bundle/", "title": "Bundle Optimization | Guides 📚 Qwik Documentation", "note": "Covers bundle optimization" },
     "issues": "https://github.com/QwikDev/qwik/issues"
   },
   "angular": {

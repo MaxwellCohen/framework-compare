@@ -144,7 +144,7 @@ export function SiteFooter() {
         <div class="max-w-prose space-y-2">
           <p class="eyebrow">About this data</p>
           <p>
-            The measured results are on the{" "}
+            Labels record what each framework's docs say it ships. What we measured on the Books ports is on the{" "}
             <NavLink to={{ route: "measured" }} class="link">
               FCP bands
             </NavLink>{" "}

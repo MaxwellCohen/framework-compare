@@ -305,7 +305,7 @@ export function CapabilityMatrix({
           {hasGroup("other") && footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
           {(hasGroup("fcp") || hasGroup("other")) &&
             footRow("Total", groupMax(features, "fcp") + groupMax(features, "other"), (f) => f.total, true)}
-          {(hasGroup("fcp") || hasGroup("other")) && rankRow("Performance rank", (f) => f.rank)}
+          {(hasGroup("fcp") || hasGroup("other")) && rankRow("Speed rank", (f) => f.rank)}
           {hasGroup("agentic") && footRow("Agentic & SEO", groupMax(features, "agentic"), (f) => f.agenticScore ?? 0, true)}
           {hasGroup("agentic") && rankRow("Agentic & SEO rank", (f) => f.agenticRank)}
         </tfoot>

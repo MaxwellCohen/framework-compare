@@ -1,6 +1,6 @@
 ## css-inlining
 
-Loader reads `styles/critical.css`; the page writes it into a `<style>` tag.
+Read `styles/critical.css` in the loader so the page can put it in a `<style>` tag.
 
 ```ts
 // pages/index.server.ts
@@ -25,7 +25,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## font-optimization
 
-`@font-face` in an imported CSS file, with `font-display: block` (`swap` fails the build).
+Put `@font-face` in an imported stylesheet and set `font-display: block`. Lastro fails the build if you use `swap`.
 
 ```css
 /* pages/fonts.css, imported with: import './fonts.css' */
@@ -43,7 +43,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## image-pipeline
 
-Sharp resize to `public/covers/400.webp`, then pass that path to the picture component.
+Resize the cover with Sharp and write `public/covers/400.webp`. Pass that path to the picture component.
 
 ```ts
 import sharp from "sharp";
@@ -62,7 +62,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/images/)
 
 ## caching
 
-Nginx in front of `lastro start` that ignores origin cache headers and keys on `$uri` without the query string.
+Put Nginx in front of `lastro start`. This cache ignores the origin's cache headers and uses `$uri` as the path in the key, so different query strings share an entry.
 
 ```nginx
 proxy_cache_path /var/cache/lastro keys_zone=lastro:10m;
@@ -109,7 +109,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## early-hints
 
-Nginx `add_header Link` for the unversioned bundled font.
+Use Nginx `add_header Link` to hint the bundled font. Its URL is unversioned.
 
 ```nginx
 location / {
@@ -122,7 +122,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## islands
 
-Defer painting `#reviews` with an IntersectionObserver. That delays the work; the bundle still downloads, and the state change still re-renders the whole tree.
+Use an IntersectionObserver to wait until `#reviews` comes into view. That delays painting the reviews, but the bundle still downloads and the state change still re-renders the whole tree.
 
 ```tsx
 // pages/book.tsx
@@ -147,7 +147,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## render-modes
 
-App-wide `render` in `lastro.config.js`, plus the error from exporting `ssr` on a route.
+Set `render` for the whole app in `lastro.config.js`. A route that exports `ssr` triggers the error below.
 
 ```js
 // lastro.config.js
@@ -194,7 +194,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/images/#banne
 
 ## reactivity
 
-A ref updated by hand so the button label changes without a re-render.
+Update the label through a ref so the button can change without a re-render.
 
 ```tsx
 // pages/tally.tsx
@@ -220,7 +220,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## bundle-analysis
 
-`find` + `wc -c` on `dist/client/r` after `lastro build`.
+After `lastro build`, use `find` and `wc -c` to check the bytes in `dist/client/r`.
 
 ```sh
 lastro build
@@ -245,7 +245,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## multi-host-deployment
 
-Static export with `--csr`, or `lastro start` for a Node host.
+Use `--csr` for a static export. If the host runs Node, serve the app with `lastro start`.
 
 ```sh
 lastro build --csr --base /my-repo/   # static files, for GitHub Pages or any file host
@@ -290,7 +290,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## css-splitting
 
-`public/gallery.css` linked from the gallery page body so it stays out of the global bundle.
+Link `public/gallery.css` from the gallery page body to keep it out of the global bundle.
 
 ```css
 /* public/gallery.css */
@@ -313,7 +313,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## per-route-metadata
 
-`useHeadache` runs after hydration, with a body `<meta>` so the description is present in the server HTML.
+Put a `<meta>` tag in the body if the server HTML needs the description. `useHeadache` runs after hydration.
 
 ```tsx
 // pages/about.tsx
