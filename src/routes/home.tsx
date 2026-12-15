@@ -118,12 +118,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         lede={
           <>
             We analyzed {frameworks.length} meta-frameworks for {features.length}{" "}
-            speed features, among them inlined CSS, fonts, images, caching, prefetching and islands. Every cell gets a
-            label and a link to the page that backs it. Labels run from{" "}
-            <strong>1st-party</strong> ({LABELS["first-party"].points} points) down to <strong>Manual</strong> (
-            {LABELS.manual.points}), so the most a framework can score on speed is {maxTotal}. Agentic and SEO features
-            get a separate score. Docs tell you what a framework promises. They don't tell you how fast your page is,
-            so we built one app, Books, in {data.ported} of these frameworks and measured each port.
+            speed features, among them inlined CSS, fonts, images, caching, prefetching and islands. We rated each
+            framework's support for every feature, from <strong>1st-party</strong>, where the framework provides it, down
+            to <strong>Manual</strong>, where you build it yourself. We also tested performance with Books, a
+            Goodreads-style book app, built in {data.ported} of these frameworks, comparing default and optimized builds.
           </>
         }
         meta={
