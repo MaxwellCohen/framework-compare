@@ -90,7 +90,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Compare frameworks side by side · Framework Compare";
-  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} web meta-frameworks and see their labels for ${data.features.length} speed, agentic and SEO features side by side, plus a list of the features where they differ.`;
+  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} meta-frameworks. See their labels for ${data.features.length} speed, agentic and SEO features side by side, and where those labels differ.`;
   return {
     title,
     meta: [
@@ -110,8 +110,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         lede={
           <>
             Pick {MIN_PICK} to {MAX_PICK} frameworks to see their scores, their columns of the capability matrix and
-            the features where their labels differ. Labels describe what each framework's documentation says it
-            provides, not how fast it is. The{" "}
+            the features where their labels differ. A label describes what each framework's documentation says it
+            provides. It is not a speed measurement. The{" "}
             <NavLink to={{ route: "methodology" }} class="link">
               Methodology
             </NavLink>{" "}

@@ -126,7 +126,7 @@ export function CompareMatrix({
         {footRow("First paint", groupMax(features, "fcp"), (f) => f.fcpScore)}
         {footRow("Other", groupMax(features, "other"), (f) => f.otherScore)}
         {footRow("Total", groupMax(features, "fcp") + groupMax(features, "other"), (f) => f.total, true)}
-        {rankRow("Performance rank", (f) => f.rank)}
+        {rankRow("Speed rank", (f) => f.rank)}
         {footRow("Agentic & SEO", groupMax(features, "agentic"), (f) => f.agenticScore, true)}
         {rankRow("Agentic & SEO rank", (f) => f.agenticRank)}
         {rankRow("Overall rank", (f) => f.overallRank)}

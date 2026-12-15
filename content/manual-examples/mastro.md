@@ -99,7 +99,7 @@ Source: [Mastro guide: HTTP caching](https://mastrojs.github.io/guide/caching-se
 
 ## route-prefetching
 
-Add Speculation Rules to the layout so the browser prefetches same-site links on hover or press.
+Add Speculation Rules to the layout so the browser prefetches same-origin links on hover or press.
 
 ```ts
 // components/Layout.ts
@@ -272,7 +272,7 @@ Source: [Mastro guide: Bundling JavaScript](https://mastrojs.github.io/guide/bun
 
 ## third-party-scripts
 
-Load them with `defer` or `async`, or inject the tag after the `load` event as below.
+Load third-party scripts with `defer` or `async`, or inject the tag after the `load` event as below.
 
 ```ts
 // components/Analytics.ts

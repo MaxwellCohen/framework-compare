@@ -161,10 +161,10 @@ A feature with no section here keeps the source list unchanged.
 - With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported, so `export const dynamic` stops working. Other segment config such as `maxDuration` and `ensureStatic` keeps working.
 
 ### tanstack-start-react
-- `ssr: false` skips server rendering. `'data-only'` is the middle option.
+- `ssr: false` skips server rendering. `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
 
 ### tanstack-start-solid
-- `ssr: false` skips server rendering. `'data-only'` is the middle option.
+- `ssr: false` skips server rendering. `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
 
 ### void-react
 - With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. To run locally, the Books ports needed middleware to serve the files.
@@ -193,7 +193,7 @@ A feature with no section here keeps the source list unchanged.
 - The React Compiler is opt-in: add its Babel preset to the React Vite plugin.
 
 ### angular
-- Angular updates at component granularity rather than per DOM node. When a signal changes, the whole template of each component that reads it re-runs, but only changed bindings touch the DOM. Components that don't read the signal are not refreshed, and nothing is re-created. Finer-grained updates are proposed in [angular/angular#70333](https://github.com/angular/angular/issues/70333).
+- When a signal read by an Angular template changes, Angular rechecks that component's template. It applies changed bindings and updates conditional branches when their conditions change. Finer-grained updates are proposed in [angular/angular#70333](https://github.com/angular/angular/issues/70333).
 
 ### general
 - The React Compiler is opt-in for every React framework here: nothing changes until you add it to the build.
@@ -224,13 +224,13 @@ A feature with no section here keeps the source list unchanged.
 - Next's verified adapters cover Vercel and Bun. Its deploying page says Cloudflare and Netlify are working on theirs; the next-books port uses OpenNext and `@netlify/plugin-nextjs` there.
 
 ### solidstart
-- The Cloudflare and Netlify Vite plugins are maintained by the hosts.
+- Cloudflare and Netlify maintain their own Vite plugins.
 
 ### tanstack-start-react
-- The Cloudflare and Netlify Vite plugins are maintained by the hosts.
+- Cloudflare and Netlify maintain their own Vite plugins.
 
 ### tanstack-start-solid
-- The Cloudflare and Netlify Vite plugins are maintained by the hosts.
+- Cloudflare and Netlify maintain their own Vite plugins.
 
 ### waku
 - Waku's Deno, Bun, and Lambda adapters are experimental.

@@ -99,7 +99,7 @@ Source: [vinext: Caching](https://vinext.dev/docs/guides/caching)
 
 ## route-prefetching
 
-Vinext's `<Link>` keeps the default prefetch-on-viewport behavior.
+Vinext's `<Link>` prefetches a route when the link enters the viewport.
 
 ```tsx
 // features/book/book-link.tsx
@@ -242,7 +242,7 @@ Source: [vinext: module shims](https://github.com/cloudflare/vinext#module-shims
 
 ## multi-host-deployment
 
-Pick Nitro when a CI host env is set; otherwise use the Cloudflare Vite plugin.
+The config picks Nitro when `VERCEL`, `NETLIFY` or `NITRO_PRESET` is set, and the Cloudflare Vite plugin otherwise.
 
 ```ts
 // vite.config.ts

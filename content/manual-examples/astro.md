@@ -303,7 +303,7 @@ Source: [Astro middleware](https://docs.astro.build/en/guides/middleware/)
 
 ## streaming-ssr
 
-`BookDetail` renders above; `Reviews` awaits its own fetch while the HTML above it has already gone out.
+`BookDetail` renders first. The HTML above `Reviews` goes out while `Reviews` awaits its own fetch.
 
 ```astro
 ---

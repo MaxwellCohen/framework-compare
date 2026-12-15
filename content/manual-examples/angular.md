@@ -246,7 +246,7 @@ Source: [Angular: Incremental hydration](https://angular.dev/guide/incremental-h
 
 ## render-modes
 
-Server, prerender, client, and a prerendered `book/:id` with a server fallback.
+One route per render mode (server, prerender, client), plus a prerendered `book/:id` that falls back to server rendering.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -274,7 +274,7 @@ Source: [Angular: Server and hybrid rendering](https://angular.dev/guide/ssr)
 
 ## reactivity
 
-In the angular-books cover component, `input()` and `signal()` hold state, `computed()` derives from them, and a change updates the DOM bindings that read the changed signal.
+The cover component uses `computed()` to derive the image URL and decide whether to show the image or its fallback.
 
 ```ts
 // src/app/book/book-cover.ts

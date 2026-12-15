@@ -93,7 +93,7 @@
   ],
   "tanstack-start-solid": [
     { "label": "Inline CSS via head() styles", "feature": "css-inlining", "framework": true },
-    { "label": "CDN cache via route headers()", "feature": "caching", "framework": true },
+    { "label": "Cache headers via route headers()", "feature": "caching", "framework": true },
     { "label": "Image CDN via Unpic", "feature": "image-pipeline", "framework": false },
     { "label": "Self-hosted, preloaded font", "feature": "font-optimization", "framework": false },
     { "label": "Data cache, hand-written", "feature": "caching", "framework": false }

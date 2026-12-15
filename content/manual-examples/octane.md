@@ -139,7 +139,7 @@ Source: [Octane: Core APIs, server rendering](https://octanejs.dev/docs/core-api
 
 ## early-hints
 
-Call `preload()` or `preinit()` during render to add more head tags beyond the handler's defaults.
+Call `preload()` or `preinit()` during render to add head tags beyond the handler's defaults.
 
 ```tsx
 // src/Home.tsrx

@@ -1,6 +1,6 @@
 ## picture
 
-`Source` from `@unpic/solid` wraps the tanstack-solid-books `<Image>`. Solid uses `class` instead of `className`.
+A `Source` from `@unpic/solid` adds the large cover for wide screens, and the tanstack-solid-books `<Image>` is the fallback. Solid uses `class` instead of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -101,7 +101,7 @@ Source: [TanStack Router: Preloading](https://tanstack.com/router/latest/docs/fr
 
 ## reactivity
 
-`createSignal` returns a getter and a setter. Reading `quantity()` in JSX subscribes that text node, so a click updates only that node. The component function does not run again.
+`createSignal` returns a getter and a setter. Calling `setQuantity` updates the quantity and subtotal without rerunning the component function.
 
 ```tsx
 import { createSignal } from 'solid-js'
@@ -125,7 +125,7 @@ Source: [Solid: Reactivity](https://docs.solidjs.com/concepts/reactivity)
 
 ## bundle-analysis
 
-Drop it into the plugin list; `vite build` writes `stats.html`.
+Add `rollup-plugin-visualizer` to the plugin list; `vite build` writes `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -179,7 +179,7 @@ Source: [TanStack Start: Hosting](https://tanstack.com/start/latest/docs/framewo
 
 ## service-worker
 
-An inline script in the root route's `head` registers it.
+An inline script in the root route's `head` registers the service worker.
 
 ```js
 // public/sw.js

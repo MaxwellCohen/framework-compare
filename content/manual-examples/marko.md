@@ -79,7 +79,7 @@ Source: [Marko Run file-based routing (+meta, +middleware)](https://markojs.com/
 
 ## route-prefetching
 
-Marko Run navigates with full documents, so a Speculation Rules block in the layout handles it. Supporting browsers prefetch same-origin links on hover; the others ignore the block.
+Marko Run navigates with full documents, so a Speculation Rules block in the layout does the prefetching. Supporting browsers prefetch same-origin links on hover; the others ignore the block.
 
 ```marko
 // src/routes/+layout.marko

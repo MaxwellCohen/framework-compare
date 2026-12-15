@@ -1,6 +1,6 @@
 ## picture
 
-Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
+Write the `<picture>` by hand. Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx

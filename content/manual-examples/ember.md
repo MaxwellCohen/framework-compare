@@ -66,7 +66,7 @@ import { EMPTY_IMAGE_URL, getLargeBookImageUrl } from '../../lib/book/book-const
 
 ## css-inlining
 
-The ember-books build step rewrites the HTML template, and on the optimized branch it swaps the built stylesheet `<link>` for a `<style>` tag. The Node, Vercel, Netlify and Cloudflare deploys all use that template, so they all get the inlined CSS.
+The ember-books build step rewrites the HTML template. On the optimized branch, it swaps the built stylesheet `<link>` for a `<style>` tag. The Node, Vercel, Netlify and Cloudflare deploys all use that template, so they all get the inlined CSS.
 
 ```js
 // scripts/prepare-server-template.mjs

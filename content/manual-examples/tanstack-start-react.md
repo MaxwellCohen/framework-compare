@@ -72,7 +72,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-An inline script in the root route's `head` registers it.
+An inline script in the root route's `head` registers the service worker.
 
 ```js
 // public/sw.js

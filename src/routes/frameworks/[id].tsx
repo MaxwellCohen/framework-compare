@@ -247,10 +247,13 @@ export function head({ data }: HeadArgs<typeof loader>) {
   const path = `/frameworks/${fw.id}`;
   const title = `${fw.name}: ${fw.total}/${max.total} on speed features · Framework Compare`;
   const description =
-    `${fw.name}: ${fw.total}/${max.total} on ${max.total / 2} speed features ` +
-    `(${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), rank ${fw.rank} of ${count}; ` +
-    `${fw.agenticScore}/${max.agentic} on agentic and SEO. How to enable each feature` +
-    (fw.app ? `, plus the ${fw.app} port.` : `. ${fw.booksSupported ? NO_PORT : notApplicable(fw.name)}.`);
+    `${fw.name} scores ${fw.total}/${max.total} on ${max.total / 2} speed features: ` +
+    `${fw.fcpScore}/${max.fcp} first-paint, ${fw.otherScore}/${max.other} other. ` +
+    `It ranks ${fw.rank} of ${count}. ` +
+    `Agentic and SEO score ${fw.agenticScore}/${max.agentic}, separate from that rank. ` +
+    (fw.app
+      ? `The page shows how to enable each feature, plus the ${fw.app} port.`
+      : `The page shows how to enable each feature. ${fw.booksSupported ? `${NO_PORT}.` : notApplicable(fw.name)}`);
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -272,7 +275,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <>
             {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
             {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which does
-            not count toward the performance ranking.
+            not count toward the speed ranking.
           </>
         }
         meta={
@@ -367,7 +370,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                     {data.tests.passed}/{data.tests.tested}
                   </span>{" "}
                   feature tests
-                  {data.tests.failed.length ? ` (failed: ${data.tests.failed.join(", ")})` : ""}. Run on{" "}
+                  {data.tests.failed.length ? ` (failed: ${data.tests.failed.join(", ")})` : ""}. The tests ran on{" "}
                   <span class="num">{data.tests.date}</span> at{" "}
                   <ExternalLink href={data.tests.url}>
                     <span class="num">
@@ -376,7 +379,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   </ExternalLink>
                   . Each test checked the label its cell had on that date.{" "}
                   <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
-                    How we test labels
+                    What the feature tests check
                   </NavLink>
                 </p>
               </div>
@@ -408,7 +411,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "The Books port for this framework and where each branch is deployed."
+            ? "The Books port shows this framework's app, repository and deployments."
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -465,14 +468,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           title="Latest benchmark"
           intro={
             <>
-              Mobile Lighthouse lab results from PageSpeed Insights, from the benchmark dataset dated{" "}
+              These are mobile Lighthouse lab results from PageSpeed Insights, dated{" "}
               <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A host that was not measured again that day keeps its earlier figures. The plan is {data.bench.runsPerTarget}{" "}
               {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host. Each build's
               figure is the mean of the medians from the hosts listed. The{" "}
               <NavLink to={{ route: "benchmark", hash: "metrics" }} class="link">
                 benchmark page
               </NavLink>{" "}
-              explains each metric and has every other framework.
+              explains each metric and shows results for all benchmarked Books ports.
             </>
           }
           actions={
@@ -506,8 +509,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Per host
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                These are the medians above before they were averaged across hosts. Runs is how many measured runs went
-                into each median. Host names link to the deployment.
+                These are the medians above before they were averaged across hosts. Runs shows the unflagged count out of all
+                measured runs. If every run is flagged, the median uses all runs. Host names link to the deployment.
               </p>
               <HostTable
                 groups={[{ key: fw.id, name: fw.name, rows: data.bench.hostRows }]}
@@ -521,7 +524,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   Field data from real visits
                 </h3>
                 <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                  Chrome UX Report data for the URLs with enough real Chrome traffic: the 75th percentile of visits over the
+                  Chrome UX Report (CrUX) data for URLs with enough Chrome visits. Each value is the 75th percentile over the
                   last 28 days.
                 </p>
                 <FieldTable groups={[{ key: fw.id, name: fw.name, rows: data.bench.fieldRows }]} />
