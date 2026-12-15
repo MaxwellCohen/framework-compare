@@ -11,17 +11,21 @@ Based on `tone-forge/registers/serious-comparison.md`.
 
 ## Voice
 
-Write like a senior engineer explaining their own project to a peer over coffee: direct, specific, a little dry, never selling. The site has an author. That author ported Books to each framework, ran the benchmarks, read the docs, and has opinions about what matters, kept separate from the scores.
+**The target is the home intro the owner approved.** Every page should sound like it:
+
+> We analyzed 27 meta-frameworks for 15 speed features, among them inlined CSS, fonts, images, caching, prefetching and islands. We rated each framework's support for every feature, from **1st-party**, where the framework provides it, down to **Manual**, where you build it yourself. We also tested performance with Books, a Goodreads-style book app, built in 26 of these frameworks, comparing default and optimized builds.
+
+What makes it work: plain statements of what we did and what the reader is looking at; terms explained in passing ("where the framework provides it"); medium-length sentences that flow; no tricks.
 
 ### Do
 
-1. **Talk to the reader.** Use "we" for the site and "you" for the reader. Contractions are normal ("doesn't", "you'll", "we've").
-2. **Say why before what.** Open a section with what the reader gets out of it or the question it answers, then the mechanics. "A label tells you what the docs promise, not how fast the page is. For speed, we measured." beats "A label is not a speed measurement."
-3. **Vary the rhythm.** Mix a short sentence with a longer one that carries a whole thought. Sentences can run past 25 words when they read cleanly aloud. Three short declaratives in a row is a smell.
-4. **Connect ideas.** Use the words people use to reason: "so", "but", "that's why", "in practice", "the catch is". A paragraph is an argument, not a list of facts with periods between them.
-5. **Be concrete.** Name the framework, the file, the request, the number. An example beats a definition.
-6. **Own judgment as judgment.** Opinions are allowed when labeled and kept out of the scores: "We think this matters more than it looks", "In our ports this was the easiest win". The rules pick the ranking; the prose can still explain what we learned.
-7. **Plain words.** "Uses" not "utilizes", "shows" not "surfaces", "fast" with a number next to it.
+1. **Say what we did, plainly.** "We analyzed", "We rated", "We tested", "We measured". Use "you" when telling the reader what to do. Contractions are fine.
+2. **Explain a term inline the first time it matters**, in a short clause, instead of a separate definition sentence.
+3. **Let sentences flow.** One sentence can carry a whole idea with a comma clause or two. Avoid strings of short declaratives.
+4. **Keep mechanics where they belong.** Point values, maxima, tie rules and formulas go in tables, captions and the Methodology page. Prose on other pages says what the thing means, not how it is computed.
+5. **Be concrete.** Name the framework, the file, the request. An example beats a definition.
+6. **Own judgment as judgment** ("in our ports", "we think"), and keep it out of the scores.
+7. **Plain words.** "Uses" not "utilizes", "shows" not "surfaces".
 
 ### Keep (unchanged from the checkable register)
 
@@ -42,6 +46,9 @@ Write like a senior engineer explaining their own project to a peer over coffee:
 - Reflexive caveats on every line. One caveat, next to the number it limits.
 - "X, not Y" reveals, "no X, no Y, no Z" lists, triads for rhythm, sentences that end in a tacked-on participle ("..., making it ideal for").
 - Throat-clearing openers: "This section explains", "Below you'll find", "It's worth noting".
+- Aphorisms and setups: "Docs tell you what a framework promises." Rhetorical questions as openers ("Want to know why...?", "Did the optimized build paint sooner?").
+- Spec-sheet prose: "Labels run from 1st-party (2 points) down to Manual (0), so the most a framework can score on speed is 30. Agentic and SEO features get a separate score."
+- Clever or chatty lines ("over coffee", "rides along", "the catch is"). Plain beats clever.
 
 ## Gold lines
 
@@ -52,8 +59,7 @@ Factual and fair, and a person wrote them:
 - "Manual means nothing covers the feature, so the app wires it by hand or goes without."
 - "Links do not preload until you set `defaultPreload`."
 - "The framework has nothing built in, but its team publishes an agent skill that writes the code."
-- "Docs tell you what a framework promises. They don't tell you how fast your page is, so we built the same app in each framework we could and measured it." (target voice)
-- "Most of the gap between Middle and Fast is one stylesheet. Inline it and the browser can paint from the HTML alone." (target voice: concrete, causal, short then long)
+- The approved home intro quoted under Voice (the target).
 
 ## Lead lines (what to fix)
 
@@ -80,7 +86,7 @@ lint-on: x-not-y
 
 ## Rubric for judges (1 to 5 each, sum)
 
-1. **Human:** read it aloud. Would a reader believe one engineer wrote it for another? Varied rhythm, reasons given, no machine tells from the Don't list.
+1. **Human:** read it aloud. Does it sound like the approved home intro: plain, flowing, says what we did, no tricks and none of the Don't list?
 2. **Checkable:** could a reader verify each factual claim from the page or a linked source? Is judgment labeled as ours?
 3. **Fair:** would a maintainer of every framework named accept it as accurate?
 4. **Clear:** can the reader act on it after one read?
