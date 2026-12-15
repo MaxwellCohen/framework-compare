@@ -7,7 +7,7 @@ Based on `tone-forge/registers/serious-comparison.md`.
 - **Readers:** (1) an engineer choosing a meta-framework for a site where first paint matters; (2) a framework maintainer checking how their framework was labeled and scored, ready to file a correction; (3) a coding agent reading the markdown twins and JSON.
 - **What they do next:** shortlist frameworks, open the vendor docs a cell links, reproduce a test or measurement, or open an issue against a label.
 - **Thesis:** the site reports what each framework's own docs say it provides for each speed feature, scores that with fixed published rules, and shows separately what the Books ports measured. The rules pick the ranking; the prose does not.
-- **Stance:** fair and checkable, written by a person. A maintainer of any listed framework should find nothing they could call unfair. An engineer should feel they are reading notes from someone who built 27 versions of the same app and measured them, not a spec sheet.
+- **Stance:** fair and checkable, written by a person. A maintainer of any listed framework should find nothing they could call unfair. An engineer should feel they are reading notes from someone who built the same app in every framework they could and measured each one, not a spec sheet.
 
 ## Voice
 
@@ -52,7 +52,7 @@ Factual and fair, and a person wrote them:
 - "Manual means nothing covers the feature, so the app wires it by hand or goes without."
 - "Links do not preload until you set `defaultPreload`."
 - "The framework has nothing built in, but its team publishes an agent skill that writes the code."
-- "Docs tell you what a framework promises. They don't tell you how fast your page is, so we built the same app 27 times and measured it." (target voice)
+- "Docs tell you what a framework promises. They don't tell you how fast your page is, so we built the same app in each framework we could and measured it." (target voice)
 - "Most of the gap between Middle and Fast is one stylesheet. Inline it and the browser can paint from the HTML alone." (target voice: concrete, causal, short then long)
 
 ## Lead lines (what to fix)
