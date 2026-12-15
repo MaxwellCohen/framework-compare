@@ -179,9 +179,9 @@ const PASS_RULES: { id: FeatureId; name: string; pass: string }[] = [
 ];
 
 const TOC = [
-  { hash: "about", label: "Feature labels and Books port measurements" },
+  { hash: "about", label: "Labels and measured numbers" },
   { hash: "labels", label: "How to read the labels" },
-  { hash: "feature-tests", label: "What the feature tests check" },
+  { hash: "feature-tests", label: "How we test labels" },
   { hash: "scoring", label: "How scoring works" },
   { hash: "ranking", label: "Completeness score and ranking" },
   { hash: "versions", label: "Versions checked" },
@@ -211,7 +211,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <DocSection
             id="about"
             index="01"
-            title="Feature labels and Books port measurements"
+            title="Labels and measured numbers"
           >
             <p class="max-w-prose text-ink-2">
               We use vendor documentation to assign feature labels. Scores and ranks
@@ -290,7 +290,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </ul>
           </DocSection>
 
-          <DocSection id="feature-tests" index="03" title="What the feature tests check">
+          <DocSection id="feature-tests" index="03" title="How we test labels">
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
                 {data.tests.ports} Books ports have a <code>feature-tests</code>{" "}
@@ -359,7 +359,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <DocSection
             id="scoring"
             index="04"
-            title="How scoring works"
+            title="How scoring works, with a worked example"
           >
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>

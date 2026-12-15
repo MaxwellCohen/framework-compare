@@ -488,7 +488,7 @@ for (const f of features) {
   );
 }
 
-/** Same summary as the "What the feature tests check" section of the methodology page. */
+/** Same summary as the "How we test labels" section of the methodology page. */
 function featureTestsMd() {
   const ports = featureTests.frameworks.length;
   const results = featureTests.results.filter((r) => r.status !== "n/a");
@@ -516,7 +516,7 @@ write(
     "# Methodology",
     `How each of the ${frameworks.length} meta-frameworks gets a label for each of the ${features.length} features, how the labels add up to scores and a ranking, and which versions were checked.`,
     methodologyRules().replace(/^### /gm, "## "),
-    "## What the feature tests check",
+    "## How we test labels",
     featureTestsMd(),
     "## Ranking",
     rankingMd(),
@@ -587,7 +587,7 @@ write(
     "## Every port, default vs optimized",
     `Book list FCP from the latest benchmark dataset. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${hostList(run?.hosts ?? [])}) of each host's median PageSpeed Insights run. Rows sort by slowest default band first, then slowest optimized band, then framework name; order inside a band is not a speed ranking. Per-host medians are in ${abs("/api/benchmark.json")}. The benchmark page averages hosts instead of taking their median, so its FCP figures differ slightly.`,
     pairTable(fcpPairs, 2),
-    "## What each band has in common",
+    "## What each band waits on",
     ...measured.bands.flatMap((b) => [`### ${b.name} (${b.min}–${b.max} s): ${b.anatomyTitle}`, md(story.bands[b.id] ?? b.anatomyHtml)]),
     "## Why FCP moves in steps",
     md(story.whyHtml),

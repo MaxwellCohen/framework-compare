@@ -333,7 +333,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
 
       {(l.aborted || l.errors > 0 || l.coldSuspect > 0 || l.missing.length > 0 || data.noPort.length > 0) && (
         <Container class="py-6">
-          <Callout kind="caveat" title={`Results for ${l.withData} of ${l.targetCount} targets`}>
+          <Callout kind="caveat" title={`Coverage: ${l.withData} of ${l.targetCount} targets`}>
             {l.aborted && <p class="font-semibold text-ink">The dataset includes a run that stopped early.</p>}
             <p>
               The dataset covers {l.frameworksWithData} of {data.frameworkCount} frameworks with a Books port.

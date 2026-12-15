@@ -172,7 +172,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               {data.testSummary.failed.length ? `; ${data.testSummary.failed.join(", ")} failed (marked ✗)` : ""}. Each
               framework's card below shows its test result.{" "}
               <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
-                What the feature tests check
+                How we test labels
               </NavLink>
               .
             </p>

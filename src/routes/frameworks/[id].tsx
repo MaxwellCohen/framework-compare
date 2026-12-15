@@ -379,7 +379,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   </ExternalLink>
                   . Each test checked the label its cell had on that date.{" "}
                   <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
-                    What the feature tests check
+                    How we test labels
                   </NavLink>
                 </p>
               </div>

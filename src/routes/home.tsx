@@ -62,7 +62,7 @@ export async function loader() {
 }
 
 export function head({ data }: HeadArgs<typeof loader>) {
-  const title = "Framework Compare: what each meta-framework's docs say it ships";
+  const title = "Framework Compare: what meta-frameworks do to make your web app great";
   const description = `Labels from the docs for ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks. Agentic and SEO features score separately. Books port measurements are separate from the labels. Each cell links the vendor docs behind its label.`;
   return {
     title,
@@ -114,7 +114,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
     <>
       <PageHeader
         eyebrow="Meta-framework speed features"
-        title="What each meta-framework's docs say it ships"
+        title="What meta-frameworks do to make your web app great"
         lede={
           <>
             We compare {frameworks.length} meta-frameworks across {features.length}{" "}

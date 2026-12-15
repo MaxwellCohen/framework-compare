@@ -154,12 +154,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <JumpNav
         items={[
           { hash: "bands", label: "The bands" },
-          { hash: "ports", label: "Default and optimized builds" },
-          { hash: "anatomy", label: "What each band has in common" },
+          { hash: "ports", label: "Every port" },
+          { hash: "anatomy", label: "What each band waits on" },
           { hash: "why", label: "Why bands form" },
           { hash: "baseline-builds", label: "The Baseline band" },
           { hash: "steps", label: "Moving down a band" },
-          { hash: "caveats", label: "Reading the FCP results" },
+          { hash: "caveats", label: "Caveats" },
         ]}
       />
 
@@ -194,7 +194,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
 
       <Section
         id="ports"
-        title="Default and optimized builds"
+        title="Every port, default vs optimized"
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
@@ -239,7 +239,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         </div>
       </Section>
 
-      <Section id="anatomy" title="What each band has in common" class={`border-t border-rule ${ANCHOR}`}>
+      <Section id="anatomy" title="What each band waits on" class={`border-t border-rule ${ANCHOR}`}>
         <div class="grid gap-4 lg:grid-cols-2">
           {data.bands.map((b) => {
             const naive = inBand(data.pairs, "naive", b);
@@ -344,7 +344,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         </div>
       </Section>
 
-      <Section id="caveats" title="Reading the FCP results" width="prose" class={`border-t border-rule ${ANCHOR}`}>
+      <Section id="caveats" title="Caveats" width="prose" class={`border-t border-rule ${ANCHOR}`}>
         <Callout kind="caveat" title="Limits of these measurements">
           <ul class="grid gap-2">
             <li dangerouslySetInnerHTML={{ __html: data.story.tieHtml }} />

@@ -42,6 +42,7 @@ lint-on: x-not-y
 
 ## Protected
 
+- Titles: page titles (`<title>`, `og:title`), h1s, section headings and the twin headings that mirror them. Never change one without the user's approval; propose alternatives instead. A reviewer's request to change a title is a proposal for the user, not a blocking item.
 - Label names, framework names and ids, feature names and ids, scores, ranks, counts and every number that comes from `src/data/generated/*.json` or `content/benchmarks`.
 - `src/data/generated/*.json` is generated from the books-demo repo: never edit it by hand. Its prose is out of scope; report problems found there as follow-ups.
 - `content/framework-gotchas.md`: headings and bullet counts (the data script parses them); bullets repeated across frameworks stay word-for-word identical.
