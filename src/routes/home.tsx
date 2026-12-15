@@ -117,7 +117,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="What meta-frameworks do to make your web app great"
         lede={
           <>
-            We read the docs of {frameworks.length} meta-frameworks for {features.length}{" "}
+            We analyzed {frameworks.length} meta-frameworks for {features.length}{" "}
             speed features, among them inlined CSS, fonts, images, caching, prefetching and islands. Every cell gets a
             label and a link to the page that backs it. Labels run from{" "}
             <strong>1st-party</strong> ({LABELS["first-party"].points} points) down to <strong>Manual</strong> (
