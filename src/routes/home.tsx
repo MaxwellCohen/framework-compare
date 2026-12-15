@@ -63,7 +63,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Framework Compare: what meta-frameworks do to make your web app great";
-  const description = `Labels from the docs for ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks. Agentic and SEO features score separately. Books port measurements are separate from the labels. Each cell links the vendor docs behind its label.`;
+  const description = `Labels for ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks, taken from each framework's own docs, with every cell linking the page its label came from. Agentic and SEO features get their own score, and what the Books ports measured is kept apart from the labels.`;
   return {
     title,
     meta: [
@@ -117,13 +117,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="What meta-frameworks do to make your web app great"
         lede={
           <>
-            We compare {frameworks.length} meta-frameworks across {features.length}{" "}
-            speed features, such as inlined CSS, fonts, images, caching, prefetching and islands. Each cell links to the
-            source for its label. Labels run from{" "}
-            <strong>1st-party</strong> ({LABELS["first-party"].points} points) to <strong>Manual</strong> (
-            {LABELS.manual.points}). The total is out of {maxTotal}. Agentic and SEO features have a separate score. A
-            label is not a speed measurement, so we port Books, one app, to {data.ported} frameworks and measure those
-            ports.
+            We read the docs of {frameworks.length} meta-frameworks for {features.length}{" "}
+            speed features, among them inlined CSS, fonts, images, caching, prefetching and islands. Every cell gets a
+            label and a link to the page that backs it. Labels run from{" "}
+            <strong>1st-party</strong> ({LABELS["first-party"].points} points) down to <strong>Manual</strong> (
+            {LABELS.manual.points}), so the most a framework can score on speed is {maxTotal}. Agentic and SEO features
+            get a separate score. Docs tell you what a framework promises. They don't tell you how fast your page is,
+            so we built one app, Books, in {data.ported} of these frameworks and measured each port.
           </>
         }
         meta={
@@ -154,13 +154,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           label={`Capability matrix: ${features.length} features by ${frameworks.length} frameworks`}
         />
         <p class="mt-3 max-w-prose text-sm text-ink-2">
-          First Contentful Paint (FCP) measures when the browser first draws text or an image. We group {fcpCount} features as
-          first-paint levers. Together they can earn {fcpCount * maxPoints} points. The other {otherCount} features can
-          earn {otherCount * maxPoints}. Open{" "}
+          We call {fcpCount} of these features first-paint levers, because they act on First Contentful Paint (FCP), the
+          moment the browser first draws text or an image. Together they're worth {fcpCount * maxPoints} points, and the
+          other {otherCount} features are worth {otherCount * maxPoints}. Open{" "}
           <NavLink to={{ route: "compare" }} class="link">
             Compare
           </NavLink>{" "}
-          to set a few frameworks side by side.
+          to put a few frameworks next to each other.
         </p>
       </Section>
 
@@ -170,9 +170,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Speed ranking"
         intro={
           <>
-            Each row totals one framework's points from the matrix above. Complete shows that total as a share of the{" "}
-            {maxTotal} available points. Frameworks with the same total share a rank, and the next total gets the next
-            number (1, 1, 2).
+            A row adds up one framework's points from the matrix above, and Complete is that total as a share of the{" "}
+            {maxTotal} available points. Equal totals share a rank, and the next total takes the next number, so rank 3 means
+            two higher scores, however many frameworks hold them.
             {data.awaiting > 0 &&
               ` ${data.awaiting === 1 ? "One framework has" : `${data.awaiting} frameworks have`} no Books port yet, so ${data.awaiting === 1 ? "its score comes" : "their scores come"} from the docs alone, with no benchmark or FCP data.`}
             {frameworks
@@ -191,10 +191,11 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Agentic & SEO"
         intro={
           <>
-            These {agenticFeatures.length} features cover search crawlers, AI agents and coding agents. The rows are
-            per-route metadata, sitemap, robots.txt, LLM-readable content, no-JS form actions, coding-agent support,
-            social images and JSON-LD. Labels and points work the same way. The score is out of {max.agentic} and stays
-            out of the speed ranking. Frameworks are sorted by this score.
+            These {agenticFeatures.length} features are for search crawlers, AI agents, and coding agents working
+            in your repo. The rows are per-route metadata, sitemap,
+            robots.txt, LLM-readable content, no-JS form actions, coding-agent support, social images and JSON-LD.
+            Labels and points work the same way, but this score, out of {max.agentic}, stays out of the speed ranking.
+            The columns here are sorted by it.
           </>
         }
         actions={<LabelLegend />}
@@ -213,8 +214,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Overall ranking"
         intro={
           <>
-            This ranking adds the speed score to the agentic and SEO score, out of {maxTotal + max.agentic}. Ties
-            share a rank here too.
+            If you care about both, this ranking adds the speed score to the agentic and SEO score, for a total
+            out of {maxTotal + max.agentic}. Ties share a rank here too.
           </>
         }
       >

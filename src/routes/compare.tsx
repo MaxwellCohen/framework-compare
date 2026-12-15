@@ -90,7 +90,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Compare frameworks side by side · Framework Compare";
-  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} meta-frameworks. See their labels for ${data.features.length} speed, agentic and SEO features side by side, and where those labels differ.`;
+  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} meta-frameworks and see their labels for ${data.features.length} speed, agentic and SEO features side by side, with the features where they differ pulled out.`;
   return {
     title,
     meta: [
@@ -109,20 +109,20 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Compare frameworks side by side"
         lede={
           <>
-            Pick {MIN_PICK} to {MAX_PICK} frameworks to see their scores, their columns of the capability matrix and
-            the features where their labels differ. A label describes what each framework's documentation says it
-            provides. It is not a speed measurement. The{" "}
+            Pick {MIN_PICK} to {MAX_PICK} frameworks and you get their scores, their columns of the capability matrix
+            and the features where their labels differ. A label records what a framework's docs
+            promise. For how fast the pages are, look at the Books ports. The{" "}
             <NavLink to={{ route: "methodology" }} class="link">
               Methodology
             </NavLink>{" "}
-            page explains how labels are scored.
+            page explains how labels turn into scores.
           </>
         }
       />
       <noscript>
         <Container class="pt-6">
           <p class="border-l-[3px] border-rule-strong bg-sunken px-4 py-3 text-ink-2">
-            Enable JavaScript to change the selection. Otherwise, you'll see the three highest-ranked frameworks. The{" "}
+            Without JavaScript you'll see the three highest-ranked frameworks and can't change the pick. The{" "}
             <NavLink to={{ route: "home", hash: "matrix" }} class="underline underline-offset-2">
               full matrix
             </NavLink>{" "}

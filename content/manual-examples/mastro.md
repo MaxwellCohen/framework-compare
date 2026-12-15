@@ -1,6 +1,6 @@
 ## css-inlining
 
-In the layout, read the stylesheet once when the module loads and write it into a `<style>`. `unsafeInnerHtml` skips escaping, which is safe because `routes/styles.css` is app code, not user input.
+Read the sheet once when the layout module loads and write it into a `<style>` tag. `unsafeInnerHtml` skips escaping, so use it here with `routes/styles.css`, which you control.
 
 ```ts
 // components/Layout.ts
@@ -24,7 +24,7 @@ Source: [Mastro: Routing, unprocessed static files](https://mastrojs.github.io/d
 
 ## font-optimization
 
-Copy the Fontsource `.woff2` into `routes/_assets/` for fingerprinting, write the `@font-face`, and preload it with `asset()`.
+Copy the Fontsource `.woff2` into `routes/_assets/` so the build fingerprints it. Write the `@font-face` rule and get the URL for the preload with `asset()`.
 
 ```ts
 // components/Layout.ts
@@ -51,7 +51,7 @@ Source: [Mastro guide: Bundling and pregenerating assets](https://mastrojs.githu
 
 ## image-pipeline
 
-The route registers `cover` and `cover2x` presets; the component builds the `srcset` by hand.
+Register `cover` and `cover2x` presets in the route so the component can build its `srcset` by hand.
 
 ```ts
 // routes/_images/[...slug].server.ts
@@ -79,7 +79,7 @@ Source: [Mastro guide: Transforming images](https://mastrojs.github.io/guide/bun
 
 ## caching
 
-Pass `Cache-Control` through `htmlToResponse`'s headers argument. A query cache that survives across isolates is hand-written per host.
+Set `Cache-Control` in the headers you pass to `htmlToResponse`. If query results need to survive across isolates, wire a query cache for each host.
 
 ```ts
 // routes/[id].server.ts
@@ -116,7 +116,7 @@ Source: [Mastro: Links to other pages](https://mastrojs.github.io/docs/routing/#
 
 ## streaming-ssr
 
-Leave the Promise in the template without `await`; the first chunk is everything above it.
+Leave the promise in the template without `await` so the browser can get everything above it in the first chunk.
 
 ```ts
 // routes/index.server.ts
@@ -141,7 +141,7 @@ Source: [Mastro: HTML streaming](https://mastrojs.github.io/docs/html-components
 
 ## early-hints
 
-Add a preload `Link` header on the response; a CDN with Early Hints (Cloudflare) can turn it into a 103.
+Set a preload `Link` header on the response. On a CDN with Early Hints enabled, such as Cloudflare, the hint can go out as a 103.
 
 ```ts
 // routes/index.server.ts
@@ -158,7 +158,7 @@ Source: [Mastro guide: HTTP caching](https://mastrojs.github.io/guide/caching-se
 
 ## islands
 
-The server markup mounts a custom element; the client module defines it with signals.
+Put the custom element in the server markup. The client module defines it and uses signals for its behavior.
 
 ```ts
 // components/ThemeToggle.ts (server)
@@ -189,7 +189,7 @@ Source: [Reactive Mastro: Client-side rendering islands](https://mastrojs.github
 
 ## render-modes
 
-`pregenerate` on a route builds that page when you run `mastro generate --only-pregenerate`.
+Mark the route with `pregenerate` to build the page when you run `mastro generate --only-pregenerate`.
 
 ```ts
 // routes/about.server.ts — built by `mastro generate --only-pregenerate`
@@ -227,7 +227,7 @@ Source: [Mastro guide: Transforming images](https://mastrojs.github.io/guide/bun
 
 ## reactivity
 
-The client module defines a custom element; the markup binds the signal with `data-bind`.
+Bind the markup to the signal with `data-bind`. The client module defines the custom element that reads it.
 
 ```ts
 // routes/book-filters.client.ts
@@ -252,7 +252,7 @@ Source: [Reactive Mastro: usage](https://mastrojs.github.io/reactive/usage/) · 
 
 ## bundle-analysis
 
-If you add esbuild as the bundling guide shows, ask it for a metafile and print its analysis.
+If you follow the bundling guide and add esbuild, have it write a metafile so you can see what's in the bundle.
 
 ```ts
 // scripts/bundle.ts
@@ -294,7 +294,7 @@ Source: [Mastro: Routing, unprocessed static files](https://mastrojs.github.io/d
 
 ## multi-host-deployment
 
-The Node template wraps the handler with `srvx`; the Cloudflare template exports it as a Worker.
+On Node, the template wraps the handler with `srvx`. On Cloudflare, it exports the handler as a Worker.
 
 ```ts
 // server.ts (Node.js, from the basic-node template)
@@ -321,7 +321,7 @@ Source: [Mastro: Deploy to production](https://mastrojs.github.io/docs/deploy/) 
 
 ## service-worker
 
-Write the worker in `routes/` so it precaches fingerprinted assets, and register it from the layout.
+Put the worker in `routes/` so it can precache fingerprinted assets. Register it from the layout.
 
 ```ts
 // routes/sw.client.ts (served as /sw.client.js)

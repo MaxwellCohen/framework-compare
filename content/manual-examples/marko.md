@@ -1,6 +1,6 @@
 ## picture
 
-Custom `hero-image` tag with pre-encoded files under `public/`.
+Write a `hero-image` tag and put each pre-encoded image file under `public/`.
 
 ```marko
 // src/tags/hero-image.marko
@@ -29,7 +29,7 @@ Source: [Marko native tags](https://markojs.com/docs/reference/native-tag)
 
 ## css-inlining
 
-Replace the layout's side-effect CSS import with a Vite `?inline` import, then write it out with `<html-style>`. The marko-books port uses the same `$!{…}` form for its theme script in `<html-script>`.
+Import the layout CSS with Vite's `?inline` query so you can write the string out with `<html-style>`. In marko-books we use the same `$!{…}` form to write the theme script into `<html-script>`.
 
 ```marko
 // src/routes/+layout.marko
@@ -53,7 +53,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features#disablin
 
 ## render-modes
 
-Tag a route with a mode in `+meta.json`, and the root middleware turns it into CDN Cache-Control. The code is adapted from the marko-books `+middleware.ts`.
+Set the mode in the route's `+meta.json` so the root middleware can set the CDN's Cache-Control header. We adapted the example from marko-books' `+middleware.ts`.
 
 ```ts
 // src/routes/about/+meta.json   →  { "render": "static" }
@@ -79,7 +79,7 @@ Source: [Marko Run file-based routing (+meta, +middleware)](https://markojs.com/
 
 ## route-prefetching
 
-Marko Run navigates with full documents, so a Speculation Rules block in the layout does the prefetching. Supporting browsers prefetch same-origin links on hover; the others ignore the block.
+Marko Run loads a full document on navigation, so put the Speculation Rules block in the layout. Browsers that support it can prefetch same-origin links on hover. Other browsers ignore the block.
 
 ```marko
 // src/routes/+layout.marko
@@ -130,7 +130,7 @@ Source: [Marko core tags](https://markojs.com/docs/reference/core-tag)
 
 ## font-optimization
 
-Geist and Geist Mono via Fontsource `@import` in `src/styles/global.css`.
+Use Fontsource `@import` rules in `src/styles/global.css` to load Geist and Geist Mono.
 
 ```css
 /* src/styles/global.css */
@@ -148,7 +148,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-`book-cover` tag that builds Netlify Image CDN URLs; allowlist remotes in `netlify.toml`.
+Build the Netlify Image CDN URLs in the `book-cover` tag and allowlist the remote hosts in `netlify.toml`.
 
 ```marko
 // src/tags/book-cover.marko
@@ -180,7 +180,7 @@ Source: [Netlify: Image CDN overview](https://docs.netlify.com/build/image-cdn/o
 
 ## caching
 
-Static adapter with an explicit `urls` list, or `Cache-Control` in middleware for a server build.
+For a static build, give the adapter the exact `urls` to generate. In a server build, set `Cache-Control` in middleware.
 
 ```ts
 // vite.config.ts (static build)
@@ -208,7 +208,7 @@ Source: [Marko Run: Adapters](https://markojs.com/docs/marko-run/adapters)
 
 ## islands
 
-`load: "visible#reviews?rootMargin=200px"` on the reviews tag import.
+Set `load: "visible#reviews?rootMargin=200px"` on the reviews tag import to start loading it as the reviews section nears the viewport.
 
 ```marko
 // src/routes/$id/+page.marko
@@ -225,7 +225,7 @@ Source: [Marko: Lazy loading](https://markojs.com/docs/reference/lazy-loading)
 
 ## reactivity
 
-Counter tag using `<let>` and `<const>`.
+Keep the count in `<let>` and use `<const>` to derive the doubled value that the button displays.
 
 ```marko
 // src/tags/counter.marko
@@ -241,7 +241,7 @@ Source: [Marko: Why is Marko fast](https://markojs.com/docs/explanation/why-is-m
 
 ## bundle-analysis
 
-`rollup-plugin-visualizer` beside the Marko plugin; `marko-run build` writes `stats.html`.
+Put `rollup-plugin-visualizer` alongside the Marko plugin, then run `marko-run build` to produce `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -261,7 +261,7 @@ Source: [rollup-plugin-visualizer README](https://github.com/btd/rollup-plugin-v
 
 ## multi-host-deployment
 
-Adapter chosen from `CLOUDFLARE` / `NETLIFY` / `VERCEL` at build time; Node is the default.
+Choose the adapter at build time with `CLOUDFLARE` / `NETLIFY` / `VERCEL`. The config uses Node if none is set.
 
 ```ts
 // vite.config.ts
@@ -328,7 +328,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Root middleware that preconnects to the font host on HTML responses. For a hashed built file, read its URL from the Vite manifest.
+Set the preconnect for the font host in root middleware so it goes out with HTML responses. If the hint is for a hashed file, read the URL from the Vite manifest.
 
 ```ts
 // src/routes/+middleware.ts
@@ -345,7 +345,7 @@ Source: [Marko Run: file-based routing](https://markojs.com/docs/marko-run/file-
 
 ## streaming-ssr
 
-Handler returns unresolved promises; the page wraps each `<await>` in `<try>` with a placeholder.
+Return the promises from the handler before they resolve. On the page, wrap each `<await>` in `<try>` with a placeholder.
 
 ```ts
 // src/routes/+handler.ts

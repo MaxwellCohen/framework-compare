@@ -1,6 +1,6 @@
 ## picture
 
-Hand-written `<picture>` in `hero-image.ts`, with a square crop source and AVIF/WebP fallbacks.
+Write the `<picture>` in `hero-image.ts` with a square crop and AVIF/WebP fallbacks.
 
 ```ts
 // src/app/home/hero-image.ts
@@ -31,7 +31,7 @@ Source: [Angular image optimization FAQ](https://angular.dev/guide/image-optimiz
 
 ## third-party-scripts
 
-Put the loading strategy in the tag: `async` in `src/index.html` for early scripts, or `afterNextRender` to inject one after the first browser render.
+Use `async` in `src/index.html` for scripts you want early. If a script can wait until after the first browser render, inject its tag with `afterNextRender`.
 
 ```ts
 // src/index.html: loads in parallel, runs as soon as it arrives
@@ -89,7 +89,7 @@ Source: [Angular SSR](https://angular.dev/guide/ssr)
 
 ## css-inlining
 
-Production `optimization.styles` with `inlineCritical: true`.
+Set `inlineCritical: true` under `optimization.styles` in the production build to put critical CSS in the HTML.
 
 ```json
 // angular.json
@@ -119,7 +119,7 @@ Source: [Angular: Workspace configuration](https://angular.dev/reference/configs
 
 ## font-optimization
 
-Google Fonts `<link>` in `index.html`, with `fonts.inline` on in the production config.
+Put the Google Fonts `<link>` in `index.html` and turn on `fonts.inline` in the production config to inline the provider's CSS.
 
 ```html
 <!-- src/index.html -->
@@ -140,7 +140,7 @@ Source: [Angular: Workspace configuration](https://angular.dev/reference/configs
 
 ## image-pipeline
 
-`provideImgixLoader` in the app config, and a cover that uses `ngSrcset`, `priority` and `placeholder`.
+Set `provideImgixLoader` in the app config. The cover uses `ngSrcset` for the responsive variants, plus `priority` and `placeholder`.
 
 ```ts
 // src/app/app.config.ts
@@ -169,7 +169,7 @@ Source: [Angular: Getting started with NgOptimizedImage](https://angular.dev/gui
 
 ## caching
 
-`RenderMode.Prerender` for `/about`, Cache-Control on the catch-all, and `withHttpTransferCacheOptions` in the app config.
+Build `/about` ahead of time with `RenderMode.Prerender` and set Cache-Control on the catch-all. Set `withHttpTransferCacheOptions` in the app config to control which server-side requests can be reused by the browser.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -196,7 +196,7 @@ Source: [Angular: Server and hybrid rendering](https://angular.dev/guide/ssr)
 
 ## route-prefetching
 
-`withPreloading(PreloadAllModules)` in the router config, and a `@defer` block that prefetches on idle.
+Set `withPreloading(PreloadAllModules)` in the router config to preload route modules. The separate `@defer` block fetches its reviews chunk when the browser is idle.
 
 ```ts
 // src/app/app.config.ts
@@ -222,7 +222,7 @@ Source: [Angular: Customizing route behavior](https://angular.dev/guide/routing/
 
 ## islands
 
-`provideClientHydration()` plus `@defer` blocks that hydrate on viewport or never.
+Enable `provideClientHydration()` and use `@defer` to pick a hydration trigger per block. One block waits until it comes into view. The other never hydrates.
 
 ```ts
 // src/app/app.config.ts
@@ -246,7 +246,7 @@ Source: [Angular: Incremental hydration](https://angular.dev/guide/incremental-h
 
 ## render-modes
 
-One route per render mode (server, prerender, client), plus a prerendered `book/:id` that falls back to server rendering.
+Pick a render mode per route. This example covers server rendering, prerendering and client rendering. It also prerenders `book/:id` and falls back to the server for other ids.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -323,7 +323,7 @@ Source: [Angular CLI: ng build](https://angular.dev/cli/build)
 
 ## early-hints
 
-A catch-all server route whose `headers` preconnect to the font host. For a hashed built file, read its URL from the build output.
+Set `headers` on the catch-all route to preconnect to the font host. If you need a URL for a hashed file, look it up in the build output.
 
 ```ts
 // src/app/app.routes.server.ts
@@ -368,7 +368,7 @@ Source: [Angular: Server-side rendering](https://angular.dev/guide/ssr)
 
 ## service-worker
 
-`provideServiceWorker` in the app config and a sample `ngsw-config.json`.
+Register the worker with `provideServiceWorker` in the app config. The sample `ngsw-config.json` sets what the worker caches.
 
 ```ts
 // src/app/app.config.ts
@@ -404,7 +404,7 @@ Source: [Angular: Getting started with service workers](https://angular.dev/ecos
 
 ## css-splitting
 
-Component `styles` on a lazily loaded book route.
+Put the rules in the component's `styles` so they load with the lazy book route.
 
 ```ts
 // src/app/book/book.component.ts

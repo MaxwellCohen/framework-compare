@@ -140,10 +140,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <Tag>{groupText}</Tag>
             <span class="text-sm text-ink-3">
               {feature.group === "fcp"
-                ? `One of ${data.groupCount} first-paint levers. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
+                ? `One of ${data.groupCount} first-paint levers, which together are worth ${data.groupMax} of the ${data.maxTotal} speed points.`
                 : feature.group === "other"
-                  ? `One of ${data.groupCount} speed features outside the first-paint levers. Together they are worth ${data.groupMax} of ${data.maxTotal} points.`
-                  : `One of ${data.groupCount} agentic and SEO features (crawlers, AI agents, coding agents). They score separately, out of ${data.groupMax}, and stay out of the speed total and rank.`}
+                  ? `One of ${data.groupCount} speed features outside the first-paint levers, which together are worth ${data.groupMax} of the ${data.maxTotal} speed points.`
+                  : `One of ${data.groupCount} agentic and SEO features, for crawlers, AI agents and coding agents. Their score, out of ${data.groupMax}, is kept apart from the speed total and rank.`}
             </span>
           </>
         }
@@ -168,9 +168,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <FrameworkOverview feature={feature} blocks={blocks} />
           {data.testSummary && (
             <p class="max-w-prose text-sm text-ink-2">
-              We tested this feature in {data.testSummary.tested} Books ports. {data.testSummary.passed} passed
+              We tested this feature in {data.testSummary.tested} Books ports and {data.testSummary.passed} passed
               {data.testSummary.failed.length ? `; ${data.testSummary.failed.join(", ")} failed (marked ✗)` : ""}. Each
-              framework's card below shows its test result.{" "}
+              framework's card below has its own result.{" "}
               <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                 How we test labels
               </NavLink>
@@ -178,7 +178,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </p>
           )}
           <p class="max-w-prose text-sm text-ink-3">
-            Labels record what each framework's documentation says it provides. They are not performance measurements.{" "}
+            A label tells you what a framework's docs say it provides. Speed is a separate question, and the Books port
+            measurements cover it.{" "}
             <NavLink to={{ route: "methodology", hash: "labels" }} class="link">
               How the labels are assigned
             </NavLink>
@@ -190,7 +191,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="frameworks"
         title="How to enable it, by framework"
-        intro={`One card per framework, in the same order on every feature page. Speed-feature cards include code from the Books port, or code written for this site. Agentic and SEO cards link the docs.`}
+        intro={`There's one card per framework, in the same order on every feature page. Speed-feature cards show code from the framework's Books port or code we wrote for this site, and agentic and SEO cards link the docs.`}
         class="scroll-mt-4 border-t border-rule"
       >
         <div class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">

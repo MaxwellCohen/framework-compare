@@ -1,6 +1,6 @@
 ## islands
 
-Pages are Server Components by default. `LikeButton` is marked `'use client'`, so the rest of the page ships no component JS.
+Pages are Server Components by default. Give `LikeButton` the `'use client'` directive and it can be interactive while the rest of the page ships no component JS.
 
 ```tsx
 // app/[id]/page.tsx (Server Component)
@@ -34,7 +34,7 @@ Source: [Next.js: Server and Client Components](https://nextjs.org/docs/app/gett
 
 ## render-modes
 
-The root layout exports `ensureStatic = 'shell'`. `'navigation'` would require the whole route to be static.
+Export `ensureStatic = 'shell'` from the root layout to require a static shell. Use `'navigation'` if the whole route needs to be static.
 
 ```tsx
 // app/layout.tsx

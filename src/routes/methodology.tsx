@@ -110,7 +110,7 @@ export function head() {
   const title =
     "Methodology · Framework Compare";
   const description =
-    "How we assign feature labels, turn them into scores and ranks, and test them in the Books ports. See which framework versions we checked.";
+    "How we turn framework docs into labels and scores, and how we test individual features in the Books ports. The framework versions are listed at the end.";
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -124,12 +124,12 @@ const PASS_RULES: { id: FeatureId; name: string; pass: string }[] = [
   {
     id: "css-inlining",
     name: "CSS inlining",
-    pass: "The route's HTML includes its CSS in a <style> tag. No render-blocking stylesheet link loads that CSS.",
+    pass: "The route's HTML includes its CSS in a <style> tag, and no render-blocking stylesheet link loads that CSS.",
   },
   {
     id: "font-optimization",
     name: "Fonts",
-    pass: "The page makes no requests to Google Fonts. @font-face sets font-display. The page preloads the font or ships a size-adjusted fallback.",
+    pass: "The page makes no requests to Google Fonts, @font-face sets font-display, and the page preloads the font or ships a size-adjusted fallback.",
   },
   {
     id: "image-pipeline",
@@ -139,7 +139,7 @@ const PASS_RULES: { id: FeatureId; name: string; pass: string }[] = [
   {
     id: "caching",
     name: "Caching",
-    pass: "The route returns the same timestamp or counter while the cache entry is valid. It returns a new value after expiry or invalidation.",
+    pass: "The route returns the same timestamp or counter while the cache entry is valid, and a new value after expiry or invalidation.",
   },
   {
     id: "route-prefetching",
@@ -169,7 +169,7 @@ const PASS_RULES: { id: FeatureId; name: string; pass: string }[] = [
   {
     id: "third-party-scripts",
     name: "Scripts",
-    pass: "A stand-in third-party script loads with the documented strategy without blocking HTML parsing in <head>. It sets its global or runs in a worker.",
+    pass: "A stand-in third-party script loads with the documented strategy without blocking HTML parsing in <head>, then sets its global or runs in a worker.",
   },
   {
     id: "multi-host-deployment",
@@ -194,7 +194,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <PageHeader
         eyebrow="Reference"
         title="Methodology"
-        lede={`We compare ${total} frameworks across ${data.featureCount} features. Each matrix cell links to the source for its label. The points below determine scores and ranks.`}
+        lede={`Every rank on this site comes from the points below. We compare ${total} frameworks across ${data.featureCount} features, and each matrix cell links to the source for its label.`}
         meta={
           <>
             <Tag>From vendor documentation</Tag>
@@ -214,18 +214,17 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             title="Labels and measured numbers"
           >
             <p class="max-w-prose text-ink-2">
-              We use vendor documentation to assign feature labels. Scores and ranks
-              use the points from those labels, and measurements never change them.{" "}
+              A label is what the vendor docs promise, and the score is the points on that label, so a measurement never moves a rank.{" "}
               <NavLink to={{ route: "measured" }} class="link">
                 FCP bands
               </NavLink>{" "}
               compares First Contentful Paint (FCP) for {data.measuredCount} Books ports
-              with results for both builds. Its Baseline band section and how-to
-              figures come from the September 2026 runs.{" "}
+              that have both a default and an optimized build. The Baseline band on that page, and the how-to
+              figures, come from the September 2026 runs.{" "}
               <NavLink to={{ route: "benchmark" }} class="link">
                 Benchmark
               </NavLink>{" "}
-              shows the latest PageSpeed Insights results by build, host, and page.
+              is the latest PageSpeed Insights set, split by build, host, and page.
             </p>
             {data.unsupported.length > 0 && (
               <p class="mt-3 max-w-prose text-ink-2">
@@ -238,15 +237,15 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             {data.noPort.length > 0 && (
               <p class="mt-3 max-w-prose text-ink-2">
                 {total - data.noPort.length - data.unsupported.length} of the {total - data.unsupported.length} frameworks that can run the demo have a
-                Books port. The remaining frameworks are{" "}
-                {data.noPort.join(", ")}. They are labeled from vendor docs and have no benchmark or FCP data.
+                Books port. The others are{" "}
+                {data.noPort.join(", ")}, labeled from the vendor docs, with no benchmark or FCP data.
               </p>
             )}
           </DocSection>
 
           <DocSection id="labels" index="02" title="How to read the labels">
             <p class="mb-5 max-w-prose text-ink-2">
-              The {LABEL_ORDER.length} labels describe how each framework supports a feature.
+              A cell can carry one of these {LABEL_ORDER.length} labels. The points beside them are what the ranking adds up, so this is the table to check if a cell looks wrong.
             </p>
             <div class="overflow-x-auto rounded-sm border border-rule-strong bg-surface">
               <table class="w-full min-w-[30rem] border-collapse text-sm">
@@ -294,20 +293,19 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
                 {data.tests.ports} Books ports have a <code>feature-tests</code>{" "}
-                branch. Each speed feature listed below has one automated Playwright
-                test. Most have a route under{" "}
-                <code>/feature-tests/</code>. A 1st-party test uses the
-                framework's own API. An Experimental test uses the flagged option.
-                A Third-party test uses the cited package. A Manual test uses
-                hand-written code. The tests skip Skill cells, streaming SSR,
-                Early Hints, service workers, CSS code splitting, and agentic and SEO features.
+                branch, so a label can be checked against the running app. Each speed feature below has one automated Playwright
+                test, and most of them sit on a route under{" "}
+                <code>/feature-tests/</code>. The test follows the label: 1st-party calls the
+                framework's own API, Experimental turns on the flagged option,
+                Third-party uses the cited package, and Manual is code we wrote by hand. The tests leave out Skill cells, streaming SSR,
+                Early Hints, service workers, CSS code splitting, and the agentic and SEO features.
               </p>
               <p>
                 The browser tests load a local production build in Chrome.
-                The bundle analysis and multi-host deployment tests check the
-                build output. A test passes when it sees the behavior below.
-                For each failure, the framework's card on that feature page
-                shows what the test found.
+                Bundle analysis and multi-host deployment tests check the
+                build output rather than a page. A pass means the test saw the behavior below.
+                A failure is written up on that framework's card on the feature page,
+                with what the test found.
               </p>
             </div>
             <dl class="mt-5 max-w-prose divide-y divide-rule rounded-sm border border-rule-strong bg-surface text-sm">
@@ -348,11 +346,11 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   </NavLink>
                 </>
               ))}
-              {data.tests.failed.length ? "." : ""} Each test checks the label
-              in use on the run date. The Angular font test checked a
-              1st-party label. That cell now has a Third-party label. When a
-              test contradicts a label, we check the vendor docs and update the
-              label if the docs support it. A test result alone does not change a score.
+              {data.tests.failed.length ? "." : ""} A test checks the label the cell
+              had on the day it ran. The Angular font test checked a
+              1st-party label, and that cell is Third-party now. When a
+              test and a label disagree, we re-read the vendor docs and update the
+              label if the docs support the change. A test result on its own does not move a score.
             </p>
           </DocSection>
 
@@ -363,19 +361,19 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           >
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
-                1st-party is worth 2 points. Experimental, Third-party and Skill
-                are worth 1 each, and Manual is worth 0. The {data.fcpCount}{" "}
-                first-paint levers are worth up to {data.max.fcp} points.
-                The {data.otherCount} other speed features are worth up to{" "}
-                {data.max.other} points. The{" "}
+                1st-party is worth 2 points; Experimental, Third-party and Skill
+                are worth 1 each; Manual is worth 0. So the {data.fcpCount}{" "}
+                first-paint levers top out at {data.max.fcp} points and
+                the {data.otherCount} other speed features at{" "}
+                {data.max.other}. The{" "}
                 {data.agenticCount} agentic and SEO features have their own score, out of{" "}
-                {data.max.agentic}. It stays out of the speed total, completeness and the speed
-                ranking. The home page adds it to the speed total for an overall ranking, with the
+                {data.max.agentic}, and that score stays out of the speed total, completeness and the speed
+                ranking. The home page adds it back onto the speed total for an overall ranking, with the
                 same tie rule.
               </p>
               <p>
-                To check {data.example.name}'s first-paint score, add the points for its
-                first-paint levers. Each feature name links to {data.example.name}'s card on that feature page.
+                Add the points on {data.example.name}'s first-paint levers and you get its
+                first-paint score, in the total row. Each feature name links to {data.example.name}'s card on that feature page.
               </p>
             </div>
             <div class="mt-5 max-w-prose overflow-x-auto rounded-sm border border-rule-strong bg-surface">
@@ -446,31 +444,31 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           >
             <div class="max-w-prose space-y-4 text-ink-2">
               <p>
-                The speed total adds the two speed feature scores, out of{" "}
+                Add the two speed scores and you have the speed total, out of{" "}
                 {data.max.fcp + data.max.other} points. Completeness is the
                 share of those {data.max.fcp + data.max.other} points a framework
-                earns, rounded to a whole percent. For {data.example.name},{" "}
+                earns, rounded to a whole percent. For {data.example.name} that is{" "}
                 <span class="num">
                   {data.example.fcpScore} + {data.example.otherScore} ={" "}
                   {data.example.total}
                 </span>
-                {" "}points.{" "}
+                {" "}points, and{" "}
                 <span class="num">
                   {data.example.total} / {data.max.fcp + data.max.other}
                 </span>{" "}
                 rounds to <span class="num">{data.example.completeness}%</span>.
               </p>
               <p>
-                We rank frameworks by speed total. Equal totals share a rank,
-                and the next lower total takes the next rank
+                We rank by speed total. Equal totals share a rank,
+                and the next total down takes the rank after that
                 {data.tie && data.tie.next
-                  ? `. ${data.tie.names.join(" and ")} each score ${data.tie.total} points and share rank ${data.tie.rank}. The next lower total takes rank ${data.tie.next}`
+                  ? `. ${data.tie.names.join(" and ")} each score ${data.tie.total} points and share rank ${data.tie.rank}, so the next total down takes rank ${data.tie.next}`
                   : ""}
                 .
               </p>
               <p>
-                This ranking reflects documented support for speed features.
-                For page timings from the Books ports, see{" "}
+                Read this ranking when you want documented support for the speed features.
+                Page timings from the Books ports are a separate measurement, on{" "}
                 <NavLink to={{ route: "benchmark" }} class="link">
                   Benchmark
                 </NavLink>
@@ -480,13 +478,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <h3 class="mt-8 mb-3 font-semibold text-ink">Speed ranking</h3>
             <RankingTable rows={data.ranking} max={data.max} />
             <p class="mt-2 max-w-prose text-xs text-ink-3">
-              "=" marks a tied rank. Each name links to that framework's page.
+              "=" marks a tied rank, and the name links to that framework's page.
             </p>
           </DocSection>
 
           <DocSection id="versions" index="06" title="Versions checked">
             <p class="mb-5 max-w-prose text-ink-2">
-              The labels apply to the versions listed here.
+              The labels apply to the versions listed here. A later release can change what the docs promise, and the cell stays as written until we re-check it.
             </p>
             <VersionList
               title={`Frameworks (${data.frameworks.length})`}

@@ -41,7 +41,7 @@ Source: [Astro: configuration reference, build.inlineStylesheets](https://docs.a
 
 ## font-optimization
 
-Config registers the font; the layout head renders `<Font />` with `preload`.
+Register the font in the config first. Then render `<Font />` with `preload` in the layout head so the browser can start the font request early.
 
 ```js
 // astro.config.mjs
@@ -73,7 +73,7 @@ Source: [Astro: Using custom fonts](https://docs.astro.build/en/guides/fonts/)
 
 ## image-pipeline
 
-Cover component with `layout="constrained"`, plus the `image.domains` allowlist for remotes.
+Use `layout="constrained"` on the cover component and allow its remote host with `image.domains`.
 
 ```astro
 ---
@@ -99,7 +99,7 @@ Source: [Astro: Images](https://docs.astro.build/en/guides/images/)
 
 ## caching
 
-Provider and `routeRules` in the config, `Astro.cache.set` on an on-demand page, and `invalidate` from an API route.
+Set the provider and `routeRules` in the config. On a page that renders on demand, use `Astro.cache.set` to set its cache policy. The API route uses `invalidate` to clear entries by tag.
 
 ```js
 // astro.config.mjs
@@ -135,7 +135,7 @@ Source: [Astro: Route caching](https://docs.astro.build/en/guides/caching/)
 
 ## route-prefetching
 
-`prefetchAll` with a `viewport` default, and two links that override per-anchor.
+Set `prefetchAll` and make `viewport` the default. Both anchors below override it for that link alone.
 
 ```js
 // astro.config.mjs
@@ -159,7 +159,7 @@ Source: [Astro: Prefetch](https://docs.astro.build/en/guides/prefetch/)
 
 ## islands
 
-A counter with `client:visible`, and an Avatar server island with a fallback slot.
+The counter hydrates when it enters the viewport with `client:visible`. The Avatar server island shows its fallback slot until its HTML arrives.
 
 ```astro
 ---
@@ -195,7 +195,7 @@ Source: [Astro: On-demand rendering](https://docs.astro.build/en/guides/on-deman
 
 ## reactivity
 
-Solid signal counter mounted with `client:load`.
+Use `client:load` to mount the Solid counter when the page loads. A signal holds its count.
 
 ```tsx
 // src/components/Counter.tsx
@@ -219,7 +219,7 @@ Source: [Astro: @astrojs/solid-js](https://docs.astro.build/en/guides/integratio
 
 ## bundle-analysis
 
-Plugin in the Vite config; `astro build` writes `stats.html` for the whole site.
+Add the plugin in the Vite config. Run `astro build` to get `stats.html` for the whole site.
 
 ```js
 // astro.config.mjs
@@ -237,7 +237,7 @@ Source: [Astro: Analyze bundle size](https://docs.astro.build/en/recipes/analyze
 
 ## third-party-scripts
 
-`forward` lists globals such as `dataLayer.push` for the worker; scripts use `type="text/partytown"`.
+Mark the scripts `type="text/partytown"` so Partytown runs them in the worker. Use `forward` to relay calls like `dataLayer.push()` from the page to the worker.
 
 ```js
 // astro.config.mjs
@@ -282,7 +282,7 @@ Source: [Astro: @astrojs/node](https://docs.astro.build/en/guides/integrations-g
 
 ## early-hints
 
-Middleware that preconnects to the font host. For a hashed built file, read its URL from the Vite manifest.
+This middleware opens a connection to the font host early. To point a hint at a built file with a hashed name, get its URL from the Vite manifest.
 
 ```ts
 // src/middleware.ts
@@ -333,7 +333,7 @@ Source: [Astro: On-demand rendering, HTML streaming](https://docs.astro.build/en
 
 ## service-worker
 
-Integration in the config; register from the layout with `virtual:pwa-register`.
+Add the integration to the config, then register the worker from the layout with `virtual:pwa-register`.
 
 ```js
 // astro.config.mjs (npm install -D @vite-pwa/astro)
@@ -366,7 +366,7 @@ Source: [Vite PWA: Astro](https://vite-pwa-org.netlify.app/frameworks/astro)
 
 ## css-splitting
 
-A page-level CSS import and a scoped `<style>` block, both ending up in that page's chunk.
+Both the CSS import and the scoped `<style>` block belong to this page, so Astro puts them in the same page chunk.
 
 ```astro
 ---

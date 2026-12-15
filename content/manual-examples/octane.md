@@ -45,7 +45,7 @@ Source: [Octane: Core APIs, roots, resources and library tools](https://octanejs
 
 ## image-pipeline
 
-The cover below builds the CDN `srcset` on a plain `<img>`.
+Set the CDN's responsive URLs directly on the `srcset` of a plain `<img>`.
 
 ```tsx
 // src/Cover.tsrx
@@ -67,7 +67,7 @@ Source: [Octane: Integrations and bindings](https://octanejs.dev/docs/bindings) 
 
 ## picture
 
-Write the `<picture>` by hand: one `<source>` per format or crop, then the fallback `<img>`.
+Write the `<picture>` by hand. Give each format or crop a `<source>` and put the fallback `<img>` at the end.
 
 ```tsx
 // src/Hero.tsrx
@@ -84,7 +84,7 @@ Source: [Octane: Core APIs](https://octanejs.dev/docs/core-apis) · [MDN: pictur
 
 ## caching
 
-The `read` below sets `fresh`, `keep` and `tags` on a stats contract.
+Set `fresh` on the stats `read` to control when it reloads, `keep` to control how long it stays in the store, and `tags` so a shelf write can mark it stale.
 
 ```ts
 // src/data.ts
@@ -139,7 +139,7 @@ Source: [Octane: Core APIs, server rendering](https://octanejs.dev/docs/core-api
 
 ## early-hints
 
-Call `preload()` or `preinit()` during render to add head tags beyond the handler's defaults.
+During render, call `preload()` or `preinit()` when the page needs a hint beyond the handler's defaults. The example preloads the first cover.
 
 ```tsx
 // src/Home.tsrx
@@ -156,7 +156,7 @@ Source: [Octane: Core APIs, roots, resources and library tools](https://octanejs
 
 ## islands
 
-`Hydrate` below waits until the reviews are near the viewport. The route can also set `hydrate: 'islands'`.
+The reviews can wait to hydrate until they're near the viewport, so wrap them in `Hydrate`. The route can also set `hydrate: 'islands'`.
 
 ```tsx
 // src/ProductPage.tsrx
@@ -177,7 +177,7 @@ Source: [Octane: Core APIs, deferred hydration](https://octanejs.dev/docs/core-a
 
 ## render-modes
 
-Pick `hydrate: 'full'` or `'islands'` per route. A static page needs `prerender` from `octane/static` in your own build script.
+Choose `hydrate: 'full'` or `'islands'` per route. To write a static page, call `prerender` from `octane/static` in your build script.
 
 ```ts
 // octane.config.ts
@@ -231,7 +231,7 @@ Source: [Octane: CLI](https://octanejs.dev/docs/cli) · [rollup-plugin-visualize
 
 ## third-party-scripts
 
-`preinit()` loads a script early as an async `<script>`; anything later (idle, after interaction) goes in an effect.
+Use `preinit()` to start an async `<script>` early. If it can wait until idle time or an interaction, load it from an effect.
 
 ```tsx
 // src/Analytics.tsrx
@@ -250,7 +250,7 @@ Source: [Octane: Core APIs, roots, resources and library tools](https://octanejs
 
 ## multi-host-deployment
 
-Set `adapter: cloudflare()` or `vercel()` in the config. There is no Netlify adapter.
+For Cloudflare or Vercel, set `adapter: cloudflare()` or `vercel()` in the config. For Netlify, you'll need an entry you write yourself.
 
 ```ts
 // octane.config.ts

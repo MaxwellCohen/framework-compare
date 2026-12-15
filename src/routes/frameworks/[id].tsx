@@ -274,8 +274,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         lede={
           <>
             {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
-            {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which does
-            not count toward the speed ranking.
+            {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which
+            doesn't count toward the speed ranking.
           </>
         }
         meta={
@@ -341,7 +341,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="scorecard"
         title="Scorecard"
-        intro={`All ${data.featureCount} features in three groups. The agentic and SEO group has its own score. Each row has ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. A feature name links to ${fw.name}'s entry on that feature's page.`}
+        intro={`The ${data.featureCount} features fall into three groups, and the last one, agentic and SEO, keeps its own score. Each row gives ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. Click a feature name to see ${fw.name}'s entry on that feature's page.`}
         class="scroll-mt-4"
       >
         <div class="max-w-[56rem]">
@@ -370,14 +370,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                     {data.tests.passed}/{data.tests.tested}
                   </span>{" "}
                   feature tests
-                  {data.tests.failed.length ? ` (failed: ${data.tests.failed.join(", ")})` : ""}. The tests ran on{" "}
+                  {data.tests.failed.length ? ` (failed: ${data.tests.failed.join(", ")})` : ""}. They ran on{" "}
                   <span class="num">{data.tests.date}</span> at{" "}
                   <ExternalLink href={data.tests.url}>
                     <span class="num">
                       {data.tests.repo}@{data.tests.shortCommit}
                     </span>
                   </ExternalLink>
-                  . Each test checked the label its cell had on that date.{" "}
+                  , and each one checked the label its cell had on that date.{" "}
                   <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                     How we test labels
                   </NavLink>
@@ -411,7 +411,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "The Books port shows this framework's app, repository and deployments."
+            ? "Here's the Books app as built in this framework, with its repository and where it's deployed."
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -421,8 +421,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
             {fw.booksSupported && (
               <p class="mt-1 max-w-prose text-sm text-ink-2">
-                {fw.name} has no repository, deployments, benchmark runs or FCP band data on this site. Its labels and
-                score come from the vendor documentation at the version checked above.
+                {fw.name} has no repository, deployments, benchmark runs or FCP band data here, because all of those come
+                from a port. Its labels and score come from the vendor documentation at the version checked above.
               </p>
             )}
           </div>
@@ -469,13 +469,13 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           intro={
             <>
               These are mobile Lighthouse lab results from PageSpeed Insights, dated{" "}
-              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A host that was not measured again that day keeps its earlier figures. The plan is {data.bench.runsPerTarget}{" "}
-              {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host. Each build's
-              figure is the mean of the medians from the hosts listed. The{" "}
+              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A host we didn't measure again that day keeps its earlier figures. We aim for {data.bench.runsPerTarget}{" "}
+              {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host, take each host's median, and
+              average the medians of the hosts listed into one figure per build. The{" "}
               <NavLink to={{ route: "benchmark", hash: "metrics" }} class="link">
                 benchmark page
               </NavLink>{" "}
-              explains each metric and shows results for all benchmarked Books ports.
+              explains each metric and has results for every benchmarked Books port.
             </>
           }
           actions={
@@ -509,8 +509,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Per host
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                These are the medians above before they were averaged across hosts. Runs shows the unflagged count out of all
-                measured runs. If every run is flagged, the median uses all runs. Host names link to the deployment.
+                These are the medians from before we averaged across hosts. Runs counts the runs not flagged as possibly cold
+                out of all measured runs, and if every run was flagged, the median uses all of them. Each host name links to
+                its deployment.
               </p>
               <HostTable
                 groups={[{ key: fw.id, name: fw.name, rows: data.bench.hostRows }]}
@@ -524,8 +525,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   Field data from real visits
                 </h3>
                 <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                  Chrome UX Report (CrUX) data for URLs with enough Chrome visits. Each value is the 75th percentile over the
-                  last 28 days.
+                  This is Chrome UX Report (CrUX) data, so it only shows up for URLs with enough Chrome visits. Each value
+                  is the 75th percentile over the last 28 days.
                 </p>
                 <FieldTable groups={[{ key: fw.id, name: fw.name, rows: data.bench.fieldRows }]} />
                 <StatusKey class="mt-3" metrics={["lcp", "inp", "cls", "fcp", "ttfb"]} />

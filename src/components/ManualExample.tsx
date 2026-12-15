@@ -36,8 +36,8 @@ export function ArtDirectionBlock({ art, id, class: className = "" }: { art: Art
         <LabelBadge label={art.label} size="sm" />
       </div>
       <p class="mt-1 text-xs text-ink-3">
-        Art direction means serving a different crop or format per screen size. This label is not scored. It shows
-        what the framework ships for that.
+        Art direction means serving a different crop or format per screen size. We label what the framework
+        ships for art direction, and that label stays out of the score.
       </p>
       <Prose html={art.bodyHtml} size="sm" class="mt-3" />
       {art.exampleHtml && <ManualExample html={art.exampleHtml} title="Example" />}

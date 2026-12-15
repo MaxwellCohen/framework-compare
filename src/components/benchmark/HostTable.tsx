@@ -58,7 +58,7 @@ function Status({ r, coldMs }: { r: HostTableRow; coldMs: number }) {
     return (
       <span
         class="num inline-flex items-center rounded-xs border border-ink px-1.5 text-2xs leading-[1.125rem] text-ink"
-        title={`Every document request exceeded ${coldMs} ms. The median uses all runs.`}
+        title={`Every document request exceeded ${coldMs} ms, so the median uses all the runs.`}
       >
         cold suspect
       </span>
