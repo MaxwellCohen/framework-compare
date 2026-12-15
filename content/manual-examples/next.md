@@ -1,6 +1,6 @@
 ## islands
 
-Pages are Server Components by default. Give `LikeButton` the `'use client'` directive and it can be interactive while the rest of the page ships no component JS.
+Pages are Server Components by default, so give `LikeButton` the `'use client'` directive and it can be interactive while the rest of the page ships no component JS.
 
 ```tsx
 // app/[id]/page.tsx (Server Component)

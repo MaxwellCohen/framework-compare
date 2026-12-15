@@ -63,7 +63,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Framework Compare: what meta-frameworks do to make your web app great";
-  const description = `Labels for ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks, taken from each framework's own docs, with every cell linking the page its label came from. Agentic and SEO features get their own score, and what the Books ports measured is kept apart from the labels.`;
+  const description = `We rated ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks from each framework's own docs, and every cell links the page its label came from. Agentic and SEO features have their own score, and what the Books ports measured stays separate from these labels.`;
   return {
     title,
     meta: [
@@ -152,9 +152,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           label={`Capability matrix: ${features.length} features by ${frameworks.length} frameworks`}
         />
         <p class="mt-3 max-w-prose text-sm text-ink-2">
-          We call {fcpCount} of these features first-paint levers, because they act on First Contentful Paint (FCP), the
-          moment the browser first draws text or an image. Together they're worth {fcpCount * maxPoints} points, and the
-          other {otherCount} features are worth {otherCount * maxPoints}. Open{" "}
+          We call {fcpCount} of these features first-paint levers because they can affect First Contentful Paint (FCP),
+          the time until the browser first draws text or an image. Open{" "}
           <NavLink to={{ route: "compare" }} class="link">
             Compare
           </NavLink>{" "}
@@ -189,11 +188,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Agentic & SEO"
         intro={
           <>
-            These {agenticFeatures.length} features are for search crawlers, AI agents, and coding agents working
-            in your repo. The rows are per-route metadata, sitemap,
-            robots.txt, LLM-readable content, no-JS form actions, coding-agent support, social images and JSON-LD.
-            Labels and points work the same way, but this score, out of {max.agentic}, stays out of the speed ranking.
-            The columns here are sorted by it.
+            These {agenticFeatures.length} features are for search crawlers, AI agents and coding agents working
+            in your repo. They cover per-route metadata, sitemap, robots.txt, LLM-readable content, no-JS form actions,
+            coding-agent support, social images and JSON-LD. We label them the same way as the speed features, but they
+            get their own score, which stays out of the speed ranking and orders these columns.
           </>
         }
         actions={<LabelLegend />}
@@ -212,8 +210,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Overall ranking"
         intro={
           <>
-            If you care about both, this ranking adds the speed score to the agentic and SEO score, for a total
-            out of {maxTotal + max.agentic}. Ties share a rank here too.
+            This ranking covers the speed features alongside the agentic and SEO features.
           </>
         }
       >

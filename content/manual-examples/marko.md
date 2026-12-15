@@ -79,7 +79,7 @@ Source: [Marko Run file-based routing (+meta, +middleware)](https://markojs.com/
 
 ## route-prefetching
 
-Marko Run loads a full document on navigation, so put the Speculation Rules block in the layout. Browsers that support it can prefetch same-origin links on hover. Other browsers ignore the block.
+Marko Run loads a full document on navigation, so put the Speculation Rules block in the layout. Browsers that support it can then prefetch same-origin links on hover, and other browsers ignore it.
 
 ```marko
 // src/routes/+layout.marko
@@ -261,7 +261,7 @@ Source: [rollup-plugin-visualizer README](https://github.com/btd/rollup-plugin-v
 
 ## multi-host-deployment
 
-Choose the adapter at build time with `CLOUDFLARE` / `NETLIFY` / `VERCEL`. The config uses Node if none is set.
+Choose the adapter at build time by setting `CLOUDFLARE`, `NETLIFY` or `VERCEL`. If none is set, the config uses Node.
 
 ```ts
 // vite.config.ts

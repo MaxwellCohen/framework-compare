@@ -1,6 +1,6 @@
 ## picture
 
-The React Router docs leave the `<picture>` markup to you. Write the `<picture>` by hand in the route or component and serve the files from `public/`. React spells the attribute `srcSet`.
+The React Router docs leave the `<picture>` markup to you, so write the `<picture>` by hand in the route or component and serve the files from `public/`. React spells the attribute `srcSet`.
 
 ```tsx
 // app/features/home/hero-image.tsx
@@ -26,7 +26,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Import the sheet with Vite's `?inline` query so you can write its contents into a `<style>` in the root `Layout`. An import with `?url` would give you the URL. Keep the sheet small because the CSS string also goes into the client bundle.
+Import the sheet with Vite's `?inline` query so you get its contents, which you write into a `<style>` in the root `Layout` (an import with `?url` would give you the URL). Keep the sheet small, because the CSS string also goes into the client bundle.
 
 ```tsx
 // app/root.tsx
@@ -325,7 +325,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Export `headers` from a route module and return a `Link` header. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Export `headers` from a route module and return a `Link` header that preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```tsx
 // app/routes/home.tsx
@@ -370,7 +370,7 @@ Source: [React Router: Streaming with Suspense](https://reactrouter.com/how-to/s
 
 ## css-splitting
 
-Import the sheet from the route module. In our scratch build, `<Links />` emitted it only when that route matched. The styling page leaves that behavior undocumented.
+Import the sheet from the route module. In our scratch build, `<Links />` emitted it only when that route matched, though the styling page doesn't document that behavior.
 
 ```tsx
 // app/routes/book.tsx

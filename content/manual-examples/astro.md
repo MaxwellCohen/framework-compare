@@ -24,7 +24,7 @@ Source: [Astro: build a custom image component](https://docs.astro.build/en/reci
 
 ## css-inlining
 
-`'always'` in `astro.config.mjs` inlines every stylesheet.
+With `'always'` set in `astro.config.mjs`, Astro inlines every stylesheet.
 
 ```js
 // astro.config.mjs
@@ -303,7 +303,7 @@ Source: [Astro middleware](https://docs.astro.build/en/guides/middleware/)
 
 ## streaming-ssr
 
-`BookDetail` renders first. The HTML above `Reviews` goes out while `Reviews` awaits its own fetch.
+`BookDetail` renders first, and the HTML above `Reviews` goes out while `Reviews` waits for its own fetch.
 
 ```astro
 ---

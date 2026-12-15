@@ -1,6 +1,6 @@
 ## picture
 
-A `?jsx` import gives you an `<img>` and leaves the `<picture>` markup to you. Write the `<picture>` in JSX and serve the files from `public/`. Use HTML attribute names such as `srcset` in Qwik.
+A `?jsx` import gives you an `<img>` and leaves the `<picture>` markup to you, so write the `<picture>` in JSX and serve the files from `public/`. Qwik uses HTML attribute names such as `srcset`.
 
 ```tsx
 // src/components/hero-image/hero-image.tsx
@@ -166,7 +166,7 @@ Source: [Qwik: Resumable](https://qwik.dev/docs/concepts/resumable/), [Qwik: Rea
 
 ## render-modes
 
-Return the params you want to prerender from `onStaticGenerate` on a dynamic route. On Cloudflare Pages, the adapter uses `ssg.include` and `ssg.exclude` to decide which paths to serve from the build. The rest render on request.
+Return the params you want to prerender from `onStaticGenerate` on a dynamic route. On Cloudflare Pages, the adapter uses `ssg.include` and `ssg.exclude` to decide which paths to serve from the build, and the rest render on request.
 
 ```tsx
 // src/routes/product/[id]/index.tsx
@@ -193,7 +193,7 @@ Source: [Qwik: Static site generation](https://qwik.dev/docs/guides/static-site-
 
 ## reactivity
 
-With `useSignal` and `useStore`, Qwik tracks which parts of the DOM read a value. Change it and those parts update.
+With `useSignal` and `useStore`, Qwik tracks which parts of the DOM read a value and updates those parts when the value changes.
 
 ```tsx
 // src/components/counter/counter.tsx
@@ -276,7 +276,7 @@ Source: [Qwik: Node middleware deployment](https://qwik.dev/docs/deployments/nod
 
 ## early-hints
 
-Set a `Link` header in the root layout's `onGet` handler. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Set a `Link` header in the root layout's `onGet` handler to preconnect to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```tsx
 // src/routes/layout.tsx

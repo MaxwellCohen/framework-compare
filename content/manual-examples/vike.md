@@ -50,7 +50,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/)
 
 ## picture
 
-The Vike docs leave the `<picture>` markup to you. Write the `<picture>` in the page and use `@unpic/react` to give each `<Source>` its own crop and `media` query. Use `<Image>` for the fallback.
+The Vike docs leave the `<picture>` markup to you, so write the `<picture>` in the page and use `@unpic/react` to give each `<Source>` its own crop and `media` query. Use `<Image>` for the fallback.
 
 ```tsx
 // pages/book/@id/BookCover.tsx
@@ -93,7 +93,7 @@ Source: [Vike: Pre-rendering](https://vike.dev/pre-rendering) · [Vike: headersR
 
 ## route-prefetching
 
-Put the default in `+config`. To change one link, use `data-prefetch-static-assets`. To start a prefetch from code, call `prefetch()`.
+Put the default in `+config` and override it on a single link with `data-prefetch-static-assets`. To start a prefetch from code, call `prefetch()`.
 
 ```tsx
 // pages/+config.ts

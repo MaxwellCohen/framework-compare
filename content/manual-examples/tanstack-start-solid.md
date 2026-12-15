@@ -1,6 +1,6 @@
 ## picture
 
-Use `Source` from `@unpic/solid` to serve the large cover on wide screens. The tanstack-solid-books `<Image>` handles the fallback. In Solid, write `class` in place of `className`.
+Use `Source` from `@unpic/solid` to serve the large cover on wide screens, and let the tanstack-solid-books `<Image>` handle the fallback. In Solid, write `class` in place of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## third-party-scripts
 
-The docs leave script timing to you. Here an inline loader waits for the page to load, then injects the third-party tag.
+The docs leave script timing to you, so here an inline loader waits for the page to load and then injects the third-party tag.
 
 ```tsx
 // src/routes/__root.tsx
@@ -70,7 +70,7 @@ Source: [TanStack Start: Incremental Static Regeneration (ISR)](https://tanstack
 
 ## route-prefetching
 
-Set `defaultPreload: 'intent'` on the router. `FastLink` calls `preloadRoute` on those same events.
+Set `defaultPreload: 'intent'` on the router. Our `FastLink` also calls `preloadRoute` itself on focus and mouse enter.
 
 ```tsx
 // src/router.tsx
@@ -101,7 +101,7 @@ Source: [TanStack Router: Preloading](https://tanstack.com/router/latest/docs/fr
 
 ## reactivity
 
-With `createSignal` you get a getter and a setter. Call `setQuantity` and Solid updates the quantity and subtotal without rerunning the component function.
+`createSignal` gives you a getter and a setter, and when you call `setQuantity`, Solid updates the quantity and subtotal without rerunning the component function.
 
 ```tsx
 import { createSignal } from 'solid-js'

@@ -90,7 +90,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Compare frameworks side by side · Framework Compare";
-  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} meta-frameworks and see their labels for ${data.features.length} speed, agentic and SEO features side by side, with the features where they differ pulled out.`;
+  const description = `Pick ${MIN_PICK} to ${MAX_PICK} of ${data.frameworks.length} meta-frameworks and compare their labels for ${data.features.length} speed, agentic and SEO features, including a list of the features where those labels differ.`;
   return {
     title,
     meta: [
@@ -110,12 +110,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         lede={
           <>
             Pick {MIN_PICK} to {MAX_PICK} frameworks and you get their scores, their columns of the capability matrix
-            and the features where their labels differ. A label records what a framework's docs
-            promise. For how fast the pages are, look at the Books ports. The{" "}
+            and the features where their labels differ. We took each label from the framework's own docs, and we measured
+            page speed on the Books ports. The{" "}
             <NavLink to={{ route: "methodology" }} class="link">
               Methodology
             </NavLink>{" "}
-            page explains how labels turn into scores.
+            page shows how those labels turn into scores.
           </>
         }
       />

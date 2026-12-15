@@ -116,7 +116,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <strong>New external packages</strong>
           <Chips chips={r.added.filter((c) => c.category !== "first-party")} label="External additions" />
           {r.outsideInstalled > 0 && (
-            <p class="mt-1">These add-ons account for {r.outsideInstalled} packages that nothing else in the app pulls in. That includes the add-ons themselves.</p>
+            <p class="mt-1">These add-ons and their dependencies bring in {r.outsideInstalled} packages that nothing else in the app pulls in.</p>
           )}
         </div>
         {sum(r.firstPartyAdded) > 0 && (
@@ -153,8 +153,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Dependencies"
         lede={
           <>
-            How much did the dependency tree change when we optimized the Books ports? Expand a row to see
-            what changed and which packages came from the framework.{" "}
+            We compared dependency trees before and after optimization for the Books ports shown here. Expand a row to
+            see what changed and which packages came from the framework.{" "}
             <a class="link" href="#method">Method</a>
           </>
         }
@@ -164,7 +164,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         id="whole-app"
         title="Base vs. optimized"
         class="border-t border-rule"
-        intro="Read the base and optimized totals next to each framework. The difference is in parentheses, and the bar breaks down the optimized total."
+        intro="Each framework shows its base and optimized totals with the difference in parentheses, and its bar splits the optimized total into production, development-only and compiled packages."
       >
         <div class="grid max-w-[64rem] gap-12">
           <StackedBarChart
@@ -184,7 +184,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 compiled: r.compiled.all,
               },
             }))}
-            caption="We follow the direct dependencies through the lockfile and count each resolved package version once. If production and development share a version, it counts toward production. We add each distinct bundled package name once. These totals say nothing about browser download size."
+            caption="We follow the direct dependencies through the lockfile and count each resolved package version once. If production and development share a version, it counts toward production. Each distinct bundled package name counts once. These totals don't measure what the browser downloads."
           />
         </div>
       </Section>
@@ -194,9 +194,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <div class="grid gap-3">
             <p>
               On {data.generatedAt}, we compared each port’s <Tag>main</Tag> and <Tag>optimized</Tag> branches.
-              We follow the <ExternalLink href={E18E}>e18e framework tracker</ExternalLink> and also track external
-              add-ons. For the adjusted count in the data, we subtract newly added official packages from the optimized direct total.
-              Version changes and removals can also move the totals. See the <NavLink to={{ route: "benchmark" }} class="link">benchmark</NavLink> for performance results.
+              We split the packages the way the <ExternalLink href={E18E}>e18e framework tracker</ExternalLink> does and also track
+              add-ons from outside the framework. For the adjusted count in the data, we subtract newly added official packages from
+              the optimized direct total, though version changes and removals can move the totals too. Performance results are on the <NavLink to={{ route: "benchmark" }} class="link">benchmark</NavLink> page.
             </p>
           </div>
           <Callout kind="caveat" title="Limits of the comparison">

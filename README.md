@@ -1,13 +1,13 @@
 # Framework Compare
 
-The matrix puts the docs for 27 web meta-frameworks side by side. Use it to
-shortlist a framework or check how we've labeled yours. We score 15 speed
-features and give the 8 agentic and SEO features their own score.
+The matrix puts the docs for 27 web meta-frameworks side by side. We score
+each one on 15 speed features and give the 8 agentic and SEO features their own
+score. Use it to shortlist a framework or to check how we've labeled yours.
 
 We read the framework docs to label each feature (1st-party, Experimental,
 Third-party, Skill or Manual). The same scoring rules apply to every framework,
 so you can trace a rank back to the labels. For first paint, we ran Lighthouse
-and measured FCP (First Contentful Paint) in the Books ports. They're versions
+and measured FCP (First Contentful Paint) in the Books ports, which are versions
 of the same app from the [books-demo](https://github.com/MaxwellCohen/books-demo) repo.
 
 Built with [Pracht](https://pracht.resynapse.dev/) (Preact + Vite) as a fully
@@ -28,9 +28,9 @@ can run `npm run build` without a books-demo checkout.
 To regenerate the committed data, run `npm run data:reviewed`. It reads the three
 files from the books-demo branch `docs/comparison-doc-revisions`.
 
-The data script looks one directory up for books-demo. Set `BENCH_SOURCE_DIR`
-if your checkout is somewhere else. It reads the files on disk by default. Set
-`BENCH_SOURCE_REF` to read from a git ref without switching branches.
+The data script looks one directory up for books-demo, so set `BENCH_SOURCE_DIR`
+if your checkout is somewhere else. It reads the files on disk by default, and
+`BENCH_SOURCE_REF` makes it read from a git ref without switching branches.
 
 ```bash
 npm run data                                   # sources from ../
@@ -43,8 +43,8 @@ A mismatch stops the script, and it writes nothing.
 
 ## Benchmark
 
-To see how the Books ports performed, look at the lab measurements on the
-Benchmark page. `bench/cwv-bench.mjs` runs PageSpeed Insights (mobile Lighthouse)
+The Benchmark page shows lab measurements of the Books ports.
+`bench/cwv-bench.mjs` runs PageSpeed Insights (mobile Lighthouse)
 against the deployments in `src/data/generated/capability.json` and picks up
 additional deployments from `bench/extra-sites.json`. Most Books ports have
 two builds on Vercel, Netlify and Cloudflare. The Void ports each have one build
@@ -84,8 +84,8 @@ A merge also drops targets whose deployments are no longer listed in
 
 ### Incremental runs
 
-Before measuring, the script fetches each deployment's home page once. The
-hashed JS and CSS URLs in the HTML give it a fingerprint to compare with the
+Before measuring, the script fetches each deployment's home page once and uses
+the hashed JS and CSS URLs in the HTML as a fingerprint to compare with the
 newest imported result. For mobile runs, a match lets it reuse a recent median.
 
 Even with a match, a result that reaches `--max-age-days` (28) gets measured
@@ -127,7 +127,7 @@ first to turn `src/data/generated/*.json` into these files in `public/`.
   `/dependencies.md`);
 - `/sitemap.xml`.
 
-Git ignores the generated files. We write and commit `public/robots.txt` by hand.
+Git ignores the generated files, but we write and commit `public/robots.txt` by hand.
 The generator uses the `url` in `src/data/site.json` unless you set `SITE_URL`
 to another origin. Pages with markdown twins use the helpers in `src/agents.ts`
 in their `head` to link the twin and include JSON-LD.

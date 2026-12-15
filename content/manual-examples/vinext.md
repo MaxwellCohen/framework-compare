@@ -265,7 +265,7 @@ Source: [vinext: other platforms](https://vinext.dev/docs/deploying/other-platfo
 
 ## service-worker
 
-The worker tries the network before the cache. Mount the `RegisterServiceWorker` client component to register it.
+Mount the `RegisterServiceWorker` client component to register the worker, which tries the network before the cache.
 
 ```js
 // public/sw.js

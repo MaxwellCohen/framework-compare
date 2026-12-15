@@ -86,8 +86,8 @@ export async function loader({ params }: LoaderArgs) {
         test: getCellTest(fw.id, feature.id),
         comparison:
           (same === 1
-            ? `${text}: 1 of ${count} frameworks has this label. `
-            : `${text}, like ${same - 1} of the other ${count - 1} frameworks. `) +
+            ? `${text}, which none of the other ${count - 1} frameworks has. `
+            : `${text}, the same label as ${same - 1} of the other ${count - 1} frameworks. `) +
           (higher === 0
             ? "None scores higher."
             : `${higher} ${higher === 1 ? "framework scores" : "frameworks score"} higher.`),
@@ -250,7 +250,7 @@ export function head({ data }: HeadArgs<typeof loader>) {
     `${fw.name} scores ${fw.total}/${max.total} on ${max.total / 2} speed features: ` +
     `${fw.fcpScore}/${max.fcp} first-paint, ${fw.otherScore}/${max.other} other. ` +
     `It ranks ${fw.rank} of ${count}. ` +
-    `Agentic and SEO score ${fw.agenticScore}/${max.agentic}, separate from that rank. ` +
+    `Its agentic and SEO score is ${fw.agenticScore}/${max.agentic}, and that stays out of the speed rank. ` +
     (fw.app
       ? `The page shows how to enable each feature, plus the ${fw.app} port.`
       : `The page shows how to enable each feature. ${fw.booksSupported ? `${NO_PORT}.` : notApplicable(fw.name)}`);
@@ -341,7 +341,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="scorecard"
         title="Scorecard"
-        intro={`The ${data.featureCount} features fall into three groups, and the last one, agentic and SEO, keeps its own score. Each row gives ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. Click a feature name to see ${fw.name}'s entry on that feature's page.`}
+        intro={`The ${data.featureCount} features fall into three groups, and the last one, agentic and SEO, keeps its own score. A row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. Click a feature name to open ${fw.name}'s entry on that feature's page.`}
         class="scroll-mt-4"
       >
         <div class="max-w-[56rem]">
@@ -397,7 +397,6 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             ))}
           </div>
           <p class="mt-4 text-sm text-ink-3">
-            1st-party scores 2 points. Experimental, Third-party and Skill score 1, and Manual scores 0.{" "}
             <NavLink to={{ route: "methodology", hash: "scoring" }} class="link">
               How scoring works
             </NavLink>
@@ -411,7 +410,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "Here's the Books app as built in this framework, with its repository and where it's deployed."
+            ? "This is the Books app as we built it in this framework, with its repository and where it's deployed."
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -469,9 +468,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           intro={
             <>
               These are mobile Lighthouse lab results from PageSpeed Insights, dated{" "}
-              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A host we didn't measure again that day keeps its earlier figures. We aim for {data.bench.runsPerTarget}{" "}
-              {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host, take each host's median, and
-              average the medians of the hosts listed into one figure per build. The{" "}
+              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A build on a host and page that we didn't measure again keeps its earlier figures. We aim for {data.bench.runsPerTarget}{" "}
+              {data.bench.runsPerTarget === 1 ? "run" : "runs"} for each build, page and host, though a figure kept from an earlier run can use a different number of runs. For each build and page, we
+              average the medians from the hosts listed. The{" "}
               <NavLink to={{ route: "benchmark", hash: "metrics" }} class="link">
                 benchmark page
               </NavLink>{" "}
@@ -509,8 +508,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Per host
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                These are the medians from before we averaged across hosts. Runs counts the runs not flagged as possibly cold
-                out of all measured runs, and if every run was flagged, the median uses all of them. Each host name links to
+                These are the medians from before we averaged across hosts. Runs counts the runs we didn't flag as possibly cold,
+                out of all the runs we measured, and when every run was flagged the median uses all of them. Each host name links to
                 its deployment.
               </p>
               <HostTable

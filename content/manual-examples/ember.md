@@ -1,6 +1,6 @@
 ## islands
 
-Serve the page with a small entry instead of `app/entry.js`. Then mount each interactive component into its placeholder with `renderComponent` from `@ember/renderer`. The rest of the page stays static HTML.
+Serve the page with a small entry instead of `app/entry.js`, then mount each interactive component into its placeholder with `renderComponent` from `@ember/renderer`. The rest of the page stays static HTML.
 
 ```gjs
 // app/islands.js (the only <script type="module"> on a static page)
@@ -91,7 +91,7 @@ await rm(clientIndex);
 
 ## render-modes
 
-Decide what to render in the request handler. Server-render the paths that need it and return the template for the others. That's the SPA shell we serve on Netlify and Cloudflare in ember-books.
+Decide what to render in the request handler: server-render the paths that need it and return the template for the others. In ember-books, that template is the SPA shell we serve on Netlify and Cloudflare.
 
 ```js
 // server/handle-request.js
@@ -157,7 +157,7 @@ export default modifier((element, [id, searchParams]) => {
 
 ## third-party-scripts
 
-The docs leave the script-loading strategy to you. In `index.html`, wait for the `load` event and then for the browser to go idle before injecting the tag. That gives you the timing of Next's `lazyOnload`.
+The docs leave script loading to you, so in `index.html`, wait for the `load` event and then for the browser to go idle before injecting the tag. That matches the timing of Next's `lazyOnload`.
 
 ```html
 <!-- index.html -->

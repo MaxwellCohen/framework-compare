@@ -1,6 +1,6 @@
 ## picture
 
-The RedwoodSDK docs leave the `<picture>` markup to you. Write the `<picture>` in a server component and serve both crops from `public/`. Wide screens get the landscape crop and narrow screens get the square one. Use React's `srcSet` spelling.
+The RedwoodSDK docs leave the `<picture>` markup to you, so write the `<picture>` in a server component and serve both crops from `public/`, with the landscape crop for wide screens and the square one for narrow screens. Use React's `srcSet` spelling.
 
 ```tsx
 // src/app/components/Hero.tsx
@@ -23,7 +23,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Use Vite's `?inline` query to get the stylesheet as text, then write it into a `<style>` in the Document. With `?url` you'd get a URL. Here the Document runs only on the server, so the CSS string stays out of the client bundle.
+Use Vite's `?inline` query to get the stylesheet as text (`?url` would give you a URL), then write it into a `<style>` in the Document. The Document runs only on the server, so the CSS string stays out of the client bundle.
 
 ```tsx
 // src/app/Document.tsx

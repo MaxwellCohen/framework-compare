@@ -140,10 +140,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <Tag>{groupText}</Tag>
             <span class="text-sm text-ink-3">
               {feature.group === "fcp"
-                ? `One of ${data.groupCount} first-paint levers, which together are worth ${data.groupMax} of the ${data.maxTotal} speed points.`
+                ? `One of ${data.groupCount} first-paint levers, which can affect when the browser first draws text or an image.`
                 : feature.group === "other"
-                  ? `One of ${data.groupCount} speed features outside the first-paint levers, which together are worth ${data.groupMax} of the ${data.maxTotal} speed points.`
-                  : `One of ${data.groupCount} agentic and SEO features, for crawlers, AI agents and coding agents. Their score, out of ${data.groupMax}, is kept apart from the speed total and rank.`}
+                  ? `One of ${data.groupCount} other speed features that count toward the speed ranking.`
+                  : `One of ${data.groupCount} agentic and SEO features, for crawlers, AI agents and coding agents. They have their own score, which stays out of the speed ranking.`}
             </span>
           </>
         }
@@ -178,8 +178,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </p>
           )}
           <p class="max-w-prose text-sm text-ink-3">
-            A label tells you what a framework's docs say it provides. Speed is a separate question, and the Books port
-            measurements cover it.{" "}
+            A label is what a framework's docs say it provides. We measured page speed separately, on the Books ports.{" "}
             <NavLink to={{ route: "methodology", hash: "labels" }} class="link">
               How the labels are assigned
             </NavLink>

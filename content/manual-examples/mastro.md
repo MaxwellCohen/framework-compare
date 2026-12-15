@@ -158,7 +158,7 @@ Source: [Mastro guide: HTTP caching](https://mastrojs.github.io/guide/caching-se
 
 ## islands
 
-Put the custom element in the server markup. The client module defines it and uses signals for its behavior.
+Put the custom element in the server markup, and let the client module define it and drive its behavior with signals.
 
 ```ts
 // components/ThemeToggle.ts (server)

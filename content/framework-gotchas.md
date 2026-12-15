@@ -23,20 +23,20 @@ A feature with no section here keeps the source list unchanged.
 ## font-optimization
 
 ### nuxt
-- `@nuxt/fonts` reads Tailwind v4's `--font-*` theme variables. Put the family name there directly. With `var(--font-geist-sans)` in that spot, `@nuxt/fonts` can't resolve the font to download and preload it.
+- `@nuxt/fonts` reads Tailwind v4's `--font-*` theme variables, so put the family name there directly. With `var(--font-geist-sans)` in that spot, `@nuxt/fonts` can't resolve the font to download and preload it.
 
 ### angular
 - The critical CSS inliner (Beasties) inlines and preloads `@font-face` for families written literally. Tailwind v4's `font-family: var(--font-sans)` hides the name, so put the font tokens in `@theme inline`.
-- `optimization.fonts.inline` inlines the provider's CSS. The font files still load from the font host, with no preload. The request for built-in self-hosting is open in [angular/angular-cli#27038](https://github.com/angular/angular-cli/issues/27038).
+- `optimization.fonts.inline` inlines the provider's CSS, but the font files still load from the font host with no preload. The request for built-in self-hosting is open in [angular/angular-cli#27038](https://github.com/angular/angular-cli/issues/27038).
 
 ### qwik-city
 - By default, `qwikVite` preloads every font file in the build. That means every Fontsource subset on every page, so in qwik-books we set `disableFontPreload` and preload one file.
 
 ### vike
-- Vike preloads every font file the page CSS references. In our port, that meant all 12 Geist subsets. Narrowing that set means writing your own `onRenderHtml`, because vike-react doesn't expose `injectFilter`.
+- In our vike-react port, Vike preloaded all 12 Geist subsets. If you need to filter those preloads, Vike shows how to use [`injectFilter`](https://vike.dev/preloading#injectfilter) in a custom `onRenderHtml` hook that replaces vike-react's own.
 
 ### general
-- Importing Fontsource adds a stylesheet, and the browser finds the font when it parses that CSS. Add a `<link rel="preload">` if it needs to start the fetch sooner.
+- Importing Fontsource adds a stylesheet, and the browser finds the font when it parses that CSS. Add a `<link rel="preload">` if the font fetch needs to start sooner.
 
 ## image-pipeline
 
@@ -51,15 +51,15 @@ A feature with no section here keeps the source list unchanged.
 - The Vercel image service requests `q=100` unless `quality` is set on `<Image>`.
 
 ### general
-- Unpic builds the URL. Something still has to resize and serve the image, so point that URL at IPX or a host CDN.
+- Unpic builds the URL, but something still has to resize and serve the image, so point that URL at IPX or a host CDN.
 
 ## caching
 
 ### tanstack-start-react
-- For the ISR guide's recipe to work, your CDN has to honor the `s-maxage` and `stale-while-revalidate` headers. The cache lives at the CDN.
+- The ISR guide's recipe keeps the cache at the CDN, so it works only if your CDN honors the `s-maxage` and `stale-while-revalidate` headers.
 
 ### tanstack-start-solid
-- For the ISR guide's recipe to work, your CDN has to honor the `s-maxage` and `stale-while-revalidate` headers. The cache lives at the CDN.
+- The ISR guide's recipe keeps the cache at the CDN, so it works only if your CDN honors the `s-maxage` and `stale-while-revalidate` headers.
 
 ### astro
 - If the page depends on search params, use the route cache with the adapter's CDN provider. Vercel ISR in `@astrojs/vercel` ignores query strings (`allowQuery`).
@@ -99,7 +99,7 @@ A feature with no section here keeps the source list unchanged.
 - To set headers on `/_assets/*`, build `new Mastro({ routes })` and add the default middleware in the order you need. If you call `.use()` after `createFileRouterApp()`, that middleware runs after `staticFiles`, which has already answered `/_assets/*` requests.
 
 ### general
-- If you move a cache between hosts, plan for a storage driver on each target. The host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV).
+- If you move a cache between hosts, plan for a storage driver on each target, because the host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV).
 
 ## route-prefetching
 
@@ -117,7 +117,7 @@ A feature with no section here keeps the source list unchanged.
 - Links do not preload until a `data-sveltekit-preload-data` attribute is present. The starter template sets it on `<body>`.
 
 ### general
-- Prefetching spends bandwidth on routes the user may never visit. We favor `intent` (hover/focus) as the conservative setting.
+- Prefetching spends bandwidth on routes the user may never visit, so we favor `intent` (hover/focus) as the conservative setting.
 
 ## islands
 
@@ -125,19 +125,19 @@ A feature with no section here keeps the source list unchanged.
 - Use SFCs for `nuxt-client` hydration and `Lazy*` hydration. If you pass content in a slot to a `nuxt-client` component, that content stays static.
 
 ### tanstack-start-react
-- `<Hydrate>` is a newer API. Check the linked guide for its current behavior.
+- `<Hydrate>` is a newer API, so check the linked guide for its current behavior.
 
 ### tanstack-start-solid
-- `<Hydrate>` is a newer API. Check the linked guide for its current behavior.
+- `<Hydrate>` is a newer API, so check the linked guide for its current behavior.
 
 ### pracht
-- Server islands are a newer API. Check the linked guide for their current behavior.
+- Server islands are a newer API, so check the linked guide for their current behavior.
 
 ### void-react
 - A link out of an island page loads a full document because the page has no client router.
 
 ### void-vue
-- A link out of an island page loads a full document because the page has no client router. In our local Vue build, the main pages bundle included the island page's chunk and its static component. The island page never requested the chunk.
+- A link out of an island page loads a full document because the page has no client router. In our local Vue build, the main pages bundle included the island page's chunk and its static component, even though the island page never requested that chunk.
 
 ### void-svelte
 - A link out of an island page loads a full document because the page has no client router.
@@ -161,10 +161,10 @@ A feature with no section here keeps the source list unchanged.
 - With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported, so `export const dynamic` stops working. Other segment config such as `maxDuration` and `ensureStatic` keeps working.
 
 ### tanstack-start-react
-- `ssr: false` skips server rendering. `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
+- `ssr: false` skips server rendering, while `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
 
 ### tanstack-start-solid
-- `ssr: false` skips server rendering. `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
+- `ssr: false` skips server rendering, while `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
 
 ### void-react
 - With `output: 'static'` on `target: 'node'` (1.12.2), the build writes prerendered HTML to `dist/client`. The Node server still renders those pages on every request, so we added middleware to serve the files when running the Books ports locally.
@@ -197,7 +197,7 @@ A feature with no section here keeps the source list unchanged.
 
 ### general
 - The React Compiler is opt-in for every React framework here: nothing changes until you add it to the build.
-- Read this row for what happens when state changes. The first-paint levers have their own rows.
+- This row covers what happens when state changes, and the first-paint levers have their own rows.
 
 ## bundle-analysis
 
@@ -236,32 +236,32 @@ A feature with no section here keeps the source list unchanged.
 - Waku's Deno, Bun, and Lambda adapters are experimental.
 
 ### void-react
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files. A request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
 - On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-vue
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files. A request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
 - On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-svelte
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files. A request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
 - On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-solid
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files. A request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
 - On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### octane
-- Octane has no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or use `"none"` so navigation misses can reach Octane SSR. The SPA and 404-page modes intercept them.
+- Octane has no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or use `"none"` so navigation misses can reach Octane SSR, because the SPA and 404-page modes intercept them.
 - In octane 0.27.3, the web-worker server build (Cloudflare, and the hand-written Netlify wrapper) replaces a literal `process.env` with `{}`, so `process.env.POSTGRES_URL` is undefined there. Read `globalThis.process?.env` instead.
 - Pick the adapter at build time with a Vite `define`. The build bundles `octane.config.ts` into the server, where it runs, so reading an env flag in that config won't select the adapter at build time.
 
 ### mastro
-- There is no Vercel or Netlify adapter. Each host needs a small entry that exports `app.createHandler()`. The dynamic imports in the `.routes.ts` file that `mastro write-file-routes` writes may not be traced by those bundlers, so list the route modules with static imports.
+- There is no Vercel or Netlify adapter, so each host needs a small entry that exports `app.createHandler()`. The dynamic imports in the `.routes.ts` file that `mastro write-file-routes` writes may not be traced by those bundlers, so list the route modules with static imports.
 - Mastro 0.9.2 treats only `localhost` as development. On `127.0.0.1` the server behaves as in production: it serves `generated/` and does not type-strip `*.client.ts`. So test a production build there, and run `mastro generate --only-pregenerate` first.
 
 ### general

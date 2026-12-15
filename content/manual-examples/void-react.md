@@ -1,6 +1,6 @@
 ## css-inlining
 
-Use Vite's `?inline` query to get the stylesheet as text and put it in a `<style href precedence>` tag. React 19 hoists the tag into `<head>`. That import gives Void no stylesheet `<link>` to add.
+Use Vite's `?inline` query to get the stylesheet as text and put it in a `<style href precedence>` tag, which React 19 hoists into `<head>`. Because the import is inline, Void has no stylesheet `<link>` to add.
 
 ```tsx
 // pages/about.tsx

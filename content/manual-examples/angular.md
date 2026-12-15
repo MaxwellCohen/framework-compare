@@ -222,7 +222,7 @@ Source: [Angular: Customizing route behavior](https://angular.dev/guide/routing/
 
 ## islands
 
-Enable `provideClientHydration()` and use `@defer` to pick a hydration trigger per block. One block waits until it comes into view. The other never hydrates.
+Enable `provideClientHydration()` and use `@defer` to pick a hydration trigger per block. Here one block hydrates when it comes into view, and the other never hydrates.
 
 ```ts
 // src/app/app.config.ts
@@ -246,7 +246,7 @@ Source: [Angular: Incremental hydration](https://angular.dev/guide/incremental-h
 
 ## render-modes
 
-Pick a render mode per route. This example covers server rendering, prerendering and client rendering. It also prerenders `book/:id` and falls back to the server for other ids.
+Pick a render mode per route. The example below uses server rendering, prerendering and client rendering, and it prerenders the top ids for `book/:id` while the server renders the rest.
 
 ```ts
 // src/app/app.routes.server.ts

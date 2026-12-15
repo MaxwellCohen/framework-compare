@@ -26,7 +26,7 @@ return (
 
 ## css-inlining
 
-Use Vite's `?inline` query in the root layout to get the CSS as a string. Put it in a React 19 `<style>` with `href` and `precedence` so React hoists it into `<head>`. Keep the sheet small because it also travels in the RSC payload.
+Use Vite's `?inline` query in the root layout to get the CSS as a string, and put it in a React 19 `<style>` with `href` and `precedence` so React hoists it into `<head>`. Keep the sheet small, because it also travels in the RSC payload.
 
 ```tsx
 // src/pages/_layout.tsx
@@ -160,7 +160,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Add a Hono middleware that sets a `Link` header on HTML responses. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Add a Hono middleware that sets a `Link` header on HTML responses to preconnect to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```ts
 // src/middleware/link-header.ts

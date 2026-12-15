@@ -122,7 +122,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## islands
 
-Wait until `#reviews` comes into view with an IntersectionObserver. That delays painting the reviews. The bundle still downloads, and the state change still re-renders the whole tree.
+Use an IntersectionObserver to wait until `#reviews` comes into view. That delays painting the reviews, but the bundle still downloads and the state change still re-renders the whole tree.
 
 ```tsx
 // pages/book.tsx

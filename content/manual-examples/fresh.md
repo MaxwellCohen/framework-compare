@@ -109,7 +109,7 @@ Source: [Fresh data fetching (response headers)](https://usefresh.dev/docs/conce
 
 ## route-prefetching
 
-Put Speculation Rules in `_app.tsx` so browsers that support them can prefetch same-origin pages on hover. Other browsers ignore the block. This works for full-page navigations, so links that use Fresh partials (`f-client-nav`) skip it.
+Put Speculation Rules in `_app.tsx` so browsers that support them can prefetch same-origin pages on hover, while other browsers ignore the block. The rules apply to full-page navigations, so links that use Fresh partials (`f-client-nav`) skip them.
 
 ```tsx
 // routes/_app.tsx

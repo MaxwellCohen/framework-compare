@@ -1,5 +1,5 @@
 {
-  "_comment": "The Benchmark lead chart shows what changed under each port's row. We took these changes from the diff between the baseline and optimized builds. Set framework to true for an API, config option or official package the framework ships. Use false for code we wrote by hand or a generic library.",
+  "_comment": "The Benchmark lead chart lists these changes under each port's row. We took them from the diff between the baseline and optimized builds. Set framework to true for an API, config option or official package the framework ships, and to false for code we wrote by hand or a generic library.",
   "angular": [
     { "label": "Cover images (NgOptimizedImage)", "feature": "image-pipeline", "framework": true },
     { "label": "Router preloading", "feature": "route-prefetching", "framework": true },
