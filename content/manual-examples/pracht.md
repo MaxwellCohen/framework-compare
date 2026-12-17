@@ -1,6 +1,6 @@
 ## picture
 
-Call `getImageProps()` once per art-directed source. The loader in `src/lib/images.ts` builds every `srcset` URL.
+For each crop, call `getImageProps()` on its own. The loader in `src/lib/images.ts` supplies the URLs for `srcset`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -23,7 +23,7 @@ return (
 
 ## reactivity
 
-Pass the signal itself into JSX (`{count}`, not `{count.value}`) so it binds to the text node without a re-render.
+Render the signal as `{count}` and Preact binds it directly to the text node. Reading `{count.value}` in JSX would re-render the component when the count changes.
 
 ```tsx
 // src/components/counter.tsx
@@ -45,7 +45,7 @@ Source: [Preact: Signals](https://preactjs.com/guide/v11/signals/)
 
 ## service-worker
 
-Register the service worker with an inline script from the shell's `head()`.
+Add the registration script to the shell's `head()` so it can register the worker after the page loads.
 
 ```js
 // public/sw.js

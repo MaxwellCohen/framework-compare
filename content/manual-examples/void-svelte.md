@@ -1,6 +1,6 @@
 ## css-inlining
 
-This page sets `css="injected"` so its `<style>` block is inlined in the SSR HTML.
+Set `css="injected"` if you want the page's `<style>` block in the server-rendered HTML.
 
 ```svelte
 <!-- pages/about.svelte -->
@@ -73,7 +73,7 @@ Source: [vite-imagetools: as=srcset](https://github.com/JonasKruckenberg/imageto
 
 ## caching
 
-This page exports `revalidate = 120` for Cloudflare ISR; the config sets a `Cache-Control` header for Node, Bun and Deno.
+Export `revalidate = 120` for ISR on Cloudflare. On Node, Bun and Deno, set the `Cache-Control` header in the config.
 
 ```ts
 // pages/index.server.ts
@@ -113,7 +113,7 @@ Source: [Void: Prefetching](https://void.cloud/reference/api/pages#prefetching)
 
 ## streaming-ssr
 
-The page branches on `reviews.loading` / `value` from the deferred prop.
+Show a placeholder while `reviews.loading` is true, then render the deferred prop's `value`.
 
 ```ts
 // pages/[id].server.ts
@@ -138,7 +138,7 @@ Source: [Void: Deferred props](https://void.cloud/guide/pages-routing/loaders#de
 
 ## early-hints
 
-This config adds a font preload `Link` header on every path.
+Set the font preload in the config to send a `Link` header on every path.
 
 ```ts
 // void.config.ts
@@ -153,7 +153,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-`_Counter` is marked as an island (`visible`). `_StaticNote` ships as HTML only.
+Mark `_Counter` as an island with `visible` so it hydrates when it comes into view. `_StaticNote` ships as HTML only.
 
 ```svelte
 <!-- pages/about.island.svelte -->
@@ -172,7 +172,7 @@ Source: [Void: Islands](https://void.cloud/guide/pages-routing/islands)
 
 ## render-modes
 
-One companion turns SSR off; the other opts the page into prerender.
+Use one companion file to turn SSR off, and the other to tell Void to prerender the page.
 
 ```ts
 // pages/account.server.ts: rendered in the browser only; the loader still runs on the server
@@ -188,7 +188,7 @@ Source: [Void: Pages routing](https://void.cloud/guide/pages-routing/overview) Â
 
 ## reactivity
 
-The button's label reads a `$state` count.
+Hold the count in `$state` so the button's label updates on click.
 
 ```svelte
 <!-- pages/counter.svelte -->
@@ -240,7 +240,7 @@ Source: [Void: Head](https://void.cloud/guide/pages-routing/head)
 
 ## multi-host-deployment
 
-`target: 'node'` builds the Hono server; run it with the command below.
+Set `target: 'node'` to build the Hono server for Node, then use the command below to run it.
 
 ```ts
 // void.config.ts

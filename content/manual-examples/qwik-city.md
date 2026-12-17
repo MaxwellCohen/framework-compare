@@ -1,6 +1,6 @@
 ## picture
 
-The `?jsx` image import emits an `<img>`, not a `<picture>`, so write the `<picture>` by hand in JSX, with files served from `public/`. Qwik uses HTML attribute names such as `srcset`.
+A `?jsx` import gives you an `<img>` and leaves the `<picture>` markup to you, so write the `<picture>` in JSX and serve the files from `public/`. Qwik uses HTML attribute names such as `srcset`.
 
 ```tsx
 // src/components/hero-image/hero-image.tsx
@@ -26,7 +26,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Import the global stylesheet in `root.tsx`. Production inlines it when it is smaller than `inlineStylesUpToBytes`, which the package documents as 20,000 bytes by default. `useStylesScoped$` loads component styles with the component.
+Import the global sheet in `root.tsx`. Production inlines it when the sheet is smaller than `inlineStylesUpToBytes`, which the package documents as 20,000 bytes by default. Use `useStylesScoped$` for styles that should load with the component.
 
 ```tsx
 // src/root.tsx
@@ -59,7 +59,7 @@ Source: [Qwik: Styling](https://qwik.dev/docs/components/styles/)
 
 ## font-optimization
 
-Install `@fontsource-variable/open-sans` and `fontaine`, import the font in the root layout, and add the Fontaine Vite plugin.
+Install `@fontsource-variable/open-sans` and `fontaine`. Import the font in the root layout and add the Fontaine plugin to Vite.
 
 ```tsx
 // src/routes/layout.tsx
@@ -84,7 +84,7 @@ Source: [Qwik: Fonts cookbook](https://qwik.dev/docs/cookbook/fonts/), [Fontsour
 
 ## image-pipeline
 
-The import below uses `?quality=80&jsx` and overrides `loading` to `eager`.
+Use `?quality=80&jsx` for the import. On the image, set `loading` to `eager` so it can load right away.
 
 ```tsx
 // src/components/hero/hero.tsx
@@ -139,7 +139,7 @@ Source: [Qwik: Routing](https://qwik.dev/docs/routing/)
 
 ## islands
 
-The click handler is serialized into the HTML and its chunk loads on the first click. React islands go through `qwikify$` with a `client:*` prop.
+The HTML carries the serialized click handler so the browser can wait until the first click to fetch its chunk. For a React island, use `qwikify$` with a `client:*` prop.
 
 ```tsx
 // src/components/counter/counter.tsx
@@ -166,7 +166,7 @@ Source: [Qwik: Resumable](https://qwik.dev/docs/concepts/resumable/), [Qwik: Rea
 
 ## render-modes
 
-A dynamic route that exports `onStaticGenerate` is prerendered for the params it returns. On Cloudflare Pages, the adapter's `ssg.include` and `ssg.exclude` choose which paths are static; the rest render on request.
+Return the params you want to prerender from `onStaticGenerate` on a dynamic route. On Cloudflare Pages, the adapter uses `ssg.include` and `ssg.exclude` to decide which paths to serve from the build, and the rest render on request.
 
 ```tsx
 // src/routes/product/[id]/index.tsx
@@ -193,7 +193,7 @@ Source: [Qwik: Static site generation](https://qwik.dev/docs/guides/static-site-
 
 ## reactivity
 
-`useSignal` and `useStore` are tracked. Changing a value updates the parts of the DOM that read it.
+With `useSignal` and `useStore`, Qwik tracks which parts of the DOM read a value and updates those parts when the value changes.
 
 ```tsx
 // src/components/counter/counter.tsx
@@ -255,7 +255,7 @@ Source: [Qwik: Partytown](https://qwik.dev/docs/integrations/partytown/)
 
 ## multi-host-deployment
 
-`qwik add express` (or `vercel-edge`, `netlify-edge`, `cloudflare-pages`) writes an adapter config that extends the base Vite config. The qwik-books port keeps one per host under `adapters/`.
+Run `qwik add express` (or `vercel-edge`, `netlify-edge`, `cloudflare-pages`) to get an adapter config that extends the base Vite config. In qwik-books we keep one per host under `adapters/`.
 
 ```ts
 // adapters/express/vite.config.ts
@@ -276,7 +276,7 @@ Source: [Qwik: Node middleware deployment](https://qwik.dev/docs/deployments/nod
 
 ## early-hints
 
-Set a `Link` header in the root layout's `onGet` handler. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Set a `Link` header in the root layout's `onGet` handler to preconnect to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```tsx
 // src/routes/layout.tsx
@@ -291,7 +291,7 @@ Source: [Qwik City: caching and response headers](https://qwik.dev/docs/caching/
 
 ## streaming-ssr
 
-Returning a function from `routeLoader$` defers the fetch; `<Resource>` streams the fallback first.
+Return a function from `routeLoader$` to defer the fetch so `<Resource>` can stream the fallback first.
 
 ```tsx
 // src/routes/books/[id]/index.tsx
@@ -325,7 +325,7 @@ Source: [Qwik: Streaming deferred loaders](https://qwik.dev/docs/cookbook/stream
 
 ## service-worker
 
-Wire `qwikPwa()` in Vite and call `setupPwa()` from `src/routes/service-worker.ts`.
+Add `qwikPwa()` to your Vite config and call `setupPwa()` from `src/routes/service-worker.ts`.
 
 ```ts
 // vite.config.ts (npm install -D @qwikdev/pwa)
@@ -347,7 +347,7 @@ Source: [QwikDev/pwa README](https://github.com/QwikDev/pwa)
 
 ## css-splitting
 
-Call `useStyles$()` with a `?inline` import so the sheet loads with this route. A plain `import './detail.css'` merges into the app stylesheet instead.
+To load the sheet with this route, pass a `?inline` import to `useStyles$()`. A plain `import './detail.css'` merges it into the app stylesheet.
 
 ```tsx
 // src/routes/[id]/index.tsx

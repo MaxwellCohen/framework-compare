@@ -1,6 +1,6 @@
 ## picture
 
-`<Source>` takes the same `size` object as the tanstack-books `Image` wrapper, plus a `media` query and the large cover.
+Give `<Source>` the same `size` object as the tanstack-books `Image` wrapper. Pass the large cover and a `media` query to use it on wider screens.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -50,7 +50,7 @@ Source: [React: React Compiler installation](https://react.dev/learn/react-compi
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the plugin list; `vite build` writes `stats.html`.
+Put `rollup-plugin-visualizer` in the plugin list. Run `vite build` to get `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -72,7 +72,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-An inline script in the root route's `head` registers it.
+Register the service worker from an inline script in the root route's `head`.
 
 ```js
 // public/sw.js

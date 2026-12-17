@@ -1,6 +1,6 @@
 ## css-inlining
 
-Import the stylesheet with Vite's `?inline` query and put the string in a `<style href precedence>` tag. React 19 hoists it into `<head>`. Void adds no `<link>` for that import.
+Use Vite's `?inline` query to get the stylesheet as text and put it in a `<style href precedence>` tag, which React 19 hoists into `<head>`. Because the import is inline, Void has no stylesheet `<link>` to add.
 
 ```tsx
 // pages/about.tsx
@@ -77,7 +77,7 @@ Source: [vite-imagetools: as=srcset](https://github.com/JonasKruckenberg/imageto
 
 ## caching
 
-This page exports `revalidate = 120` for Cloudflare ISR; the config sets a `Cache-Control` header for Node, Bun and Deno.
+Export `revalidate = 120` for ISR on Cloudflare. On Node, Bun and Deno, set the `Cache-Control` header in the config.
 
 ```ts
 // pages/index.server.ts
@@ -116,7 +116,7 @@ Source: [Void: Prefetching](https://void.cloud/reference/api/pages#prefetching)
 
 ## streaming-ssr
 
-The loader defers `reviews`; the page unwraps that promise with `use()` under `<Suspense>`.
+Defer `reviews` in the loader. The page can render around the fallback until `use()` unwraps the promise under `<Suspense>`.
 
 ```ts
 // pages/[id].server.ts
@@ -150,7 +150,7 @@ Source: [Void: Deferred props](https://void.cloud/guide/pages-routing/loaders#de
 
 ## early-hints
 
-This config adds a font preload `Link` header on every path.
+Set the font preload in the config to send a `Link` header on every path.
 
 ```ts
 // void.config.ts
@@ -165,7 +165,7 @@ Source: [Void: Headers](https://void.cloud/guide/edge/headers)
 
 ## islands
 
-`_counter` is marked as an island (`visible`). `_static-note` ships as HTML only.
+Mark `_counter` as an island with `visible` so it hydrates when it comes into view. `_static-note` ships as HTML only.
 
 ```tsx
 // pages/about.island.tsx
@@ -186,7 +186,7 @@ Source: [Void: Islands](https://void.cloud/guide/pages-routing/islands)
 
 ## render-modes
 
-One companion turns SSR off; the other opts the page into prerender.
+Use one companion file to turn SSR off, and the other to tell Void to prerender the page.
 
 ```ts
 // pages/account.server.ts: rendered in the browser only; the loader still runs on the server
@@ -202,7 +202,7 @@ Source: [Void: Pages routing](https://void.cloud/guide/pages-routing/overview) Â
 
 ## reactivity
 
-Pass the React Compiler babel plugin through `voidReact({ react: ... })` in `vite.config.ts`.
+In `vite.config.ts`, pass the React Compiler Babel plugin through `voidReact({ react: ... })`.
 
 ```ts
 // vite.config.ts
@@ -259,7 +259,7 @@ Source: [Void: Head](https://void.cloud/guide/pages-routing/head)
 
 ## multi-host-deployment
 
-`target: 'node'` builds the Hono server; run it with the command below.
+Set `target: 'node'` to build the Hono server for Node, then use the command below to run it.
 
 ```ts
 // void.config.ts

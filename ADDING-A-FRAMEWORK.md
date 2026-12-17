@@ -68,7 +68,8 @@ A new framework goes in the **Additional frameworks** part of the doc:
     `- **<Row name>** — <emoji> <Label>: <what the docs say, with a link>`;
   - an "Unscored extras:" list, for related features that don't count toward a score.
 - [ ] Add a row to the ranking table under "Completeness score and ranking".
-      Tied totals share a rank, and the next rank is skipped (1, 1, 3).
+      Tied totals share a rank, and the next rank is skipped (1, 1, 3). The
+      site re-ranks them without the gap (1, 1, 2).
 - [ ] Update the framework counts and lists in the "Additional frameworks" intro
       and in the doc's opening sections.
 
@@ -158,8 +159,8 @@ and styles match.
       site shows the raw branch name as the build name.
 - [ ] `content/optimizations.json`: under the framework's id, add one entry per
       change in `OPTIMIZATIONS.md`. The Benchmark page shows these as tags under
-      its first chart. Here `label` is your short description of the change, not
-      one of the five capability labels. Set `framework: true` if the change uses
+      its first chart. Here `label` is your short description of the change. It
+      is not a label such as `1st-party`. Set `framework: true` if the change uses
       an API, config option or official package the framework ships.
 
   ```json
@@ -168,6 +169,11 @@ and styles match.
 
 - [ ] Run `npm run data:reviewed`. It fails if a framework without `port: false`
       has no `APPS` entry.
+- [ ] Dependency tracker: add `"<x>-books": "<id>"` to `APPS` in
+      `scripts/build-deps-data.mjs`, and a `frameworks.<id>` entry (`core`
+      package, `firstParty` patterns, `compiledDir` if the core package
+      vendors other packages in one folder) to `content/framework-packages.json`.
+      Then run `npm run data:deps`; it fails on a framework with no `core`.
 
 ## 4. Measure it and check the site
 

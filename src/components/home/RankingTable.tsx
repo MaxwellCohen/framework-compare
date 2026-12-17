@@ -87,7 +87,7 @@ export function OverallRankingTable({
     <Matrix label="Frameworks ranked by overall score" class="ranking">
       <MatrixHead corner="Framework">
         <MatrixColHeader>Score</MatrixColHeader>
-        <MatrixColHeader title={`Speed features, out of ${perfMax}`}>Performance</MatrixColHeader>
+        <MatrixColHeader title={`Speed features, out of ${perfMax}`}>Speed</MatrixColHeader>
         <MatrixColHeader title={`Agentic and SEO features, out of ${max.agentic}`}>Agentic &amp; SEO</MatrixColHeader>
         <MatrixColHeader>Overall</MatrixColHeader>
         <MatrixColHeader title={`Overall as a share of the ${overallMax} available points`}>Complete</MatrixColHeader>

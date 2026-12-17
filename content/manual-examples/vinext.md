@@ -1,6 +1,6 @@
 ## css-inlining
 
-`experimental.inlineCss: true` in `next.config.ts`.
+Set `experimental.inlineCss: true` in `next.config.ts` to inline CSS when the Node server serves the production build.
 
 ```ts
 // next.config.ts
@@ -38,7 +38,7 @@ Source: [vinext compatibility](https://vinext.dev/compatibility) · [vinext: mod
 
 ## image-pipeline
 
-`Cover` uses `next/image`; the init command below wires Cloudflare Images for Workers.
+Use `next/image` for `Cover`. On Workers, run the init command below to wire it up to Cloudflare Images.
 
 ```tsx
 // features/book/cover.tsx
@@ -82,7 +82,7 @@ Source: [Next.js: getImageProps](https://nextjs.org/docs/app/api-reference/compo
 
 ## caching
 
-This query marks itself `'use cache'` and sets `cacheLife('hours')`.
+Give the query `'use cache'` so vinext can reuse its result, then set the cache lifetime with `cacheLife('hours')`.
 
 ```ts
 // features/book/book-queries.ts
@@ -99,7 +99,7 @@ Source: [vinext: Caching](https://vinext.dev/docs/guides/caching)
 
 ## route-prefetching
 
-Vinext's `<Link>` keeps the default prefetch-on-viewport behavior.
+Vinext's `<Link>` prefetches a route when the link enters the viewport.
 
 ```tsx
 // features/book/book-link.tsx
@@ -137,7 +137,7 @@ Source: [vinext: server features](https://github.com/cloudflare/vinext#server-fe
 
 ## early-hints
 
-A `priority` cover on the home page shows up in the response `Link` header.
+Mark a home page cover as `priority` so the response includes its preload in the `Link` header.
 
 ```tsx
 // app/page.tsx: this cover is preloaded in the Link response header
@@ -169,7 +169,7 @@ Source: [vinext: server features](https://github.com/cloudflare/vinext#server-fe
 
 ## render-modes
 
-This dynamic route revalidates hourly and prerenders popular ids via `generateStaticParams`.
+The dynamic route revalidates hourly. Use `generateStaticParams` to tell the build which popular ids to prerender.
 
 ```tsx
 // app/[id]/page.tsx
@@ -184,7 +184,7 @@ Source: [vinext: server features](https://github.com/cloudflare/vinext#server-fe
 
 ## reactivity
 
-Enable the compiler on the vinext plugin in `vite.config.ts` (needs `oxc-transform-react`).
+To use the React Compiler, install `oxc-transform-react` and enable the compiler on the vinext plugin in `vite.config.ts`.
 
 ```ts
 // vite.config.ts
@@ -242,7 +242,7 @@ Source: [vinext: module shims](https://github.com/cloudflare/vinext#module-shims
 
 ## multi-host-deployment
 
-Pick Nitro when a CI host env is set; otherwise use the Cloudflare Vite plugin.
+Use Nitro when the build sets `VERCEL`, `NETLIFY` or `NITRO_PRESET`. The config picks the Cloudflare Vite plugin by default.
 
 ```ts
 // vite.config.ts
@@ -265,7 +265,7 @@ Source: [vinext: other platforms](https://vinext.dev/docs/deploying/other-platfo
 
 ## service-worker
 
-The worker below is network-first; `RegisterServiceWorker` mounts the registration from a client component.
+Mount the `RegisterServiceWorker` client component to register the worker, which tries the network before the cache.
 
 ```js
 // public/sw.js

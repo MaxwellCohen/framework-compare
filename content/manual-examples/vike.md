@@ -1,6 +1,6 @@
 ## css-inlining
 
-Import the critical stylesheet with Vite's `?inline` query and print it in a `<style>` tag from `+Head`. Vike does not inject a `<link>` for a CSS file imported this way.
+Import the critical sheet with Vite's `?inline` query and print it in a `<style>` tag from `+Head`. That puts the CSS in the HTML without a separate `<link>` from Vike.
 
 ```tsx
 // pages/+Head.tsx
@@ -31,7 +31,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Use `<Image>` from `@unpic/react`. It builds a `srcset` for the image CDN that serves the URL and sets width, height and lazy loading.
+Use `<Image>` from `@unpic/react` so the CDN does the resizing. Unpic builds the `srcset` for the CDN that serves the URL and sets the dimensions and lazy loading.
 
 ```tsx
 // pages/book/@id/+Page.tsx
@@ -50,7 +50,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/)
 
 ## picture
 
-No first-party `<picture>` component is documented, so write the `<picture>` by hand in the page. With `@unpic/react`, each `<Source>` gets a `media` query and its own crop, and `<Image>` is the fallback.
+The Vike docs leave the `<picture>` markup to you, so write the `<picture>` in the page and use `@unpic/react` to give each `<Source>` its own crop and `media` query. Use `<Image>` for the fallback.
 
 ```tsx
 // pages/book/@id/BookCover.tsx
@@ -71,7 +71,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/) · [MDN: the picture eleme
 
 ## caching
 
-The snippet turns prerender off for `/search`, sets its `Cache-Control` in `+headersResponse`, and shows a Vercel ISR `+config` for a book page.
+Turn off prerendering for `/search` and set its `Cache-Control` in `+headersResponse`. For a book page that should use Vercel ISR, set that policy in its `+config`.
 
 ```ts
 // pages/+config.ts
@@ -93,7 +93,7 @@ Source: [Vike: Pre-rendering](https://vike.dev/pre-rendering) · [Vike: headersR
 
 ## route-prefetching
 
-Default prefetch in `+config`, override per link with `data-prefetch-static-assets`, or call `prefetch()`.
+Put the default in `+config` and override it on a single link with `data-prefetch-static-assets`. To start a prefetch from code, call `prefetch()`.
 
 ```tsx
 // pages/+config.ts
@@ -115,7 +115,7 @@ Source: [Vike: prefetchStaticAssets](https://vike.dev/prefetchStaticAssets) · [
 
 ## streaming-ssr
 
-With `stream: true` and `vike-react-query`, wrap a `useSuspenseQuery` component in `withFallback()`.
+With `stream: true` and `vike-react-query`, wrap the component that calls `useSuspenseQuery` in `withFallback()` so there's something to send while the query runs.
 
 ```tsx
 // pages/+config.ts
@@ -144,7 +144,7 @@ Source: [Vike: stream](https://vike.dev/stream) · [vike-react-query README](htt
 
 ## early-hints
 
-Pass `earlyHints.map((e) => e.earlyHintLink)` to the runtime's 103 API before sending the body.
+Send `earlyHints.map((e) => e.earlyHintLink)` through your runtime's 103 API before the response body goes out.
 
 ```ts
 // server.ts
@@ -163,7 +163,7 @@ Source: [Vike: Preloading](https://vike.dev/preloading)
 
 ## islands
 
-Make the page HTML-only so it ships no page JavaScript. Then `+client.tsx`, the page's only browser code, hydrates each marked component by hand.
+Start with an HTML-only page so Vike sends no page JavaScript by default. Its only browser code is `+client.tsx`, where you hydrate each marked component by hand.
 
 ```tsx
 // renderer/+config.ts
@@ -206,7 +206,7 @@ Source: [Vike: ssr](https://vike.dev/ssr) · [Vike: Pre-rendering](https://vike.
 
 ## reactivity
 
-With `vike-react`, add the React Compiler to the Vite config. It memoizes components and values at build time, so a state change re-renders less.
+Add the React Compiler to the Vite config for `vike-react`. It memoizes components and values at build time so a state change can trigger less rendering.
 
 ```ts
 // vite.config.ts
@@ -268,7 +268,7 @@ Source: [Vike: Head tags](https://vike.dev/head-tags) · [Vike: +client.js](http
 
 ## multi-host-deployment
 
-`server: true` for Node, Bun or Deno. Cloudflare and Vercel each get their Vite plugin in the config.
+Set `server: true` to build for Node, Bun or Deno. For Cloudflare or Vercel, add that host's Vite plugin to the config.
 
 ```ts
 // pages/+config.ts (self-host: node ./dist/server/index.mjs)
@@ -321,7 +321,7 @@ Source: [Vike: Static directory](https://vike.dev/static-directory) · [MDN: Usi
 
 ## css-splitting
 
-Import `./detail.css` from this page's `+Page`. The docs do not describe the split; we saw it in a scratch build.
+Import `./detail.css` from the page's `+Page`. We saw the stylesheet split in a scratch build; the docs don't describe it.
 
 ```tsx
 // pages/@id/+Page.tsx

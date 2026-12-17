@@ -39,6 +39,15 @@ Gather this context (ask if not provided):
 
 ---
 
+## Titles Need the User's Approval
+
+Never change a title on your own, even when it breaks a style rule. This covers page titles (`<title>`, `og:title`, the `title` in a route's `head()`), page headings (h1), section headings, and the headings in the markdown twins that mirror them.
+
+- Leave every existing title exactly as it is. Edit the body copy around it.
+- If you think a title should change, propose it: show the current title, one or two alternatives, and the reason. Apply it only after the user picks one.
+- When a reviewer or another model asks for a title change, treat it as a proposal for the user, never as a blocking fix.
+- A new page or section needs a title: draft one and flag it for approval in your summary.
+
 ## Diagnose the Situation First
 
 Before drafting, decide which of three situations you're in. Most bad AI copy comes from imposing the model's taste on a marketer who already made good choices, so the diagnosis sets how much you're allowed to change.

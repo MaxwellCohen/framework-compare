@@ -7,11 +7,13 @@
 import capabilityJson from "./generated/capability.json";
 import measuredJson from "./generated/measured.json";
 import benchmarkJson from "./generated/benchmark.json";
+import dependenciesJson from "./generated/dependencies.json";
 import featureTestsJson from "./generated/feature-tests.json";
 import type {
   BenchBuild,
   BenchmarkData,
   CapabilityData,
+  DependencyData,
   Cell,
   Feature,
   FeatureGroup,
@@ -32,6 +34,7 @@ export type * from "./types.ts";
 export const capability = capabilityJson as unknown as CapabilityData;
 export const measured = measuredJson as unknown as MeasuredData;
 export const benchmark = benchmarkJson as unknown as BenchmarkData;
+export const dependencies = dependenciesJson as unknown as DependencyData;
 export const featureTests = featureTestsJson as unknown as FeatureTestData;
 
 export const frameworks: Framework[] = capability.frameworks;
@@ -142,11 +145,11 @@ export const BENCH_HOME_PATH = "/";
 /** Every port has the same two branches: `main` (baseline) and `optimized`. */
 const BRANCH_ORDER = ["main", "optimized"];
 const BRANCH_NAME: Record<string, string> = {
-  main: "baseline",
+  main: "default",
   optimized: "optimized",
 };
 
-/** Build name for a git branch: main → "baseline", optimized → "optimized". Unknown branches keep their name. */
+/** Build name for a git branch: main → "default", optimized → "optimized". Unknown branches keep their name. */
 export function benchBuildName(branch: string): string {
   return BRANCH_NAME[branch] ?? branch;
 }
@@ -247,7 +250,7 @@ export function fcpPairs(): FcpPair[] {
       return t?.median?.fcp != null ? t.median.fcp / 1000 : null;
     });
   return ids.map((id) => {
-    const naiveByHost = byHost(id, "baseline");
+    const naiveByHost = byHost(id, "default");
     const optimizedByHost = byHost(id, "optimized");
     const ok = (v: (number | null)[]) => v.filter((x): x is number => x != null);
     return { frameworkId: id, naive: median(ok(naiveByHost)), optimized: median(ok(optimizedByHost)), naiveByHost, optimizedByHost };

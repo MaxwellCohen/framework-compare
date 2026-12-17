@@ -31,6 +31,7 @@ const NAV: NavItem[] = [
   { label: "Compare", to: { route: "compare" }, match: "/compare" },
   { label: "FCP bands", to: { route: "measured" }, match: "/measured" },
   { label: "Benchmark", to: { route: "benchmark" }, match: "/benchmark" },
+  { label: "Dependencies", to: { route: "dependencies" }, match: "/dependencies" },
   { label: "Methodology", to: { route: "methodology" }, match: "/methodology" },
 ];
 
@@ -143,7 +144,7 @@ export function SiteFooter() {
         <div class="max-w-prose space-y-2">
           <p class="eyebrow">About this data</p>
           <p>
-            The measured results are on the{" "}
+            Labels record what each framework's docs say it ships. What we measured on the Books ports is on the{" "}
             <NavLink to={{ route: "measured" }} class="link">
               FCP bands
             </NavLink>{" "}
