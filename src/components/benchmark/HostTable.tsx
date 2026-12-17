@@ -1,4 +1,3 @@
-import { ExternalLink } from "../links.tsx";
 import { Matrix, MatrixColHeader, MatrixGroupRow, MatrixHead } from "../Matrix.tsx";
 import { MarkerKey } from "../measured/LaneChart.tsx";
 import { hostName } from "./format.ts";
@@ -125,9 +124,7 @@ export function HostTable({
               <td class="mx-cell !text-left">
                 <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs">
                   {SERIES[r.host] && <MarkerKey series={SERIES[r.host]!} />}
-                  <ExternalLink href={r.url} bare>
-                    {hostName(r.host)}
-                  </ExternalLink>
+                  {hostName(r.host)}
                 </span>
               </td>
               {metrics.map((m) => (

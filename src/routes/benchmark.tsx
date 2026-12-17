@@ -515,7 +515,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <>
             This table lists every target in the run, before averaging. Runs shows how many of the measured runs went
             into the median. A cold suspect had every run over {COLD_DOC_MS} ms for the document, which can mean the
-            host was starting up. Doc is that document time. Host names link to the deployment.
+            host was starting up. Doc is that document time.
           </>
         }
       >

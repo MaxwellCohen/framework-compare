@@ -136,17 +136,9 @@ and styles match.
       "framework feature" or "hand-written".
 - [ ] Add hosting config, adapted from `marko-books`: `vercel.json`,
       `netlify.toml`, `wrangler.jsonc` and a `deploy:cloudflare` script.
-- [ ] Deploy both branches on all three hosts, with `POSTGRES_URL` set on each:
-
-      | Build     | Vercel                         | Netlify                                | Cloudflare Workers                                   |
-      | --------- | ------------------------------ | -------------------------------------- | ---------------------------------------------------- |
-      | main      | `<x>-books.vercel.app`         | `<x>-books.netlify.app`                | `<x>-books.to-email-max.workers.dev`                 |
-      | optimized | `<x>-books-optimized.vercel.app` | `<x>-books-max-optimized.netlify.app` | `<x>-books-optimized.to-email-max.workers.dev`       |
-
-      Vercel and Netlify build from git. For Cloudflare, check out the branch and
-      run `pnpm deploy:cloudflare`.
-- [ ] Open all six URLs. Each must show real books (not the preview catalog)
-      and a working detail page, such as `/10145787`.
+- [ ] Deploy through the shared slots. The Books demos deploy through shared
+      slots managed by books-demo's `slots/slot.mjs`
+      (`node slots/slot.mjs deploy <app>`), with no per-app hosting projects.
 - [ ] Optional: add a `feature-tests` branch that tests the labels against the
       port. It needs `feature-tests/results.json` and a Playwright spec for each
       feature listed in `FEATURES` in `scripts/import-feature-tests.mjs`. Copy
@@ -154,10 +146,7 @@ and styles match.
 
 ## 3. Register the port here
 
-- [ ] In books-demo's `README.md` deployments table, add one row per branch. The
-      columns are App, Framework, Source, Branch, Vercel, Netlify, Cloudflare and
-      Notes. Put the repo link in the first row's Source cell, and `same` in the
-      next. The site and the benchmark get deploy URLs from this table.
+- [ ] In books-demo's `README.md` apps table, add a row for the port.
 - [ ] If the comparison doc says the framework has no Books port, remove that
       wording.
 - [ ] Commit both books-demo edits on `docs/comparison-doc-revisions`.
@@ -177,10 +166,8 @@ and styles match.
   { "label": "Router preloading", "feature": "route-prefetching", "framework": true }
   ```
 
-- [ ] Optional: to benchmark a deployment that isn't in the README table, add it
-      to `bench/extra-sites.json`.
 - [ ] Run `npm run data:reviewed`. It fails if a framework without `port: false`
-      has no README rows, or if one with `port: false` has them.
+      has no `APPS` entry.
 
 ## 4. Measure it and check the site
 

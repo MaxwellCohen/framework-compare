@@ -16,7 +16,7 @@ import {
   Tag,
 } from "../../components/index.ts";
 import { LabelTally } from "../../components/feature/LabelTally.tsx";
-import { Deployments, ScorecardGroup, type ScorecardRow } from "../../components/framework/Scorecard.tsx";
+import { ScorecardGroup, type ScorecardRow } from "../../components/framework/Scorecard.tsx";
 import { BuildTable, type BuildTableRow } from "../../components/benchmark/BuildTable.tsx";
 import { StatusKey } from "../../components/benchmark/parts.tsx";
 import { COLD_DOC_MS, longDate } from "../../components/benchmark/format.ts";
@@ -223,7 +223,6 @@ export async function loader({ params }: LoaderArgs) {
       booksSupported: fw.booksSupported,
       app: fw.app,
       repo: fw.repo,
-      deployments: fw.deployments,
       links: fw.links,
     },
     max: { fcp: MAX_SCORE.fcp, other: MAX_SCORE.other, agentic: MAX_SCORE.agentic, total: MAX_TOTAL },
@@ -408,7 +407,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "The Books port for this framework and where each branch is deployed."
+            ? "The Books port for this framework."
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -418,7 +417,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
             {fw.booksSupported && (
               <p class="mt-1 max-w-prose text-sm text-ink-2">
-                {fw.name} has no repository, deployments, benchmark runs or FCP band data on this site. Its labels and
+                {fw.name} has no repository, benchmark runs or FCP band data on this site. Its labels and
                 score come from the vendor documentation at the version checked above.
               </p>
             )}
@@ -437,11 +436,6 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               )}
             </dd>
           </dl>
-          {fw.deployments.length > 0 ? (
-            <Deployments deployments={fw.deployments} />
-          ) : (
-            <p class="text-sm text-ink-3">No deployments are listed for this port.</p>
-          )}
         </div>
         )}
       </Section>
@@ -507,7 +501,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
                 These are the medians above before they were averaged across hosts. Runs is how many measured runs went
-                into each median. Host names link to the deployment.
+                into each median.
               </p>
               <HostTable
                 groups={[{ key: fw.id, name: fw.name, rows: data.bench.hostRows }]}
