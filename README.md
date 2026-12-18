@@ -19,7 +19,7 @@ The site's content comes from three markdown files in the books-demo repo:
 
 - `framework-feature-comparison.md` (the comparison doc) holds every label and score.
 - `fcp-groupings.md` holds the FCP write-up.
-- `README.md` has the deployments table, which supplies the deploy URLs.
+- `README.md` has the Impact averages.
 
 `scripts/build-data.mjs` (the data script) joins those sources with the files in
 `content/` and writes `src/data/generated/*.json`. We commit that output so you

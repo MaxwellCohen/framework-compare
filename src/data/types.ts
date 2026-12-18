@@ -87,14 +87,6 @@ export type FrameworkGroup = "core" | "additional";
 
 export type Host = "vercel" | "netlify" | "cloudflare";
 
-export interface Deployment {
-  /** Git branch: "main" (baseline) or "optimized". */
-  branch: string;
-  /** Free-text note from the README table ("vibe port", "cache + fonts"), plain text. */
-  note: string;
-  urls: Partial<Record<Host, string>>;
-}
-
 export interface Framework {
   id: FrameworkId;
   /** Display name exactly as in the source tables, e.g. "TanStack Start (React)". */
@@ -130,7 +122,6 @@ export interface Framework {
   app: string | null;
   /** GitHub URL of the port, from the README table. Null without a port. */
   repo: string | null;
-  deployments: Deployment[];
   /** "Unscored extras" / "Other performance features not scored" entry for this framework, or null. */
   extrasHtml: string | null;
   /**

@@ -19,26 +19,6 @@
    "booksSupported": true,
    "app": "next-books",
    "repo": "https://github.com/MaxwellCohen/next-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline (Next's tuned options off)",
-     "urls": {
-      "vercel": "https://next-books-olive.vercel.app",
-      "netlify": "https://max-next-books.netlify.app",
-      "cloudflare": "https://next-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "fork from work by aurorascharff",
-     "urls": {
-      "vercel": "https://next-books-optimized.vercel.app",
-      "netlify": "https://next-books-max-optimized.netlify.app",
-      "cloudflare": "https://next-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p><a href=\"https://nextjs.org/docs/app/guides/lazy-loading\" target=\"_blank\" rel=\"noopener\"><code>next/dynamic</code></a> lazy loading; <a href=\"https://nextjs.org/docs/app/guides/package-bundling\" target=\"_blank\" rel=\"noopener\"><code>optimizePackageImports</code></a>.</p>",
    "links": {
     "homepage": "https://nextjs.org",
@@ -74,26 +54,6 @@
    "booksSupported": true,
    "app": "nuxt-books",
    "repo": "https://github.com/MaxwellCohen/nuxt-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://nuxt-books-navy.vercel.app",
-      "netlify": "https://nuxt-books.netlify.app",
-      "cloudflare": "https://nuxt-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "fork from work by atinux — thanks; + inlined CSS and persistent Nitro cache on Netlify and Cloudflare",
-     "urls": {
-      "vercel": "https://nuxt-books-optimized.vercel.app",
-      "netlify": "https://nuxt-books-max-optimized.netlify.app",
-      "cloudflare": "https://nuxt-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p><code>crossOriginPrefetch</code>, <code>payloadExtraction</code> (<a href=\"https://nuxt.com/docs/4.x/guide/going-further/experimental-features\" target=\"_blank\" rel=\"noopener\">experimental features</a>); WebMCP tools through <code>experimental.webmcp</code> (<a href=\"https://nuxt.com/docs/4.x/guide/ai/webmcp\" target=\"_blank\" rel=\"noopener\">webmcp</a>).</p>",
    "links": {
     "homepage": "https://nuxt.com",
@@ -129,26 +89,6 @@
    "booksSupported": true,
    "app": "svelte-books",
    "repo": "https://github.com/MaxwellCohen/svelte-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://svelte-books.vercel.app",
-      "netlify": "https://svelte-books.netlify.app",
-      "cloudflare": "https://svelte-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://svelte-books-optimized.vercel.app",
-      "netlify": "https://svelte-books-max-optimized.netlify.app",
-      "cloudflare": "https://svelte-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": null,
    "links": {
     "homepage": "https://svelte.dev/docs/kit",
@@ -184,26 +124,6 @@
    "booksSupported": true,
    "app": "solid-books",
    "repo": "https://github.com/MaxwellCohen/solid-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "fork from work by brenelz",
-     "urls": {
-      "vercel": "https://solid-books.vercel.app",
-      "netlify": "https://max-solid-books.netlify.app",
-      "cloudflare": "https://solid-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://solid-books-optimized.vercel.app",
-      "netlify": "https://solid-books-max-optimized.netlify.app",
-      "cloudflare": "https://solid-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p><code>deferStream</code>, which holds the stream until a given async value resolves (<a href=\"https://docs.solidjs.com/guides/performance#server-rendering-and-streaming\" target=\"_blank\" rel=\"noopener\">performance guide</a>; option listed in the <a href=\"https://docs.solidjs.com/reference/solid-js/reactivity/create-memo\" target=\"_blank\" rel=\"noopener\"><code>createMemo</code> reference</a>).</p>",
    "links": {
     "homepage": "https://start.solidjs.com",
@@ -239,26 +159,6 @@
    "booksSupported": true,
    "app": "tanstack-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://tanstack-books.vercel.app",
-      "netlify": "https://tanstack-books.netlify.app",
-      "cloudflare": "https://tanstack-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://tanstack-books-optimized.vercel.app",
-      "netlify": "https://tanstack-books-max-optimized.netlify.app",
-      "cloudflare": "https://tanstack-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p>experimental <a href=\"https://tanstack.com/start/latest/docs/framework/react/guide/cdn-asset-urls\" target=\"_blank\" rel=\"noopener\"><code>transformAssets</code></a> for CDN asset URLs.</p>",
    "links": {
     "homepage": "https://tanstack.com/start",
@@ -294,26 +194,6 @@
    "booksSupported": true,
    "app": "tanstack-solid-books",
    "repo": "https://github.com/MaxwellCohen/tanstack-solid-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://tanstack-solid-books.vercel.app",
-      "netlify": "https://tanstack-solid-books.netlify.app",
-      "cloudflare": "https://tanstack-solid-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://tanstack-solid-books-optimized.vercel.app",
-      "netlify": "https://tanstack-solid-books-optimized.netlify.app",
-      "cloudflare": "https://tanstack-solid-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p>experimental <a href=\"https://tanstack.com/start/latest/docs/framework/react/guide/cdn-asset-urls\" target=\"_blank\" rel=\"noopener\"><code>transformAssets</code></a> for CDN asset URLs.</p>",
    "links": {
     "homepage": "https://tanstack.com/start",
@@ -349,26 +229,6 @@
    "booksSupported": true,
    "app": "pracht-books",
    "repo": "https://github.com/MaxwellCohen/pracht-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://pracht-books.vercel.app",
-      "netlify": "https://pracht-books.netlify.app",
-      "cloudflare": "https://pracht-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://pracht-books-optimized.vercel.app",
-      "netlify": "https://pracht-books-max-optimized.netlify.app",
-      "cloudflare": "https://pracht-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p>see the <a href=\"https://pracht.resynapse.dev/docs/performance\" target=\"_blank\" rel=\"noopener\">performance guide</a>; WebMCP tools from capabilities declared with <code>expose: { webmcp: true }</code>.</p>",
    "links": {
     "homepage": "https://pracht.resynapse.dev",
@@ -404,26 +264,6 @@
    "booksSupported": true,
    "app": "waku-books",
    "repo": "https://github.com/MaxwellCohen/waku-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://waku-books.vercel.app",
-      "netlify": "https://waku-books.netlify.app",
-      "cloudflare": "https://waku-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://waku-books-optimized.vercel.app",
-      "netlify": "https://waku-books-max-optimized.netlify.app",
-      "cloudflare": "https://waku-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<p>instant navigation (<a href=\"https://waku.gg/blog/waku-v1-rc\" target=\"_blank\" rel=\"noopener\">v1 RC post</a>).</p>",
    "links": {
     "homepage": "https://waku.gg",
@@ -459,26 +299,6 @@
    "booksSupported": true,
    "app": "ember-books",
    "repo": "https://github.com/MaxwellCohen/ember-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://ember-books.vercel.app",
-      "netlify": "https://ember-books.netlify.app",
-      "cloudflare": "https://ember-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://ember-books-optimized.vercel.app",
-      "netlify": "https://ember-books-max-optimized.netlify.app",
-      "cloudflare": "https://ember-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": null,
    "links": {
     "homepage": "https://emberjs.com",
@@ -514,26 +334,6 @@
    "booksSupported": true,
    "app": "astro-books",
    "repo": "https://github.com/MaxwellCohen/astro-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://astro-books-eta.vercel.app",
-      "netlify": "https://max-astro-books.netlify.app",
-      "cloudflare": "https://astro-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://astro-books-optimized.vercel.app",
-      "netlify": "https://astro-books-max-optimized.netlify.app",
-      "cloudflare": "https://astro-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li><code>&lt;ClientRouter /&gt;</code> view transitions with a simulated <code>animate</code> fallback. (<a href=\"https://docs.astro.build/en/guides/view-transitions/\" target=\"_blank\" rel=\"noopener\">view-transitions</a>)</li>\n<li>Node adapter standalone sends <code>Cache-Control: public, max-age=31536000, immutable</code> for hashed <code>_astro/</code> assets. (<a href=\"https://docs.astro.build/en/guides/integrations-guide/node/\" target=\"_blank\" rel=\"noopener\">node</a>)</li>\n<li>Astro 7: Rolldown via Vite 8, Rust <code>.astro</code> compiler, queued rendering stable and default. (<a href=\"https://astro.build/blog/astro-7/\" target=\"_blank\" rel=\"noopener\">astro-7</a>)</li>\n<li><code>security.csp</code> (astro@6.0.0+, default false) adds a per-page CSP <code>&lt;meta&gt;</code> with <code>script-src</code>/<code>style-src</code> hashes for bundled scripts and styles; it is not supported in dev mode and does not work with <code>&lt;ClientRouter /&gt;</code> view transitions or Shiki. (<a href=\"https://docs.astro.build/en/reference/configuration-reference/\" target=\"_blank\" rel=\"noopener\">configuration-reference</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://astro.build",
@@ -569,26 +369,6 @@
    "booksSupported": true,
    "app": "react-router-books",
    "repo": "https://github.com/MaxwellCohen/react-router-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://react-router-books-tau.vercel.app",
-      "netlify": "https://react-router-books.netlify.app",
-      "cloudflare": "https://react-router-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://react-router-books-optimized.vercel.app",
-      "netlify": "https://react-router-books-max-optimized.netlify.app",
-      "cloudflare": "https://react-router-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>Lazy route discovery by default. (<a href=\"https://reactrouter.com/explanation/lazy-route-discovery\" target=\"_blank\" rel=\"noopener\">lazy-route-discovery</a>)</li>\n<li><code>splitRouteModules</code> on by default in v8.0.0; <code>&quot;enforce&quot;</code> available. Server-only exports (<code>loader</code>, <code>action</code>, <code>headers</code>) are removed from browser bundles. (<a href=\"https://reactrouter.com/explanation/code-splitting\" target=\"_blank\" rel=\"noopener\">code-splitting</a>)</li>\n<li>Web Streams server entry by default for non-Node apps (v8.2.0); <code>ssr: &quot;unstable_api-only&quot;</code> (Framework mode, v8.5.0) is experimental, as is <code>future.unstable_routePatternMatching</code> (v8.4.0), which is a Data Mode flag passed to <code>createBrowserRouter</code>, not a <code>react-router.config.ts</code> option. (<a href=\"https://reactrouter.com/changelog\" target=\"_blank\" rel=\"noopener\">changelog</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://reactrouter.com",
@@ -624,26 +404,6 @@
    "booksSupported": true,
    "app": "qwik-books",
    "repo": "https://github.com/MaxwellCohen/qwik-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://qwik-books.vercel.app",
-      "netlify": "https://qwik-books.netlify.app",
-      "cloudflare": "https://qwik-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://qwik-books-optimized-eight.vercel.app",
-      "netlify": "https://qwik-books-max-optimized.netlify.app",
-      "cloudflare": "https://qwik-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li><code>qwikify$</code> hydration eagerness options. (<a href=\"https://qwik.dev/docs/integrations/react/\" target=\"_blank\" rel=\"noopener\">react</a>)</li>\n<li>Optimizer <code>$</code> boundaries make many lazy-loadable symbols. (<a href=\"https://qwik.dev/docs/advanced/optimizer/\" target=\"_blank\" rel=\"noopener\">optimizer</a>, <a href=\"https://qwik.dev/docs/concepts/think-qwik/\" target=\"_blank\" rel=\"noopener\">think-qwik</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://qwik.dev",
@@ -679,26 +439,6 @@
    "booksSupported": true,
    "app": "angular-books",
    "repo": "https://github.com/MaxwellCohen/angular-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://angular-books-sigma.vercel.app",
-      "netlify": "https://max-angular-books.netlify.app",
-      "cloudflare": "https://angular-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://angular-books-optimized.vercel.app",
-      "netlify": "https://angular-books-max-optimized.netlify.app",
-      "cloudflare": "https://angular-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li><code>@defer</code> <code>prefetch</code> triggers, event replay, <code>withAppShell</code>, <code>RESPONSE_INIT</code> for runtime headers. (<a href=\"https://angular.dev/guide/templates/defer\" target=\"_blank\" rel=\"noopener\">defer</a>, <a href=\"https://angular.dev/guide/hydration\" target=\"_blank\" rel=\"noopener\">hydration</a>, <a href=\"https://angular.dev/guide/ssr\" target=\"_blank\" rel=\"noopener\">ssr</a>)</li>\n<li>Zoneless default (v21+). (<a href=\"https://angular.dev/guide/zoneless\" target=\"_blank\" rel=\"noopener\">zoneless</a>)</li>\n<li>Experimental WebMCP tools through <code>provideExperimentalWebMcpTools</code>. (<a href=\"https://angular.dev/ai/webmcp\" target=\"_blank\" rel=\"noopener\">webmcp</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://angular.dev",
@@ -734,26 +474,6 @@
    "booksSupported": true,
    "app": "marko-books",
    "repo": "https://github.com/MaxwellCohen/marko-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://marko-books.vercel.app",
-      "netlify": "https://marko-books.netlify.app",
-      "cloudflare": "https://marko-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://marko-books-optimized.vercel.app",
-      "netlify": "https://marko-books-max-optimized.netlify.app",
-      "cloudflare": "https://marko-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>Lazy <code>load</code> triggers; automatic fine-grained bundling; CSP nonce support (<code>$global.cspNonce</code>). (<a href=\"https://markojs.com/docs/reference/lazy-loading\" target=\"_blank\" rel=\"noopener\">lazy-loading</a>, <a href=\"https://markojs.com/docs/explanation/fine-grained-bundling\" target=\"_blank\" rel=\"noopener\">fine-grained-bundling</a>, <a href=\"https://markojs.com/docs/reference/template\" target=\"_blank\" rel=\"noopener\">template</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://markojs.com",
@@ -789,26 +509,6 @@
    "booksSupported": true,
    "app": "fresh-books",
    "repo": "https://github.com/MaxwellCohen/fresh-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port",
-     "urls": {
-      "vercel": "https://fresh-books.vercel.app",
-      "netlify": "https://fresh-books.netlify.app",
-      "cloudflare": "https://fresh-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "cache + fonts",
-     "urls": {
-      "vercel": "https://fresh-books-optimized-seven.vercel.app",
-      "netlify": "https://fresh-books-max-optimized.netlify.app",
-      "cloudflare": "https://fresh-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>View Transitions via <code>f-view-transition</code> with <code>f-client-nav</code>, no polyfill. (<a href=\"https://usefresh.dev/docs/advanced/view-transitions\" target=\"_blank\" rel=\"noopener\">view-transitions</a>)</li>\n<li>Built-in OpenTelemetry support. (<a href=\"https://usefresh.dev/docs/introduction\" target=\"_blank\" rel=\"noopener\">introduction</a>)</li>\n<li>Streaming handler and <code>Server-Timing</code> middleware examples. (<a href=\"https://usefresh.dev/docs/examples/common-patterns\" target=\"_blank\" rel=\"noopener\">common-patterns</a>)</li>\n<li>Vite-hashed assets; <code>asset()</code> one-year cache lifetime. (<a href=\"https://usefresh.dev/docs/concepts/static-files\" target=\"_blank\" rel=\"noopener\">static-files</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://usefresh.dev",
@@ -844,26 +544,6 @@
    "booksSupported": true,
    "app": "analog-books",
    "repo": "https://github.com/MaxwellCohen/analog-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline",
-     "urls": {
-      "vercel": "https://analog-books.vercel.app",
-      "netlify": "https://analog-books.netlify.app",
-      "cloudflare": "https://analog-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "Nitro route rules + cached functions + NgOptimizedImage + preloading + fonts",
-     "urls": {
-      "vercel": "https://analog-books-optimized.vercel.app",
-      "netlify": "https://analog-books-max-optimized.netlify.app",
-      "cloudflare": "https://analog-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>A server function read resolved during SSR is transferred to the client, so the browser does not refetch it on hydration. (<a href=\"https://analogjs.org/docs/features/data-fetching/server-functions\" target=\"_blank\" rel=\"noopener\">server-functions</a>)</li>\n<li>Automatic <code>sitemap.xml</code> for prerendered pages, and prerendering of Markdown pages from a content directory. (<a href=\"https://analogjs.org/docs/features/server/static-site-generation\" target=\"_blank\" rel=\"noopener\">static-site-generation</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://analogjs.org",
@@ -899,26 +579,6 @@
    "booksSupported": true,
    "app": "vike-books",
    "repo": "https://github.com/MaxwellCohen/vike-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline",
-     "urls": {
-      "vercel": "https://vike-books.vercel.app",
-      "netlify": "https://vike-books.netlify.app",
-      "cloudflare": "https://vike-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "prefetch + cacheControl + Vercel ISR + fonts + data cache",
-     "urls": {
-      "vercel": "https://vike-books-optimized.vercel.app",
-      "netlify": "https://vike-books-max-optimized.netlify.app",
-      "cloudflare": "https://vike-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li><code>+precompress</code> writes <code>.br</code> and <code>.gz</code> files at build time. (<a href=\"https://vike.dev/precompress\" target=\"_blank\" rel=\"noopener\">precompress</a>)</li>\n<li><code>+csp</code> adds a per-request nonce; <code>csp: { sri: true }</code> adds Subresource Integrity hashes to injected tags. (<a href=\"https://vike.dev/csp\" target=\"_blank\" rel=\"noopener\">csp</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://vike.dev",
@@ -954,26 +614,6 @@
    "booksSupported": true,
    "app": "redwoodsdk-books",
    "repo": "https://github.com/MaxwellCohen/redwoodsdk-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline",
-     "urls": {
-      "vercel": "https://redwoodsdk-books.vercel.app",
-      "netlify": "https://redwoodsdk-books.netlify.app",
-      "cloudflare": "https://redwoodsdk-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "x-prefetch + fonts + catalog cache + cover preloads + asset headers",
-     "urls": {
-      "vercel": "https://redwoodsdk-books-optimized.vercel.app",
-      "netlify": "https://redwoodsdk-books-max-optimized.netlify.app",
-      "cloudflare": "https://redwoodsdk-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>Streaming responses from React server functions. (<a href=\"https://docs.rwsdk.com/guides/rsc-streams\" target=\"_blank\" rel=\"noopener\">rsc-streams</a>)</li>\n<li>Different Documents per route group, so one app can mix a static document, an SSR document and a client-only document. (<a href=\"https://docs.rwsdk.com/guides/frontend/documents\" target=\"_blank\" rel=\"noopener\">documents</a>)</li>\n<li>Security headers and a per-request CSP nonce by default. (<a href=\"https://docs.rwsdk.com/core/security\" target=\"_blank\" rel=\"noopener\">security</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://rwsdk.com",
@@ -1009,26 +649,6 @@
    "booksSupported": true,
    "app": "remix3-books",
    "repo": "https://github.com/MaxwellCohen/remix3-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline",
-     "urls": {
-      "vercel": "https://remix3-books.vercel.app",
-      "netlify": "https://remix3-books.netlify.app",
-      "cloudflare": "https://remix3-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "streamed frames + prefetch + fonts + catalog cache + cover preloads + asset headers",
-     "urls": {
-      "vercel": "https://remix3-books-optimized.vercel.app",
-      "netlify": "https://remix3-books-max-optimized.netlify.app",
-      "cloudflare": "https://remix3-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>There is no application build step. The asset server compiles TypeScript and JSX per module, and an import map keeps fingerprints per module so one changed file does not invalidate the files that import it. (<a href=\"https://docs.remix.run/files-and-assets/\" target=\"_blank\" rel=\"noopener\">files-and-assets</a>)</li>\n<li><code>&lt;Frame&gt;</code> regions can be reloaded without a full navigation. (<a href=\"https://docs.remix.run/streaming-ui-with-frames/\" target=\"_blank\" rel=\"noopener\">streaming-ui-with-frames</a>)</li>\n<li>The asset server generates module preloads for client entries. (<a href=\"https://docs.remix.run/api/assets/\" target=\"_blank\" rel=\"noopener\">assets</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://remix.run",
@@ -1064,15 +684,6 @@
    "booksSupported": true,
    "app": "void-react-books",
    "repo": "https://github.com/MaxwellCohen/void-react-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port; void deploy from GitHub Actions",
-     "urls": {
-      "cloudflare": "https://void-react-books.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>View transitions: <code>voidReact({ viewTransitions: true })</code> cross-fades navigations, with a per-link <code>viewTransition</code> prop and CSS customization. (<a href=\"https://void.cloud/guide/pages-routing/view-transitions\" target=\"_blank\" rel=\"noopener\">view-transitions</a>)</li>\n<li>Hashed build files get <code>Cache-Control: public, max-age=31536000, immutable</code> and ETag/304 handling at the edge, and an open tab whose build was replaced by a deploy recovers with a document load (<code>deployRecovery</code>). (<a href=\"https://void.cloud/guide/edge/static-assets\" target=\"_blank\" rel=\"noopener\">static-assets</a>, <a href=\"https://void.cloud/guide/pages-routing/overview\" target=\"_blank\" rel=\"noopener\">overview</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://void.cloud",
@@ -1108,15 +719,6 @@
    "booksSupported": true,
    "app": "void-vue-books",
    "repo": "https://github.com/MaxwellCohen/void-vue-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port; void deploy from GitHub Actions",
-     "urls": {
-      "cloudflare": "https://void-vue-books.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>View transitions: <code>voidVue({ viewTransitions: true })</code> cross-fades navigations, with a per-link <code>viewTransition</code> prop and CSS customization. (<a href=\"https://void.cloud/guide/pages-routing/view-transitions\" target=\"_blank\" rel=\"noopener\">view-transitions</a>)</li>\n<li>Hashed build files get <code>Cache-Control: public, max-age=31536000, immutable</code> and ETag/304 handling at the edge, and an open tab whose build was replaced by a deploy recovers with a document load (<code>deployRecovery</code>). (<a href=\"https://void.cloud/guide/edge/static-assets\" target=\"_blank\" rel=\"noopener\">static-assets</a>, <a href=\"https://void.cloud/guide/pages-routing/overview\" target=\"_blank\" rel=\"noopener\">overview</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://void.cloud",
@@ -1152,15 +754,6 @@
    "booksSupported": true,
    "app": "void-svelte-books",
    "repo": "https://github.com/MaxwellCohen/void-svelte-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port; void deploy from GitHub Actions",
-     "urls": {
-      "cloudflare": "https://void-svelte-books.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>View transitions: <code>voidSvelte({ viewTransitions: true })</code> cross-fades navigations, with a per-link <code>viewTransition</code> prop and CSS customization. (<a href=\"https://void.cloud/guide/pages-routing/view-transitions\" target=\"_blank\" rel=\"noopener\">view-transitions</a>)</li>\n<li>Hashed build files get <code>Cache-Control: public, max-age=31536000, immutable</code> and ETag/304 handling at the edge, and an open tab whose build was replaced by a deploy recovers with a document load (<code>deployRecovery</code>). (<a href=\"https://void.cloud/guide/edge/static-assets\" target=\"_blank\" rel=\"noopener\">static-assets</a>, <a href=\"https://void.cloud/guide/pages-routing/overview\" target=\"_blank\" rel=\"noopener\">overview</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://void.cloud",
@@ -1196,15 +789,6 @@
    "booksSupported": true,
    "app": "void-solid-books",
    "repo": "https://github.com/MaxwellCohen/void-solid-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "vibe port; void deploy from GitHub Actions",
-     "urls": {
-      "cloudflare": "https://void-solid-books.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>View transitions: <code>voidSolid({ viewTransitions: true })</code> cross-fades navigations, with a per-link <code>viewTransition</code> prop and CSS customization. (<a href=\"https://void.cloud/guide/pages-routing/view-transitions\" target=\"_blank\" rel=\"noopener\">view-transitions</a>)</li>\n<li>Hashed build files get <code>Cache-Control: public, max-age=31536000, immutable</code> and ETag/304 handling at the edge, and an open tab whose build was replaced by a deploy recovers with a document load (<code>deployRecovery</code>). (<a href=\"https://void.cloud/guide/edge/static-assets\" target=\"_blank\" rel=\"noopener\">static-assets</a>, <a href=\"https://void.cloud/guide/pages-routing/overview\" target=\"_blank\" rel=\"noopener\">overview</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://void.cloud",
@@ -1240,26 +824,6 @@
    "booksSupported": true,
    "app": "vinext-books",
    "repo": "https://github.com/MaxwellCohen/vinext-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline; port of next-books, Nitro on Vercel and Netlify",
-     "urls": {
-      "vercel": "https://vinext-books.vercel.app",
-      "netlify": "https://vinext-books.netlify.app",
-      "cloudflare": "https://vinext-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "'use cache' + React Compiler",
-     "urls": {
-      "vercel": "https://vinext-books-optimized.vercel.app",
-      "netlify": "https://vinext-books-max-optimized.netlify.app",
-      "cloudflare": "https://vinext-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>Deploy-time cache warming: <code>vinext-cloudflare deploy --warm-cache</code> pre-renders cacheable routes, and <code>--traffic-aware-warm-cache</code> picks them from zone analytics. (<a href=\"https://github.com/cloudflare/vinext#traffic-aware-pre-warming\" target=\"_blank\" rel=\"noopener\">traffic-aware pre-warming</a>)</li>\n<li>Cloudflare bindings (D1, R2, KV, AI) from <code>cloudflare:workers</code> in server code, and a typed <code>cloudflare.config.ts</code> instead of <code>wrangler.jsonc</code>. (<a href=\"https://vinext.dev/docs/deploying/cloudflare\" target=\"_blank\" rel=\"noopener\">cloudflare</a>)</li>\n<li><code>vinext check</code> reports which <code>next.config</code> options and <code>next/*</code> imports of an existing app are supported. (<a href=\"https://vinext.dev/docs/getting-started/migrating\" target=\"_blank\" rel=\"noopener\">migrating</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://vinext.dev",
@@ -1295,26 +859,6 @@
    "booksSupported": true,
    "app": "octane-books",
    "repo": "https://github.com/MaxwellCohen/octane-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline; full hydration, Octane Data store, hand-written Netlify adapter",
-     "urls": {
-      "vercel": "https://octane-books.vercel.app",
-      "netlify": "https://octane-books.netlify.app",
-      "cloudflare": "https://octane-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "islands + cache + fonts",
-     "urls": {
-      "vercel": "https://octane-books-optimized.vercel.app",
-      "netlify": "https://octane-books-max-optimized.netlify.app",
-      "cloudflare": "https://octane-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>Strong mode (<code>&quot;use strong&quot;</code>) adds compile-time checks for effects and render purity, and <code>octane analyze</code> reports them per file. (<a href=\"https://octanejs.dev/docs/strong-mode\" target=\"_blank\" rel=\"noopener\">strong-mode</a>, <a href=\"https://octanejs.dev/docs/cli\" target=\"_blank\" rel=\"noopener\">cli</a>)</li>\n<li><code>profile: true</code> builds record per-component render causes and engine counters for Chrome&#39;s performance panel. (<a href=\"https://octanejs.dev/docs/profiling\" target=\"_blank\" rel=\"noopener\">profiling</a>)</li>\n<li>Bindings port many React libraries (<code>@octanejs/tanstack-query</code>, <code>@octanejs/radix</code>, <code>@octanejs/motion</code> and more), and <code>ReactCompat</code> / <code>OctaneCompat</code> mount one renderer inside the other. (<a href=\"https://octanejs.dev/docs/bindings\" target=\"_blank\" rel=\"noopener\">bindings</a>, <a href=\"https://octanejs.dev/docs/react-compat\" target=\"_blank\" rel=\"noopener\">react-compat</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://octanejs.dev",
@@ -1350,26 +894,6 @@
    "booksSupported": true,
    "app": "mastro-books",
    "repo": "https://github.com/MaxwellCohen/mastro-books",
-   "deployments": [
-    {
-     "branch": "main",
-     "note": "baseline; awaited queries, Google Fonts, hand-written Vercel/Netlify function wrappers",
-     "urls": {
-      "vercel": "https://mastro-books.vercel.app",
-      "netlify": "https://mastro-books.netlify.app",
-      "cloudflare": "https://mastro-books.to-email-max.workers.dev"
-     }
-    },
-    {
-     "branch": "optimized",
-     "note": "streaming + fingerprinted assets + cache + fonts",
-     "urls": {
-      "vercel": "https://mastro-books-optimized.vercel.app",
-      "netlify": "https://mastro-books-max-optimized.netlify.app",
-      "cloudflare": "https://mastro-books-optimized.to-email-max.workers.dev"
-     }
-    }
-   ],
    "extrasHtml": "<ul>\n<li>Everything is a route: CSS, images, JSON APIs and feeds are <code>*.server.ts</code> handlers with the same <code>Request</code> → <code>Response</code> API, and <code>mastro generate</code> writes any of them to files. (<a href=\"https://mastrojs.github.io/blog/2026-01-29-everything-is-a-route-one-interface-for-servers-static-sites-and-assets/\" target=\"_blank\" rel=\"noopener\">everything is a route</a>)</li>\n<li><code>sseResponse()</code> streams server-sent events from an AsyncIterable. (<a href=\"https://mastrojs.github.io/guide/caching-service-workers-streaming/#server-sent-events-(sse)\" target=\"_blank\" rel=\"noopener\">caching guide</a>)</li>\n<li>Browser packages load through an import map from a CDN such as esm.sh, so no bundler is needed. (<a href=\"https://mastrojs.github.io/docs/install-npm-packages-with-no-build-step/\" target=\"_blank\" rel=\"noopener\">install npm packages</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://mastrojs.github.io",
@@ -1405,7 +929,6 @@
    "booksSupported": false,
    "app": null,
    "repo": null,
-   "deployments": [],
    "extrasHtml": "<ul>\n<li><code>lastro dev</code> runs the full production build before it listens (port 3737), watches only <code>pages/</code>, and runs the whole build again on every change. There is no hot reload. (<a href=\"https://maxwellcohen.github.io/lastro/api/cli/#lastro-dev\" target=\"_blank\" rel=\"noopener\">docs</a>)</li>\n</ul>",
    "links": {
     "homepage": "https://maxwellcohen.github.io/lastro/",

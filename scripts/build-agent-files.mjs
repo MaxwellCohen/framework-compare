@@ -447,15 +447,6 @@ for (const fw of frameworks) {
         ...features.filter((f) => f.group === g).map((f) => cellMd(cellOf(fw.id, f.id), `### ${f.name}`)),
       ]),
       ...(fw.extrasHtml ? ["## Other features (not scored)\n\nListed for reference. They do not change a framework's label or score.", md(fw.extrasHtml)] : []),
-      ...(fw.deployments.length
-        ? [
-            "## Deployments of the Books demo",
-            tableMd(
-              ["Branch", "Note", "Vercel", "Netlify", "Cloudflare"],
-              fw.deployments.map((d) => [`\`${d.branch}\``, d.note || "", d.urls.vercel ?? "", d.urls.netlify ?? "", d.urls.cloudflare ?? ""]),
-            ),
-          ]
-        : []),
       ...(builds.length ? [`## Benchmark, ${run.date}`, benchMethod([...new Set(builds.flatMap((b) => b.hosts))]), benchTable(builds, "page"), `Full run: ${abs("/benchmark.md")}`] : []),
       ...(builds.length ? (benchNotes[fw.id] ?? []).flatMap((n) => [`### ${n.title} (${n.date})`, md(n.html)]) : []),
       twinFooter(`/frameworks/${fw.id}`),
@@ -736,7 +727,7 @@ write("api/frameworks.json", {
     package: { name: f.links.package.name, url: f.links.package.url },
     performanceGuide: { url: f.links.performanceGuide.url, title: f.links.performanceGuide.title },
     issues: f.links.issues,
-    demo: { booksSupported: f.booksSupported, app: f.app, repo: f.repo, deployments: f.deployments },
+    demo: { booksSupported: f.booksSupported, app: f.app, repo: f.repo },
     url: fwUrl(f.id),
     markdownUrl: `${fwUrl(f.id)}.md`,
   })),
@@ -827,7 +818,7 @@ write("api/index.json", {
   endpoints: [
     {
       url: abs("/api/frameworks.json"),
-      description: `The ${frameworks.length} meta-frameworks with version checked, scores, rank, vendor links and Books demo deployments.`,
+      description: `The ${frameworks.length} meta-frameworks with version checked, scores, rank, vendor links and Books demo repos.`,
       schema: {
         count: "number",
         maxScore: "{ fcp, other, agentic, total }: the highest possible scores",
@@ -850,7 +841,7 @@ write("api/index.json", {
           package: "{ name, url }: the main package and its npmx.dev page (jsr.io when the package is not on npm)",
           performanceGuide: "{ url, title }: the vendor's performance guide, or closest official page when none exists",
           issues: "string. URL of the issue tracker.",
-          demo: "{ booksSupported (false = the framework blocks deploys to Vercel, Netlify and Cloudflare, so the Books comparison is not applicable), app (null without a port), repo, deployments[]: { branch, note, urls: { vercel?, netlify?, cloudflare? } } }",
+          demo: "{ booksSupported (false = the framework blocks deploys to Vercel, Netlify and Cloudflare, so the Books comparison is not applicable), app (null without a port), repo }",
           url: "string. HTML page.",
           markdownUrl: "string. Markdown version of the page.",
         },
@@ -968,7 +959,7 @@ write(
     "## Data",
     [
       `- [Catalog](${abs("/api/index.json")}): lists every JSON file with a description of its fields`,
-      `- [Frameworks](${abs("/api/frameworks.json")}): versions, scores, ranks, vendor links, demo deployments`,
+      `- [Frameworks](${abs("/api/frameworks.json")}): versions, scores, ranks, vendor links, demo repos`,
       `- [Features](${abs("/api/features.json")}): groups, summaries, label counts`,
       `- [Matrix](${abs("/api/matrix.json")}): all ${cells.length} cells with label, points and source URLs`,
       `- [Benchmark](${abs("/api/benchmark.json")}): medians per target and per build`,

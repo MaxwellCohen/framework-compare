@@ -501,7 +501,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Each row shows the medians for one target, and the host name links to the deployment. Runs counts the unflagged runs out of every run we measured,
+            Each row shows the medians for one target. Runs counts the unflagged runs out of every run we measured,
             and Doc is how long the document request took. If it exceeded {COLD_DOC_MS} ms on every run, we mark the target as cold suspect and use all its runs for the median.
           </>
         }

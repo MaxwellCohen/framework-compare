@@ -55,7 +55,7 @@ const FRAMEWORKS = {
   "Angular (SSR)": { id: "angular", shortName: "Angular" },
   Marko: { id: "marko", shortName: "Marko" },
   Fresh: { id: "fresh", shortName: "Fresh" },
-  // `port: false` = no Books port yet; `port: "unsupported"` = the framework cannot run the Books app (shown as N/A). Both: no README deployment rows, no app, no repo.
+  // `port: false` = no Books port yet; `port: "unsupported"` = the framework cannot run the Books app (shown as N/A). Both: no app, no repo.
   Analog: { id: "analog", shortName: "Analog" },
   Vike: { id: "vike", shortName: "Vike" },
   RedwoodSDK: { id: "redwoodsdk", shortName: "RedwoodSDK" },
@@ -113,7 +113,7 @@ const SOURCE_FEATURE_IDS = FEATURES.map((f) => f.id);
 /** Short app names used in fcp-groupings.md / README averages → slug. */
 const MEASURED_ALIASES = { Svelte: "sveltekit", Solid: "solidstart" };
 
-/** README "App" column → slug. */
+/** Books app name → slug. */
 const APPS = {
   "next-books": "next",
   "nuxt-books": "nuxt",
@@ -789,20 +789,16 @@ function buildCapability() {
   });
   const rankById = new Map(ranking.map((r) => [r.frameworkId, r]));
 
-  // --- README deployments.
-  const deploys = parseReadmeDeployments();
-
   // --- Assemble frameworks.
   const frameworks = frameworkNames.map((name, order) => {
     const fw = FRAMEWORKS[name];
     const core = coreVersions.get(fw.id);
     const v = core ?? additionalVersions.get(fw.id);
     const r = rankById.get(fw.id);
-    const d = deploys.get(fw.id);
     if (!r) problem(`${name}: missing from the ranking table`);
     const hasPort = fw.port !== false && fw.port !== "unsupported";
-    if (hasPort && !d) problem(`${name}: no deployment rows in README.md`);
-    if (!hasPort && d) problem(`${name}: has README deployment rows; remove "port" from FRAMEWORKS`);
+    const app = hasPort ? Object.keys(APPS).find((a) => APPS[a] === fw.id) : null;
+    if (hasPort && !app) problem(`${name}: no app in APPS`);
     return {
       id: fw.id,
       name,
@@ -820,9 +816,8 @@ function buildCapability() {
       agenticRank: -1,
       overallRank: -1,
       booksSupported: fw.port !== "unsupported",
-      app: d?.app ?? null,
-      repo: d?.repo ?? null,
-      deployments: d?.deployments ?? [],
+      app: app ?? null,
+      repo: app ? `https://github.com/MaxwellCohen/${app}` : null,
       extrasHtml: extras.get(fw.id) ?? null,
     };
   });
@@ -1027,55 +1022,8 @@ function validateCapability({ frameworks, features, cells, ranking, tableLabel, 
 }
 
 // ---------------------------------------------------------------------------
-// README.md — deployments + averages
+// README.md — averages
 // ---------------------------------------------------------------------------
-
-function parseReadmeDeployments() {
-  const table = tablesIn(readmeMd).find((t) => plain(t.header[0]) === "App" && t.header.some((h) => plain(h) === "Branch"));
-  if (!table) die("README.md: deployments table (App … Branch …) not found");
-  const col = (name) => {
-    const i = table.header.findIndex((h) => plain(h).toLowerCase() === name);
-    if (i < 0) die(`README.md deployments table: no "${name}" column`);
-    return i;
-  };
-  const iApp = col("app");
-  const iSource = col("source");
-  const iBranch = col("branch");
-  const iNotes = col("notes");
-  const firstHref = (cellToken) => {
-    const walk = (tokens) => {
-      for (const t of tokens ?? []) {
-        if (t.type === "link") return t.href;
-        const inner = walk(t.tokens);
-        if (inner) return inner;
-      }
-      return null;
-    };
-    return walk(cellToken.tokens);
-  };
-
-  const byFramework = new Map();
-  let prevRepo = null;
-  table.token.rows.forEach((cells, r) => {
-    const app = plain(cells[iApp].text);
-    const fwId = APPS[app];
-    if (!fwId) return problem(`README.md deployments: unknown app "${app}" (add it to APPS)`);
-    const sourceText = plain(cells[iSource].text);
-    const repo = /^same$/i.test(sourceText) ? prevRepo : firstHref(cells[iSource]);
-    if (!repo) problem(`README.md deployments row ${r + 1} (${app}): no repo URL`);
-    prevRepo = repo;
-    const urls = {};
-    for (const host of HOSTS) {
-      const href = firstHref(cells[col(host)]);
-      if (href) urls[host] = href;
-    }
-    const entry = byFramework.get(fwId) ?? { app, repo, deployments: [] };
-    if (entry.repo !== repo) problem(`README.md deployments: ${app} lists two repos (${entry.repo}, ${repo})`);
-    entry.deployments.push({ branch: plain(cells[iBranch].text), note: plain(cells[iNotes].text), urls });
-    byFramework.set(fwId, entry);
-  });
-  return byFramework;
-}
 
 function measuredFrameworkId(name) {
   return FRAMEWORKS[name]?.id ?? MEASURED_ALIASES[name] ?? null;
