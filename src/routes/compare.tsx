@@ -109,24 +109,24 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Compare frameworks side by side"
         lede={
           <>
-            Pick {MIN_PICK} to {MAX_PICK} frameworks and you get their scores, their columns of the capability matrix
-            and the features where their labels differ. We took each label from the framework's own docs, and we measured
-            page speed on the Books ports. The{" "}
+            Pick {MIN_PICK} to {MAX_PICK} frameworks to see their scores, their labels for every feature and the places
+            where those labels differ. The labels come from each framework's own docs, and the page speed results at the
+            end come from our Books ports. The{" "}
             <NavLink to={{ route: "methodology" }} class="link">
               Methodology
             </NavLink>{" "}
-            page shows how those labels turn into scores.
+            page explains how labels turn into scores.
           </>
         }
       />
       <noscript>
         <Container class="pt-6">
           <p class="border-l-[3px] border-rule-strong bg-sunken px-4 py-3 text-ink-2">
-            Without JavaScript you'll see the three highest-ranked frameworks and can't change the pick. The{" "}
+            Choosing frameworks needs JavaScript, so this page shows the first three in the speed ranking. The{" "}
             <NavLink to={{ route: "home", hash: "matrix" }} class="underline underline-offset-2">
               full matrix
             </NavLink>{" "}
-            shows all {data.frameworks.length}.
+            has all {data.frameworks.length}.
           </p>
         </Container>
       </noscript>

@@ -143,7 +143,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 ? `One of ${data.groupCount} first-paint levers, which can affect when the browser first draws text or an image.`
                 : feature.group === "other"
                   ? `One of ${data.groupCount} other speed features that count toward the speed ranking.`
-                  : `One of ${data.groupCount} agentic and SEO features, for crawlers, AI agents and coding agents. They have their own score, which stays out of the speed ranking.`}
+                  : `One of ${data.groupCount} agentic and SEO features, which help crawlers, AI agents and coding agents. We score them separately from the speed features.`}
             </span>
           </>
         }
@@ -168,9 +168,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <FrameworkOverview feature={feature} blocks={blocks} />
           {data.testSummary && (
             <p class="max-w-prose text-sm text-ink-2">
-              We tested this feature in {data.testSummary.tested} Books ports and {data.testSummary.passed} passed
-              {data.testSummary.failed.length ? `; ${data.testSummary.failed.join(", ")} failed (marked ✗)` : ""}. Each
-              framework's card below has its own result.{" "}
+              We tested this feature in {data.testSummary.tested} of our Books ports, and {data.testSummary.passed} passed
+              {data.testSummary.failed.length ? `; ${data.testSummary.failed.join(", ")} failed (marked ✗)` : ""}. You'll find each result on
+              that framework's card below.{" "}
               <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                 How we test labels
               </NavLink>
@@ -178,7 +178,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </p>
           )}
           <p class="max-w-prose text-sm text-ink-3">
-            A label is what a framework's docs say it provides. We measured page speed separately, on the Books ports.{" "}
+            The labels come from each framework's docs. They don't tell you how fast a page loads, which we measured separately on
+            the Books ports.{" "}
             <NavLink to={{ route: "methodology", hash: "labels" }} class="link">
               How the labels are assigned
             </NavLink>
@@ -190,7 +191,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="frameworks"
         title="How to enable it, by framework"
-        intro={`There's one card per framework, in the same order on every feature page. Speed-feature cards show code from the framework's Books port or code we wrote for this site, and agentic and SEO cards link the docs.`}
+        intro={`Find your framework to see its label, the steps to enable the feature and links to the docs. The code on speed-feature cards comes from our Books ports or was written for this site.`}
         class="scroll-mt-4 border-t border-rule"
       >
         <div class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">

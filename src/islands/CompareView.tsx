@@ -112,7 +112,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
         id="pick"
         index="01"
         title="Pick frameworks"
-        intro={`Choose ${MIN_PICK} to ${MAX_PICK}. Your picks are saved in the URL, so you can share or bookmark the comparison.`}
+        intro={`Choose ${MIN_PICK} to ${MAX_PICK}. We keep your picks in the URL, so you can share or bookmark the comparison.`}
       >
         <div role="group" aria-labelledby="pick-title" aria-describedby="pick-status" class="flex flex-wrap gap-2">
           {frameworks.map((fw) => {
@@ -156,7 +156,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
         id="scores"
         index="02"
         title="Scores"
-        intro={`Speed points from vendor docs: up to ${fcpMax} from first-paint levers and ${otherMax} from other speed features. Each card also shows the separate agentic and SEO score. A higher score does not mean a faster site.`}
+        intro={`A score adds up the points for a framework's labels, so it tells you how much support we found in the docs. A higher score does not mean a faster site. Agentic and SEO features have their own score on each card.`}
       >
         <ul class={`grid gap-3 ${COLS[picked.length] ?? COLS[4]}`}>
           {picked.map((fw) => (
@@ -209,7 +209,7 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
         id="matrix"
         index="03"
         title="Capability matrix"
-        intro="The matrix from the home page with only the frameworks you picked. Each cell links to how to enable that feature in that framework."
+        intro="This is the home page matrix with just the frameworks you picked. Select a cell to see how to enable that feature in that framework."
         actions={<LabelLegend />}
       >
         <CompareMatrix
@@ -289,13 +289,13 @@ export default function CompareView({ frameworks, features, initial, bench }: Co
           title="Latest benchmark"
           intro={
             <>
-              Mobile PageSpeed Insights results for the {pathName(bench.path).toLowerCase()} page ({bench.path}) on{" "}
-              <time dateTime={bench.date}>{bench.dateText}</time>: the median of {bench.runsPerTarget}{" "}
-              {bench.runsPerTarget === 1 ? "run" : "runs"} per build and host. The{" "}
+              These are mobile PageSpeed Insights results for the {pathName(bench.path).toLowerCase()} page ({bench.path}),
+              dated <time dateTime={bench.date}>{bench.dateText}</time>. Each row shows the median for one build on one
+              host, and we aim for {bench.runsPerTarget} {bench.runsPerTarget === 1 ? "run" : "runs"} each. The{" "}
               <a href={href("benchmark")} class="link">
                 benchmark page
               </a>{" "}
-              has the book page, every other framework and what each metric means.
+              also covers the book page and the other frameworks, and explains each metric.
             </>
           }
           actions={<StatusKey />}

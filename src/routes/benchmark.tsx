@@ -235,10 +235,10 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
         </div>
         <p>
           <code class="num text-sm">npm run bench:import</code> reads the newest run under <code class="num text-sm">bench/results</code> unless you pass a run folder.
-          It writes{" "}
+          It writes the results to{" "}
           <code class="num text-sm">content/benchmarks/&lt;date&gt;.json</code> and rebuilds the data for this page.
-          With --merge, the import updates the targets from the new run and keeps earlier results for other deployments that are still listed.
-          Without --merge, the dated file contains that run alone. npm run bench enables --merge when you filter the run or it skips unchanged deployments.
+          With <code class="num text-sm">--merge</code>, the import updates the targets you measured and keeps earlier results for the other deployments still listed.
+          Without it, the dated file contains the new run alone. <code class="num text-sm">npm run bench</code> turns it on when you filter the run or when it skips unchanged deployments.
         </p>
       </div>
       <div class="grid content-start gap-4">
@@ -266,7 +266,7 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
           <NavLink to={{ route: "measured" }} class="link">
             FCP bands
           </NavLink>{" "}
-          page groups the latest FCP results and shows which delays can move a build between bands. We use the September 2026 runs for its Baseline band.
+          page groups the latest FCP results and explains what can move a build from one band to another. Its Baseline band comes from our September 2026 runs.
         </p>
       </div>
     </div>
@@ -300,7 +300,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
   }
 
   const runsText = `${l.runsPerTarget} measured ${l.runsPerTarget === 1 ? "run" : "runs"}`;
-  const pathText = listText(l.paths.map((p) => `${pathName(p).toLowerCase()} (${p})`));
+  const pathText = listText(l.paths.map((p) => pathName(p).toLowerCase()));
   const domain = rangeDomain(l.chartMax ? l.chartMax * 1000 : null);
 
   return (
@@ -310,9 +310,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Benchmark"
         lede={
           <>
-            We measured the Books ports with PageSpeed Insights through {l.dateText}, and when we merge a run we keep earlier results for skipped targets whose deployments are still listed.
-            Each target is one build on one host and one page ({pathText}). After a warm-up we plan {runsText} per target and report the median. We flag a run as possibly cold
-            when its document request takes more than {COLD_DOC_MS} ms, and leave flagged runs out of the median when the target has others. For each build and page, one figure averages the host medians.
+            We built the Books app in {data.frameworkCount} frameworks and measured how fast each one loads with PageSpeed Insights.
+            You can compare the default and optimized builds of each page we tested ({pathText}). The results run through {l.dateText}, and
+            deployments we didn't measure again keep their earlier figures.
           </>
         }
         meta={
@@ -331,6 +331,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       {(l.aborted || l.errors > 0 || l.coldSuspect > 0 || l.missing.length > 0 || data.noPort.length > 0) && (
         <Container class="py-6">
           <Callout kind="caveat" title={`Coverage: ${l.withData} of ${l.targetCount} targets`}>
+            <p>A target is one build on one host and one page.</p>
             {l.aborted && <p class="font-semibold text-ink">We included the results from a run that stopped early.</p>}
             <p>
               We have results for {l.frameworksWithData} of {data.frameworkCount} frameworks with a Books port.
@@ -384,9 +385,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={ANCHOR}
         intro={
           <>
-            We ordered the optimized builds of the {pathName(l.homePath).toLowerCase()} page ({l.homePath}) from fastest to slowest Largest Contentful Paint (LCP), the time until the largest image, text block or video in the viewport appears.
-            We also show First Contentful Paint (FCP), the time until the first text or image appears. Where we measured a default build, you can compare both timings with the optimized build.
-            Each tag links to a feature the optimized build used. A solid border marks an API or package the framework ships, and a dashed border marks hand-written code or an external library. The tags show what we used in the port, while the matrix labels come from the framework docs.
+            See how much faster the {pathName(l.homePath).toLowerCase()} page ({l.homePath}) loads once we optimize it. First Contentful Paint (FCP) is the time until the first text or image appears.
+            Largest Contentful Paint (LCP) is the time until the largest image, text block or video in the viewport appears, and the fastest optimized LCP comes first.
+            The tags under each framework show what we changed. A solid border means we used something the framework ships, and a dashed border means we wrote the code ourselves or used an external library.
           </>
         }
       >
@@ -446,10 +447,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               }
               caption={
                 <>
-                  Timings are in seconds, and lower is better. We used mobile Lighthouse through PageSpeed Insights with simulated Slow 4G and a 4× CPU slowdown.
-                  Results we kept from earlier benchmarks may use a different number of runs than the planned {runsText} per host.
-                  We average the medians from up to {l.hosts.length} hosts for each value.
-                  When a port has several optimized builds, we show the one with the lowest LCP as the filled marker.
+                  Timings are in seconds, and lower is better. They come from mobile Lighthouse through PageSpeed Insights, with simulated Slow 4G and a 4× CPU slowdown.
+                  Each value averages the medians from up to {l.hosts.length} hosts. We aim for {runsText} per host, though earlier results we kept may use more or fewer.
+                  When a port has several optimized builds, the filled marker shows the one with the lowest LCP.
                 </>
               }
             />
@@ -465,22 +465,22 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            We show one row per build and page, with values averaged from the medians of up to {l.hosts.length} hosts listed in the Hosts column.
-            Higher is better for Perf, Lighthouse's score out of 100. Lower is better for the other metrics. TBT and Doc are in milliseconds, and the other timings are in seconds.{" "}
+            Each row is one build of one page, averaged across the hosts in the Hosts column. Perf is Lighthouse's score out of 100, so higher is better. For everything else, lower is better.
+            TBT and Doc are in milliseconds, and the other timings are in seconds.{" "}
             {l.tableRows.some((r) => r.fcpObs != null) && (
               <>
-                Raw FCP records when content first appeared in the unthrottled load. You can compare it with Lighthouse's FCP estimate, which uses that same load to simulate throttling.{" "}
+                FCP is Lighthouse's estimate for a slow connection, and Raw FCP is when content appeared in the real, unthrottled load.{" "}
               </>
             )}
-            Treat builds in the same{" "}
+            We treat builds in the same{" "}
             <NavLink to={{ route: "measured", hash: "caveats" }} class="link">
               FCP band
             </NavLink>{" "}
-            as tied on FCP because we treat differences within a band as noise in the Lighthouse estimate. Select a column heading to sort the table, or use Columns to change which metrics you see.{" "}
+            as tied, because differences that small can come from the estimate itself. Select a column heading to sort, or use Columns to choose which metrics you see. We explain{" "}
             <a href="#metrics" class="link">
-              See metric definitions
-            </a>
-            .
+              what each metric means
+            </a>{" "}
+            below.
           </>
         }
         actions={<StatusKey />}
@@ -501,8 +501,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Each row shows the medians for one target. Runs counts the unflagged runs out of every run we measured,
-            and Doc is how long the document request took. If it exceeded {COLD_DOC_MS} ms on every run, we mark the target as cold suspect and use all its runs for the median.
+            Here are the medians for each host before we average them. We load each page a few times to warm it up, then aim for {runsText}.
+            If the HTML still takes more than {COLD_DOC_MS} ms to arrive, the server may have been starting cold, so we leave that run out of the median.
+            Runs shows how many we kept out of all we measured. When every run was that slow, we keep them all and mark the row as cold suspect.
           </>
         }
       >
@@ -516,10 +517,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           class={`border-t border-rule ${ANCHOR}`}
           intro={
             <>
-              The Chrome UX Report (CrUX) reports actual Chrome visits to URLs that get enough traffic for a sample. The numbers here are 75th percentiles of those visits over a 28-day window.
-              The lab medians above come from our test runs. {l.fieldCount} of {l.targetCount}{" "}
+              The results above come from our own test runs. These come from real Chrome visits, through the Chrome UX Report (CrUX), which covers URLs with enough traffic.
+              Each number is the 75th percentile over a 28-day window, so three quarters of visits were at least this fast or stable. {l.fieldCount} of {l.targetCount}{" "}
               {l.targetCount === 1 ? "target has" : "targets have"} page-level field data.
-              When the report includes all three Core Web Vitals, LCP, INP, and CLS each have to be good at that percentile to pass (
+              To pass Core Web Vitals, a page needs good LCP, INP and CLS at that percentile (
               <ExternalLink href="https://web.dev/articles/vitals">web.dev</ExternalLink>).
             </>
           }
@@ -535,7 +536,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            We show each metric&apos;s &quot;good&quot; threshold when its source gives one. Follow the link to check what the number means and where the threshold comes from.
+            Here is what each number measures and what counts as a good result. The links go to the source for each definition.
           </>
         }
       >
