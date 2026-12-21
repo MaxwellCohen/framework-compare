@@ -1,6 +1,6 @@
 ## picture
 
-There is no image component, so write the `<picture>` in the port's cover component. Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
+Write the `<picture>` by hand. Wide screens get Goodreads' large cover, and narrow screens keep the medium one. React spells the attribute `srcSet`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -26,7 +26,7 @@ return (
 
 ## css-inlining
 
-In the root layout, import the stylesheet with Vite's `?inline` query instead of as a side effect. Render it as a React 19 `<style>` with `href` and `precedence`, and React hoists it into `<head>`. The CSS string also travels in the RSC payload, so keep it small.
+Use Vite's `?inline` query in the root layout to get the CSS as a string, and put it in a React 19 `<style>` with `href` and `precedence` so React hoists it into `<head>`. Keep the sheet small, because it also travels in the RSC payload.
 
 ```tsx
 // src/pages/_layout.tsx
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
 ## third-party-scripts
 
-React 19 hoists an `<script async src>` rendered anywhere into `<head>` and deduplicates it. For a lazy strategy, write a small client component that injects the tag after load.
+React 19 hoists `<script async src>` into `<head>` wherever you render it, and deduplicates the tag. If the script can wait, inject it from a small client component after load.
 
 ```tsx
 // src/components/lazy-script.tsx
@@ -73,7 +73,7 @@ export function LazyScript({ src }: { src: string }) {
 
 ## image-pipeline
 
-There is no image component, so the port renders a plain `<img>` and rewrites the Goodreads URL itself. The regex swaps the medium-size token `m` for the large `l`. There is no resizing, `srcset` or format negotiation.
+Before rendering `src` on the cover `<img>`, call `getLargeBookImageUrl` to swap Goodreads' `m` cover segment for `l`.
 
 ```tsx
 // src/features/book/book-constants.ts
@@ -97,7 +97,7 @@ Source: [Waku: Static assets](https://waku.gg/#static-assets)
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` under `vite.plugins` in `waku.config.ts`. `waku build` then writes a treemap of the bundle to `stats.html`.
+Add the visualizer under `vite.plugins` in `waku.config.ts`, then run `waku build` to write the treemap to `stats.html`.
 
 ```ts
 // waku.config.ts
@@ -121,7 +121,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script in the root layout.
+Use an inline script in `_layout.tsx` to register `public/sw.js` after the `load` event.
 
 ```js
 // public/sw.js
@@ -160,7 +160,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Add a Hono middleware that sets a `Link` header on HTML responses. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Add a Hono middleware that sets a `Link` header on HTML responses to preconnect to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```ts
 // src/middleware/link-header.ts
@@ -178,7 +178,7 @@ Source: [Hono middleware](https://hono.dev/docs/guides/middleware)
 
 ## streaming-ssr
 
-Make the slow part an async server component and wrap it in `<Suspense>`. Waku sends the page shell with the fallback first, then streams the pagination once its count query resolves.
+Put `BookPagination` inside `<Suspense>` so the shell can go out while the count query runs.
 
 ```tsx
 // src/pages/index.tsx
@@ -210,7 +210,7 @@ Source: [Waku: Redirects and not found](https://waku.gg/guides/redirects-and-not
 
 ## css-splitting
 
-Import the stylesheet from the page or component that uses it. The build writes a stylesheet per page, and the HTML links only the ones for the page it renders. Not described in the docs; seen in a scratch build.
+The detail page imports `./detail.css`, so Vite links it only on that page.
 
 ```tsx
 // src/pages/[id].tsx

@@ -1,4 +1,3 @@
-import { ExternalLink } from "../links.tsx";
 import { Matrix, MatrixColHeader, MatrixGroupRow, MatrixHead } from "../Matrix.tsx";
 import { MarkerKey } from "../measured/LaneChart.tsx";
 import { hostName } from "./format.ts";
@@ -36,13 +35,13 @@ const METRICS = ["perf", "fcp", "fcpObs", "lcp", "tbt", "cls", "si", "tti", "doc
 const HEADS: Record<(typeof METRICS)[number], [string, string]> = {
   perf: ["Perf", "Lighthouse Performance score, 0–100"],
   fcp: ["FCP", "First Contentful Paint, seconds (Lighthouse estimate for Slow 4G)"],
-  fcpObs: ["Raw FCP", "First Contentful Paint in the real, unthrottled load the estimate was built from, seconds"],
+  fcpObs: ["Raw FCP", "First Contentful Paint in Lighthouse's unthrottled load, seconds"],
   lcp: ["LCP", "Largest Contentful Paint, seconds"],
   tbt: ["TBT", "Total Blocking Time, milliseconds"],
   cls: ["CLS", "Cumulative Layout Shift"],
   si: ["SI", "Speed Index, seconds"],
   tti: ["TTI", "Time to Interactive, seconds"],
-  doc: ["Doc", "Document request time as seen by Lighthouse (about TTFB), milliseconds"],
+  doc: ["Doc", "Time from the start of the HTML request to the end of the download, milliseconds"],
 };
 
 function Status({ r, coldMs }: { r: HostTableRow; coldMs: number }) {
@@ -58,7 +57,7 @@ function Status({ r, coldMs }: { r: HostTableRow; coldMs: number }) {
     return (
       <span
         class="num inline-flex items-center rounded-xs border border-ink px-1.5 text-2xs leading-[1.125rem] text-ink"
-        title={`Every run's document took over ${coldMs} ms, so the median includes cold runs.`}
+        title={`Every document request exceeded ${coldMs} ms, so the median uses all the runs.`}
       >
         cold suspect
       </span>
@@ -67,8 +66,8 @@ function Status({ r, coldMs }: { r: HostTableRow; coldMs: number }) {
   const excluded = r.runs - r.usedRuns;
   if (excluded > 0) {
     return (
-      <span class="text-xs text-ink-2" title={`Runs whose document took over ${coldMs} ms were left out of the median.`}>
-        {excluded} cold {excluded === 1 ? "run" : "runs"} left out
+      <span class="text-xs text-ink-2" title={`The median omits runs whose document request exceeded ${coldMs} ms.`}>
+        {excluded} {excluded === 1 ? "run" : "runs"} flagged and excluded
       </span>
     );
   }
@@ -80,7 +79,7 @@ export function HostTable({
   coldMs = 1000,
   status = true,
   showPath = true,
-  label = "Every target in the run: medians per framework, build, path and host",
+  label = "Medians per framework, build, path, and host",
 }: {
   groups: HostTableGroup[];
   coldMs?: number;
@@ -102,7 +101,7 @@ export function HostTable({
             <span class="ml-auto">{HEADS[m][0]}</span>
           </MatrixColHeader>
         ))}
-        {status && <MatrixColHeader title="Runs that went into the median, of runs made">Runs</MatrixColHeader>}
+        {status && <MatrixColHeader title="Unflagged runs out of all measured runs">Runs</MatrixColHeader>}
         {status && <MatrixColHeader>Status</MatrixColHeader>}
       </MatrixHead>
       {groups.map((g) => (
@@ -125,9 +124,7 @@ export function HostTable({
               <td class="mx-cell !text-left">
                 <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-xs">
                   {SERIES[r.host] && <MarkerKey series={SERIES[r.host]!} />}
-                  <ExternalLink href={r.url} bare>
-                    {hostName(r.host)}
-                  </ExternalLink>
+                  {hostName(r.host)}
                 </span>
               </td>
               {metrics.map((m) => (

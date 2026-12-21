@@ -1,6 +1,6 @@
 ## picture
 
-There is no image component, so write `<picture>` in a route or component, with files served from `public/`. React spells the attribute `srcSet`.
+The React Router docs leave the `<picture>` markup to you, so write the `<picture>` by hand in the route or component and serve the files from `public/`. React spells the attribute `srcSet`.
 
 ```tsx
 // app/features/home/hero-image.tsx
@@ -26,7 +26,7 @@ Source: [MDN: the picture element](https://developer.mozilla.org/en-US/docs/Web/
 
 ## css-inlining
 
-Import the stylesheet with Vite's `?inline` query instead of the port's `?url`, and render it in a `<style>` in the root `Layout`. The string also ships in the client bundle, so keep it small.
+Import the sheet with Vite's `?inline` query so you get its contents, which you write into a `<style>` in the root `Layout` (an import with `?url` would give you the URL). Keep the sheet small, because the CSS string also goes into the client bundle.
 
 ```tsx
 // app/root.tsx
@@ -55,7 +55,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features.html#dis
 
 ## third-party-scripts
 
-`<Scripts />` only renders the app runtime, so write the tags yourself: `async` in `Layout` for early scripts, or inject in a `useEffect` after hydration.
+`<Scripts />` loads the app runtime. Add third-party tags to `Layout` yourself with `async` for early scripts, or use a `useEffect` to inject them after hydration.
 
 ```tsx
 // app/root.tsx
@@ -92,7 +92,7 @@ Source: [React: the script component](https://react.dev/reference/react-dom/comp
 
 ## font-optimization
 
-The port installs Fontsource's variable Geist packages and imports them at the top of the global stylesheet. The packages ship the `@font-face` rules and self-hosted font files, and Vite bundles them like any other CSS import.
+In react-router-books, we import Fontsource's variable Geist packages at the top of the global stylesheet. Fontsource provides the `@font-face` rules and local font files, and Vite bundles them like any other CSS import.
 
 ```css
 /* app/styles/global.css */
@@ -113,7 +113,7 @@ Source: [Fontsource: Installing fonts](https://fontsource.org/docs/getting-start
 
 ## image-pipeline
 
-Install `@unpic/react` and render its `<Image>` in place of `<img>`. When it recognizes the image CDN in the URL, it writes a responsive `srcset` that asks the CDN for each width. It also sets `sizes`, dimensions and lazy loading.
+Use `@unpic/react` to replace the plain `<img>` with an `<Image>`. If it recognizes the CDN in the URL, it writes a responsive `srcset` that asks that CDN for each width. It also adds `sizes`, dimensions and lazy loading.
 
 ```tsx
 // app/features/book/components/book-cover.tsx
@@ -155,7 +155,7 @@ Source: [React Router: HTTP Headers](https://reactrouter.com/how-to/headers)
 
 ## route-prefetching
 
-Set `prefetch` on `<Link>`. `"intent"` loads the route module and data on hover or focus, `"viewport"` when the link scrolls into view, and `"render"` as soon as it renders. The port wraps `<Link>` in its own `FastLink`.
+The react-router-books port wraps `<Link>` in `FastLink`, which defaults `prefetch` to `"intent"`.
 
 ```tsx
 // app/components/ui/fast-link.tsx
@@ -176,7 +176,7 @@ Source: [React Router: Link](https://reactrouter.com/api/components/Link)
 
 ## islands
 
-Swap `reactRouter()` for the unstable RSC plugin and add `@vitejs/plugin-rsc` after it. Route modules then render as React Server Components, and only `'use client'` modules ship JavaScript.
+Replace `reactRouter()` with the unstable RSC plugin, then add `@vitejs/plugin-rsc` after it. The route modules render as React Server Components. Use `'use client'` to mark the entry points for the code that ships to the browser.
 
 ```ts
 // vite.config.ts
@@ -193,7 +193,7 @@ Source: [React Router: React Server Components](https://reactrouter.com/how-to/r
 
 ## render-modes
 
-List the URLs to prerender at build time. Those paths become static HTML, and every other path is server-rendered because `ssr` stays `true`.
+Keep `ssr` set to `true` and list the URLs you can prerender. The build writes static HTML for those paths, and everything else renders on request.
 
 ```ts
 // react-router.config.ts
@@ -258,7 +258,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## multi-host-deployment
 
-The port picks a host plugin from environment variables at build time. Cloudflare uses `@cloudflare/vite-plugin`, Netlify uses its own React Router plugin, and Vercel uses the `vercelPreset()` in `react-router.config.ts`.
+We choose the host at build time from environment variables in react-router-books. Cloudflare uses `@cloudflare/vite-plugin` and Netlify uses its own React Router plugin. For Vercel, use `vercelPreset()` in `react-router.config.ts`.
 
 ```ts
 // vite.config.ts
@@ -325,7 +325,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Export `headers` from a route module and return a `Link` header. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Export `headers` from a route module and return a `Link` header that preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
 
 ```tsx
 // app/routes/home.tsx
@@ -338,7 +338,7 @@ Source: [React Router: HTTP headers](https://reactrouter.com/how-to/headers)
 
 ## streaming-ssr
 
-The loader awaits the critical data and returns the slow promise as-is. The component renders that promise with `<Await>` inside `<Suspense>`, so the fallback goes out first.
+Leave `reviews` unawaited in the loader so the page can start without them. Resolve the promise with `<Await>` in the page.
 
 ```tsx
 // app/routes/book.tsx
@@ -370,7 +370,7 @@ Source: [React Router: Streaming with Suspense](https://reactrouter.com/how-to/s
 
 ## css-splitting
 
-Import the stylesheet from the route module. It is built with that route's chunk, and `<Links />` in the root route renders the link only when the route matches. Not described in the docs; seen in a scratch build.
+Import the sheet from the route module. In our scratch build, `<Links />` emitted it only when that route matched, though the styling page doesn't document that behavior.
 
 ```tsx
 // app/routes/book.tsx

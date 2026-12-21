@@ -1,35 +1,35 @@
 {
-  "_comment": "What each port's optimized build changes, from the git diff of baseline vs optimized. framework: true when it uses an API, config option or official package the framework ships; false when it is hand-written or a generic library. Shown under each row of the Benchmark lead chart.",
+  "_comment": "The Benchmark lead chart lists these changes under each port's row. We took them from the diff between the baseline and optimized builds. Set framework to true for an API, config option or official package the framework ships, and to false for code we wrote by hand or a generic library.",
   "angular": [
     { "label": "Cover images (NgOptimizedImage)", "feature": "image-pipeline", "framework": true },
     { "label": "Router preloading", "feature": "route-prefetching", "framework": true },
     { "label": "Font preload via critical CSS inlining", "feature": "font-optimization", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false },
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false },
     { "label": "Cache headers", "feature": "caching", "framework": false }
   ],
   "astro": [
     { "label": "Built-in Fonts API with preload", "feature": "font-optimization", "framework": true },
     { "label": "astro:assets Image via host image CDN", "feature": "image-pipeline", "framework": true },
-    { "label": "Route cache + routeRules (adapter CDN provider)", "feature": "caching", "framework": true },
+    { "label": "Route cache with routeRules (adapter CDN provider)", "feature": "caching", "framework": true },
     { "label": "build.inlineStylesheets", "feature": "css-inlining", "framework": true },
     { "label": "Prefetch on hover (prefetchAll)", "feature": "route-prefetching", "framework": true },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false }
   ],
   "ember": [
-    { "label": "Self-hosted font (Fontsource) + preload", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false },
+    { "label": "Self-hosted font with preload (Fontsource)", "feature": "font-optimization", "framework": false },
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false },
     { "label": "Cache headers", "feature": "caching", "framework": false },
     { "label": "Immutable asset headers", "feature": "caching", "framework": false }
   ],
   "fresh": [
-    { "label": "Self-hosted font (Fontsource) + preload", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false },
+    { "label": "Self-hosted font with preload (Fontsource)", "feature": "font-optimization", "framework": false },
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false },
     { "label": "Cache headers", "feature": "caching", "framework": false }
   ],
   "marko": [
-    { "label": "Self-hosted font (Fontsource) + preload", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false },
+    { "label": "Self-hosted font with preload (Fontsource)", "feature": "font-optimization", "framework": false },
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false },
     { "label": "Cache headers in middleware", "feature": "caching", "framework": false }
   ],
   "next": [
@@ -40,7 +40,7 @@
   ],
   "nuxt": [
     { "label": "@nuxt/image with preload", "feature": "image-pipeline", "framework": true },
-    { "label": "Nitro cached handlers + SWR", "feature": "caching", "framework": true },
+    { "label": "Nitro handlers cached with SWR", "feature": "caching", "framework": true },
     { "label": "routeRules cache", "feature": "caching", "framework": true },
     { "label": "NuxtLink prefetch", "feature": "route-prefetching", "framework": true },
     { "label": "@nuxt/fonts (self-hosted, preload, fallback metrics)", "feature": "font-optimization", "framework": true }
@@ -53,20 +53,20 @@
     { "label": "defineFont()", "feature": "font-optimization", "framework": true },
     { "label": "CDN caching via route headers() + adapter ISG", "feature": "caching", "framework": true },
     { "label": "loaderCache", "feature": "caching", "framework": true },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false }
   ],
   "qwik-city": [
     { "label": "Deferred routeLoader$ streaming", "feature": "streaming-ssr", "framework": true },
     { "label": "cacheControl() in onGet", "feature": "caching", "framework": true },
     { "label": "inlineStylesUpToBytes", "feature": "css-inlining", "framework": true },
-    { "label": "Self-hosted font (Fontsource) + preload", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Self-hosted font with preload (Fontsource)", "feature": "font-optimization", "framework": false },
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false }
   ],
   "react-router": [
     { "label": "Cache headers (root headers export, CDN s-maxage)", "feature": "caching", "framework": true },
     { "label": "Font preload via links()", "feature": "font-optimization", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false }
   ],
   "solidstart": [
     { "label": "Nitro isr route rules", "feature": "caching", "framework": true },
@@ -82,7 +82,7 @@
     { "label": "Font preload (resolve preload option)", "feature": "font-optimization", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
     { "label": "Image CDN via IPX + Unpic", "feature": "image-pipeline", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false }
   ],
   "tanstack-start-react": [
     { "label": "Inline CSS via head() styles", "feature": "css-inlining", "framework": true },
@@ -93,29 +93,29 @@
   ],
   "tanstack-start-solid": [
     { "label": "Inline CSS via head() styles", "feature": "css-inlining", "framework": true },
-    { "label": "CDN cache via route headers()", "feature": "caching", "framework": true },
+    { "label": "Cache headers via route headers()", "feature": "caching", "framework": true },
     { "label": "Image CDN via Unpic", "feature": "image-pipeline", "framework": false },
     { "label": "Self-hosted, preloaded font", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false }
   ],
   "waku": [
     { "label": "waku-cache", "feature": "caching", "framework": true },
     { "label": "Link prefetch (unstable_prefetchOnView/OnEnter)", "feature": "route-prefetching", "framework": true },
-    { "label": "Self-hosted font (Fontsource) + React preload()", "feature": "font-optimization", "framework": false },
+    { "label": "Self-hosted font (Fontsource) with React preload()", "feature": "font-optimization", "framework": false },
     { "label": "Cover image preload", "feature": "image-pipeline", "framework": false },
     { "label": "Cache headers in middleware", "feature": "caching", "framework": false }
   ],
   "vike": [
-    { "label": "Prefetch on hover, data too (prefetch setting)", "feature": "route-prefetching", "framework": true },
+    { "label": "Code and data prefetch on hover (prefetch setting)", "feature": "route-prefetching", "framework": true },
     { "label": "Prefetch links in view", "feature": "route-prefetching", "framework": true },
     { "label": "Edge cache headers (cacheControl setting)", "feature": "caching", "framework": true },
     { "label": "Vercel ISR on book pages", "feature": "render-modes", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
-    { "label": "Data cache, hand-written", "feature": "caching", "framework": false },
+    { "label": "Hand-written data cache", "feature": "caching", "framework": false },
     { "label": "Immutable asset headers", "feature": "caching", "framework": false }
   ],
   "analog": [
-    { "label": "Page cache per host (Nitro route rules)", "feature": "caching", "framework": true },
+    { "label": "Host-specific page cache (Nitro route rules)", "feature": "caching", "framework": true },
     { "label": "Data cache (defineCachedFunction)", "feature": "caching", "framework": true },
     { "label": "Immutable asset headers (route rule)", "feature": "caching", "framework": true },
     { "label": "Cover images (NgOptimizedImage)", "feature": "image-pipeline", "framework": true },
@@ -125,39 +125,39 @@
   "redwoodsdk": [
     { "label": "Navigation prefetch (x-prefetch links)", "feature": "route-prefetching", "framework": true },
     { "label": "Cache headers in route middleware (CDN s-maxage)", "feature": "caching", "framework": true },
-    { "label": "Self-hosted font (Fontsource) + preload", "feature": "font-optimization", "framework": false },
-    { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false },
-    { "label": "Home grid in first HTML, cover preloads", "feature": "streaming-ssr", "framework": false },
+    { "label": "Self-hosted font with preload (Fontsource)", "feature": "font-optimization", "framework": false },
+    { "label": "Hand-written catalog query cache", "feature": "caching", "framework": false },
+    { "label": "Home grid in the first HTML with cover preloads", "feature": "streaming-ssr", "framework": false },
     { "label": "Immutable asset headers", "feature": "caching", "framework": false }
   ],
   "remix": [
     { "label": "Streamed home grid (Frame regions)", "feature": "streaming-ssr", "framework": true },
     { "label": "Prefetch on intent (data-rmx-prefetch)", "feature": "route-prefetching", "framework": true },
-    { "label": "Font files fingerprinted + preloaded via asset server", "feature": "font-optimization", "framework": true },
+    { "label": "Fingerprinted and preloaded font files via the asset server", "feature": "font-optimization", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
     { "label": "Cover image preload", "feature": "image-pipeline", "framework": false },
-    { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false },
-    { "label": "Cache headers (HTML + immutable assets)", "feature": "caching", "framework": false }
+    { "label": "Hand-written catalog query cache", "feature": "caching", "framework": false },
+    { "label": "Cache headers for HTML and immutable assets", "feature": "caching", "framework": false }
   ],
   "vinext": [
     { "label": "'use cache' + cacheLife", "feature": "caching", "framework": true },
     { "label": "React Compiler", "feature": "reactivity", "framework": true }
   ],
   "octane": [
-    { "label": "Island hydration (hydrate: 'islands' + <Hydrate>)", "feature": "render-modes", "framework": true },
+    { "label": "Island hydration (hydrate: 'islands' with <Hydrate>)", "feature": "islands", "framework": true },
     { "label": "Font preload with preload()", "feature": "font-optimization", "framework": true },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
-    { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false },
+    { "label": "Hand-written catalog query cache", "feature": "caching", "framework": false },
     { "label": "Cache headers in middleware", "feature": "caching", "framework": false }
   ],
   "mastro": [
     { "label": "Streamed home page (promises in html + htmlToResponse)", "feature": "streaming-ssr", "framework": true },
-    { "label": "Fingerprinted _assets + asset()", "feature": "caching", "framework": true },
+    { "label": "Fingerprinted _assets with asset()", "feature": "caching", "framework": true },
     { "label": "Immutable asset headers in host config", "feature": "caching", "framework": false },
     { "label": "Self-hosted font (Fontsource)", "feature": "font-optimization", "framework": false },
-    { "label": "Inline stylesheet, hand-written", "feature": "css-inlining", "framework": false },
+    { "label": "Stylesheet inlined by hand", "feature": "css-inlining", "framework": false },
     { "label": "HTML Cache-Control via htmlToResponse", "feature": "caching", "framework": true },
-    { "label": "Speculation Rules prefetch, hand-written", "feature": "route-prefetching", "framework": false },
-    { "label": "Catalog query cache, hand-written", "feature": "caching", "framework": false }
+    { "label": "Hand-written Speculation Rules prefetch", "feature": "route-prefetching", "framework": false },
+    { "label": "Hand-written catalog query cache", "feature": "caching", "framework": false }
   ]
 }

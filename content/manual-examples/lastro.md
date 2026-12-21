@@ -1,6 +1,6 @@
 ## css-inlining
 
-Lastro links every stylesheet and has no option to inline. To put critical rules in the HTML, read the file in the route's loader and write it into a `<style>` element.
+Read `styles/critical.css` in the loader so the page can put it in a `<style>` tag.
 
 ```ts
 // pages/index.server.ts
@@ -25,7 +25,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## font-optimization
 
-Lastro has no font API and bans preloading. Put the file in `public/` and write the `@font-face` rule in a CSS file the page imports. Use `font-display: block`, because `swap` fails the build.
+Put `@font-face` in an imported stylesheet and set `font-display: block`. Lastro fails the build if you use `swap`.
 
 ```css
 /* pages/fonts.css, imported with: import './fonts.css' */
@@ -43,7 +43,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## image-pipeline
 
-Lastro serves the original file at its original size, so resize and convert before the file reaches `public/`, then point the component at the result.
+Resize the cover with Sharp and write `public/covers/400.webp`. Pass that path to the picture component.
 
 ```ts
 import sharp from "sharp";
@@ -62,7 +62,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/images/)
 
 ## caching
 
-Lastro sends `cache-control: no-store` on every response and has no setting. Cache in a reverse proxy in front of `lastro start`, ignore the origin's headers, and leave the query string out of the key, because `?v=` changes on every request.
+Put Nginx in front of `lastro start`. This cache ignores the origin's cache headers and uses `$uri` as the path in the key, so different query strings share an entry.
 
 ```nginx
 proxy_cache_path /var/cache/lastro keys_zone=lastro:10m;
@@ -82,7 +82,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## route-prefetching
 
-Lastro has no supported way to prefetch. The `prefetch` prop, `<link rel="prefetch">` and Speculation Rules all fail the build, so this is what a manual attempt produces.
+A `prefetch` prop on `<___ChainComponent>` fails the build.
 
 ```tsx
 <___ChainComponent href="/about/" prefetch>About</___ChainComponent>
@@ -96,7 +96,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## streaming-ssr
 
-Lastro sends each page whole. The streaming renderers are stubs, so there is nothing to write by hand.
+The streaming stub throws when called.
 
 ```tsx
 import { renderToPipeableStream } from '@maxwellcohen/lastro/jact'
@@ -109,7 +109,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## early-hints
 
-Lastro sends no `Link` header and has no API for headers. A reverse proxy can add one for a URL that does not change between requests, such as the bundled font. The versioned assets carry a `?v=` that changes on every request in a server build, so there is nothing stable to name.
+Use Nginx `add_header Link` to hint the bundled font. Its URL is unversioned.
 
 ```nginx
 location / {
@@ -122,7 +122,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## islands
 
-Lastro hydrates the whole page, and `lazy` and `Suspense` throw. The closest thing is to defer rendering a heavy region until it scrolls into view. This delays the work, not the download, and the state change re-renders the whole tree.
+Use an IntersectionObserver to wait until `#reviews` comes into view. That delays painting the reviews, but the bundle still downloads and the state change still re-renders the whole tree.
 
 ```tsx
 // pages/book.tsx
@@ -147,7 +147,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## render-modes
 
-Lastro has one render mode per app, set with `render`. A route that exports `ssr` fails the build, so to mix modes you build the app twice, once as a static export and once as a Node server, and route between the two at your host.
+Set `render` for the whole app in `lastro.config.js`. A route that exports `ssr` triggers the error below.
 
 ```js
 // lastro.config.js
@@ -177,7 +177,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## picture
 
-Lastro bans `<picture>`, `<source>` and the props that select a format, so there is no way to write one. This is what the build says.
+A hand-written `<picture>` fails the build.
 
 ```tsx
 <picture>
@@ -194,7 +194,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/images/#banne
 
 ## reactivity
 
-Lastro re-renders the whole tree on every state change, and a page that names the S-word fails the build, so a reactive library cannot be imported. A ref does not re-render, so you can write to the node yourself.
+Update the label through a ref so the button can change without a re-render.
 
 ```tsx
 // pages/tally.tsx
@@ -220,7 +220,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## bundle-analysis
 
-Lastro has no analyzer and prints no sizes. Each route's modules are separate minified files, so list them and sort by size.
+After `lastro build`, use `find` and `wc -c` to check the bytes in `dist/client/r`.
 
 ```sh
 lastro build
@@ -231,7 +231,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## third-party-scripts
 
-Lastro has no loading strategy. Scripts are synchronous, and `async`, `defer` and `type="module"` fail the build. This is what a manual attempt produces.
+An `async` script tag fails the build.
 
 ```tsx
 <script src="https://example.com/analytics.js" async />
@@ -245,7 +245,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## multi-host-deployment
 
-Lastro has two targets and no adapters. A static export runs on any file host, and the Node server runs on any host that can run Node. Vercel, Cloudflare and Netlify are refused.
+Use `--csr` for a static export. If the host runs Node, serve the app with `lastro start`.
 
 ```sh
 lastro build --csr --base /my-repo/   # static files, for GitHub Pages or any file host
@@ -256,7 +256,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/deploying/)
 
 ## service-worker
 
-Lastro builds no service worker. Put one in `public/` and register it from a page. This one keeps the last good response for each request and serves it when the network fails.
+Register `public/sw.js` from a page. The worker caches successful GETs and serves them when the network fails.
 
 ```js
 // public/sw.js
@@ -290,7 +290,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## css-splitting
 
-Lastro puts every imported stylesheet into one global file that every page links. To keep a route's CSS out of it, do not import the file: put it in `public/` and link it from that page. The link renders in the body, and the global stylesheet still loads as well.
+Link `public/gallery.css` from the gallery page body to keep it out of the global bundle.
 
 ```css
 /* public/gallery.css */
@@ -313,7 +313,7 @@ Source: [Lastro docs](https://maxwellcohen.github.io/lastro/guides/performance/#
 
 ## per-route-metadata
 
-`useHeadache` sets the title and description in the browser after hydration, and the server HTML of every page has the title `Lastro`. A `<meta>` element in the page renders in the server HTML, in the body.
+Put a `<meta>` tag in the body if the server HTML needs the description. `useHeadache` runs after hydration.
 
 ```tsx
 // pages/about.tsx

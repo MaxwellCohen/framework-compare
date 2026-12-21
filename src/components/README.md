@@ -2,7 +2,7 @@
 
 Import from the barrel: `import { PageHeader, Section, CapabilityMatrix } from "../components/index.ts";`
 Every component is server-rendered Preact with typed props and a doc comment at its definition.
-`src/routes/home.tsx` (temporary kitchen-sink) shows each one with sample props.
+For examples of use, see the pages in `src/routes/`.
 
 ## Rules of the road
 
@@ -10,7 +10,7 @@ Every component is server-rendered Preact with typed props and a doc comment at 
 - **Links.** Internal links go through `NavLink to={Target}` (typed route ids, never paths). External links use `ExternalLink`.
   `Target` = `{ route: "home" | "compare" | "measured" | "benchmark" | "methodology"; hash? }` | `{ route: "feature"; id: FeatureId; hash? }` | `{ route: "framework"; id: FrameworkId; hash? }`.
 - **Anchors other components link to.** The header nav links to `/#matrix` and `/#ranking`: the home page must render `<Section id="matrix">` and `<Section id="ranking">`. `CapabilityMatrix` cells link to the feature page at `#<frameworkId>`: feature pages must put `id={framework.id}` on each framework's how-to block (e.g. `<Card id={fw.id}>`).
-- **Colour.** Tier colours (`first`, `experimental`, `third`, `manual`) are only for capability labels, via `LabelBadge`. Everything else is ink on paper. Tailwind's default palette is removed; `bg-red-500` does not exist.
+- **Colour.** Tier colours (`first`, `experimental`, `third`, `manual`) are only for capability labels, via `LabelBadge`. `Skill` uses the `third` colour. Everything else is ink on paper. Tailwind's default palette is removed; `bg-red-500` does not exist.
 - **Numbers** are set in mono with tabular figures: add class `num`.
 - **Data.** Components take plain props typed against `src/data/types.ts`; none of them imports data.
 
@@ -41,13 +41,13 @@ Prefer no JavaScript where the platform does the job: `<details>` for disclosure
 
 ### Capability labels (`LabelBadge.tsx`)
 - `LabelBadge` `{ label: Label, size?: "cell" | "sm" | "full", showPoints?, class? }` — the label mark. `cell` = glyph only on a tinted square (matrix cells; accessible name included); `sm` = glyph + text; `full` = glyph + text + points. Each tier has its own glyph shape, so it reads without colour.
-- `LabelLegend` `{ detailed?, class? }` — the four labels with points; `detailed` adds one-line definitions. Put one next to every matrix.
+- `LabelLegend` `{ detailed?, class? }` — the five labels with points; `detailed` adds one-line definitions. Put one next to every matrix.
 - `LabelGlyph` `{ label }` — the bare glyph (inherits `--tier` colour).
 - `LABELS` (text, short, points, description per label), `LABEL_ORDER`.
 
 ### Scores (`Score.tsx`)
-- `ScoreBar` `{ fcp, other, fcpMax? = 10, otherMax? = 12 } | { value, max }` + `{ size?: "sm" | "md", showValue?, class? }` — unit-segmented bar; the two-part form shows first-paint and other points side by side. For ranking rows and framework headers.
-- `ScoreMeter` `{ value, max, percent?, class? }` — compact mono "18/22"; `percent` appends completeness. For table cells and chips.
+- `ScoreBar` `{ fcp, other, fcpMax? = 10, otherMax? = 12 } | { value, max }` + `{ size?: "sm" | "md", showValue?, class? }` — unit-segmented bar; the two-part form shows first-paint and other points side by side. For ranking rows and framework headers. Always pass `fcpMax` and `otherMax` (from `MAX_SCORE` in `src/data/index.ts`): the defaults are out of date.
+- `ScoreMeter` `{ value, max, percent?, class? }` — compact mono "24/30"; `percent` appends completeness. For table cells and chips.
 - `RankBadge` `{ rank, tied?, size?: "sm" | "md", class? }` — "#3" / "=3" square.
 - `Stat` `{ label, value, unit?, hint?, class? }` — one headline figure. Wrap several in `StatGroup` `{ cols?: 2 | 3 | 4 | 5 }`.
 
@@ -58,7 +58,7 @@ Prefer no JavaScript where the platform does the job: `<details>` for disclosure
 ### Matrix (`Matrix.tsx`)
 - `CapabilityMatrix` `{ frameworks, features, cells, label?, grouped? = true, totals? = true, vertical?, class? }` — features × frameworks, one linked `LabelBadge` per cell. Takes any subset (all of them on home, 2–4 on compare). Needs only `id/name/shortName/fcpScore/otherScore/total` of a framework, `id/number/name/shortName/group` of a feature, `frameworkId/featureId/label/points` of a cell. Column headers go vertical above 6 frameworks.
 - Primitives for other tables (ranking, measured runs): `Matrix` `{ label, scrollHint? = true, class? }` > `MatrixHead` `{ corner? }` > `MatrixColHeader` `{ to?, vertical?, title? }`; `<tbody>`/`<tfoot>` > `MatrixRow` > `MatrixRowHeader` `{ to? }` + `MatrixCell` `{ to?, label?, class? }`; `MatrixGroupRow` `{ span, aside? }` for a divider row.
-- Behaviour is CSS only: sticky header row and first column, row and column highlight on hover/focus (up to 17 columns), own scroll container (max height = viewport), right-edge fade and a text hint while columns are off-screen. Do not wrap it in another `overflow` container.
+- Behaviour is CSS only: sticky header row and first column, row highlight on hover/focus, column highlight on the first 16 data columns, own scroll container (max height = viewport), right-edge fade and a text hint while columns are off-screen. Do not wrap it in another `overflow` container.
 
 ### Page scaffolding (`Page.tsx`)
 - `Container` `{ width?: "page" | "prose", class? }` — gutters + max width (82rem; `prose` = 44rem measure, left-aligned).
@@ -72,7 +72,7 @@ Prefer no JavaScript where the platform does the job: `<details>` for disclosure
 
 ### Chips (`Chips.tsx`)
 - `FrameworkName` `{ framework: { id, name, shortName }, short?, link? = true, class? }` — the name as a typed link.
-- `FrameworkChip` `{ framework, rank?, tied?, score?, max? = 22, short?, link?, class? }` — bordered chip with optional rank and score.
+- `FrameworkChip` `{ framework, rank?, tied?, score?, max? = 22, short?, link?, class? }` — bordered chip with optional rank and score. Pass `max` with `score`: the default is out of date.
 - `FeatureName` `{ feature: { id, number, name, shortName }, short?, link? = true, class? }` — "01 CSS inlining" as a typed link.
 - `FeatureChip` `{ feature, label?, short?, link?, class? }` — bordered chip; `label` adds the cell glyph for that framework.
 - `featureNo(n)` — zero-padded feature number.
@@ -96,7 +96,7 @@ Every colour is a `light-dark()` pair and follows the theme; there are no `dark:
 - **Text:** `ink` (primary), `ink-2` (secondary), `ink-3` (muted; still AA on all three surfaces).
 - **Lines:** `rule` (hairline), `rule-strong` (frames).
 - **Accent:** `accent` — link underline and focus ring only.
-- **Tiers:** `first`, `experimental`, `third`, `manual`, each with a `-bg`. Or use class `tier-<label>`, which sets `--tier` and `--tier-bg`.
+- **Tiers:** `first`, `experimental`, `third`, `manual`, each with a `-bg`. Or use class `tier-<label>` (`tier-first-party`, `tier-experimental`, `tier-third-party`, `tier-skill`, `tier-manual`), which sets `--tier` and `--tier-bg`.
 - **Chart series:** `series-1`, `series-2`, `series-3` (marks only, never text).
 - Use as utilities: `bg-surface`, `text-ink-2`, `border-rule-strong`, …
 - **Type:** `font-display` (Newsreader 500: h1, h2, big figures), `font-sans` (IBM Plex Sans 400/600: default), `font-mono` (IBM Plex Mono 400/600: numbers, tags, code).

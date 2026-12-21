@@ -1,6 +1,6 @@
 ## picture
 
-Write the same `<picture>` as the React port, with `Source` from `@unpic/solid` around the port's `<Image>` wrapper. Solid uses `class` instead of `className`.
+Use `Source` from `@unpic/solid` to serve the large cover on wide screens, and let the tanstack-solid-books `<Image>` handle the fallback. In Solid, write `class` in place of `className`.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -28,7 +28,7 @@ return (
 
 ## third-party-scripts
 
-Use the root route's `head().scripts`, which the port already uses for its theme script. Since there is no loading-strategy option, add a small inline loader that injects the third-party tag once the page has loaded.
+The docs leave script timing to you, so here an inline loader waits for the page to load and then injects the third-party tag.
 
 ```tsx
 // src/routes/__root.tsx
@@ -49,7 +49,7 @@ export const Route = createRootRoute({
 
 ## caching
 
-Give a route a `headers` function to set `Cache-Control` on its document response. Add `prerender` to `tanstackStart()` for pages that should be built ahead of time.
+Set `Cache-Control` in the route's `headers` function so it goes out with the document response.
 
 ```tsx
 // src/routes/$id.tsx
@@ -70,7 +70,7 @@ Source: [TanStack Start: Incremental Static Regeneration (ISR)](https://tanstack
 
 ## route-prefetching
 
-`defaultPreload: 'intent'` makes every router `<Link>` preload its route on hover or focus. The port's `FastLink` is a plain `<a>`, so it calls `router.preloadRoute()` itself on the same events.
+Set `defaultPreload: 'intent'` on the router. Our `FastLink` also calls `preloadRoute` itself on focus and mouse enter.
 
 ```tsx
 // src/router.tsx
@@ -101,7 +101,7 @@ Source: [TanStack Router: Preloading](https://tanstack.com/router/latest/docs/fr
 
 ## reactivity
 
-`createSignal` returns a getter and a setter. Reading `quantity()` in JSX subscribes that text node, so a click updates only that node. The component function does not run again.
+`createSignal` gives you a getter and a setter, and when you call `setQuantity`, Solid updates the quantity and subtotal without rerunning the component function.
 
 ```tsx
 import { createSignal } from 'solid-js'
@@ -125,7 +125,7 @@ Source: [Solid: Reactivity](https://docs.solidjs.com/concepts/reactivity)
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the plugin list. `vite build` then writes a treemap of the bundle to `stats.html`.
+Add `rollup-plugin-visualizer` to the plugin list. After `vite build`, open `stats.html` to inspect the bundles.
 
 ```ts
 // vite.config.ts
@@ -147,7 +147,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## multi-host-deployment
 
-The port picks one host plugin at build time: `@cloudflare/vite-plugin` on Cloudflare, `@netlify/vite-plugin-tanstack-start` on Netlify, and Nitro everywhere else (Vercel included).
+The config picks `@cloudflare/vite-plugin` for Cloudflare and `@netlify/vite-plugin-tanstack-start` for Netlify. Everything else, including Vercel, goes through Nitro.
 
 ```ts
 // vite.config.ts
@@ -179,7 +179,7 @@ Source: [TanStack Start: Hosting](https://tanstack.com/start/latest/docs/framewo
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script from the root route's `head`.
+Register the service worker from an inline script in the root route's `head`.
 
 ```js
 // public/sw.js
@@ -218,7 +218,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## streaming-ssr
 
-The server entry renders with `defaultStreamHandler`. A loader returns a slow promise without awaiting it, and `<Await>` shows its fallback until the promise resolves and the rest of the HTML streams in.
+The server entry uses `defaultStreamHandler`. In the loader, wait for the book so it can render first, then stream the reviews with `<Await>`.
 
 ```tsx
 // src/server.ts
@@ -258,7 +258,7 @@ Source: [TanStack Start: Server Entry Point](https://tanstack.com/start/latest/d
 
 ## early-hints
 
-Pass `onEarlyHints` to `handler.fetch()` in the server entry. It receives the manifest's preload links, which you send with the runtime's 103 API. `responseLinkHeader: true` puts them in a `Link` header instead.
+Take the manifest links from `onEarlyHints` and pass them to the runtime's 103 API. You can also put the links on the response with `responseLinkHeader: true`.
 
 ```tsx
 // src/server.ts
@@ -285,7 +285,7 @@ Source: [TanStack Start: Early Hints](https://tanstack.com/start/latest/docs/fra
 
 ## css-splitting
 
-Import the stylesheet from the route that needs it. Start records the CSS each route chunk emits, and `HeadContent` links it only when that route matches. This is the React guide's example with the Solid router package and `class`.
+`index.tsx` imports `../styles/home.css`, so the sheet is linked only when that route matches.
 
 ```tsx
 // src/routes/index.tsx

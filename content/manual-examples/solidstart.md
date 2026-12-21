@@ -1,6 +1,6 @@
 ## third-party-scripts
 
-Write the tags in the port's `Document.tsx`, next to its inline theme script. For a lazy strategy, add an inline loader that injects the third-party script once the page is idle.
+Put the script tags in the solid-books `Document.tsx` beside its inline theme script. If a third-party script can wait, inject it with an inline loader once the page is idle.
 
 ```tsx
 // src/Document.tsx
@@ -25,7 +25,7 @@ export default function Document(props: ParentProps) {
 
 ## picture
 
-`@solidjs/image` covers formats but not breakpoints, so write the `<picture>` in the port's cover component. Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
+Use a `<source media="(min-width: 768px)">` to give wide screens the large cover. The fallback `<img>` keeps the medium one on narrower screens.
 
 ```tsx
 // src/features/book/components/book-cover.tsx
@@ -55,7 +55,7 @@ import { imageSrcset } from "@/lib/image-cdn";
 
 ## islands
 
-Solid 2's experimental server components replace islands. A `"use server"` function returns a component, the client mounts it with `dynamicComponent`, and only the client components passed in as props or children hydrate. Turn it on with `serverFunctions: { components: true }` on `@solidjs/vite-plugin`.
+Enable `serverFunctions: { components: true }` on `@solidjs/vite-plugin`. Hydration is limited to the client components passed as props or children.
 
 ```tsx
 // src/routes/story.tsx
@@ -86,7 +86,7 @@ Source: [Solid: RFC 11, Server components (experimental)](https://github.com/sol
 
 ## bundle-analysis
 
-Add `rollup-plugin-visualizer` to the port's Vite config. `vite build` then writes a treemap of the bundle to `stats.html`.
+Add `rollup-plugin-visualizer` to the solid-books Vite config. Run `vite build` to write `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -108,7 +108,7 @@ Source: [rollup-plugin-visualizer: README](https://github.com/btd/rollup-plugin-
 
 ## service-worker
 
-Put a hand-written worker in `public/` and register it with an inline script in the document, next to the theme script.
+Register the service worker with an inline script in `Document.tsx`, next to the theme script.
 
 ```js
 // public/sw.js
@@ -148,7 +148,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## css-splitting
 
-Import the stylesheet from the route file that uses it. The build writes one CSS file per lazy route, and the server HTML links only the stylesheets of the matched routes. Not described in the docs; seen in a scratch build.
+Import the stylesheet from the route that uses it so that route's HTML links only its own CSS.
 
 ```tsx
 // src/routes/[id].tsx

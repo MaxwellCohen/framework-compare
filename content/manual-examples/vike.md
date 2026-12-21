@@ -1,6 +1,6 @@
 ## css-inlining
 
-Import the critical stylesheet with Vite's `?inline` query and print it in a `<style>` tag from `+Head`. Vike does not inject a `<link>` for a CSS file imported this way.
+Import the critical sheet with Vite's `?inline` query and print it in a `<style>` tag from `+Head`. That puts the CSS in the HTML without a separate `<link>` from Vike.
 
 ```tsx
 // pages/+Head.tsx
@@ -15,7 +15,7 @@ Source: [Vite: Disabling CSS injection into the page](https://vite.dev/guide/fea
 
 ## font-optimization
 
-Install a Fontsource package and import it from `+Layout`. The font files are then local build assets, and Vike adds a `<link rel="preload" as="font">` for them.
+Import the Fontsource package from `+Layout` so the files become local build assets.
 
 ```tsx
 // pages/+Layout.tsx
@@ -31,7 +31,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Use `<Image>` from `@unpic/react`. It builds a `srcset` for the image CDN that serves the URL and sets width, height and lazy loading.
+Use `<Image>` from `@unpic/react` so the CDN does the resizing. Unpic builds the `srcset` for the CDN that serves the URL and sets the dimensions and lazy loading.
 
 ```tsx
 // pages/book/@id/+Page.tsx
@@ -50,7 +50,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/)
 
 ## picture
 
-Vike has no image component, so write `<picture>` in the page. With `@unpic/react`, each `<Source>` gets a `media` query and its own crop, and `<Image>` is the fallback.
+The Vike docs leave the `<picture>` markup to you, so write the `<picture>` in the page and use `@unpic/react` to give each `<Source>` its own crop and `media` query. Use `<Image>` for the fallback.
 
 ```tsx
 // pages/book/@id/BookCover.tsx
@@ -71,7 +71,7 @@ Source: [Unpic: React](https://unpic.pics/img/react/) · [MDN: the picture eleme
 
 ## caching
 
-`prerender: true` builds pages to HTML. A dynamic page sets `Cache-Control` with `+headersResponse`. On Vercel, a page's `+config` can opt into ISR.
+Turn off prerendering for `/search` and set its `Cache-Control` in `+headersResponse`. For a book page that should use Vercel ISR, set that policy in its `+config`.
 
 ```ts
 // pages/+config.ts
@@ -93,7 +93,7 @@ Source: [Vike: Pre-rendering](https://vike.dev/pre-rendering) · [Vike: headersR
 
 ## route-prefetching
 
-`prefetchStaticAssets` sets when a link's page assets are prefetched. A link can override it with `data-prefetch-static-assets`, and `prefetch()` starts it from code.
+Put the default in `+config` and override it on a single link with `data-prefetch-static-assets`. To start a prefetch from code, call `prefetch()`.
 
 ```tsx
 // pages/+config.ts
@@ -115,7 +115,7 @@ Source: [Vike: prefetchStaticAssets](https://vike.dev/prefetchStaticAssets) · [
 
 ## streaming-ssr
 
-Set `stream: true` in `+config`. With `vike-react-query`, a component that calls `useSuspenseQuery()` streams in later, and `withFallback()` gives it a loading fallback.
+With `stream: true` and `vike-react-query`, wrap the component that calls `useSuspenseQuery` in `withFallback()` so there's something to send while the query runs.
 
 ```tsx
 // pages/+config.ts
@@ -144,7 +144,7 @@ Source: [Vike: stream](https://vike.dev/stream) · [vike-react-query README](htt
 
 ## early-hints
 
-`renderPage()` returns the page's assets in `pageContext.httpResponse.earlyHints`. Pass their `earlyHintLink` values to the runtime's 103 API before sending the body.
+Send `earlyHints.map((e) => e.earlyHintLink)` through your runtime's 103 API before the response body goes out.
 
 ```ts
 // server.ts
@@ -163,7 +163,7 @@ Source: [Vike: Preloading](https://vike.dev/preloading)
 
 ## islands
 
-Make the page HTML-only so it ships no page JavaScript. Then `+client.tsx`, the page's only browser code, hydrates each marked component by hand.
+Start with an HTML-only page so Vike sends no page JavaScript by default. Its only browser code is `+client.tsx`, where you hydrate each marked component by hand.
 
 ```tsx
 // renderer/+config.ts
@@ -189,7 +189,7 @@ Source: [Vike: Render Modes](https://vike.dev/render-modes) · [Vike: +client.js
 
 ## render-modes
 
-Put `ssr` and `prerender` in a directory's `+config`. The setting applies to every page under that directory.
+Put `ssr` and `prerender` in a directory's `+config` so every page under it inherits them.
 
 ```ts
 // pages/+config.ts (all pages: SSR, pre-rendered)
@@ -206,7 +206,7 @@ Source: [Vike: ssr](https://vike.dev/ssr) · [Vike: Pre-rendering](https://vike.
 
 ## reactivity
 
-With `vike-react`, add the React Compiler to the Vite config. It memoizes components and values at build time, so a state change re-renders less.
+Add the React Compiler to the Vite config for `vike-react`. It memoizes components and values at build time so a state change can trigger less rendering.
 
 ```ts
 // vite.config.ts
@@ -268,7 +268,7 @@ Source: [Vike: Head tags](https://vike.dev/head-tags) · [Vike: +client.js](http
 
 ## multi-host-deployment
 
-`server: true` uses Vike's built-in server on Node, Bun or Deno. For Cloudflare or Vercel, add that host's Vite plugin.
+Set `server: true` to build for Node, Bun or Deno. For Cloudflare or Vercel, add that host's Vite plugin to the config.
 
 ```ts
 // pages/+config.ts (self-host: node ./dist/server/index.mjs)
@@ -292,7 +292,7 @@ Source: [Vike: +server](https://vike.dev/server) · [Vike: Cloudflare](https://v
 
 ## service-worker
 
-Write the worker in `public/sw.js`, which Vite serves at `/sw.js`. Register it from `+client.ts`.
+Put the worker at `public/sw.js` and register it from `+client.ts`.
 
 ```js
 // public/sw.js
@@ -321,7 +321,7 @@ Source: [Vike: Static directory](https://vike.dev/static-directory) · [MDN: Usi
 
 ## css-splitting
 
-Import the stylesheet from the page's `+Page` or `+Layout` file. It is built with that page's chunk, and the server HTML links only the matched page's stylesheets. Vike has no docs page on this; seen in a scratch build.
+Import `./detail.css` from the page's `+Page`. We saw the stylesheet split in a scratch build; the docs don't describe it.
 
 ```tsx
 // pages/@id/+Page.tsx

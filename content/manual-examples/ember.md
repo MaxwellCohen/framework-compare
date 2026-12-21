@@ -1,6 +1,6 @@
 ## islands
 
-Serve the page with a small entry instead of `app/entry.js`. Then mount each interactive component into its placeholder with `renderComponent` from `@ember/renderer`. The rest of the page stays static HTML.
+Serve the page with a small entry instead of `app/entry.js`, then mount each interactive component into its placeholder with `renderComponent` from `@ember/renderer`. The rest of the page stays static HTML.
 
 ```gjs
 // app/islands.js (the only <script type="module"> on a static page)
@@ -35,7 +35,7 @@ Source: [RFC 1099: renderComponent](https://github.com/emberjs/rfcs/blob/main/te
 
 ## picture
 
-Replace the `<img>` in the port's cover component with a hand-written `<picture>`. Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
+Replace the `<img>` in the ember-books cover component with a hand-written `<picture>`. Wide screens get Goodreads' large cover, and narrow screens keep the medium one.
 
 ```gjs
 // app/components/book/book-cover.gjs
@@ -66,7 +66,7 @@ import { EMPTY_IMAGE_URL, getLargeBookImageUrl } from '../../lib/book/book-const
 
 ## css-inlining
 
-The port's build step already rewrites the HTML template. Extend it to swap the built stylesheet `<link>` for a `<style>` tag. The Node, Vercel, Netlify and Cloudflare deploys all use that template, so they all get the inlined CSS.
+All four deploys (Node, Vercel, Netlify and Cloudflare) serve the ember-books build's HTML template. On the optimized branch, the build step swaps the stylesheet's `<link>` for a `<style>` tag in that template, so the CSS arrives with the HTML.
 
 ```js
 // scripts/prepare-server-template.mjs
@@ -91,7 +91,7 @@ await rm(clientIndex);
 
 ## render-modes
 
-Choose the mode per path in the port's request handler. Server-render the routes that need it. For the rest, return the unrendered template: the same SPA shell the port's Netlify and Cloudflare deploys serve.
+Decide what to render in the request handler: server-render the paths that need it and return the template for the others. In ember-books, that template is the SPA shell we serve on Netlify and Cloudflare.
 
 ```js
 // server/handle-request.js
@@ -122,7 +122,7 @@ export async function handleFetch(request, options = {}) {
 
 ## route-prefetching
 
-Write an `ember-modifier` that starts the book request on hover or focus and caches the promise. The route's `model` hook then reads the same cached promise. `<LinkTo>` passes the modifier through to its `<a>`.
+Start the book request on hover or focus with an `ember-modifier` and cache the promise so the route's `model` hook can reuse it. `<LinkTo>` passes the modifier through to its `<a>`.
 
 ```gjs
 // app/lib/book/load-catalog.js
@@ -157,7 +157,7 @@ export default modifier((element, [id, searchParams]) => {
 
 ## third-party-scripts
 
-There is no script component, so put the loading strategy in `index.html`. This one waits for the `load` event and an idle moment before it injects the tag, like Next's `lazyOnload`.
+The docs leave script loading to you, so in `index.html`, wait for the `load` event and then for the browser to go idle before injecting the tag. That matches the timing of Next's `lazyOnload`.
 
 ```html
 <!-- index.html -->
@@ -178,7 +178,7 @@ There is no script component, so put the loading strategy in `index.html`. This 
 
 ## multi-host-deployment
 
-From the port: each host gets its own entry file and config, written by hand. Vercel runs the SSR handler as a function (`vercel.json` rewrites everything to `/api`). Cloudflare runs a Worker that serves the API and the static SPA shell. Netlify uses `netlify.toml` redirects plus `netlify/functions/api.mjs`.
+In the ember-books port, each host gets its own entry file and config, written by hand. Vercel runs the SSR handler as a function (`vercel.json` rewrites everything to `/api`). Cloudflare runs a Worker that serves the API and the static SPA shell. Netlify uses `netlify.toml` redirects plus `netlify/functions/api.mjs`.
 
 ```js
 // api/index.js (Vercel: SSR + API)
@@ -204,7 +204,7 @@ export default {
 
 ## image-pipeline
 
-Add the `@responsive-image/vite-plugin` to the Embroider Vite config. An import ending in `?responsive` is resized at build time, and the `<ResponsiveImage>` component from `@responsive-image/ember` renders the `srcset`.
+Add the Vite plugin to `vite.config.mjs`. Then import the file with `?responsive` and pass it to `<ResponsiveImage>`.
 
 ```js
 // vite.config.mjs
@@ -232,7 +232,7 @@ Source: [responsive-image: Image component](https://responsive-image.dev/usage/c
 
 ## bundle-analysis
 
-Embroider points to the community `vite-bundle-visualizer`, a CLI wrapper around `rollup-plugin-visualizer`. It builds with the app's Vite config and writes a treemap.
+Run `npx vite-bundle-visualizer -c vite.config.mjs -o stats.html` to see what's in the bundle.
 
 ```sh
 # in the app root; Ember's config file is vite.config.mjs
@@ -284,7 +284,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Set a `Link` header on the Fastify reply that sends the rendered page. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Use a Fastify reply to preconnect to the font host. A hint for a built file needs the hashed URL from the Vite manifest.
 
 ```js
 // server.js
@@ -298,7 +298,7 @@ Source: [Fastify Reply: `.header()`](https://fastify.dev/docs/latest/Reference/R
 
 ## streaming-ssr
 
-Return a `ReadableStream` from the request handler. It sends the top of the HTML template right away, then waits for the Ember render and sends the rest. The status code is fixed at 200 once the first chunk is out.
+A `ReadableStream` lets the request handler send the top of the template while Ember renders. Once the first chunk goes out, the status is fixed at 200 and the rest follows when the render finishes.
 
 ```js
 // server/handle-request.js
@@ -326,7 +326,7 @@ Source: [vite-ember-ssr](https://github.com/evoactivity/vite-ember-ssr) · [MDN:
 
 ## css-splitting
 
-Ember builds one `app.css` for every page. To keep a route's styles out of it, import the stylesheet with Vite's `?url` and add the `<link>` when the route is entered. The link is added in the browser, so the server HTML does not have it and the route can paint unstyled first.
+Import the stylesheet with Vite's `?url` in the route and append a `<link>` in `beforeModel`. The server HTML never gets that link.
 
 ```js
 // app/routes/book.js

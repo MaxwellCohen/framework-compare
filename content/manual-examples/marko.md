@@ -1,6 +1,6 @@
 ## picture
 
-Marko renders native tags as-is, so you write `<picture>` in a custom tag. You also produce each format and crop yourself and put them in `public/`.
+Write a `hero-image` tag and put each pre-encoded image file under `public/`.
 
 ```marko
 // src/tags/hero-image.marko
@@ -29,7 +29,7 @@ Source: [Marko native tags](https://markojs.com/docs/reference/native-tag)
 
 ## css-inlining
 
-You replace the layout's side-effect CSS import with a Vite `?inline` import, then write it out with `<html-style>`. The port uses the same `$!{…}` form for its theme script in `<html-script>`.
+Import the layout CSS with Vite's `?inline` query so you can write the string out with `<html-style>`. In marko-books we use the same `$!{…}` form to write the theme script into `<html-script>`.
 
 ```marko
 // src/routes/+layout.marko
@@ -53,7 +53,7 @@ Source: [Vite: disabling CSS injection](https://vite.dev/guide/features#disablin
 
 ## render-modes
 
-Every route still streams SSR. You tag a route with a mode in `+meta.json`, and the root middleware turns it into CDN Cache-Control. This adapts the port's `+middleware.ts`.
+Set the mode in the route's `+meta.json` so the root middleware can set the CDN's Cache-Control header. We adapted the example from marko-books' `+middleware.ts`.
 
 ```ts
 // src/routes/about/+meta.json   →  { "render": "static" }
@@ -79,7 +79,7 @@ Source: [Marko Run file-based routing (+meta, +middleware)](https://markojs.com/
 
 ## route-prefetching
 
-Marko Run navigates with full documents, so a Speculation Rules block in the layout handles it. Supporting browsers prefetch same-origin links on hover; the others ignore the block.
+Marko Run loads a full document on navigation, so put the Speculation Rules block in the layout. Browsers that support it can then prefetch same-origin links on hover, and other browsers ignore it.
 
 ```marko
 // src/routes/+layout.marko
@@ -103,7 +103,7 @@ Source: [MDN: speculationrules](https://developer.mozilla.org/en-US/docs/Web/HTM
 
 ## third-party-scripts
 
-Marko's `<script>` is a mount effect, so you use `<html-script>` for a literal async tag. A `<script>` effect then loads the low-priority widget at browser idle.
+Marko's `<script>` is a mount effect, so use `<html-script>` for a literal async tag. A `<script>` effect then loads the low-priority widget at browser idle.
 
 ```marko
 // src/routes/+layout.marko
@@ -130,7 +130,7 @@ Source: [Marko core tags](https://markojs.com/docs/reference/core-tag)
 
 ## font-optimization
 
-The Books port self-hosts Geist with Fontsource. The CSS `@import` pulls the package's `@font-face` rules, and Vite copies the `.woff2` files into the build with hashed names.
+Use Fontsource `@import` rules in `src/styles/global.css` to load Geist and Geist Mono.
 
 ```css
 /* src/styles/global.css */
@@ -148,7 +148,7 @@ Source: [Fontsource: Install](https://fontsource.org/docs/getting-started/instal
 
 ## image-pipeline
 
-Marko has no image component, so a small tag builds a `srcset` against the host's image CDN. This one uses Netlify Image CDN URLs; remote sources must be allowlisted in `netlify.toml`.
+Build the Netlify Image CDN URLs in the `book-cover` tag and allowlist the remote hosts in `netlify.toml`.
 
 ```marko
 // src/tags/book-cover.marko
@@ -180,7 +180,7 @@ Source: [Netlify: Image CDN overview](https://docs.netlify.com/build/image-cdn/o
 
 ## caching
 
-For a fully static site, swap in `@marko/run-adapter-static`, which crawls links at build time; `urls` adds pages the crawler can't reach. For server-rendered pages, set `Cache-Control` yourself in middleware, as the Books port does.
+For a static build, give the adapter the exact `urls` to generate. In a server build, set `Cache-Control` in middleware.
 
 ```ts
 // vite.config.ts (static build)
@@ -208,7 +208,7 @@ Source: [Marko Run: Adapters](https://markojs.com/docs/marko-run/adapters)
 
 ## islands
 
-Interactive code ships by default only for tags with client state or handlers. To delay one tag's JS further, import it with a `load` trigger. The server still renders its HTML; the browser fetches the bundle when `#reviews` scrolls into view.
+Set `load: "visible#reviews?rootMargin=200px"` on the reviews tag import to start loading it as the reviews section nears the viewport.
 
 ```marko
 // src/routes/$id/+page.marko
@@ -225,7 +225,7 @@ Source: [Marko: Lazy loading](https://markojs.com/docs/reference/lazy-loading)
 
 ## reactivity
 
-`<let>` declares state and `<const>` derives from it. The compiler works out which DOM nodes depend on `count` at build time, so there is no runtime dependency tracking.
+Keep the count in `<let>` and use `<const>` to derive the doubled value that the button displays.
 
 ```marko
 // src/tags/counter.marko
@@ -241,7 +241,7 @@ Source: [Marko: Why is Marko fast](https://markojs.com/docs/explanation/why-is-m
 
 ## bundle-analysis
 
-Marko Run builds with Vite, so add `rollup-plugin-visualizer` next to the Marko plugin. `marko-run build` then writes a treemap of the client bundles.
+Put `rollup-plugin-visualizer` alongside the Marko plugin, then run `marko-run build` to produce `stats.html`.
 
 ```ts
 // vite.config.ts
@@ -261,7 +261,7 @@ Source: [rollup-plugin-visualizer README](https://github.com/btd/rollup-plugin-v
 
 ## multi-host-deployment
 
-The Books port picks an adapter at build time from an env var. The default Node adapter covers local and container runs; the Netlify, Vercel and Cloudflare adapters build for each host.
+Choose the adapter at build time by setting `CLOUDFLARE`, `NETLIFY` or `VERCEL`. If none is set, the config uses Node.
 
 ```ts
 // vite.config.ts
@@ -328,7 +328,7 @@ Source: [Using Service Workers (MDN)](https://developer.mozilla.org/en-US/docs/W
 
 ## early-hints
 
-Set a `Link` header on HTML responses in the root middleware. This one preconnects to the font host. To preload a built file with a hashed name, read its URL from the Vite manifest.
+Set the preconnect for the font host in root middleware so it goes out with HTML responses. If the hint is for a hashed file, read the URL from the Vite manifest.
 
 ```ts
 // src/routes/+middleware.ts
@@ -345,7 +345,7 @@ Source: [Marko Run: file-based routing](https://markojs.com/docs/marko-run/file-
 
 ## streaming-ssr
 
-The handler passes the queries to the page as unresolved promises. Each `<await>` sits in a `<try>` with `@placeholder`, so the skeleton is sent first and the grid streams in when its promise resolves.
+Return the promises from the handler before they resolve. On the page, wrap each `<await>` in `<try>` with a placeholder.
 
 ```ts
 // src/routes/+handler.ts
@@ -373,7 +373,7 @@ Source: [Marko: Streaming](https://markojs.com/docs/explanation/streaming)
 
 ## css-splitting
 
-Import the stylesheet from the route's page file. Marko Run bundles assets per route, and each page's HTML links only its own. Not described in the docs; seen in a scratch build.
+Import `./detail.css` from the route page so only that route's HTML links it.
 
 ```marko
 <!-- src/routes/$id/+page.marko -->

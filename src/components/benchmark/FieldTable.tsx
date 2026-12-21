@@ -1,4 +1,3 @@
-import { ExternalLink } from "../links.tsx";
 import { Matrix, MatrixColHeader, MatrixGroupRow, MatrixHead } from "../Matrix.tsx";
 import { hostName } from "./format.ts";
 import { MetricValue } from "./parts.tsx";
@@ -65,9 +64,7 @@ export function FieldTable({ groups, showPath = true }: { groups: FieldTableGrou
               )}
               <td class="mx-cell !text-left">
                 <span class="whitespace-nowrap text-xs">
-                  <ExternalLink href={r.url} bare>
-                    {hostName(r.host)}
-                  </ExternalLink>
+                  {hostName(r.host)}
                 </span>
               </td>
               {COLS.map((c) => (

@@ -50,7 +50,7 @@
   "ember": {
     "homepage": "https://emberjs.com",
     "package": { "name": "ember-source" },
-    "performanceGuide": { "url": "https://guides.emberjs.com/release/ember-inspector/render-performance/", "title": "Rendering Performance - Ember Inspector - Ember Guides", "note": "No general performance guide in current Ember Guides; closest official page" },
+    "performanceGuide": { "url": "https://guides.emberjs.com/release/ember-inspector/render-performance/", "title": "Rendering Performance - Ember Inspector - Ember Guides", "note": "Covers render timing in Ember Inspector" },
     "issues": "https://github.com/emberjs/ember.js/issues"
   },
   "astro": {
@@ -68,7 +68,7 @@
   "qwik-city": {
     "homepage": "https://qwik.dev",
     "package": { "name": "@builder.io/qwik-city" },
-    "performanceGuide": { "url": "https://qwik.dev/docs/guides/bundle/", "title": "Bundle Optimization | Guides 📚 Qwik Documentation", "note": "No single performance page; closest official page" },
+    "performanceGuide": { "url": "https://qwik.dev/docs/guides/bundle/", "title": "Bundle Optimization | Guides 📚 Qwik Documentation", "note": "Covers bundle optimization" },
     "issues": "https://github.com/QwikDev/qwik/issues"
   },
   "angular": {
@@ -85,7 +85,7 @@
   },
   "fresh": {
     "homepage": "https://usefresh.dev",
-    "package": { "name": "@fresh/core", "url": "https://jsr.io/@fresh/core", "note": "Published on JSR, not npm, so there is no npmx.dev page" },
+    "package": { "name": "@fresh/core", "url": "https://jsr.io/@fresh/core", "note": "Published on JSR rather than npm, so there is no npmx.dev page" },
     "performanceGuide": { "url": "https://fresh.deno.dev/docs/concepts/islands", "title": "Islands | Fresh docs", "note": "No dedicated performance page; closest official page" },
     "issues": "https://github.com/freshframework/fresh/issues"
   },
@@ -104,7 +104,7 @@
   "redwoodsdk": {
     "homepage": "https://rwsdk.com",
     "package": { "name": "rwsdk" },
-    "performanceGuide": { "url": "https://docs.rwsdk.com/guides/optimize/react-compiler", "title": "React Compiler | RedwoodSDK Docs", "note": "The only page in the Optimize guides; closest official page" },
+    "performanceGuide": { "url": "https://docs.rwsdk.com/guides/optimize/react-compiler", "title": "React Compiler | RedwoodSDK Docs", "note": "The one page in the Optimize guides; closest official page" },
     "issues": "https://github.com/redwoodjs/sdk/issues"
   },
   "remix": {

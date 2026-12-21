@@ -81,7 +81,12 @@ export async function loader({ params }: LoaderArgs) {
     tally,
     testSummary,
     tallyText: LABELS_IN_ORDER.map((l) => `${tally[l]} ${LABEL_TEXT[l]}`).join(", "),
-    usesSourceMarks: SOURCE_MARKS.test(feature.atAGlanceHtml + feature.gotchasHtml + blocks.map((b) => b.bodyHtml).join("")),
+    usesSourceMarks: SOURCE_MARKS.test(
+      (feature.whatHtml ?? "") +
+        (feature.atAGlanceHtml ?? "") +
+        (feature.gotchasHtml ?? "") +
+        blocks.map((b) => b.bodyHtml).join(""),
+    ),
     featureCount: features.length,
     groupCount: featuresInGroup(feature.group).length,
     groupMax: MAX_SCORE[feature.group],
@@ -98,8 +103,8 @@ export function getStaticPaths() {
 export function head({ data }: HeadArgs<typeof loader>) {
   const { feature, blocks, tallyText } = data;
   const path = `/features/${feature.id}`;
-  const title = `${feature.name}: support in ${blocks.length} frameworks — Framework Compare`;
-  const description = `${feature.summary} Documented support across ${blocks.length} meta-frameworks (${tallyText}), with how to enable it in each.`;
+  const title = `${feature.name}: support in ${blocks.length} frameworks · Framework Compare`;
+  const description = `${feature.summary} How to enable it in each of ${blocks.length} frameworks (${tallyText}).`;
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -135,10 +140,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <Tag>{groupText}</Tag>
             <span class="text-sm text-ink-3">
               {feature.group === "fcp"
-                ? `One of ${data.groupCount} features that affect first paint, the moment the browser first draws content. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`
+                ? `One of ${data.groupCount} first-paint levers, which can affect when the browser first draws text or an image.`
                 : feature.group === "other"
-                  ? `One of ${data.groupCount} features that do not affect first paint. Together they are worth ${data.groupMax} of the ${data.maxTotal} points.`
-                  : `One of ${data.groupCount} agentic and SEO features: what crawlers, AI agents and coding agents get from the framework. They have a separate score out of ${data.groupMax} and do not count toward the ranking.`}
+                  ? `One of ${data.groupCount} other speed features that count toward the speed ranking.`
+                  : `One of ${data.groupCount} agentic and SEO features, for crawlers, AI agents and coding agents. They have their own score, which stays out of the speed ranking.`}
             </span>
           </>
         }
@@ -163,9 +168,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <FrameworkOverview feature={feature} blocks={blocks} />
           {data.testSummary && (
             <p class="max-w-prose text-sm text-ink-2">
-              We tested this feature in {data.testSummary.tested} Books ports. {data.testSummary.passed} passed
+              We tested this feature in {data.testSummary.tested} Books ports and {data.testSummary.passed} passed
               {data.testSummary.failed.length ? `; ${data.testSummary.failed.join(", ")} failed (marked ✗)` : ""}. Each
-              framework's card below shows what its test saw.{" "}
+              framework's card below has its own result.{" "}
               <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                 How we test labels
               </NavLink>
@@ -173,7 +178,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             </p>
           )}
           <p class="max-w-prose text-sm text-ink-3">
-            Labels record what each framework's documentation says it provides. They are not performance measurements.{" "}
+            A label is what a framework's docs say it provides. We measured page speed separately, on the Books ports.{" "}
             <NavLink to={{ route: "methodology", hash: "labels" }} class="link">
               How the labels are assigned
             </NavLink>
@@ -185,7 +190,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="frameworks"
         title="How to enable it, by framework"
-        intro={`One card per framework, in the same order on every feature page. Where a framework has no built-in support (Manual), a short example shows how to build it yourself.`}
+        intro={`There's one card per framework, in the same order on every feature page. Speed-feature cards show code from the framework's Books port or code we wrote for this site, and agentic and SEO cards link the docs.`}
         class="scroll-mt-4 border-t border-rule"
       >
         <div class="grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-10">

@@ -16,7 +16,7 @@ import {
   Tag,
 } from "../../components/index.ts";
 import { LabelTally } from "../../components/feature/LabelTally.tsx";
-import { Deployments, ScorecardGroup, type ScorecardRow } from "../../components/framework/Scorecard.tsx";
+import { ScorecardGroup, type ScorecardRow } from "../../components/framework/Scorecard.tsx";
 import { BuildTable, type BuildTableRow } from "../../components/benchmark/BuildTable.tsx";
 import { StatusKey } from "../../components/benchmark/parts.tsx";
 import { COLD_DOC_MS, longDate } from "../../components/benchmark/format.ts";
@@ -43,6 +43,9 @@ import {
 } from "../../data/index.ts";
 import type { FeatureGroup, Framework, Label } from "../../data/index.ts";
 import { markdownAlternate, pageLd } from "../../agents.ts";
+
+/** Source-doc marks that still appear in some how-to and gotcha HTML. */
+const SOURCE_MARKS = /[✅\u{1F9EA}\u{1F527}]/u;
 
 function pagerItem(f: Framework | undefined) {
   return f ? { id: f.id, name: f.name, rank: f.rank } : null;
@@ -83,8 +86,8 @@ export async function loader({ params }: LoaderArgs) {
         test: getCellTest(fw.id, feature.id),
         comparison:
           (same === 1
-            ? `${text}: the only framework of ${count} with this label. `
-            : `${text}, like ${same - 1} of the other ${count - 1} frameworks. `) +
+            ? `${text}, which none of the other ${count - 1} frameworks has. `
+            : `${text}, the same label as ${same - 1} of the other ${count - 1} frameworks. `) +
           (higher === 0
             ? "None scores higher."
             : `${higher} ${higher === 1 ? "framework scores" : "frameworks score"} higher.`),
@@ -195,10 +198,15 @@ export async function loader({ params }: LoaderArgs) {
 
   const notes: Record<string, BenchNote[]> = (await import("../../../content/benchmark-notes.json")).default as never;
 
+  const usesSourceMarks = SOURCE_MARKS.test(
+    groups.flatMap((g) => g.rows.flatMap((r) => [r.bodyHtml, r.gotchasHtml ?? ""])).join(""),
+  );
+
   return {
     bench,
     benchNotes: notes[fw.id] ?? [],
     tests,
+    usesSourceMarks,
     framework: {
       id: fw.id,
       name: fw.name,
@@ -215,7 +223,6 @@ export async function loader({ params }: LoaderArgs) {
       booksSupported: fw.booksSupported,
       app: fw.app,
       repo: fw.repo,
-      deployments: fw.deployments,
       links: fw.links,
     },
     max: { fcp: MAX_SCORE.fcp, other: MAX_SCORE.other, agentic: MAX_SCORE.agentic, total: MAX_TOTAL },
@@ -237,12 +244,15 @@ export function getStaticPaths() {
 export function head({ data }: HeadArgs<typeof loader>) {
   const { framework: fw, max, count } = data;
   const path = `/frameworks/${fw.id}`;
-  const title = `${fw.name}: ${fw.total}/${max.total} on documented performance features — Framework Compare`;
+  const title = `${fw.name}: ${fw.total}/${max.total} on speed features · Framework Compare`;
   const description =
-    `What ${fw.name}'s documentation says it provides for ${max.total / 2} performance features: ` +
-    `${fw.total} of ${max.total} points (${fw.fcpScore}/${max.fcp} first paint, ${fw.otherScore}/${max.other} other), ` +
-    `rank ${fw.rank} of ${count}, plus ${fw.agenticScore}/${max.agentic} on agentic and SEO features. How to enable each feature` +
-    (fw.app ? `, and links to the ${fw.app} port.` : `. ${fw.booksSupported ? NO_PORT : notApplicable(fw.name)}.`);
+    `${fw.name} scores ${fw.total}/${max.total} on ${max.total / 2} speed features: ` +
+    `${fw.fcpScore}/${max.fcp} first-paint, ${fw.otherScore}/${max.other} other. ` +
+    `It ranks ${fw.rank} of ${count}. ` +
+    `Its agentic and SEO score is ${fw.agenticScore}/${max.agentic}, and that stays out of the speed rank. ` +
+    (fw.app
+      ? `The page shows how to enable each feature, plus the ${fw.app} port.`
+      : `The page shows how to enable each feature. ${fw.booksSupported ? `${NO_PORT}.` : notApplicable(fw.name)}`);
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -262,10 +272,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title={fw.name}
         lede={
           <>
-            {fw.name} scores {fw.total} of {max.total} points. That is {fw.fcpScore} of {max.fcp} on the{" "}
-            {groups[0].rows.length} features that affect first paint (the moment the browser first draws content), and{" "}
-            {fw.otherScore} of {max.other} on the {groups[1].rows.length} other features. Separately, it scores{" "}
-            {fw.agenticScore} of {max.agentic} on the {groups[2].rows.length} agentic and SEO features.
+            {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
+            {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which
+            doesn't count toward the speed ranking.
           </>
         }
         meta={
@@ -279,7 +288,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   with{" "}
                   {tiedWith.map((o, i) => (
                     <>
-                      {i > 0 && ", "}
+                      {i > 0 && (i === tiedWith.length - 1 ? " and " : ", ")}
                       <FrameworkName framework={o} class="font-normal" />
                     </>
                   ))}
@@ -331,7 +340,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="scorecard"
         title="Scorecard"
-        intro={`All ${data.featureCount} features, in three groups (the agentic and SEO group is scored separately). Each row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and how to enable the feature. Feature names link to ${fw.name}'s entry on that feature's page.`}
+        intro={`The ${data.featureCount} features fall into three groups, and the last one, agentic and SEO, keeps its own score. A row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. Click a feature name to open ${fw.name}'s entry on that feature's page.`}
         class="scroll-mt-4"
       >
         <div class="max-w-[56rem]">
@@ -360,14 +369,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                     {data.tests.passed}/{data.tests.tested}
                   </span>{" "}
                   feature tests
-                  {data.tests.failed.length ? ` (failed: ${data.tests.failed.join(", ")})` : ""}. Run on{" "}
+                  {data.tests.failed.length ? ` (failed: ${data.tests.failed.join(", ")})` : ""}. They ran on{" "}
                   <span class="num">{data.tests.date}</span> at{" "}
                   <ExternalLink href={data.tests.url}>
                     <span class="num">
                       {data.tests.repo}@{data.tests.shortCommit}
                     </span>
                   </ExternalLink>
-                  .{" "}
+                  , and each one checked the label its cell had on that date.{" "}
                   <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                     How we test labels
                   </NavLink>
@@ -375,16 +384,22 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               </div>
             )}
           </div>
+          {data.usesSourceMarks && (
+            <p class="mb-4 max-w-prose text-sm text-ink-3">
+              Quoted text uses the source document's own marks: ✅ means 1st-party, 🧪 means Experimental,
+              Third-party or Skill, and 🔧 means Manual.
+            </p>
+          )}
           <div class="grid gap-6">
             {groups.map((g) => (
               <ScorecardGroup key={g.id} frameworkId={fw.id} {...g} />
             ))}
           </div>
           <p class="mt-4 text-sm text-ink-3">
-            1st-party scores 2 points, Experimental, Third-party and Skill 1, Manual 0.{" "}
             <NavLink to={{ route: "methodology", hash: "scoring" }} class="link">
               How scoring works
             </NavLink>
+            .
           </p>
         </div>
       </Section>
@@ -394,7 +409,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "The books demo app built with this framework, and where each branch is deployed."
+            ? "This is the Books app as we built it in this framework, with its repository."
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -404,8 +419,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
             {fw.booksSupported && (
               <p class="mt-1 max-w-prose text-sm text-ink-2">
-                {fw.name} has no repository, deployments, benchmark runs or FCP band data on this site. Its labels and
-                score come from the vendor documentation at the version checked above.
+                {fw.name} has no repository, benchmark runs or FCP band data here, because all of those come
+                from a port. Its labels and score come from the vendor documentation at the version checked above.
               </p>
             )}
           </div>
@@ -423,11 +438,6 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               )}
             </dd>
           </dl>
-          {fw.deployments.length > 0 ? (
-            <Deployments deployments={fw.deployments} />
-          ) : (
-            <p class="text-sm text-ink-3">No deployments are listed for this port.</p>
-          )}
         </div>
         )}
       </Section>
@@ -451,13 +461,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           title="Latest benchmark"
           intro={
             <>
-              Mobile Lighthouse lab results from PageSpeed Insights on{" "}
-              <time dateTime={data.bench.date}>{data.bench.dateText}</time>: the median of {data.bench.runsPerTarget}{" "}
-              {data.bench.runsPerTarget === 1 ? "run" : "runs"} per host, averaged across the hosts listed. The{" "}
+              These are mobile Lighthouse lab results from PageSpeed Insights, dated{" "}
+              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A build on a host and page that we didn't measure again keeps its earlier figures. We aim for {data.bench.runsPerTarget}{" "}
+              {data.bench.runsPerTarget === 1 ? "run" : "runs"} for each build, page and host, though a figure kept from an earlier run can use a different number of runs. For each build and page, we
+              average the medians from the hosts listed. The{" "}
               <NavLink to={{ route: "benchmark", hash: "metrics" }} class="link">
                 benchmark page
               </NavLink>{" "}
-              explains each metric and has every other framework.
+              explains each metric and has results for every benchmarked Books port.
             </>
           }
           actions={
@@ -491,8 +502,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Per host
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                The medians above before averaging. Runs is how many measured runs went into each median. Host names link to
-                the deployment.
+                These are the medians from before we averaged across hosts. Runs counts the runs we didn't flag as possibly cold,
+                out of all the runs we measured, and when every run was flagged the median uses all of them.
               </p>
               <HostTable
                 groups={[{ key: fw.id, name: fw.name, rows: data.bench.hostRows }]}
@@ -506,8 +517,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   Field data from real visits
                 </h3>
                 <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                  Chrome UX Report data for the URLs with enough real Chrome traffic: the 75th percentile of visits over the
-                  last 28 days.
+                  This is Chrome UX Report (CrUX) data, so it only shows up for URLs with enough Chrome visits. Each value
+                  is the 75th percentile over the last 28 days.
                 </p>
                 <FieldTable groups={[{ key: fw.id, name: fw.name, rows: data.bench.fieldRows }]} />
                 <StatusKey class="mt-3" metrics={["lcp", "inp", "cls", "fcp", "ttfb"]} />

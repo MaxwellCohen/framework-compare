@@ -1,10 +1,8 @@
 import type {
   ArtDirection,
   CellTest,
-  Deployment,
   Feature,
   Framework,
-  Host,
   Label,
 } from "../../data/types.ts";
 import { featureNo } from "../Chips.tsx";
@@ -120,52 +118,5 @@ export function ScorecardGroup({
         })}
       </ul>
     </Card>
-  );
-}
-
-const HOSTS: { id: Host; name: string }[] = [
-  { id: "vercel", name: "Vercel" },
-  { id: "netlify", name: "Netlify" },
-  { id: "cloudflare", name: "Cloudflare" },
-];
-
-/**
- * The port's deployments, one entry per branch with a link per host. A table
- * in meaning; laid out as a grid so it stacks on phones instead of scrolling.
- */
-export function Deployments({ deployments }: { deployments: Deployment[] }) {
-  return (
-    <ul class="rounded-sm border border-rule-strong bg-surface">
-      {deployments.map((d) => (
-        <li
-          key={d.branch}
-          class="grid gap-x-8 gap-y-3 border-b border-rule px-4 py-3 last:border-b-0 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
-        >
-          <div class="min-w-0">
-            <p class="eyebrow">Branch</p>
-            <p class="num text-sm font-semibold break-words text-ink">
-              {d.branch}
-            </p>
-            {d.note && <p class="mt-0.5 text-sm text-ink-2">{d.note}</p>}
-          </div>
-          <dl class="grid min-w-0 gap-x-6 gap-y-2 sm:grid-cols-3">
-            {HOSTS.map((host) => (
-              <div key={host.id} class="min-w-0">
-                <dt class="eyebrow">{host.name}</dt>
-                <dd class="num text-xs break-all">
-                  {d.urls[host.id] ? (
-                    <ExternalLink href={d.urls[host.id]!}>
-                      {d.urls[host.id]!.replace(/^https?:\/\//, "")}
-                    </ExternalLink>
-                  ) : (
-                    <span class="text-ink-3">Not deployed</span>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </li>
-      ))}
-    </ul>
   );
 }

@@ -87,14 +87,6 @@ export type FrameworkGroup = "core" | "additional";
 
 export type Host = "vercel" | "netlify" | "cloudflare";
 
-export interface Deployment {
-  /** Git branch: "main" (baseline) or "optimized". */
-  branch: string;
-  /** Free-text note from the README table ("vibe port", "cache + fonts"), plain text. */
-  note: string;
-  urls: Partial<Record<Host, string>>;
-}
-
 export interface Framework {
   id: FrameworkId;
   /** Display name exactly as in the source tables, e.g. "TanStack Start (React)". */
@@ -130,7 +122,6 @@ export interface Framework {
   app: string | null;
   /** GitHub URL of the port, from the README table. Null without a port. */
   repo: string | null;
-  deployments: Deployment[];
   /** "Unscored extras" / "Other performance features not scored" entry for this framework, or null. */
   extrasHtml: string | null;
   /**
@@ -460,4 +451,64 @@ export interface CellTest {
   testedAt: string;
   /** The label the test was written against, when it differs from the cell's current label. */
   testedAs: Label | null;
+}
+
+// ---------------------------------------------------------------------------
+// Dependency tracker data (scripts/build-deps-data.mjs →
+// src/data/generated/dependencies.json). Field meanings: see that script.
+// ---------------------------------------------------------------------------
+
+export interface DepCount {
+  prod: number;
+  dev: number;
+}
+
+export type DepCategory = "first-party" | "host" | "third-party";
+
+export interface DepEntry {
+  name: string;
+  version?: string;
+  scope: "prod" | "dev";
+  category: DepCategory;
+}
+
+export interface DepBuild {
+  commit: string;
+  lockfile: string;
+  app: { prod: number; dev: number; resolved: { prod: number; all: number }; transitive: { prod: number; all: number }; duplicates: number };
+  /** The framework's main package. `prod`/`dev` are null when unknown (Fresh on jsr). */
+  core: {
+    package: string;
+    version: string;
+    prod: number | null;
+    dev: number | null;
+    transitive: number;
+    compiled: number;
+  } | null;
+  firstParty: { prod: number; dev: number; transitive: number; duplicates: number };
+  host: DepCount;
+  thirdParty: DepCount;
+  compiled: { prod: number; all: number; carriers: { package: string; count: number }[] };
+  dependencies: DepEntry[];
+}
+
+export interface DepPort {
+  frameworkId: FrameworkId;
+  app: string;
+  baseline: DepBuild;
+  optimized: DepBuild;
+  optimization: {
+    added: DepEntry[];
+    removed: DepEntry[];
+    firstPartyAdded: DepCount;
+    outsideAdded: DepCount;
+    outsideInstalled: number;
+    adjusted: DepCount;
+  };
+}
+
+export interface DependencyData {
+  generatedAt: string;
+  unscanned: string[];
+  ports: DepPort[];
 }

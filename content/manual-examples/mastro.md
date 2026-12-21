@@ -1,6 +1,6 @@
 ## css-inlining
 
-Mastro does not inline CSS. Read the stylesheet once when the module loads and write it into a `<style>` in the layout. The file is trusted app code, so `unsafeInnerHtml` is safe here.
+Read the sheet once when the layout module loads and write it into a `<style>` tag. `unsafeInnerHtml` skips escaping, so use it here with `routes/styles.css`, which you control.
 
 ```ts
 // components/Layout.ts
@@ -24,7 +24,7 @@ Source: [Mastro: Routing, unprocessed static files](https://mastrojs.github.io/d
 
 ## font-optimization
 
-There is no font module and no bundler. Copy the Fontsource `.woff2` file into `routes/_assets/` so it is fingerprinted, write the `@font-face` yourself, and preload the file with `asset()`.
+Copy the Fontsource `.woff2` into `routes/_assets/` so the build fingerprints it. Write the `@font-face` rule and get the URL for the preload with `asset()`.
 
 ```ts
 // components/Layout.ts
@@ -51,7 +51,7 @@ Source: [Mastro guide: Bundling and pregenerating assets](https://mastrojs.githu
 
 ## image-pipeline
 
-`@mastrojs/images` adds an image route. Each preset resizes and re-encodes images (WebP by default). The `srcset` is written by hand in a plain `<img>`.
+Register `cover` and `cover2x` presets in the route so the component can build its `srcset` by hand.
 
 ```ts
 // routes/_images/[...slug].server.ts
@@ -79,7 +79,7 @@ Source: [Mastro guide: Transforming images](https://mastrojs.github.io/guide/bun
 
 ## caching
 
-Mastro has no data or page cache. Set `Cache-Control` through `htmlToResponse`'s headers argument so the CDN caches the HTML. A query cache that survives across isolates is hand-written per host.
+Set `Cache-Control` in the headers you pass to `htmlToResponse`. If query results need to survive across isolates, wire a query cache for each host.
 
 ```ts
 // routes/[id].server.ts
@@ -99,7 +99,7 @@ Source: [Mastro guide: HTTP caching](https://mastrojs.github.io/guide/caching-se
 
 ## route-prefetching
 
-Mastro pages are plain links between server-rendered pages, and it has no prefetch helper. Add Speculation Rules to the layout so the browser prefetches same-site links when the user hovers or presses them.
+Add Speculation Rules to the layout so the browser prefetches same-origin links on hover or press.
 
 ```ts
 // components/Layout.ts
@@ -116,7 +116,7 @@ Source: [Mastro: Links to other pages](https://mastrojs.github.io/docs/routing/#
 
 ## streaming-ssr
 
-Put the Promise in the template without `await`. `htmlToResponse` sends the HTML before it in the first chunk, then the rest once the Promise resolves.
+Leave the promise in the template without `await` so the browser can get everything above it in the first chunk.
 
 ```ts
 // routes/index.server.ts
@@ -141,7 +141,7 @@ Source: [Mastro: HTML streaming](https://mastrojs.github.io/docs/html-components
 
 ## early-hints
 
-No `Link` header or 103 is documented. Add the preload header to the response yourself; a CDN with Early Hints (Cloudflare) can turn it into a 103.
+Set a preload `Link` header on the response. On a CDN with Early Hints enabled, such as Cloudflare, the hint can go out as a 103.
 
 ```ts
 // routes/index.server.ts
@@ -158,7 +158,7 @@ Source: [Mastro guide: HTTP caching](https://mastrojs.github.io/guide/caching-se
 
 ## islands
 
-Pages ship no JavaScript by default. A Reactive Mastro custom element attaches signals and event handlers to the HTML the server rendered, so only that element runs code.
+Put the custom element in the server markup, and let the client module define it and drive its behavior with signals.
 
 ```ts
 // components/ThemeToggle.ts (server)
@@ -189,7 +189,7 @@ Source: [Reactive Mastro: Client-side rendering islands](https://mastrojs.github
 
 ## render-modes
 
-A server renders every route on request. `pregenerate` builds one route at deploy time, and `getStaticPaths` lists the pages for a route with parameters. `mastro generate` builds the whole app as a static site instead.
+Mark the route with `pregenerate` to build the page when you run `mastro generate --only-pregenerate`.
 
 ```ts
 // routes/about.server.ts — built by `mastro generate --only-pregenerate`
@@ -208,7 +208,7 @@ Source: [Mastro: Static site generation vs server](https://mastrojs.github.io/do
 
 ## picture
 
-There is no image component. Write `<picture>` with one `<source>` per format or crop, pointing at `@mastrojs/images` presets.
+Point each `<source>` at an `@mastrojs/images` preset for the crop or format.
 
 ```ts
 // components/Hero.ts
@@ -227,7 +227,7 @@ Source: [Mastro guide: Transforming images](https://mastrojs.github.io/guide/bun
 
 ## reactivity
 
-Reactive Mastro signals update only the DOM nodes that name them in `data-bind`. The HTML comes from the server.
+Bind the markup to the signal with `data-bind`. The client module defines the custom element that reads it.
 
 ```ts
 // routes/book-filters.client.ts
@@ -252,7 +252,7 @@ Source: [Reactive Mastro: usage](https://mastrojs.github.io/reactive/usage/) · 
 
 ## bundle-analysis
 
-Mastro serves client files unbundled. If you add esbuild as the bundling guide shows, ask it for a metafile and print its analysis.
+If you follow the bundling guide and add esbuild, have it write a metafile so you can see what's in the bundle.
 
 ```ts
 // scripts/bundle.ts
@@ -272,7 +272,7 @@ Source: [Mastro guide: Bundling JavaScript](https://mastrojs.github.io/guide/bun
 
 ## third-party-scripts
 
-There is no script component. Load third-party scripts with plain attributes: `defer` or `async`, or inject them after the `load` event.
+Load third-party scripts with `defer` or `async`, or inject the tag after the `load` event as below.
 
 ```ts
 // components/Analytics.ts
@@ -294,7 +294,7 @@ Source: [Mastro: Routing, unprocessed static files](https://mastrojs.github.io/d
 
 ## multi-host-deployment
 
-The app is a fetch handler. Node runs it with `srvx`, and the Cloudflare template exports it as a Worker. On Vercel or Netlify, wrap the same handler in a function yourself.
+On Node, the template wraps the handler with `srvx`. On Cloudflare, it exports the handler as a Worker.
 
 ```ts
 // server.ts (Node.js, from the basic-node template)
@@ -321,7 +321,7 @@ Source: [Mastro: Deploy to production](https://mastrojs.github.io/docs/deploy/) 
 
 ## service-worker
 
-Mastro builds no service worker. Write one in `routes/` that precaches your fingerprinted assets, and register it from the layout.
+Put the worker in `routes/` so it can precache fingerprinted assets. Register it from the layout.
 
 ```ts
 // routes/sw.client.ts (served as /sw.client.js)
@@ -346,7 +346,7 @@ Source: [Mastro guide: Service Workers](https://mastrojs.github.io/guide/caching
 
 ## css-splitting
 
-Mastro does not process CSS. Give each component its own stylesheet and have the page link only the stylesheets of the components it renders.
+Give each component its own stylesheet and have the page link only the sheets of the components it renders.
 
 ```ts
 // components/BookDetail.ts

@@ -4,7 +4,6 @@ import {
   LABELS,
   LabelLegend,
   NavLink,
-  notApplicable,
   PageHeader,
   Section,
 } from "../components/index.ts";
@@ -63,8 +62,8 @@ export async function loader() {
 }
 
 export function head({ data }: HeadArgs<typeof loader>) {
-  const title = `Framework Compare: the speed features meta-frameworks give you`;
-  const description = `Compare the ${data.features.filter((f) => f.group !== "agentic").length} features ${data.frameworks.length} meta-frameworks offer to make sites fast, from CSS inlining and image optimization to route prefetching and islands. See which ones each framework builds in and which you have to add yourself.`;
+  const title = "Framework Compare: what meta-frameworks do to make your web app great";
+  const description = `We rated ${data.features.filter((f) => f.group !== "agentic").length} speed features across ${data.frameworks.length} meta-frameworks from each framework's own docs, and every cell links the page its label came from. Agentic and SEO features have their own score, and what the Books ports measured stays separate from these labels.`;
   return {
     title,
     meta: [
@@ -114,30 +113,27 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
   return (
     <>
       <PageHeader
-        eyebrow="Performance features, compared"
-        title={`The speed features meta-frameworks give you`}
+        eyebrow="Meta-framework speed features"
+        title="What meta-frameworks do to make your web app great"
         lede={
           <>
-            Frameworks ship features to make your site fast: inlined CSS, image optimization, route prefetching,
-            islands and more. This
-            compares {features.length} of them across {frameworks.length} frameworks. For each one, we checked the
-            framework's docs and gave it a label. <strong>1st-party</strong> means it's built
-            in ({LABELS["first-party"].points} points). <strong>Experimental</strong> means it's built in but flagged or
-            unstable, and <strong>Third-party</strong> means you add a package ({LABELS.experimental.points} point each). <strong>Skill</strong> means a first-party agent skill adds it ({LABELS.skill.points} point).{" "}
-            <strong>Manual</strong> means you build it yourself ({LABELS.manual.points} points). Add them up for a score
-            out of {maxTotal}: the higher it is, the more speed features come built in.
+            We analyzed {frameworks.length} meta-frameworks for {features.length}{" "}
+            speed features, among them inlined CSS, fonts, images, caching, prefetching and islands. We rated each
+            framework's support for every feature, from <strong>1st-party</strong>, where the framework provides it, down
+            to <strong>Manual</strong>, where you build it yourself. We also tested performance with Books, a
+            Goodreads-style book app, built in {data.ported} of these frameworks, comparing default and optimized builds.
           </>
         }
         meta={
           <>
             <NavLink to={{ route: "methodology" }} class="link">
-              Methodology: how labels and scores are assigned
+              How we assign labels and scores
             </NavLink>
             <NavLink to={{ route: "measured" }} class="link">
-              FCP bands: why first paint comes in steps
+              FCP bands for the Books ports
             </NavLink>
             <NavLink to={{ route: "benchmark" }} class="link">
-              Benchmark: our latest PageSpeed Insights run
+              Our latest PageSpeed Insights run
             </NavLink>
           </>
         }
@@ -147,12 +143,6 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         id="matrix"
         index="01"
         title="Capability matrix"
-        intro={
-          <>
-            Speed features run down the side and frameworks across the top, highest score first. Each cell links to
-            the steps for turning that feature on in that framework.
-          </>
-        }
         actions={<LabelLegend />}
       >
         <CapabilityMatrix
@@ -162,29 +152,29 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           label={`Capability matrix: ${features.length} features by ${frameworks.length} frameworks`}
         />
         <p class="mt-3 max-w-prose text-sm text-ink-2">
-          First-paint levers are the features that
-          decide how soon the browser shows the first content on screen. Together the {fcpCount} levers are worth up
-          to {fcpCount * maxPoints} points, and the {otherCount} other features up to {otherCount * maxPoints}. To put a
-          few frameworks side by side, use{" "}
+          We call {fcpCount} of these features first-paint levers because they can affect First Contentful Paint (FCP),
+          the time until the browser first draws text or an image. Open{" "}
           <NavLink to={{ route: "compare" }} class="link">
             Compare
-          </NavLink>
-          .
+          </NavLink>{" "}
+          to put a few frameworks next to each other.
         </p>
       </Section>
 
       <Section
         id="ranking"
         index="02"
-        title="Performance ranking"
+        title="Speed ranking"
         intro={
           <>
-            Each row adds up one framework's points from the speed features in the matrix. Frameworks with the same total share a rank, and the next total takes the next rank.
+            A row adds up one framework's points from the matrix above, and Complete is that total as a share of the{" "}
+            {maxTotal} available points. Equal totals share a rank, and the next total takes the next number, so rank 3 means
+            two higher scores, however many frameworks hold them.
             {data.awaiting > 0 &&
-              ` ${data.awaiting} ${data.awaiting === 1 ? "is" : "are"} scored from their docs and have no Books port yet, so they have no benchmark or FCP data.`}
+              ` ${data.awaiting === 1 ? "One framework has" : `${data.awaiting} frameworks have`} no Books port yet, so ${data.awaiting === 1 ? "its score comes" : "their scores come"} from the docs alone, with no benchmark or FCP data.`}
             {frameworks
               .filter((f) => !f.booksSupported)
-              .map((f) => ` ${notApplicable(f.name)}, so it has no benchmark or FCP data.`)
+              .map((f) => ` ${f.name} is a parody framework built to finish last. It blocks deploys to Vercel, Netlify and Cloudflare, so it has no Books port, benchmark or FCP data.`)
               .join("")}
           </>
         }
@@ -198,11 +188,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Agentic & SEO"
         intro={
           <>
-            What each framework gives you so that crawlers and AI agents can find, read and use a site, and so that
-            coding agents can build with it: per-route metadata, a sitemap, robots.txt, LLM-readable content, forms that
-            work without JavaScript, coding-agent tooling, generated share images, and JSON-LD structured data. Same
-            labels and points, out of {max.agentic}. This is a separate score and does not count toward the performance
-            ranking. Frameworks are sorted by this score.
+            These {agenticFeatures.length} features are for search crawlers, AI agents and coding agents working
+            in your repo. They cover per-route metadata, sitemap, robots.txt, LLM-readable content, no-JS form actions,
+            coding-agent support, social images and JSON-LD. We label them the same way as the speed features, but they
+            get their own score, which stays out of the speed ranking and orders these columns.
           </>
         }
         actions={<LabelLegend />}
@@ -221,8 +210,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Overall ranking"
         intro={
           <>
-            Performance and agentic &amp; SEO added together, out of {maxTotal + max.agentic}. Frameworks with the same
-            overall score share a rank, and the next score takes the next rank.
+            This ranking covers the speed features alongside the agentic and SEO features.
           </>
         }
       >

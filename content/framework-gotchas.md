@@ -9,174 +9,174 @@ A feature with no section here keeps the source list unchanged.
 ## css-inlining
 
 ### nuxt
-- Nuxt keeps `inlineStyles` off in dev so stylesheet HMR still works; check the production build.
+- Check inlining in a production build. Nuxt turns off `inlineStyles` in dev so stylesheet HMR can work.
 
 ### vinext
-- vinext 1.4.7 accepts `experimental.inlineCss`, but only the Node `vinext start` server loads the inline-CSS manifest. Workers and Nitro (Vercel, Netlify) builds still link the stylesheet, so the port leaves the flag off.
+- In vinext 1.4.7, `experimental.inlineCss` inlines CSS on the Node `vinext start` server. Workers and Nitro (Vercel, Netlify) builds still link the stylesheet, so we leave the flag off in vinext-books.
 
 ### octane
-- Only scoped `<style>` blocks are inlined. Global rules (`body`, resets, `@font-face`) belong in a linked `.css` file, and scoped CSS travels inside the compiled JavaScript, so PostCSS and `build.cssMinify` never see it.
+- Keep global rules (`body`, resets, `@font-face`) in a linked `.css` file. Octane inlines scoped `<style>` blocks, and that scoped CSS travels inside the compiled JavaScript, where PostCSS and `build.cssMinify` never see it.
 
 ### general
-- A `?inline` import puts the whole stylesheet in every HTML response, so it only suits small stylesheets.
+- A `?inline` import puts the full stylesheet into every HTML response, so use it only for small stylesheets.
 
 ## font-optimization
 
 ### nuxt
-- `@nuxt/fonts` reads Tailwind v4's `--font-*` theme variables, so the family name must be written there literally (not `var(--font-geist-sans)`) for it to resolve, download and preload the font.
+- `@nuxt/fonts` reads Tailwind v4's `--font-*` theme variables, so put the family name there directly. With `var(--font-geist-sans)` in that spot, `@nuxt/fonts` can't resolve the font to download and preload it.
 
 ### angular
-- The critical CSS inliner (Beasties) inlines and preloads `@font-face` only for families written literally. Tailwind v4's `font-family: var(--font-sans)` hides the name, so put the font tokens in `@theme inline`.
-- `optimization.fonts.inline` only inlines the provider CSS; the font files still load from the font host and nothing is preloaded. Built-in self-hosting is an open request: [angular/angular-cli#27038](https://github.com/angular/angular-cli/issues/27038).
+- The critical CSS inliner (Beasties) inlines and preloads `@font-face` for families written literally. Tailwind v4's `font-family: var(--font-sans)` hides the name, so put the font tokens in `@theme inline`.
+- `optimization.fonts.inline` inlines the provider's CSS, but the font files still load from the font host with no preload. The request for built-in self-hosting is open in [angular/angular-cli#27038](https://github.com/angular/angular-cli/issues/27038).
 
 ### qwik-city
-- `qwikVite` preloads every font file in the build by default (every Fontsource subset, on every page). This port turns that off with `disableFontPreload` and preloads one file.
+- By default, `qwikVite` preloads every font file in the build. That means every Fontsource subset on every page, so in qwik-books we set `disableFontPreload` and preload one file.
 
 ### vike
-- Vike preloads every font file the page CSS references (here, all 12 Geist subsets); vike-react doesn't expose `injectFilter`, so narrowing it means writing your own `onRenderHtml`.
+- In our vike-react port, Vike preloaded all 12 Geist subsets. If you need to filter those preloads, Vike shows how to use [`injectFilter`](https://vike.dev/preloading#injectfilter) in a custom `onRenderHtml` hook that replaces vike-react's own.
 
 ### general
-- Importing Fontsource alone does not preload anything. Without a `<link rel="preload">` the browser finds the font only after the stylesheet is parsed.
+- Importing Fontsource adds a stylesheet, and the browser finds the font when it parses that CSS. Add a `<link rel="preload">` if the font fetch needs to start sooner.
 
 ## image-pipeline
 
 ### nuxt
-- IPX does not run on Cloudflare Workers, so this port switches image optimization off there.
+- IPX does not run on Cloudflare Workers, so the nuxt-books port switches image optimization off there.
 
 ### sveltekit
-- Sharp does not run on Cloudflare Workers, so this port switches image optimization off there.
-- `@sveltejs/enhanced-img` only processes local images at build time; remote covers need a runtime optimizer.
+- Sharp does not run on Cloudflare Workers, so the svelte-books port switches image optimization off there.
+- For local files, `@sveltejs/enhanced-img` does the work at build time. If your covers come from remote URLs, you'll need a runtime optimizer.
 
 ### astro
 - The Vercel image service requests `q=100` unless `quality` is set on `<Image>`.
 
 ### general
-- Unpic only builds URLs; something (IPX, a host CDN) still has to serve the resized image.
+- Unpic builds the URL, but something still has to resize and serve the image, so point that URL at IPX or a host CDN.
 
 ## caching
 
 ### tanstack-start-react
-- TanStack's ISR is a headers pattern, not a framework cache: `s-maxage` plus `stale-while-revalidate` only helps if your CDN honors them.
+- The ISR guide's recipe keeps the cache at the CDN, so it works only if your CDN honors the `s-maxage` and `stale-while-revalidate` headers.
 
 ### tanstack-start-solid
-- TanStack's ISR is a headers pattern, not a framework cache: `s-maxage` plus `stale-while-revalidate` only helps if your CDN honors them.
+- The ISR guide's recipe keeps the cache at the CDN, so it works only if your CDN honors the `s-maxage` and `stale-while-revalidate` headers.
 
 ### astro
-- Vercel ISR in `@astrojs/vercel` ignores query strings (`allowQuery`), so pages driven by search params use the route cache with the adapter's CDN provider instead.
+- If the page depends on search params, use the route cache with the adapter's CDN provider. Vercel ISR in `@astrojs/vercel` ignores query strings (`allowQuery`).
 
 ### solidstart
-- Nitro's Netlify runtime only reads a numeric `isr` value; the object form (needed on Vercel to pass the query string through) does not give the same cache on Netlify.
+- You'll need the object form of `isr` to pass the query string through on Vercel. Nitro's Netlify runtime reads a number, so that same object won't give you the same cache there.
 
 ### qwik-city
-- `cacheControl()` skips `maxAge: 0` and has no `must-revalidate` option; use `noCache` to revalidate on every request.
+- To revalidate on every request, pass `noCache` to `cacheControl()`. It skips `maxAge: 0` and offers no `must-revalidate` option.
 
 ### pracht
 - A route's own `headers()` Cache-Control overrides the adapter's ISG/CDN headers.
 
 ### react-router
-- `headers` cannot see the response status; force `no-store` for 4xx/5xx in `entry.server` (`handleRequest` / `handleDataRequest`), or the CDN keeps error pages.
+- Set `no-store` for 4xx/5xx in `entry.server` (`handleRequest` / `handleDataRequest`) to keep error pages out of the CDN cache. That's where you can see the response status, which `headers` can't access.
 
 ### void-react
-- ISR (`revalidate`) and deploy-time prerendering run only on the Cloudflare target. On `target: 'node'`, `bun` or `deno` they are ignored, so cache with `Cache-Control` from `routing.headers`.
+- Use the Cloudflare target for ISR (`revalidate`) or deploy-time prerendering. Both settings are ignored on `target: 'node'`, `bun` and `deno`. For caching there, set `Cache-Control` from `routing.headers`.
 
 ### void-vue
-- ISR (`revalidate`) and deploy-time prerendering run only on the Cloudflare target. On `target: 'node'`, `bun` or `deno` they are ignored, so cache with `Cache-Control` from `routing.headers`.
+- Use the Cloudflare target for ISR (`revalidate`) or deploy-time prerendering. Both settings are ignored on `target: 'node'`, `bun` and `deno`. For caching there, set `Cache-Control` from `routing.headers`.
 
 ### void-svelte
-- ISR (`revalidate`) and deploy-time prerendering run only on the Cloudflare target. On `target: 'node'`, `bun` or `deno` they are ignored, so cache with `Cache-Control` from `routing.headers`.
+- Use the Cloudflare target for ISR (`revalidate`) or deploy-time prerendering. Both settings are ignored on `target: 'node'`, `bun` and `deno`. For caching there, set `Cache-Control` from `routing.headers`.
 
 ### void-solid
-- ISR (`revalidate`) and deploy-time prerendering run only on the Cloudflare target. On `target: 'node'`, `bun` or `deno` they are ignored, so cache with `Cache-Control` from `routing.headers`.
+- Use the Cloudflare target for ISR (`revalidate`) or deploy-time prerendering. Both settings are ignored on `target: 'node'`, `bun` and `deno`. For caching there, set `Cache-Control` from `routing.headers`.
 
 ### vinext
-- With no data-cache adapter, `'use cache'` entries live in memory per isolate. A page that reads `searchParams` is dynamic (`no-store`), as in Next.js, so a CDN cache adapter or `revalidate` on it never hits.
+- Without a data-cache adapter, each isolate keeps its own `'use cache'` entries in memory. Like Next.js, vinext makes a page that reads `searchParams` dynamic (`no-store`), so you won't get a hit from a CDN cache adapter or `revalidate` on that page.
 
 ### octane
-- `octane/data` caches reads in the store, not rendered pages: each server render still runs its reads. The Vercel adapter's `isr` option caches every page with one expiration; elsewhere a shared cache needs hand-set `Cache-Control` or a cache in the read handler.
+- `octane/data` caches reads in the store but doesn't cache rendered pages, so every server render runs its reads. The Vercel adapter's `isr` option caches whole pages, all with the same expiration. On other hosts, a shared cache means setting `Cache-Control` by hand or caching in the read handler.
 
 ### mastro
-- `asset()` reads the fingerprint map from `generatedAssets.json` on disk through the Node middleware. Workers and Vercel or Netlify functions never load it, so `asset()` returns unhashed `/_assets/…` URLs that 404. Import the JSON and set `globalThis._mastroAssets` in the serverless entry.
-- Middleware added with `.use()` after `createFileRouterApp()` runs after `staticFiles`, so it never sees `/_assets/*`. To set asset headers, build `new Mastro({ routes })` and add the default middlewares yourself in the order you need.
+- `asset()` reads the fingerprint map from `generatedAssets.json` on disk through the Node middleware. In Mastro 0.9.2, Workers and Vercel or Netlify functions never load it, so `asset()` returns unhashed `/_assets/…` URLs that 404. Import the JSON and set `globalThis._mastroAssets` in the serverless entry.
+- To set headers on `/_assets/*`, build `new Mastro({ routes })` and add the default middleware in the order you need. If you call `.use()` after `createFileRouterApp()`, that middleware runs after `staticFiles`, which has already answered `/_assets/*` requests.
 
 ### general
-- Host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV), so a "cache" written for one host needs a storage driver for the others.
+- If you move a cache between hosts, plan for a storage driver on each target, because the host cache layers differ (Vercel runtime cache, Netlify Blobs, Cloudflare KV).
 
 ## route-prefetching
 
 ### tanstack-start-react
-- Preloading is off until you set `defaultPreload`.
+- Links do not preload until you set `defaultPreload`.
 - `defaultPreloadStaleTime: 0` makes data loaded on hover stale at once, so the click loads it again. Use 0 only when an outside cache such as TanStack Query handles reuse.
 
 ### tanstack-start-solid
-- Preloading is off until you set `defaultPreload`.
+- Links do not preload until you set `defaultPreload`.
 
 ### waku
-- Preloading is off until you pass a prop to the link.
+- Links do not preload until you pass a prop to them.
 
 ### sveltekit
-- Needs the `data-sveltekit-preload-data` attribute somewhere (the starter template adds it).
+- Links do not preload until a `data-sveltekit-preload-data` attribute is present. The starter template sets it on `<body>`.
 
 ### general
-- Prefetching spends bandwidth on routes the user may never visit; `intent` (hover/focus) is the conservative setting.
+- Prefetching spends bandwidth on routes the user may never visit, so we favor `intent` (hover/focus) as the conservative setting.
 
 ## islands
 
 ### nuxt
-- `nuxt-client` hydration and `Lazy*` hydration only work on SFCs; slot content passed to `nuxt-client` components is not interactive.
+- Use SFCs for `nuxt-client` hydration and `Lazy*` hydration. If you pass content in a slot to a `nuxt-client` component, that content stays static.
 
 ### tanstack-start-react
-- `<Hydrate>` is a newer API: check the linked guide for current behavior.
+- `<Hydrate>` is a newer API, so check the linked guide for its current behavior.
 
 ### tanstack-start-solid
-- `<Hydrate>` is a newer API: check the linked guide for current behavior.
+- `<Hydrate>` is a newer API, so check the linked guide for its current behavior.
 
 ### pracht
-- Server islands are a newer API: check the linked guide for current behavior.
+- Server islands are a newer API, so check the linked guide for their current behavior.
 
 ### void-react
-- Island pages have no client router: links out of them are full page loads.
+- A link out of an island page loads a full document because the page has no client router.
 
 ### void-vue
-- Island pages have no client router: links out of them are full page loads. In the local Vue build the island page's chunk, static component included, still sat in the main pages bundle; the island page itself never requested it.
+- A link out of an island page loads a full document because the page has no client router. In our local Vue build, the main pages bundle included the island page's chunk and its static component, even though the island page never requested that chunk.
 
 ### void-svelte
-- Island pages have no client router: links out of them are full page loads.
+- A link out of an island page loads a full document because the page has no client router.
 
 ### void-solid
-- Island pages have no client router: links out of them are full page loads.
+- A link out of an island page loads a full document because the page has no client router.
 
 ### vinext
-- React `<ViewTransition>` inside a Suspense boundary breaks the vinext 1.4.7 dev server ("Element type is invalid"); production builds are fine, so the port's e2e tests run against `vite preview`.
+- We run the vinext-books e2e tests against the production build with `vite preview`. On the vinext 1.4.7 dev server, a React `<ViewTransition>` inside a Suspense boundary throws "Element type is invalid". The failure is separate from hydration.
 
 ### octane
-- `<Hydrate>` is experimental and only defers server HTML in the initial document; a boundary first mounted later renders normally on the client. A `hydrate: 'islands'` route fails the build if its shell has client work.
-- Island props must be serializable (`SignalSerializationError` otherwise), islands don't inherit context from the shell, and each island renders inside a wrapper `<div>` that needs layout CSS (`display: contents` or flex).
+- The experimental `<Hydrate>` boundary defers hydration of server HTML in the initial document. If the boundary first mounts later, it renders normally on the client. Keep client work out of the shell when you use `hydrate: 'islands'`, or the build fails.
+- Pass serializable props to an island to avoid `SignalSerializationError`. An island can't read context from the shell, and its wrapper `<div>` needs layout CSS (`display: contents` or flex).
 
 ### general
-- `<ClientOnly>` and `clientOnly` skip server rendering; they are not deferred hydration.
+- `<ClientOnly>` and `clientOnly` skip server rendering, so there is no server HTML for them to hydrate later.
 
 ## render-modes
 
 ### next
-- With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported; other segment config such as `maxDuration` and `ensureStatic` remains. Do not expect `export const dynamic` to work.
+- With Cache Components on, the `dynamic`, `revalidate`, `fetchCache`, and `dynamicParams` exports are removed and `runtime` is unsupported, so `export const dynamic` stops working. Other segment config such as `maxDuration` and `ensureStatic` keeps working.
 
 ### tanstack-start-react
-- `ssr: false` still runs on the client only; `'data-only'` is the middle option.
+- `ssr: false` skips server rendering, while `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
 
 ### tanstack-start-solid
-- `ssr: false` still runs on the client only; `'data-only'` is the middle option.
+- `ssr: false` skips server rendering, while `ssr: 'data-only'` runs the loader on the server and renders the component on the client.
 
 ### void-react
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the build writes prerendered HTML to `dist/client`. The Node server still renders those pages on every request, so we added middleware to serve the files when running the Books ports locally.
 
 ### void-vue
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the build writes prerendered HTML to `dist/client`. The Node server still renders those pages on every request, so we added middleware to serve the files when running the Books ports locally.
 
 ### void-svelte
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the build writes prerendered HTML to `dist/client`. The Node server still renders those pages on every request, so we added middleware to serve the files when running the Books ports locally.
 
 ### void-solid
-- With `output: 'static'` on `target: 'node'` (1.12.2), the prerendered HTML is written to `dist/client`, but the Node server renders those pages again on every request. The local ports needed middleware to serve the files.
+- With `output: 'static'` on `target: 'node'` (1.12.2), the build writes prerendered HTML to `dist/client`. The Node server still renders those pages on every request, so we added middleware to serve the files when running the Books ports locally.
 
 ### general
 - Static modes need an adapter that can serve prerendered output on the host you deploy to.
@@ -184,85 +184,85 @@ A feature with no section here keeps the source list unchanged.
 ## reactivity
 
 ### next
-- The native Rust build of the React Compiler (`experimental.turbopackRustReactCompiler`) is experimental in Next 16.5; the stable path runs the Babel plugin.
+- The stable React Compiler setup in Next 16.5 uses the Babel plugin. The native Rust build (`experimental.turbopackRustReactCompiler`) is experimental.
 
 ### tanstack-start-react
-- The React Compiler is opt-in: add its Babel preset to the React Vite plugin.
+- To opt into the React Compiler, add its Babel preset to the React Vite plugin.
 
 ### react-router
-- The React Compiler is opt-in: add its Babel preset to the React Vite plugin.
+- To opt into the React Compiler, add its Babel preset to the React Vite plugin.
 
 ### angular
-- Angular updates per component, not per DOM node: when a signal changes, the whole template of each component that reads it re-runs (only changed bindings touch the DOM). Components that don't read the signal are not refreshed, and nothing is re-created. Finer-grained updates are proposed in [angular/angular#70333](https://github.com/angular/angular/issues/70333).
+- When a signal read by an Angular template changes, Angular rechecks that component's template. It applies changed bindings and updates conditional branches when their conditions change. Finer-grained updates are proposed in [angular/angular#70333](https://github.com/angular/angular/issues/70333).
 
 ### general
 - The React Compiler is opt-in for every React framework here: nothing changes until you add it to the build.
-- This row says nothing about first paint; do not read it as a loading-speed feature.
+- This row covers what happens when state changes, and the first-paint levers have their own rows.
 
 ## bundle-analysis
 
 ### astro
-- Astro's recipe warns that a visualizer report may not match what the client downloads.
+- Check the visualizer report against the built files. Astro's recipe points out that the report can differ from what the client downloads.
 
 ### general
-- Run the analyzer against a production build; development bundles are not representative.
+- Run the analyzer against a production build so you're looking at the bundles you actually ship.
 
 ## third-party-scripts
 
 ### next
-- Next's `worker` strategy is experimental and `pages/`-only.
+- To try Next's experimental `worker` strategy, enable `experimental.nextScriptWorkers` in a `pages/` app. The App Router doesn't support it.
 
 ### nuxt
 - Nuxt's `partytown` option needs `@nuxtjs/partytown` installed and configured separately.
 
 ### general
-- Without a strategy API, ordering and deferral are your job: put `async`/`defer` and placement choices in the tag yourself.
+- Without a strategy API, set `async`/`defer` yourself and choose where the tag goes in the document.
 
 ## multi-host-deployment
 
 ### next
-- Next on Cloudflare and Netlify uses adapters that are experimental or maintained by the host.
+- Next lists verified adapters for Vercel and Bun. Its deployment docs say Cloudflare and Netlify are working on theirs. In next-books, we use OpenNext on Cloudflare and `@netlify/plugin-nextjs` on Netlify.
 
 ### solidstart
-- The Cloudflare and Netlify Vite plugins are maintained by the hosts.
+- Cloudflare and Netlify maintain their own Vite plugins.
 
 ### tanstack-start-react
-- The Cloudflare and Netlify Vite plugins are maintained by the hosts.
+- Cloudflare and Netlify maintain their own Vite plugins.
 
 ### tanstack-start-solid
-- The Cloudflare and Netlify Vite plugins are maintained by the hosts.
+- Cloudflare and Netlify maintain their own Vite plugins.
 
 ### waku
 - Waku's Deno, Bun, and Lambda adapters are experimental.
 
 ### void-react
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-vue
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-svelte
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### void-solid
-- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` catches files from `public/` (`/icon.svg` returns 404). Serve them from middleware that runs before routing.
+- On `target: 'node'` (1.12.2), a root dynamic page such as `pages/[id].tsx` can catch requests for `public/` files, so a request for `/icon.svg` returns 404 in that setup. Serve the files from middleware that runs before routing.
 - With `output: 'static'`, the prerender step runs in Node, so `target: 'bun'` fails with `Bun is not defined` unless you build with `bunx --bun vite build`. Deno fails the same way.
-- The build stops if the project root has any dotenv file other than `.env`, such as `.env.example`, on every target.
+- On every target, void 1.12.2 stops the build if the project root has any dotenv file other than `.env`, such as `.env.example`.
 
 ### octane
-- There is no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or `"none"`: the SPA and 404-page modes stop navigation misses from reaching Octane SSR.
-- The web-worker server build (Cloudflare, and the hand-written Netlify wrapper) replaces a literal `process.env` with `{}`, so `process.env.POSTGRES_URL` is always undefined there. Read `globalThis.process?.env` instead.
-- `octane.config.ts` is bundled into the server and runs there, so pick the adapter at build time with a Vite `define`, not from an env flag read in the config.
+- Octane has no Netlify adapter. On Cloudflare, leave `assets.not_found_handling` unset or use `"none"` so navigation misses can reach Octane SSR, because the SPA and 404-page modes intercept them.
+- In octane 0.27.3, the web-worker server build (Cloudflare, and the hand-written Netlify wrapper) replaces a literal `process.env` with `{}`, so `process.env.POSTGRES_URL` is undefined there. Read `globalThis.process?.env` instead.
+- Pick the adapter at build time with a Vite `define`. The build bundles `octane.config.ts` into the server, where it runs, so reading an env flag in that config won't select the adapter at build time.
 
 ### mastro
-- There is no Vercel or Netlify adapter. Each host needs a small entry that exports `app.createHandler()`. The dynamic imports in the `.routes.ts` file that `mastro write-file-routes` writes may not be traced by those bundlers, so list the route modules with static imports.
-- Mastro treats only `localhost` as development. On `127.0.0.1` the server behaves as in production: it serves `generated/` and does not type-strip `*.client.ts`. So test a production build there, and run `mastro generate --only-pregenerate` first.
+- There is no Vercel or Netlify adapter, so each host needs a small entry that exports `app.createHandler()`. The dynamic imports in the `.routes.ts` file that `mastro write-file-routes` writes may not be traced by those bundlers, so list the route modules with static imports.
+- Mastro 0.9.2 treats only `localhost` as development. On `127.0.0.1` the server behaves as in production: it serves `generated/` and does not type-strip `*.client.ts`. So test a production build there, and run `mastro generate --only-pregenerate` first.
 
 ### general
-- Presets and adapters change the build output; they don't set up data caching. Most ports here still write their own host-specific cache code (see [section 4](#4-data-and-html-caching)).
+- A preset or adapter gives you a build for the host. If you need a data cache there too, most of our ports have host-specific code you can use as a reference (see [data and HTML caching](#4-data-and-html-caching)).

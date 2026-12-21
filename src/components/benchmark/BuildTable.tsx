@@ -45,13 +45,13 @@ export interface SortState {
 const METRIC_COLS: { key: LabMetric; label: string; title: string }[] = [
   { key: "perf", label: "Perf", title: "Lighthouse Performance score, 0–100, higher is better" },
   { key: "fcp", label: "FCP", title: "First Contentful Paint, seconds (Lighthouse estimate for Slow 4G)" },
-  { key: "fcpObs", label: "Raw FCP", title: "First Contentful Paint in the real, unthrottled load the estimate was built from, seconds" },
+  { key: "fcpObs", label: "Raw FCP", title: "First Contentful Paint in Lighthouse's unthrottled load, seconds" },
   { key: "lcp", label: "LCP", title: "Largest Contentful Paint, seconds" },
   { key: "tbt", label: "TBT", title: "Total Blocking Time, milliseconds" },
   { key: "cls", label: "CLS", title: "Cumulative Layout Shift" },
   { key: "si", label: "SI", title: "Speed Index, seconds" },
   { key: "tti", label: "TTI", title: "Time to Interactive, seconds" },
-  { key: "doc", label: "Doc", title: "Document request time (about TTFB), milliseconds" },
+  { key: "doc", label: "Doc", title: "Time from the start of the HTML request to the end of the download, milliseconds" },
 ];
 
 /** Column sets for the /benchmark toggle. Every set keeps the score. */

@@ -31,6 +31,7 @@ const NAV: NavItem[] = [
   { label: "Compare", to: { route: "compare" }, match: "/compare" },
   { label: "FCP bands", to: { route: "measured" }, match: "/measured" },
   { label: "Benchmark", to: { route: "benchmark" }, match: "/benchmark" },
+  { label: "Dependencies", to: { route: "dependencies" }, match: "/dependencies" },
   { label: "Methodology", to: { route: "methodology" }, match: "/methodology" },
 ];
 
@@ -143,7 +144,7 @@ export function SiteFooter() {
         <div class="max-w-prose space-y-2">
           <p class="eyebrow">About this data</p>
           <p>
-            Lab measurements are on the{" "}
+            Labels record what each framework's docs say it ships. What we measured on the Books ports is on the{" "}
             <NavLink to={{ route: "measured" }} class="link">
               FCP bands
             </NavLink>{" "}
@@ -158,7 +159,7 @@ export function SiteFooter() {
             <NavLink to={{ route: "methodology" }} class="link">
               methodology
             </NavLink>{" "}
-            explains how each label was assigned.
+            page explains how we assign each label.
           </p>
         </div>
         <div class="space-y-2 md:justify-self-end">
@@ -187,14 +188,14 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Frameworks" class="md:col-span-2 border-t border-rule pt-6">
-          <p class="eyebrow mb-3">Frameworks, with their performance guides and issue trackers</p>
+          <p class="eyebrow mb-3">Frameworks, with their docs (performance guide where one exists) and issue trackers</p>
           <ul class="grid gap-x-8 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
             {frameworkLinks.map((f) => (
               <li key={f.id} class="flex flex-wrap items-baseline gap-x-2">
                 <NavLink to={{ route: "framework", id: f.id as FrameworkId }} class="link font-semibold text-ink">
                   {f.shortName}
                 </NavLink>
-                <ExternalLink href={f.guide}>Performance guide</ExternalLink>
+                <ExternalLink href={f.guide}>Performance / docs</ExternalLink>
                 <span aria-hidden="true" class="text-ink-3">·</span>
                 <ExternalLink href={f.issues}>Issues</ExternalLink>
               </li>

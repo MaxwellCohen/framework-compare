@@ -1,6 +1,6 @@
 ## islands
 
-Pages and layouts are Server Components by default and send no component JavaScript. Mark only the interactive part with `'use client'`. That component still hydrates, but the rest of the page stays server-only.
+Pages are Server Components by default, so give `LikeButton` the `'use client'` directive and it can be interactive while the rest of the page ships no component JS.
 
 ```tsx
 // app/[id]/page.tsx (Server Component)
@@ -34,7 +34,7 @@ Source: [Next.js: Server and Client Components](https://nextjs.org/docs/app/gett
 
 ## render-modes
 
-With `cacheComponents: true`, a layout or page exports `ensureStatic` to say how much of the route must be static. The port sets `'shell'` on the root layout, so the App Shell is prerendered and request-specific content streams in behind `<Suspense>`. `'navigation'` would require the whole route to be static.
+Export `ensureStatic = 'shell'` from the root layout to require a static shell. Use `'navigation'` if the whole route needs to be static.
 
 ```tsx
 // app/layout.tsx
