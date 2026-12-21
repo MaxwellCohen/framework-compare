@@ -236,8 +236,8 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
         </div>
         <p>
           <code class="num text-sm">bench:import</code> copies the newest run under <code class="num text-sm">bench/results</code> to{" "}
-          <code class="num text-sm">content/benchmarks/&lt;date&gt;.json</code> and rebuilds this page's data. The newest file is
-          shown here; older files stay listed below.
+          <code class="num text-sm">content/benchmarks/&lt;date&gt;.json</code> and rebuilds this page’s data. The page shows the
+          newest file and lists the older ones under “Runs on file”.
         </p>
       </div>
       <div class="grid content-start gap-4">
@@ -261,11 +261,11 @@ function Reproduce({ history }: { history: { date: string; dateText: string; tar
           )}
         </div>
         <p class="text-sm text-ink-2">
-          Why FCP clusters into bands, from the September Lighthouse runs, is on the{" "}
+          The{" "}
           <NavLink to={{ route: "measured" }} class="link">
             FCP bands
           </NavLink>{" "}
-          page.
+          page explains why FCP results cluster instead of spreading out.
         </p>
       </div>
     </div>
@@ -309,12 +309,12 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Benchmark"
         lede={
           <>
-            How much faster the same app gets in each meta-framework once it is optimized, and which of those gains the
-            framework provides. We ran
-            PageSpeed Insights against every deployment of the Books demo app on {l.dateText}. Each target is one
-            build on one host and one page: the {pathText}. Each figure is the median of {runsText} per target, after a
-            warm-up. Runs whose document took over {COLD_DOC_MS} ms count as cold and are left out of the median when
-            other runs exist.
+            How much faster the same app gets in each meta-framework once it is optimized, and how much of that work the
+            framework does for you. We ran PageSpeed Insights against every deployment of the Books demo app on{" "}
+            {l.dateText}, on two kinds of build (default settings and optimized) and {l.paths.length}{" "}
+            {l.paths.length === 1 ? "page" : "pages"}: the {pathText}. One build of one page on one host is a target, and
+            each target’s figure is the median of {runsText} after a warm-up. A run is cold if its HTML took over{" "}
+            {COLD_DOC_MS} ms to arrive. Cold runs count only when a target has no others.
           </>
         }
         meta={
@@ -387,13 +387,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={ANCHOR}
         intro={
           <>
-            Every framework runs the same Books app twice: once on its default settings, and once optimized. Each row shows
-            what the optimized build bought on the {pathName(l.homePath).toLowerCase()} page (
-            {l.homePath}): First Contentful Paint (FCP), when the first text appears, and Largest Contentful Paint (LCP), when
-            the largest image or block of text appears. Under each name is what the optimized build changes. A solid tag
-            uses something the framework ships, such as an image component or a config option. A dashed tag is
-            hand-written or comes from a general library, so it would work in any framework. Frameworks are sorted by their
-            optimized LCP, fastest first.
+            Each row compares a framework’s two builds of the {pathName(l.homePath).toLowerCase()} page ({l.homePath}): one on
+            default settings, one optimized. First Contentful Paint (FCP) is when the first text or image appears. Largest
+            Contentful Paint (LCP) is when the largest one does. Rows are sorted by optimized LCP, fastest first.
+            <br />
+            <br />
+            The tags under each name list what the optimized build changes. A solid tag uses something the framework ships,
+            such as an image component or a config option. A dashed tag is hand-written or comes from a general library, so
+            you could do the same in any framework.
           </>
         }
       >
@@ -454,8 +455,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
               caption={
                 <>
                   Seconds, mobile Lighthouse through PageSpeed Insights. Each value is the median of {runsText} per host,
-                  averaged across {l.hosts.length} hosts. Lower is better. Where a framework has more than one optimized build,
-                  the row shows the one with the lowest LCP. Every build and host is in the tables below.
+                  averaged across the hosts it runs on (up to {l.hosts.length}). Lower is better. Where a framework has more than
+                  one optimized build, the row shows the one with the lowest LCP. A framework with no optimized build appears
+                  only in the tables below, which list every build and host.
                 </>
               }
             />
@@ -471,25 +473,27 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Each row is one page of one build, with the {l.hosts.length} hosts averaged together. Perf is Lighthouse’s score out of
-            100, so higher is better. For every other column, lower is better. Times are in seconds, except TBT and Doc,
-            which are in milliseconds.{" "}
+            Each row is one page of one build, averaged across its hosts. The baseline build uses the framework’s default
+            settings. Perf is Lighthouse’s score out of 100, so higher is better; for every other metric, lower is better.
+            Times are in seconds, except TBT and Doc, which are in milliseconds.{" "}
             {l.tableRows.some((r) => r.fcpObs != null) && (
               <>
-                FCP is Lighthouse’s estimate for Slow 4G; Raw FCP is the first paint in the real, unthrottled load that
-                estimate is built from.{" "}
+                FCP is Lighthouse’s estimate for Slow 4G. Raw FCP is the first paint in the real, unthrottled load behind that
+                estimate.{" "}
               </>
             )}
             Builds in the same{" "}
             <NavLink to={{ route: "measured", hash: "caveats" }} class="link">
               FCP band
             </NavLink>{" "}
-            are a tie, whatever order the FCP column puts them in. Click a column to sort by it. On a phone, pick a smaller set of columns. Not sure
-            what a column means?{" "}
+            are a tie, whatever order the FCP column puts them in.
+            <br />
+            <br />
+            Select a column heading to sort by it, or choose fewer columns on a small screen. The{" "}
             <a href="#metrics" class="link">
-              Each metric is explained below
-            </a>
-            .
+              metric guide
+            </a>{" "}
+            explains each column.
           </>
         }
         actions={<StatusKey />}
@@ -506,13 +510,14 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
 
       <Section
         id="hosts"
-        title="Per host"
+        title="Every host"
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            Every target in the run, before averaging. Runs shows how many measured runs went into the median. A cold suspect
-            had every run over {COLD_DOC_MS} ms for the document, which usually means the host was starting up. Doc is that
-            document time. Host names link to the deployment.
+            Every target in the run, before averaging across hosts. Each host name links to its deployment. Doc is how long
+            the HTML took to arrive, and Runs is how many of the measured runs went into the median. A target is marked
+            “cold suspect” when Doc was over {COLD_DOC_MS} ms on every run, which usually means the host was still starting
+            up.
           </>
         }
       >
@@ -526,10 +531,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           class={`border-t border-rule ${ANCHOR}`}
           intro={
             <>
-              PageSpeed Insights also returns Chrome UX Report (CrUX) data for URLs with enough real Chrome traffic: the 75th
-              percentile of visits over the last 28 days. {l.fieldCount} of {l.targetCount}{" "}
-              {l.targetCount === 1 ? "target has" : "targets have"} it. Core Web Vitals pass when LCP, INP and CLS are all
-              good at the 75th percentile (
+              PageSpeed Insights also returns Chrome UX Report (CrUX) data for URLs with enough real Chrome traffic. {l.fieldCount} of {l.targetCount}{" "}
+              {l.targetCount === 1 ? "target has" : "targets have"} it. Each figure is the 75th percentile of visits over the
+              last 28 days, so three in four visits did at least this well. A page passes Core Web Vitals when its LCP, INP
+              and CLS are all good at that percentile (
               <ExternalLink href="https://web.dev/articles/vitals">web.dev</ExternalLink>).
             </>
           }
@@ -545,42 +550,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         class={`border-t border-rule ${ANCHOR}`}
         intro={
           <>
-            The thresholds are Google's: web.dev for the Core Web Vitals (LCP, INP and CLS) and the other web metrics, and the
-            Lighthouse docs for the score and Speed Index.
-          </>
-        }
-      >
-        <MetricGuide field={l.fieldCount > 0} />
-      </Section>
-
-      {l.fieldCount > 0 && (
-        <Section
-          id="field"
-          title="Field data from real visits"
-          class={`border-t border-rule ${ANCHOR}`}
-          intro={
-            <>
-              PageSpeed Insights also returns Chrome UX Report (CrUX) data for URLs with enough real Chrome traffic: the 75th
-              percentile of visits over the last 28 days. {l.fieldCount} of {l.targetCount}{" "}
-              {l.targetCount === 1 ? "target has" : "targets have"} it. Core Web Vitals pass when LCP, INP and CLS are all
-              good at the 75th percentile (
-              <ExternalLink href="https://web.dev/articles/vitals">web.dev</ExternalLink>).
-            </>
-          }
-          actions={<StatusKey metrics={["lcp", "inp", "cls", "fcp", "ttfb"]} />}
-        >
-          <FieldTable groups={l.fieldGroups} />
-        </Section>
-      )}
-
-      <Section
-        id="metrics"
-        title="What each metric means"
-        class={`border-t border-rule ${ANCHOR}`}
-        intro={
-          <>
-            The thresholds are Google's: web.dev for the Core Web Vitals (LCP, INP and CLS) and the other web metrics, and the
-            Lighthouse docs for the score and Speed Index.
+            What each column measures and what counts as good. The thresholds are Google’s: the score and Speed Index use the
+            Lighthouse docs, and the rest use web.dev.
           </>
         }
       >

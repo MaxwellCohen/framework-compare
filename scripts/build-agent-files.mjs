@@ -202,7 +202,7 @@ const plain = (text) => text.replace(/<[^<>\s][^<>]*>/g, (tag) => `\`${tag}\``);
 /** The FCP summary and band table, as on /measured. */
 const fcpSummary = () =>
   [
-    `FCP values bunch into ${measured.bands.length} groups with gaps between them. Each group matches how many requests have to finish one after another before the page can paint. Take one request out of that chain and the app drops a whole band.`,
+    `FCP values bunch into ${measured.bands.length} groups with gaps between them. A page's band depends on how many requests have to finish one after another before it can paint. Take one request out of that chain and the app moves a whole band faster.`,
     bandsTable(),
   ].join("\n\n");
 
@@ -300,7 +300,7 @@ const benchSorted = (path) =>
 
 const benchMethod = () =>
   run
-    ? `Tool: ${run.tool}, ${run.strategy} strategy. ${run.runsPerTarget} measured runs per deployment, median reported; cold runs are left out of the median when a warm run exists. Each build's figure is the average of its hosts' medians (${run.hosts.join(", ")}). Pages measured: ${run.paths.map(pathName).join(" and ")}. Times are lab values from one run on ${run.date}. FCP is the Lighthouse estimate for simulated Slow 4G; Raw FCP, where shown, is the first paint in the real, unthrottled load that estimate is built from. Builds in the same FCP band (${abs("/measured.md")}) are a tie, so read "fastest first" as band order.`
+    ? `Tool: ${run.tool}, ${run.strategy} strategy. ${run.runsPerTarget} measured runs per deployment, median reported; runs whose HTML took over 1000 ms are cold, and are left out of the median when a warm run exists. Each build's figure is the average of its hosts' medians (${run.hosts.join(", ")}). Pages measured: ${run.paths.map(pathName).join(" and ")}. Times are lab values from one run on ${run.date}. FCP is the Lighthouse estimate for simulated Slow 4G; Raw FCP, where shown, is the first paint in the real, unthrottled load behind that estimate. Builds in the same FCP band (${abs("/measured.md")}) are a tie, so read "fastest first" as band order.`
     : "No benchmark run has been published yet.";
 
 /** Book list, per framework: baseline build → the optimized build with the lowest LCP. Same as the lead chart on /benchmark. */
@@ -333,7 +333,7 @@ function benchmarkBody(level = "##") {
   return [
     benchMethod(),
     `${level} What each framework's optimizations buy, ${pathName("/")}`,
-    "Each framework's build on default settings next to its optimized build. Changes in bold use an API or package the framework ships; the rest are hand-written or come from general libraries. Sorted by optimized LCP, fastest first.",
+    "Each framework's build on default settings (baseline) next to its optimized build. Frameworks with no optimized build are only in the medians tables below. Changes in bold use an API or package the framework ships; the rest are hand-written or come from general libraries. Sorted by optimized LCP, fastest first.",
     gainsTable(),
     ...run.paths.flatMap((p) => [`${level} Medians, ${pathName(p)}, fastest FCP first`, benchTable(benchSorted(p))]),
   ].join("\n\n");
@@ -540,7 +540,7 @@ const earlierPairs = measured.averages
   .filter((p) => p.optimized != null);
 const pairTable = (pairs, digits) =>
   tableMd(
-    ["Port", "Naive FCP", "Optimized FCP", "Band"],
+    ["Port", "Default FCP", "Optimized FCP", "Band"],
     pairs.map((p) => {
       const [a, b] = [bandLabel(p.naive), bandLabel(p.optimized)];
       return [fwName(p.frameworkId), `${p.naive.toFixed(digits)} s`, `${p.optimized.toFixed(digits)} s`, a === b ? `${b} either way` : `${a} → ${b}`];
@@ -551,10 +551,10 @@ write(
   "measured.md",
   [
     `# Why FCP comes in ${measured.bands.length} bands`,
-    `The same Books app in ${fcpPairs.length} frameworks, built twice each: once with the framework's default settings (naive) and once optimized. Mobile Lighthouse, simulated Slow 4G, 4× CPU throttle.`,
+    `The same Books app in ${fcpPairs.length} frameworks, built twice each: once on the framework's default settings and once optimized. Mobile Lighthouse, simulated Slow 4G, 4× CPU throttle.`,
     fcpSummary(),
-    "## Every port, naive vs optimized",
-    `Home-page FCP. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${run?.hosts.join(", ") ?? ""}) of each host's median PageSpeed Insights run. Rows are sorted by band, slowest naive band first, then by name; inside a band the order says nothing about speed. Per-host numbers: ${abs("/benchmark.md")}`,
+    "## Every port, default vs optimized",
+    `FCP of the book list page. Each figure is the median across ${run?.hosts.length ?? 0} hosts (${run?.hosts.join(", ") ?? ""}) of each host's median PageSpeed Insights run. Rows are sorted by default-settings band, slowest first; order within a band says nothing about speed. Per-host numbers: ${abs("/benchmark.md")}`,
     pairTable(fcpPairs, 2),
     "## What each band waits on",
     ...measured.bands.flatMap((b) => [`### ${b.name} (${b.min}–${b.max} s): ${b.anatomyTitle}`, md(story.bands[b.id] ?? b.anatomyHtml)]),
@@ -571,10 +571,10 @@ write(
     "## Limits of these measurements",
     [
       `- ${md(story.tieHtml)}`,
-      "- **Lab data only.** Mobile Lighthouse results on a cold, throttled first load. Real users with warm caches, faster connections or repeat visits see different numbers.",
-      "- **First load only.** Prefetching, navigating on pointer-down and keeping data in memory make an app feel faster after the first page, and FCP doesn't capture any of them.",
-      "- **One host can sit a band higher.** A cold cache or a cold worker adds a step on that host alone. The medians smooth that out; the benchmark page shows each host.",
-      "- **Inlined CSS isn't cached separately.** It downloads again with every HTML response, which suits small stylesheets and hurts large ones.",
+      "- **Lab data only.** Mobile Lighthouse results on a cold, throttled first load. Real users with warm caches or faster connections see different numbers.",
+      "- **First load only.** FCP doesn't capture what makes an app feel faster after the first page, such as prefetching, navigating on pointer-down and keeping data in memory.",
+      "- **One host can sit a band higher.** A cold cache or worker adds a step on that host alone. The medians smooth that out, and the benchmark page shows each host.",
+      "- **Inlined CSS isn't cached separately.** It downloads again with every HTML response, which is fine for a small stylesheet and slow for a large one.",
     ].join("\n"),
     twinFooter("/measured"),
   ].join("\n\n"),
@@ -786,7 +786,7 @@ write("api/index.json", {
     },
     {
       url: abs("/api/fcp-bands.json"),
-      description: `The ${measured.bands.length} FCP bands, where each port's naive and optimized builds land, and the earlier single Lighthouse runs.`,
+      description: `The ${measured.bands.length} FCP bands, where each port's default (naive) and optimized builds land, and the earlier single Lighthouse runs.`,
       schema: {
         "bands[]": "{ id, name, minSeconds, maxSeconds, shape }",
         "pairs[]": "{ frameworkId, naiveSeconds, optimizedSeconds, naiveBand, optimizedBand }: home-page FCP from the latest benchmark run, median across hosts. naive = default settings. Bands are band ids, or null for a value in the gap between two bands.",
@@ -817,7 +817,7 @@ write(
     [
       `- [Matrix and ranking](${abs("/index.md")}): every label in two tables, plus the ranking of all ${frameworks.length} meta-frameworks`,
       `- [Methodology](${abs("/methodology.md")}): what each label means, how scores and ranks are calculated, versions checked`,
-      `- [FCP bands](${abs("/measured.md")}): why First Contentful Paint clusters into ${measured.bands.length} bands, naive vs optimized for every port`,
+      `- [FCP bands](${abs("/measured.md")}): why First Contentful Paint clusters into ${measured.bands.length} bands, default vs optimized for every port`,
       `- [Benchmark](${abs("/benchmark.md")}): ${run ? `PageSpeed Insights medians from the run of ${run.date}` : "PageSpeed Insights medians"}`,
       `- [Compare](${abs("/compare")}): interactive side-by-side view of 2 to 4 frameworks (HTML only)`,
     ].join("\n"),
@@ -832,7 +832,7 @@ write(
       `- [Features](${abs("/api/features.json")}): groups, summaries, label counts`,
       `- [Matrix](${abs("/api/matrix.json")}): all ${cells.length} cells with label, points and source URLs`,
       `- [Benchmark](${abs("/api/benchmark.json")}): medians per deployment and per build`,
-      `- [FCP bands](${abs("/api/fcp-bands.json")}): band ranges and where each port's naive and optimized builds land`,
+      `- [FCP bands](${abs("/api/fcp-bands.json")}): band ranges and where each port's default and optimized builds land`,
     ].join("\n"),
     "## Optional",
     [
