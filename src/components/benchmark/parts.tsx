@@ -113,6 +113,7 @@ export function StatusKey({
         {children}
       </ul>
       <p class="num mt-1 text-2xs text-ink-3">
+        Good up to / poor above:{" "}
         {metrics.map((m, i) => (
           <Fragment key={m}>
             {i > 0 && " · "}

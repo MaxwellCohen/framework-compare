@@ -249,10 +249,10 @@ export function head({ data }: HeadArgs<typeof loader>) {
     `${fw.name} scores ${fw.total}/${max.total} on ${max.total / 2} speed features: ` +
     `${fw.fcpScore}/${max.fcp} first-paint, ${fw.otherScore}/${max.other} other. ` +
     `It ranks ${fw.rank} of ${count}. ` +
-    `Its agentic and SEO score is ${fw.agenticScore}/${max.agentic}, and that stays out of the speed rank. ` +
+    `Its separate agentic and SEO score is ${fw.agenticScore}/${max.agentic}.  ` +
     (fw.app
-      ? `The page shows how to enable each feature, plus the ${fw.app} port.`
-      : `The page shows how to enable each feature. ${fw.booksSupported ? `${NO_PORT}.` : notApplicable(fw.name)}`);
+      ? `See how to enable each feature and how the ${fw.app} port is built.`
+      : `See how to enable each feature. ${fw.booksSupported ? `${NO_PORT}.` : notApplicable(fw.name)}`);
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -272,9 +272,11 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title={fw.name}
         lede={
           <>
-            {fw.name} scores {fw.total} of {max.total} on speed features: {fw.fcpScore}/{max.fcp} first-paint and{" "}
-            {fw.otherScore}/{max.other} other. Its agentic and SEO score is {fw.agenticScore}/{max.agentic}, which
-            doesn't count toward the speed ranking.
+            {data.tally["first-party"] > 0
+              ? `${fw.name} itself provides ${data.tally["first-party"]} of the ${data.featureCount} features we compare, which we label 1st-party.`
+              : `${fw.name} provides none of the ${data.featureCount} features we compare.`}{" "}
+            This page shows its label for every feature and how to enable
+            each one{data.bench ? ", along with the latest benchmark of our Books port" : ""}.
           </>
         }
         meta={
@@ -340,7 +342,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
       <Section
         id="scorecard"
         title="Scorecard"
-        intro={`The ${data.featureCount} features fall into three groups, and the last one, agentic and SEO, keeps its own score. A row shows ${fw.name}'s label, how that label compares across all ${count} frameworks, and the how-to. Click a feature name to open ${fw.name}'s entry on that feature's page.`}
+        intro={`Each row shows ${fw.name}'s label for a feature and how it compares with the other ${count - 1} frameworks. Open the row for instructions, or select the feature name to see ${fw.name} on that feature's page.`}
         class="scroll-mt-4"
       >
         <div class="max-w-[56rem]">
@@ -354,10 +356,10 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <div>
               <p class="eyebrow mb-2">How it compares</p>
               <p class="text-sm text-ink-2">
-                On <span class="num font-semibold text-ink">{data.notOutscored}</span> of {data.featureCount} features, no
-                framework has a higher-scoring label than {fw.name}. On the other{" "}
-                <span class="num font-semibold text-ink">{data.featureCount - data.notOutscored}</span>, at least one
-                does.
+                No framework scores higher than {fw.name} on{" "}
+                <span class="num font-semibold text-ink">{data.notOutscored}</span> of the {data.featureCount} features. On
+                the other <span class="num font-semibold text-ink">{data.featureCount - data.notOutscored}</span>, at least
+                one does.
               </p>
             </div>
             {data.tests && (
@@ -376,7 +378,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                       {data.tests.repo}@{data.tests.shortCommit}
                     </span>
                   </ExternalLink>
-                  , and each one checked the label its cell had on that date.{" "}
+                  . Each test checked the label we had
+                  given the feature by that date.{" "}
                   <NavLink to={{ route: "methodology", hash: "feature-tests" }} class="link">
                     How we test labels
                   </NavLink>
@@ -409,7 +412,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="The port"
         intro={
           fw.app
-            ? "This is the Books app as we built it in this framework, with its repository."
+            ? `We built the Books app in ${fw.name} to measure how fast it loads. You can read the code in its repository.`
             : undefined
         }
         class="scroll-mt-4 border-t border-rule"
@@ -419,8 +422,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <p class="font-semibold text-ink">{fw.booksSupported ? NO_PORT : notApplicable(fw.name)}</p>
             {fw.booksSupported && (
               <p class="mt-1 max-w-prose text-sm text-ink-2">
-                {fw.name} has no repository, benchmark runs or FCP band data here, because all of those come
-                from a port. Its labels and score come from the vendor documentation at the version checked above.
+                We haven't built the Books app in {fw.name}, so we have no code or page speed results to show. Its labels and
+                score come from the docs for the version listed above.
               </p>
             )}
           </div>
@@ -450,7 +453,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
             <NavLink to={{ route: "benchmark" }} class="link">
               benchmark
             </NavLink>{" "}
-            runs against deployed ports, so there are no numbers for {fw.name}.
+            needs a deployed Books port, so we have no numbers for {fw.name}.
           </p>
         </Section>
       )}
@@ -461,14 +464,15 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           title="Latest benchmark"
           intro={
             <>
-              These are mobile Lighthouse lab results from PageSpeed Insights, dated{" "}
-              <time dateTime={data.bench.date}>{data.bench.dateText}</time>. A build on a host and page that we didn't measure again keeps its earlier figures. We aim for {data.bench.runsPerTarget}{" "}
-              {data.bench.runsPerTarget === 1 ? "run" : "runs"} for each build, page and host, though a figure kept from an earlier run can use a different number of runs. For each build and page, we
-              average the medians from the hosts listed. The{" "}
+              We measured this port with PageSpeed Insights, which runs mobile Lighthouse. Each figure
+              averages the medians from the hosts listed, and we aim for {data.bench.runsPerTarget}{" "}
+              {data.bench.runsPerTarget === 1 ? "run" : "runs"} on each host. The results are dated{" "}
+              <time dateTime={data.bench.date}>{data.bench.dateText}</time>, though builds we didn't measure again keep
+              their earlier figures. The{" "}
               <NavLink to={{ route: "benchmark", hash: "metrics" }} class="link">
                 benchmark page
               </NavLink>{" "}
-              explains each metric and has results for every benchmarked Books port.
+              explains each metric and has the results for every Books port we measured.
             </>
           }
           actions={
@@ -502,8 +506,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 Per host
               </h3>
               <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                These are the medians from before we averaged across hosts. Runs counts the runs we didn't flag as possibly cold,
-                out of all the runs we measured, and when every run was flagged the median uses all of them.
+                Here is the median for each host on its own. Runs shows how many runs went into that median, out of all the runs
+                we measured. We leave out runs whose HTML took more than {COLD_DOC_MS} ms, because the server may have been
+                starting cold. If every run was that slow, we use them all.
               </p>
               <HostTable
                 groups={[{ key: fw.id, name: fw.name, rows: data.bench.hostRows }]}
@@ -517,8 +522,9 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                   Field data from real visits
                 </h3>
                 <p class="mb-3 max-w-[44rem] text-sm text-ink-2">
-                  This is Chrome UX Report (CrUX) data, so it only shows up for URLs with enough Chrome visits. Each value
-                  is the 75th percentile over the last 28 days.
+                  These figures come from real Chrome visits, through the Chrome UX Report (CrUX). It covers only the URLs with
+                  enough traffic. Each value is the 75th percentile over a 28-day window, so three quarters of visits were at least this
+                  fast or stable.
                 </p>
                 <FieldTable groups={[{ key: fw.id, name: fw.name, rows: data.bench.fieldRows }]} />
                 <StatusKey class="mt-3" metrics={["lcp", "inp", "cls", "fcp", "ttfb"]} />

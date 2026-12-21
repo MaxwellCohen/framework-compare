@@ -21,6 +21,7 @@ interface Chip {
 
 const chipOf = (d: DepEntry): Chip => ({ name: d.name, scope: d.scope, category: d.category });
 const sum = (c: { prod: number; dev: number }) => c.prod + c.dev;
+const packages = (n: number) => `${n} ${n === 1 ? "package" : "packages"}`;
 
 /** Everything the page prints, already grouped and sorted. */
 export async function loader() {
@@ -64,7 +65,7 @@ export async function loader() {
 
 export function head({ data }: HeadArgs<typeof loader>) {
   const title = "Base vs. optimized dependencies · Framework Compare";
-  const description = "See how the dependency tree changed after we optimized the Books ports. Expand a row to see which packages are official and which came from outside the framework.";
+  const description = "See how many packages each Books port installs before and after we optimized it, and which of the added packages come from the framework team.";
   return {
     title,
     meta: [{ name: "description", content: description }],
@@ -116,7 +117,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
           <strong>New external packages</strong>
           <Chips chips={r.added.filter((c) => c.category !== "first-party")} label="External additions" />
           {r.outsideInstalled > 0 && (
-            <p class="mt-1">These add-ons and their dependencies bring in {r.outsideInstalled} packages that nothing else in the app pulls in.</p>
+            <p class="mt-1">These add-ons bring in {packages(r.outsideInstalled)} that nothing else in the app needs, counting the add-ons themselves.</p>
           )}
         </div>
         {sum(r.firstPartyAdded) > 0 && (
@@ -138,8 +139,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         </div>
         {r.core && r.core.prod != null && (
           <p>
-            <strong>{r.core.package}</strong> declares {r.core.prod} production and {r.core.dev ?? "unknown"} development
-            dependencies and bundles {r.core.compiled} packages.
+            <strong>{r.core.package}</strong> lists {packages(r.core.prod)} as production dependencies and{" "}
+            {r.core.dev ?? "an unknown number"} as development dependencies. It bundles {packages(r.core.compiled)}.
           </p>
         )}
       </div>
@@ -153,8 +154,8 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         title="Dependencies"
         lede={
           <>
-            We compared dependency trees before and after optimization for the Books ports shown here. Expand a row to
-            see what changed and which packages came from the framework.{" "}
+            Making an app faster can mean installing more packages. We counted what each Books port installs before and after
+            we optimized it. Expand a row to see what changed and which packages come from the framework team.{" "}
             <a class="link" href="#method">Method</a>
           </>
         }
@@ -164,7 +165,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         id="whole-app"
         title="Base vs. optimized"
         class="border-t border-rule"
-        intro="Each framework shows its base and optimized totals with the difference in parentheses, and its bar splits the optimized total into production, development-only and compiled packages."
+        intro="Under each framework's name you'll see its base total, its optimized total and the difference. The bar breaks down the optimized total. Compiled packages are ones that another package ships inside its own files."
       >
         <div class="grid max-w-[64rem] gap-12">
           <StackedBarChart
@@ -184,7 +185,7 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
                 compiled: r.compiled.all,
               },
             }))}
-            caption="We follow the direct dependencies through the lockfile and count each resolved package version once. If production and development share a version, it counts toward production. Each distinct bundled package name counts once. These totals don't measure what the browser downloads."
+            caption="We follow the direct dependencies through the lockfile and count each package version once. A version that production and development share counts as production. Each bundled package name counts once. These are installed packages, so the totals don't tell you how much the browser downloads."
           />
         </div>
       </Section>
@@ -193,26 +194,30 @@ export function Component({ data }: RouteComponentProps<typeof loader>) {
         <div class="grid max-w-[64rem] gap-6 text-ink-2">
           <div class="grid gap-3">
             <p>
-              On {data.generatedAt}, we compared each port’s <Tag>main</Tag> and <Tag>optimized</Tag> branches.
-              We split the packages the way the <ExternalLink href={E18E}>e18e framework tracker</ExternalLink> does and also track
-              add-ons from outside the framework. For the adjusted count in the data, we subtract newly added official packages from
-              the optimized direct total, though version changes and removals can move the totals too. Performance results are on the <NavLink to={{ route: "benchmark" }} class="link">benchmark</NavLink> page.
+              On {data.generatedAt}, we compared each port's <Tag>main</Tag> and <Tag>optimized</Tag> branches.
+              We sort packages into the same groups as the <ExternalLink href={E18E}>e18e framework tracker</ExternalLink>, and we also track
+              add-ons from outside the framework.
+            </p>
+            <p>
+              The JSON data has an adjusted count too. It takes the direct dependencies of the optimized app and leaves out
+              the official packages we added. Version changes and removals can also move the totals. To see how much faster
+              the optimized apps are, go to the <NavLink to={{ route: "benchmark" }} class="link">benchmark</NavLink> page.
             </p>
           </div>
           <Callout kind="caveat" title="Limits of the comparison">
             <ul class="list-disc pl-5">
               <li>
-                Of Nuxt’s {data.nuxtAdded} additions, {data.nuxtOutside} come from outside Nuxt. The diff shows
-                what was added, but it can’t tell us which of those an optimization needed.
+                We added {data.nuxtAdded} packages to the Nuxt port, and {data.nuxtOutside} of them come from outside Nuxt.
+                The lockfiles can't tell us which of those the optimizations needed.
               </li>
               <li>
                 For Fresh on Deno, we count Vite, Tailwind and type packages as development dependencies and
-                the rest as production. Its core package comes from JSR, where we lack a dependency breakdown.
+                the rest as production. Its core package comes from JSR, and we don't have a dependency breakdown for it.
               </li>
               <li>We classify React, Vue, Preact and RxJS as external libraries, even when a framework relies on them.</li>
               <li>
                 We look for bundled code in the vendor directories and license notices of published packages.
-                We couldn’t inspect {data.unscanned.length} packages, so the bundled counts may be low.
+                We couldn't inspect {data.unscanned.length} packages, so the bundled counts may be low.
               </li>
               <li>
                 <a class="link" href="/api/dependencies.json">Download the counts, package lists and source commits (JSON)</a>

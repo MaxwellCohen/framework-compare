@@ -144,7 +144,8 @@ export function SiteFooter() {
         <div class="max-w-prose space-y-2">
           <p class="eyebrow">About this data</p>
           <p>
-            Labels record what each framework's docs say it ships. What we measured on the Books ports is on the{" "}
+            Each label comes from the framework's own docs. We also built the Books app in most of these frameworks
+            and measured how fast it loads. Those results are on the{" "}
             <NavLink to={{ route: "measured" }} class="link">
               FCP bands
             </NavLink>{" "}
@@ -159,7 +160,7 @@ export function SiteFooter() {
             <NavLink to={{ route: "methodology" }} class="link">
               methodology
             </NavLink>{" "}
-            page explains how we assign each label.
+            page explains how we choose the labels and turn them into scores.
           </p>
         </div>
         <div class="space-y-2 md:justify-self-end">
