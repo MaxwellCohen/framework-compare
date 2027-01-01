@@ -68,6 +68,7 @@ const FRAMEWORKS = {
   Octane: { id: "octane", shortName: "Octane" },
   Mastro: { id: "mastro", shortName: "Mastro" },
   Lastro: { id: "lastro", shortName: "Lastro", port: "unsupported" },
+  "Blood Web": { id: "blood-web", shortName: "Blood Web", port: false },
 };
 
 /** Source rows in order (the fcp table's rows, then the other table's, then the agentic table's) → slug + short name. Row N is section N. */
