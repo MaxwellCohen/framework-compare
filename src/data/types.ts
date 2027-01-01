@@ -37,7 +37,8 @@ export type FrameworkId =
   | "vinext"
   | "octane"
   | "mastro"
-  | "lastro";
+  | "lastro"
+  | "blood-web";
 
 /**
  * Stable slugs, in source order. The source's "<picture>" row (section 8) is

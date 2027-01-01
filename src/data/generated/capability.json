@@ -293,7 +293,7 @@
    "agenticScore": 4,
    "total": 5,
    "completeness": 17,
-   "rank": 12,
+   "rank": 13,
    "agenticRank": 8,
    "overallRank": 14,
    "booksSupported": true,
@@ -503,7 +503,7 @@
    "agenticScore": 8,
    "total": 9,
    "completeness": 30,
-   "rank": 11,
+   "rank": 12,
    "agenticRank": 5,
    "overallRank": 13,
    "booksSupported": true,
@@ -923,7 +923,7 @@
    "agenticScore": 0,
    "total": 0,
    "completeness": 0,
-   "rank": 13,
+   "rank": 14,
    "agenticRank": 9,
    "overallRank": 15,
    "booksSupported": false,
@@ -943,6 +943,41 @@
      "note": null
     },
     "issues": "https://github.com/MaxwellCohen/lastro/issues"
+   }
+  },
+  {
+   "id": "blood-web",
+   "name": "Blood Web",
+   "shortName": "Blood Web",
+   "group": "additional",
+   "order": 27,
+   "version": "blood-web at commit 8c85c3e (dev branch, 2027-01-01), with Blood 0.0.30",
+   "versionNotes": "blood-web is a web framework for the Blood language, by Anomaly. Pages, servers and interactive islands are written in Blood; islands compile to WebAssembly, and the framework ships its own small JavaScript runtime. It has no published releases and is added as a Git dependency. Its README says it is \"experimental and very early\" and \"may change entirely or be removed without notice\". The docs are Markdown files in the repository; no hosted copy was found, so the links below point to the files at this commit.",
+   "fcpScore": 6,
+   "otherScore": 4,
+   "agenticScore": 10,
+   "total": 10,
+   "completeness": 33,
+   "rank": 11,
+   "agenticRank": 4,
+   "overallRank": 11,
+   "booksSupported": true,
+   "app": null,
+   "repo": null,
+   "extrasHtml": "<ul>\n<li>Tap, a ready-made script of about 1 kB (Brotli), runs copy buttons, tabs, toggles and theme switches without any app code in the browser. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/tap.md\" target=\"_blank\" rel=\"noopener\">tap</a>)</li>\n<li><code>web.dev</code> reloads WebAssembly, CSS and the server while an island keeps its state. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#hot-reload\" target=\"_blank\" rel=\"noopener\">deploy</a>)</li>\n<li>Endpoints share one typed definition between server and browser, and <code>web.sync</code> keeps shared rooms in step. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/rpc.md\" target=\"_blank\" rel=\"noopener\">rpc</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/sync.md\" target=\"_blank\" rel=\"noopener\">sync</a>)</li>\n</ul>",
+   "links": {
+    "homepage": "https://github.com/anomalyco/blood-web",
+    "package": {
+     "name": "blood-web",
+     "url": "https://github.com/anomalyco/blood-web/tree/dev/pkg/web",
+     "note": "Added as a Git dependency; not published on npm, so there is no npmx.dev page"
+    },
+    "performanceGuide": {
+     "url": "https://github.com/anomalyco/blood-web/blob/dev/examples/docs/content/how-it-works.md",
+     "title": "How it works",
+     "note": "No dedicated performance page; closest official page"
+    },
+    "issues": "https://github.com/anomalyco/blood-web/issues"
    }
   }
  ],
@@ -8140,6 +8175,263 @@
    "exampleHtml": null,
    "artDirection": null,
    "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "css-inlining",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>Nothing inlines CSS. <code>web.Head.styles</code> takes stylesheet URLs and writes <code>&lt;link rel=&quot;stylesheet&quot;&gt;</code> tags. To inline, read the file in the build program and push a <code>&lt;style&gt;</code> tag into <code>Head.more</code>, whose body is written without escaping. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/types.blood\" target=\"_blank\" rel=\"noopener\">types.blood</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Read the sheet in the build program and push it into <code>Head.more</code> as a <code>&lt;style&gt;</code> tag. The tag&#39;s <code>body</code> is written without escaping, so use it only for a stylesheet you control.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn add_home(mut site: web.build.Site)</span></span>\n<span class=\"line\"><span>    needs { std.sys.Fs }</span></span>\n<span class=\"line\"><span>    fails { std.sys.IoError, std.Malformed }</span></span>\n<span class=\"line\"><span>{</span></span>\n<span class=\"line\"><span>    let css = std.sys.Fs.read_text(\"styles.css\")?</span></span>\n<span class=\"line\"><span>    let head = web.Head {</span></span>\n<span class=\"line\"><span>        title: \"Books\",</span></span>\n<span class=\"line\"><span>        more: [web.Head.Tag { kind: \"style\", attrs: [], body: css }],</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>    site.add_page(\"/\", head) { v => v.h1 { v => v.text(\"Books\") } }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">Migrating a landing page</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "font-optimization",
+   "label": "third-party",
+   "points": 1,
+   "bodyHtml": "<p><code>web.Head.preload_fonts</code> writes the font preload tags with the right <code>type</code> and <code>crossorigin</code>, and that is all the framework does for fonts: it does not download, subset or write <code>@font-face</code> rules or fallback metrics. The third-party route is <a href=\"https://fontsource.org\" target=\"_blank\" rel=\"noopener\">Fontsource</a>, whose files the app copies into <code>public/</code> because Blood has no npm packages. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">views</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Copy the Fontsource <code>.woff2</code> into <code>public/fonts/</code> and write the <code>@font-face</code> rule in <code>public/fonts.css</code>. <code>preload_fonts</code> adds the preload tag, and <code>site.header</code> sets a long cache lifetime.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn add_font_page(mut site: web.build.Site) {</span></span>\n<span class=\"line\"><span>    site.public_dir = \"public\"</span></span>\n<span class=\"line\"><span>    site.header(\"/fonts/*\", \"Cache-Control\", \"public, max-age=31536000, immutable\")</span></span>\n<span class=\"line\"><span>    let head = web.Head {</span></span>\n<span class=\"line\"><span>        title: \"Books\",</span></span>\n<span class=\"line\"><span>        styles: [\"/fonts.css\"],</span></span>\n<span class=\"line\"><span>        preload_fonts: [\"/fonts/geist-latin-wght-normal.woff2\"],</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>    site.add_page(\"/\", head) { v => v.h1 { v => v.text(\"Books\") } }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">Migrating a landing page</a> · <a href=\"https://fontsource.org\" target=\"_blank\" rel=\"noopener\">Fontsource</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "image-pipeline",
+   "label": "third-party",
+   "points": 1,
+   "bodyHtml": "<p>No image component or optimizer documented; <code>public/</code> images are copied as they are. A host image CDN wired by hand is the third-party route, as for React Router, Marko and Ember. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>This uses Cloudflare image transformations, which have to be turned on for the zone. <code>v.attr</code> writes the resized URLs into <code>src</code> and <code>srcset</code>.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn cover(file: str, alt: str, mut v: web.View&#x3C;()>) {</span></span>\n<span class=\"line\"><span>    v.el(\"img\") { v =></span></span>\n<span class=\"line\"><span>        v.attr(\"src\", \"/cdn-cgi/image/width=200,format=auto/${file}\")</span></span>\n<span class=\"line\"><span>        v.attr(\"srcset\", \"/cdn-cgi/image/width=200,format=auto/${file} 1x, /cdn-cgi/image/width=400,format=auto/${file} 2x\")</span></span>\n<span class=\"line\"><span>        v.attr(\"width\", \"200\")</span></span>\n<span class=\"line\"><span>        v.attr(\"height\", \"300\")</span></span>\n<span class=\"line\"><span>        v.attr(\"alt\", alt)</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">Views</a> · <a href=\"https://developers.cloudflare.com/images/transform-images/transform-via-url/\" target=\"_blank\" rel=\"noopener\">Cloudflare: Transform via URL</a></p>",
+   "artDirection": {
+    "label": "manual",
+    "bodyHtml": "<p>No <code>&lt;picture&gt;</code> helper documented; write the elements with <code>v.el(&quot;picture&quot;)</code> and <code>v.el(&quot;source&quot;)</code>. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">views</a>)</p>",
+    "exampleHtml": "<p>Write the elements with <code>v.el</code> and prepare the AVIF and JPEG files before the build.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn hero(mut v: web.View&#x3C;()>) {</span></span>\n<span class=\"line\"><span>    v.el(\"picture\") { v =></span></span>\n<span class=\"line\"><span>        v.el(\"source\") { v =></span></span>\n<span class=\"line\"><span>            v.attr(\"type\", \"image/avif\")</span></span>\n<span class=\"line\"><span>            v.attr(\"srcset\", \"/hero.avif\")</span></span>\n<span class=\"line\"><span>        }</span></span>\n<span class=\"line\"><span>        v.el(\"img\") { v =></span></span>\n<span class=\"line\"><span>            v.attr(\"src\", \"/hero.jpg\")</span></span>\n<span class=\"line\"><span>            v.attr(\"alt\", \"A shelf of books\")</span></span>\n<span class=\"line\"><span>        }</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">Views</a></p>"
+   },
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "caching",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No data cache and no HTML cache for server-rendered pages. <code>Cache-Control</code> is set by hand on the response. The static builder does fingerprint files added with <code>add_asset</code> and writes a one-year <code>immutable</code> rule for <code>/assets/*</code> into <code>_headers</code>, which Cloudflare and Netlify read. <code>web.Query</code> holds loaded data in an island&#39;s state; it is not a cache shared between requests or pages. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">deploy</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/rpc.md\" target=\"_blank\" rel=\"noopener\">rpc</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Set <code>Cache-Control</code> on the response so a CDN in front of the server can keep the page for a minute.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn books_page() -> http.Response {</span></span>\n<span class=\"line\"><span>    web.http.page(web.Head { title: \"Books\" }, .Static) { v =></span></span>\n<span class=\"line\"><span>        v.h1 { v => v.text(\"Books\") }</span></span>\n<span class=\"line\"><span>    }.with_header(\"Cache-Control\", \"public, s-maxage=60, stale-while-revalidate=300\")</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">Static sites &amp; servers</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "route-prefetching",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>Opt-in Speculation Rules. <code>site.prefetch = true</code> makes the static builder write <code>speculation-rules.json</code> and the matching <code>Speculation-Rules</code> header, which prefetches same-origin documents at <code>moderate</code> eagerness (about a 200 ms hover) with no script. <code>web.http.speculation_rules_response()</code> does the same for a server. Only browsers that support Speculation Rules prefetch, and the header file works only on hosts that read <code>_headers</code>. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/http/prefetch.blood\" target=\"_blank\" rel=\"noopener\">prefetch.blood</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/build.blood\" target=\"_blank\" rel=\"noopener\">build.blood</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Turn on <code>prefetch</code> in the static builder. It always skips <code>/api/*</code>, <code>/auth/*</code> and <code>/logout*</code>, and <code>prefetch_exclude</code> adds your own patterns.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn prefetched_site() -> web.build.Site {</span></span>\n<span class=\"line\"><span>    let site = web.build.Site.new(\"dist\")</span></span>\n<span class=\"line\"><span>    site.prefetch = true</span></span>\n<span class=\"line\"><span>    site.prefetch_exclude = [\"/cart/*\"]</span></span>\n<span class=\"line\"><span>    site</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/build.blood\" target=\"_blank\" rel=\"noopener\">build.blood</a> · <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/http/prefetch.blood\" target=\"_blank\" rel=\"noopener\">prefetch.blood</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "streaming-ssr",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>web.PageStream</code> sends the head and the first chunks before the slow part is ready, and the rest in document order. It is more work than <code>web.http.page</code>: the docs say you keep the page open between the two calls yourself and need an <code>http.Exchange</code>. Workers get no documented streaming path. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#send-the-first-part-early\" target=\"_blank\" rel=\"noopener\">deploy</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/http/stream.blood\" target=\"_blank\" rel=\"noopener\">stream.blood</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Send the heading from <code>start_page</code> while the query runs, then call <code>finish_page</code> with the rows. Your server keeps the page open between the two calls with an <code>http.Exchange</code>.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn start_page() -> web.PageStream {</span></span>\n<span class=\"line\"><span>    let page = web.PageStream.new(web.Head { title: \"Books\" })</span></span>\n<span class=\"line\"><span>    page.chunk { v => v.h1 { v => v.text(\"Books\") } }</span></span>\n<span class=\"line\"><span>    page.open_tag(\"main\")</span></span>\n<span class=\"line\"><span>    page</span></span>\n<span class=\"line\"><span>}</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>pub fn finish_page(mut page: web.PageStream, titles: [str]) {</span></span>\n<span class=\"line\"><span>    page.chunk { v =></span></span>\n<span class=\"line\"><span>        v.ul { v =></span></span>\n<span class=\"line\"><span>            for title in titles { v.li { v => v.text(title) } }</span></span>\n<span class=\"line\"><span>        }</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>    page.finish()</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#send-the-first-part-early\" target=\"_blank\" rel=\"noopener\">Send the first part early</a> · <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/http/stream_tests.blood\" target=\"_blank\" rel=\"noopener\">Stream tests, with a small server</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "early-hints",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No preload <code>Link</code> header and no 103 response. Preloads (<code>Head.preload</code>, <code>preload_fonts</code> and the island WebAssembly preload from <code>route_island</code>) are tags in the HTML. Set a <code>Link</code> header by hand with <code>site.header(...)</code> or on the response. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">deploy</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Add a <code>Link</code> header rule for the page. The builder writes it to <code>_headers</code>, which Cloudflare and Netlify read.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn add_preload_header(mut site: web.build.Site) needs { std.sys.Fs } fails { std.sys.IoError } {</span></span>\n<span class=\"line\"><span>    let css = site.add_asset(\"styles.css\", \"styles.css\")?</span></span>\n<span class=\"line\"><span>    site.header(\"/\", \"Link\", \"&#x3C;${css}>; rel=preload; as=style\")</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">Static sites &amp; servers</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "islands",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>Pages are plain HTML, and only components mounted with <code>v.mount</code> load code. <code>boot</code> picks the moment: <code>.Eager</code> (default), <code>.Idle</code>, <code>.Visible</code>, <code>.Interact</code> or <code>.Manual</code>. A page with no island and no Tap button ships no JavaScript and no WebAssembly. Islands hydrate by running once; they do not resume. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/islands.md\" target=\"_blank\" rel=\"noopener\">islands</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/how-it-works.md\" target=\"_blank\" rel=\"noopener\">how it works</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Mount a component with <code>v.mount</code> and choose when its code loads. This one waits until it scrolls into view.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn book_page(mut v: web.View&#x3C;()>) {</span></span>\n<span class=\"line\"><span>    v.h1 { v => v.text(\"Dune\") }</span></span>\n<span class=\"line\"><span>    v.p { v => v.text(\"Plain HTML with no script.\") }</span></span>\n<span class=\"line\"><span>    v.mount(demo.app.app(), src: \"/counter.wasm\", boot: .Visible)</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/islands.md\" target=\"_blank\" rel=\"noopener\">Islands</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "render-modes",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No per-route switch. Static pages come from a build program (<code>web.build.Site</code>) and per-request pages from a server you write (<code>web.http.page</code>), so a site that mixes both is two programs that share their view functions. <code>client_only</code> turns off server rendering for one island, not for a route. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">deploy</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/islands.md#browser-only-islands\" target=\"_blank\" rel=\"noopener\">islands</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Share one view function between the build program and the server. Each program decides which routes it renders.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn about_body(mut v: web.View&#x3C;()>) {</span></span>\n<span class=\"line\"><span>    v.h1 { v => v.text(\"About\") }</span></span>\n<span class=\"line\"><span>}</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>/// Static: the build program writes `dist/about/index.html`.</span></span>\n<span class=\"line\"><span>pub fn add_about(mut site: web.build.Site) {</span></span>\n<span class=\"line\"><span>    site.add_page(\"/about\", web.Head { title: \"About\" }) { v => about_body(mut v) }</span></span>\n<span class=\"line\"><span>}</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>/// Per request: the server calls this from its route handler.</span></span>\n<span class=\"line\"><span>pub fn about_response() -> http.Response {</span></span>\n<span class=\"line\"><span>    web.http.page(web.Head { title: \"About\" }, .Static) { v => about_body(mut v) }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">Static sites &amp; servers</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "reactivity",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>After each message the framework calls the island&#39;s whole <code>draw</code> again and diffs the result, so there are no signals and no dependency tracking. <code>v.memo</code> skips a part whose version number the app keeps itself. Slots, the lower-level mode, writes straight to named DOM places, but the app decides which ones to write: &quot;If you forget to write, the page keeps showing the old value.&quot; (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/how-it-works.md#finding-what-changed\" target=\"_blank\" rel=\"noopener\">how it works</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/state.md#skipping-unchanged-parts\" target=\"_blank\" rel=\"noopener\">state</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/slots.md\" target=\"_blank\" rel=\"noopener\">slots</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p><code>v.memo</code> skips drawing and comparing a row while its <code>rev</code> stays the same. Raise <code>rev</code> whenever the row changes.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub struct Book { pub id: u64, pub title: str, pub rev: u64 }</span></span>\n<span class=\"line\"><span></span></span>\n<span class=\"line\"><span>pub fn draw_row(book: Book, mut v: web.View&#x3C;()>) {</span></span>\n<span class=\"line\"><span>    v.memo(book.id, book.rev) { v =></span></span>\n<span class=\"line\"><span>        v.li { v => v.text(book.title) }</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/state.md#skipping-unchanged-parts\" target=\"_blank\" rel=\"noopener\">Skipping unchanged parts</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "bundle-analysis",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>site.build()</code> returns a <code>Report</code> with the HTML, JavaScript and WebAssembly bytes of every page and raw and gzip totals for the runtime, lazy chunks, your own scripts and WebAssembly. <code>format_table()</code> prints it, and <code>build-manifest.json</code> records it. It reports files, not the modules inside a <code>.wasm</code> file, and covers static builds only. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#static-sites\" target=\"_blank\" rel=\"noopener\">deploy</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/report.blood\" target=\"_blank\" rel=\"noopener\">report.blood</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Print the report that <code>site.build()</code> returns. It lists the HTML, JavaScript and WebAssembly bytes of each page.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn build_and_report(mut site: web.build.Site)</span></span>\n<span class=\"line\"><span>    needs { std.sys.Fs, std.sys.Stdio }</span></span>\n<span class=\"line\"><span>    fails { std.sys.IoError }</span></span>\n<span class=\"line\"><span>{</span></span>\n<span class=\"line\"><span>    let report = site.build()?</span></span>\n<span class=\"line\"><span>    std.sys.Stdio.write_out(report.format_table())?</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#static-sites\" target=\"_blank\" rel=\"noopener\">Static sites</a> · <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/report.blood\" target=\"_blank\" rel=\"noopener\">report.blood</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "third-party-scripts",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No loading strategy documented. Scripts are tags added to <code>Head.more</code>, and the framework only sorts them: async scripts before stylesheets, deferred ones after. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Add the script tag to <code>Head.more</code> and set <code>async</code> yourself.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn analytics_head() -> web.Head {</span></span>\n<span class=\"line\"><span>    web.Head {</span></span>\n<span class=\"line\"><span>        title: \"Books\",</span></span>\n<span class=\"line\"><span>        more: [web.Head.Tag.script(\"https://example.com/analytics.js\", false).attr(\"async\", \"\")],</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">Migrating a landing page</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "multi-host-deployment",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p><code>web.build.Site</code> writes static files for any host, with a <code>_headers</code> file that Cloudflare and Netlify read. A server is a native program you run behind a proxy. A Cloudflare Worker uses a separate API (<code>web.worker</code>), so server routes have to be rewritten for it. No Vercel or Netlify server path is documented, so this is scored like Void and Remix 3. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">deploy</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Build the static site and upload the folder to any host, or build the server as a native program and run it behind a proxy.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"sh\"><code><span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\"># Static files in target/site, for any host</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">blood</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> run</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> site.main</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"--shiki-light:#6A737D;--shiki-dark:#6A737D\"># A server: copy these two files to the machine</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">blood</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> build</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> tasks.bw_call</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> -o</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> target/tasks.wasm</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> --emit</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> cdylib</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> \\</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\">  --target</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> wasm32-unknown-unknown</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> --opt</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> z</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> --lto</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> full</span></span>\n<span class=\"line\"><span style=\"--shiki-light:#6F42C1;--shiki-dark:#B392F0\">blood</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> build</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> tasks.main</span><span style=\"--shiki-light:#005CC5;--shiki-dark:#79B8FF\"> -o</span><span style=\"--shiki-light:#032F62;--shiki-dark:#9ECBFF\"> target/tasks</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">Static sites &amp; servers</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "service-worker",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>The docs say &quot;blood-web has no service worker, so your site still doesn&#39;t open without a connection&quot;. Synced rooms can keep data in the browser, but not the page. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/sync.md#keep-changes-after-the-tab-closes\" target=\"_blank\" rel=\"noopener\">sync</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/limits.md\" target=\"_blank\" rel=\"noopener\">what&#39;s missing</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>Write <code>src/sw.js</code> and a one-line <code>src/register-sw.js</code> that calls <code>navigator.serviceWorker.register(&quot;/sw.js&quot;)</code>. Copy the worker to the site root without a hash so its address stays the same.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn add_worker(mut site: web.build.Site) needs { std.sys.Fs } fails { std.sys.IoError } {</span></span>\n<span class=\"line\"><span>    site.add_raw_file(\"sw.js\", \"src/sw.js\")?</span></span>\n<span class=\"line\"><span>    let register = site.add_asset(\"register-sw.js\", \"src/register-sw.js\")?</span></span>\n<span class=\"line\"><span>    let head = web.Head { title: \"Books\", more: [web.Head.Tag.script(register)] }</span></span>\n<span class=\"line\"><span>    site.add_page(\"/\", head) { v => v.h1 { v => v.text(\"Books\") } }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/limits.md\" target=\"_blank\" rel=\"noopener\">What&#39;s missing</a> · <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/build.blood\" target=\"_blank\" rel=\"noopener\">build.blood</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "css-splitting",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>The framework does not process CSS. Each page links the stylesheets its <code>Head.styles</code> lists, so an app splits CSS by listing different files per page. <code>add_css_bundle</code> joins files and does not split them. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">views</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/build.blood\" target=\"_blank\" rel=\"noopener\">build.blood</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": "<p>List a shared sheet and one sheet per page in <code>Head.styles</code>.</p>\n<pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" data-lang=\"blood\"><code><span class=\"line\"><span>pub fn add_pages(mut site: web.build.Site) needs { std.sys.Fs } fails { std.sys.IoError } {</span></span>\n<span class=\"line\"><span>    let base = site.add_asset(\"base.css\", \"styles/base.css\")?</span></span>\n<span class=\"line\"><span>    let list = site.add_asset(\"list.css\", \"styles/list.css\")?</span></span>\n<span class=\"line\"><span>    let book = site.add_asset(\"book.css\", \"styles/book.css\")?</span></span>\n<span class=\"line\"><span>    site.add_page(\"/\", web.Head { title: \"Books\", styles: [base.clone(), list] }) { v =></span></span>\n<span class=\"line\"><span>        v.h1 { v => v.text(\"Books\") }</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>    site.add_page(\"/dune\", web.Head { title: \"Dune\", styles: [base, book] }) { v =></span></span>\n<span class=\"line\"><span>        v.h1 { v => v.text(\"Dune\") }</span></span>\n<span class=\"line\"><span>    }</span></span>\n<span class=\"line\"><span>}</span></span></code></pre>\n<p>Source: <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md\" target=\"_blank\" rel=\"noopener\">Static sites &amp; servers</a> · <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">Views</a></p>",
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "per-route-metadata",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>Each page takes a typed <code>web.Head</code> with title, description, canonical URL, icons, Open Graph and Twitter fields. It is rendered into the server HTML in a fixed order, with unsafe URLs rejected. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">views</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "sitemap",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>The static builder writes <code>sitemap.xml</code> once <code>origin</code> is set, and leaves out pages marked <code>noindex</code>. An app that runs as a server writes its own. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#static-sites\" target=\"_blank\" rel=\"noopener\">deploy</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "robots-txt",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>The static builder writes <code>robots.txt</code> by default, with a <code>Sitemap</code> line when <code>origin</code> is set. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/deploy.md#static-sites\" target=\"_blank\" rel=\"noopener\">deploy</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/build/report.blood\" target=\"_blank\" rel=\"noopener\">report.blood</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "llm-readable-content",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p>The first-party <code>web.docs</code> package has <code>llms_txt()</code>, which lists a site&#39;s pages with links to their Markdown versions, and its page shell links each page&#39;s Markdown copy. This covers sites built with <code>web.docs</code>. Other sites write the file by hand with <code>site.add_raw(&quot;llms.txt&quot;, ...)</code>. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/docs/llms.blood\" target=\"_blank\" rel=\"noopener\">llms.blood</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/site/main.blood\" target=\"_blank\" rel=\"noopener\">docs site</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "no-js-forms",
+   "label": "first-party",
+   "points": 2,
+   "bodyHtml": "<p><code>v.typed_form</code> with an <code>action</code> posts to the server without any script, and the handler reads the same typed struct with <code>web.Form.from_urlencoded</code> and <code>FromForm</code>, checks the origin with <code>check_csrf</code> and redirects with <code>see_other</code>. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/views.md\" target=\"_blank\" rel=\"noopener\">views</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/content/islands.md#clicks-before-the-code-arrives\" target=\"_blank\" rel=\"noopener\">islands</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/examples/docs/samples/server/form.blood\" target=\"_blank\" rel=\"noopener\">form sample</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "coding-agent-support",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No MCP server, skill or generated <code>AGENTS.md</code> for apps built with blood-web: the repository&#39;s <code>AGENTS.md</code> is for work on the framework, and <code>blood-web new</code> writes none. The Blood language has an agent skill, but it does not cover the framework. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/AGENTS.md\" target=\"_blank\" rel=\"noopener\">AGENTS.md</a>, <a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/pkg/web/cli/new_cmd.blood\" target=\"_blank\" rel=\"noopener\">new_cmd.blood</a>, <a href=\"https://github.com/anomalyco/blood/blob/HEAD/skills/blood/SKILL.md\" target=\"_blank\" rel=\"noopener\">Blood skill</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "social-images",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No image generation. <code>web.Social</code> only writes the <code>og:image</code> and <code>twitter:image</code> tags for an image you already have. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
+  },
+  {
+   "frameworkId": "blood-web",
+   "featureId": "json-ld",
+   "label": "manual",
+   "points": 0,
+   "bodyHtml": "<p>No structured-data helper. The guide pushes a <code>&lt;script type=&quot;application/ld+json&quot;&gt;</code> tag into <code>Head.more</code> with a trusted JSON string, and the app escapes <code>&lt;/script&gt;</code> itself. (<a href=\"https://github.com/anomalyco/blood-web/blob/8c85c3e72a82c64792a0ede1a312526b9948f596/docs/migrating-a-landing-page.md\" target=\"_blank\" rel=\"noopener\">landing-page guide</a>)</p>",
+   "hasSnippet": false,
+   "exampleHtml": null,
+   "artDirection": null,
+   "gotchasHtml": null
   }
  ],
  "ranking": [
@@ -8337,6 +8629,14 @@
   },
   {
    "rank": 11,
+   "frameworkId": "blood-web",
+   "fcpScore": 6,
+   "otherScore": 4,
+   "total": 10,
+   "completeness": 33
+  },
+  {
+   "rank": 12,
    "frameworkId": "fresh",
    "fcpScore": 2,
    "otherScore": 7,
@@ -8344,7 +8644,7 @@
    "completeness": 30
   },
   {
-   "rank": 12,
+   "rank": 13,
    "frameworkId": "ember",
    "fcpScore": 2,
    "otherScore": 3,
@@ -8352,7 +8652,7 @@
    "completeness": 17
   },
   {
-   "rank": 13,
+   "rank": 14,
    "frameworkId": "lastro",
    "fcpScore": 0,
    "otherScore": 0,

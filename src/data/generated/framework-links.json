@@ -187,5 +187,12 @@
   "shortName": "Lastro",
   "guide": "https://maxwellcohen.github.io/lastro/guides/performance/",
   "issues": "https://github.com/MaxwellCohen/lastro/issues"
+ },
+ {
+  "id": "blood-web",
+  "name": "Blood Web",
+  "shortName": "Blood Web",
+  "guide": "https://github.com/anomalyco/blood-web/blob/dev/examples/docs/content/how-it-works.md",
+  "issues": "https://github.com/anomalyco/blood-web/issues"
  }
 ]

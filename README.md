@@ -48,7 +48,7 @@ The Benchmark page shows lab measurements of the Books ports.
 against the deployments in `src/data/generated/capability.json` and picks up
 additional deployments from `bench/extra-sites.json`. Most Books ports have
 two builds on Vercel, Netlify and Cloudflare. The Void ports each have one build
-on Cloudflare. Lastro has no port.
+on Cloudflare. Lastro has no port, and Blood Web has none yet.
 
 One target means one build on one host and one page (`/` or `/10145787`). By
 default, the script warms each target before taking three measured runs. It

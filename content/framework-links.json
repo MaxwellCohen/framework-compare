@@ -160,5 +160,19 @@
     "package": { "name": "@maxwellcohen/lastro" },
     "performanceGuide": { "url": "https://maxwellcohen.github.io/lastro/guides/performance/", "title": "Performance (There Is None)" },
     "issues": "https://github.com/MaxwellCohen/lastro/issues"
+  },
+  "blood-web": {
+    "homepage": "https://github.com/anomalyco/blood-web",
+    "package": {
+      "name": "blood-web",
+      "url": "https://github.com/anomalyco/blood-web/tree/dev/pkg/web",
+      "note": "Added as a Git dependency; not published on npm, so there is no npmx.dev page"
+    },
+    "performanceGuide": {
+      "url": "https://github.com/anomalyco/blood-web/blob/dev/examples/docs/content/how-it-works.md",
+      "title": "How it works",
+      "note": "No dedicated performance page; closest official page"
+    },
+    "issues": "https://github.com/anomalyco/blood-web/issues"
   }
 }
